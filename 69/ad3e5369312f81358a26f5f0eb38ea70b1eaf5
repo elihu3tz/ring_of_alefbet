@@ -1,0 +1,4 @@
+16:51:20 closed by structure (gitkeep): balance rem=reg(b)
+16:51:20 bug reg(s)=rem(reg(b)), split into reg(s)(s) and reg(s)(b)
+16:51:20 bug reg(b)=rem, one with reg
+16:51:20 covered 1 new, 3 runtimes stored
