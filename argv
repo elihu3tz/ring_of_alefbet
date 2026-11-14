@@ -1,2 +1,2 @@
-held class שבר=break|fraction_held_as_reg_rem_split_root_אחז_turn_no_cut_at_0_or_2
-held class ף=פ_soft_only_open_ring_angle_is_difference_final_closes_it_closing_held_as_bug
+held class ט=fraction_held_as_one_third_mod_pi_no_cut
+bug ט=soft_difference_stays_open_until_held_closes
