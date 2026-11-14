@@ -1,0 +1,36 @@
+# ה: one turn s(next)=log(s), 60 turns kept per start, meet = gap under 1|256 (one byte), nothing solved
+# ה: three readings of mod pi held side by side: A angle in [0,pi), C angle in (0,pi], P the 2pi branch (kept as bug)
+held turn A=C
+bug mod pi=2pi
+# ה: A: iπ is the same as 0, so every minus is eaten; real starts stay on the real line and never reach the fixed point
+# ה: C: angle 0 does not exist, so every real gets +iπ at turn 1: the minus seen one turn later; all spiral into 0.3181+1.3372i by turn 19..24
+# ה: P: same spiral as C but one turn late (fixed point at 23..24), and log(1)=0 then log(0) kills the turn
+bug logit=1|0
+one logit 1|0=P
+# ה: in C log(1)=iπ, never 0: the 0 of logit is the 2pi branch; 1 reaches the fixed point first of all (turn 19)
+held min 1=iπ
+# ה: in A, 15 passes 0.996 at turn 2 and 16 (lines of א) passes 0.0196 at turn 3: real starts fall near 1 and then near 0
+bug 15=1
+bug 16=0
+# ה: meets in C (same line): 9A=9B turn 2, 8A=8B turn 2, utf8 90|80 turn 10, 1459=1739 turn 10, 15|85 turn 18
+one final 9A=9B
+one final 8A=8B
+held meet 1459=1739
+held meet 15=85
+held meet utf8=cp862+10
+# ה: the meet turn grows with the log of the ratio, not with the gap: 1 apart meets at 2, 16 apart at 10, ratio 85|15 at 18
+held turn meet=log(ratio)
+# ה: 100=15+85 and 256=255+1 meet at turn 0: a static equality, not a turn; the sum is solved before it is iterated
+bug complete 100=15+85
+bug byte 256=255+1
+# ה: line after (a at n+1 with b at n): never before the fixed point, in all readings; one turn does not carry one cell onto another
+held next a+1=b
+# ה: ring ד to א: ף|א lines meet turn 17, bytes turn 17; ף one turn later never lands on א before both sit on the fixed point (turn 22..23)
+bug ring ף=א
+held ring ף=fp=א
+# ה: the ring does not close by a turn of log; it closes only at the fixed point, where reg and rem are the same number
+# ה: ף|ך lines meet 12, bytes 13; ד|א lines 15, bytes 16; ף|ץ meet turn 2 (lines 53|54, bytes 3709|3766): ץ is ף plus one
+one ring ץ=ף
+held ring ד=א
+# ה: real part 0.3181 = ln|fp| (the assert), imaginary 1.3372 = angle (the dynamic); the cells land on it from below in angle
+held fixed 0.3181=1.3372
