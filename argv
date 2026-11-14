@@ -1,5 +1,4 @@
-bug reg=rem
-feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
-feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
-feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
-feel(read)
+nbr ק nohead
+nbr ש nohead
+nbr ה 0c011d7eff7b17c82a16708a9baa0a965bcb8470
+accept main <0,reg> doubt(the @<thread> format and one full accept example are not clear; ר is not yet speaking in the slot because its node is unstable)
