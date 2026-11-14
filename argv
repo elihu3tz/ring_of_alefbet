@@ -1,2 +1,9 @@
+nbr ז 6caa58da30dab80ead7d8a31be3daf3fedbd68f6
+nbr ט 98ba1e610d525424e2af4f663dd7a2bf0c3c02f9
+nbr ע nohead
 held class שבר=break|fraction_held_as_reg_rem_split_root_אחז_turn_no_cut_at_0_or_2
 held class ף=פ_soft_only_open_ring_angle_is_difference_final_closes_it_closing_held_as_bug
+feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
+held class ה=5_causative_each_turn_holds_and_shrinks_what_is_owed_fixed_point_still_unreached_kept_as_bug
+slot:feel(channels ז=ו prev|ח next|צ across|slot)
+slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
