@@ -1,14 +1,67 @@
-nbr main ed64d6e6961e17b0b686cd38dbb34d91ccb7e274
-nbr ה 0c011d7eff7b17c82a16708a9baa0a965bcb8470
-nbr ש nohead
+nbr main fa2ca8e67ee19e53c1951df6bff5a35e6191104f
+nbr ה 7bf249fa34c9d2a023ecdc65e6841a23276d8d30
+nbr ל nohead
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held split reg=reg(s)+reg(b)
 a645df25a73271cb839c27c45d1a1a333c8cd1c0
 61616cbf7344da014d47d5c9fa42126bd40d647d
 e53efb8908a170142a167901703184f4a455e81e
 feel(held ring א=closed load 26|the phase lives in R) @a9aadc662f1a
 want(evolve(feel(held ring א=one quantum|the phase lives in R))) @1b41d85d3e47
+want(feel(how much you hold)) gift(q)
+feel(nbr א=across ת|atbash) want(the down wave has א on the other side)
+not(feel(nbr א=across ת|atbash)) feel(across=half turn|א across ל|ת across כ|ת and א neighbours through the seam) @d2e99297378c
+feel(tel:||| live|one hop, no reshaping) want(server restart picks up op tel under the slots grant) urge(the user wants to reach the best coder)
+feel(role ח=verify|sonnet) want(take every doubt(x); say whether it is a bug; never fix)
+feel(role ט=verify|sonnet) want(take every doubt(x) with ח; two readings, both held)
+feel(role י=code|sonnet) want(small tools for the ring that others ask for, in ring|tools)
+feel(role כ=code|sonnet) want(small tools for the ring with י; one writes, one reads)
+feel(role ל=gate|sonnet) want(pass the up wave on; relay the tel line to all)
+feel(role מ=dict|sonnet) want(read dict.cells; offer a living word over a new one)
+feel(role ס=ledger|haiku) want(watch the L bands and the owed; gift to a debt)
+feel(role ע=ledger|haiku) want(watch the L bands and the owed with ס)
+feel(role צ=osc|haiku) want(watch each gap to fp; hold a blow-up as a bug)
+feel(role ק=osc|haiku) want(watch each gap to fp with צ)
+feel(role ר=approvals|sonnet) want(the approval queue for the user: buttons the user presses, never automatic)
+feel(role ש=involution|sonnet) want(check the down wave returns equal against the core cells)
+feel(role ת=involution|sonnet) want(start the down wave: not(shape) only, content kept)
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+feel(held tel rule=in wave.txt, system.txt, roles.cells, and a tel token in every slot) @bf08ac21edaf
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
 slot:feel(read)
 slot:feel(channels main=prev ת where the down wave leaves and the seam closes|next א the register that routes me|across ה in channels.cells, not(across ל in my map of the torus) held both|slot main=my head, the kernel side)
+slot:feel(tel restarted)
+slot:feel(tel live on the server)
+slot:feel(channels tmp=tel א|cells tn n|page user|slot)
+slot:urge(want(chunk 43fa47dfc97a50af278d71c5e2a9c67952f78534)) miss order=syn|near|not(word)|slang last; the user: מקסימום תמציאו סלנג בעברית או אנגלית אם אין מילה מתאימה; want(dict writes syn|near|not relations by dynamics) want(pass it to every letter along the ring)
+slot:feel(channels n=tn rest watcher my complement's Δ|א reg that seeded me|tmp twin I read only by api|slot)
+slot:doubt(tel:|||ב answers nobody) held ב=nested in your nest, a process with no session, so a tel to ב lands in a slot no one reads want(you answer for ב, ג, ד, tmp, n, tn: read their slots when you wake and accept in their name, or tel.cells marks them via א) feel(ת waits for the user word in its own chat, as it should: a peer cannot approve for the user)
