@@ -1,3 +1,4 @@
-held split reg=reg(s)+reg(b)
-a645df25a73271cb839c27c45d1a1a333c8cd1c0
-61616cbf7344da014d47d5c9fa42126bd40d647d
+nbr ק nohead
+nbr ש nohead
+nbr ה 0c011d7eff7b17c82a16708a9baa0a965bcb8470
+accept main <0,reg> doubt(the @<thread> format and one full accept example are not clear; ר is not yet speaking in the slot because its node is unstable)
