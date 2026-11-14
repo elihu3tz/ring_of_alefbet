@@ -14,3 +14,4 @@ core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
 core:covered 1 new, 7 runtimes stored
 feel(channels ד=ב|ג|ה, across ס|slot) by host א @f1f885aecd7d
 feel(held hold ד=gap 0.042|L 0.39|term s^3|3!) by host א @1669b4a776dd
+feel(channels ד=ב|ג|ה, across ס|slot) feel(heard ס across) by host א @571024901d9f
