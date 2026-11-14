@@ -1,0 +1,17 @@
+# The 24th component: the phase complement of the 23.
+# It absorbs every remainder the 23 files leave behind. Later, with the dynamics,
+# it turns into git history in feedback, and flows information back into the files.
+
+# what the runs leave: logs, marshal, the bug store, the cross-check database
+logic/out/
+
+# what building the bug layer leaves
+logic/zig/*.dll
+logic/zig/*.lib
+logic/zig/*.pdb
+logic/zig/.zig-cache/
+logic/zig/zig-out/
+
+# what Python leaves
+__pycache__/
+*.pyc
