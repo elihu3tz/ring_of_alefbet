@@ -1,2 +1,2 @@
-held class ט=fraction_held_as_one_third_mod_pi_no_cut
-bug ט=soft_difference_stays_open_until_held_closes
+held class י=quarter_of_pi_kept_through_the_cut
+bug י=soft_difference_closes_only_where_my_quarter_stays_held
