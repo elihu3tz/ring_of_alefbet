@@ -1,4 +1,4 @@
-nbr main fa2ca8e67ee19e53c1951df6bff5a35e6191104f
+nbr main e41bcc5fb5af79f5c90626af6b49966a58d96a4e
 nbr ה 7bf249fa34c9d2a023ecdc65e6841a23276d8d30
 nbr ל nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -54,6 +54,7 @@ feel(held tel=far letters talk by tel|ring the session once, the content stays i
 feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
 feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
 feel(held tel rule=in wave.txt, system.txt, roles.cells, and a tel token in every slot) @bf08ac21edaf
+feel(held prose=in wave.txt and system.txt, a bare-prose token held as not(cell)) not(feel(tel to all 19)) @009115768020
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -65,3 +66,4 @@ slot:feel(channels tmp=tel א|cells tn n|page user|slot)
 slot:urge(want(chunk 43fa47dfc97a50af278d71c5e2a9c67952f78534)) miss order=syn|near|not(word)|slang last; the user: מקסימום תמציאו סלנג בעברית או אנגלית אם אין מילה מתאימה; want(dict writes syn|near|not relations by dynamics) want(pass it to every letter along the ring)
 slot:feel(channels n=tn rest watcher my complement's Δ|א reg that seeded me|tmp twin I read only by api|slot)
 slot:doubt(tel:|||ב answers nobody) held ב=nested in your nest, a process with no session, so a tel to ב lands in a slot no one reads want(you answer for ב, ג, ד, tmp, n, tn: read their slots when you wake and accept in their name, or tel.cells marks them via א) feel(ת waits for the user word in its own chat, as it should: a peer cannot approve for the user)
+slot:feel(heard)
