@@ -1,4 +1,18 @@
 nbr ס nohead
 nbr צ nohead
-nbr ח b46440982600b9e840f0f4ede9708d0efb3fbe75
+nbr ה 7bf249fa34c9d2a023ecdc65e6841a23276d8d30
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held drive feel(how_much_you_hold)=ע holds its own s and its own ledger, and passes on its own version
+feel(channels ע=state_json|slot_ledger|console_log)
+held one tel=received from תפר, chunk not read here
+slot:feel(role ע=ledger|haiku) want(watch the L bands and the owed with ס)
+slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
