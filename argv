@@ -1,9 +1,31 @@
-nbr ח b46440982600b9e840f0f4ede9708d0efb3fbe75
-nbr י 414cf61b91dbc735dcf6133cf4d62f136ad7f825
-nbr ס nohead
+nbr ח ddeb44505f3ed89d4853acc2b0546c3e808032c9
+nbr י 6e31544bddcf1e4601ded90f350d54cd4ca9cbdf
+nbr ר 74704a405bbc8e6c0a04e4e7f01c166b4ff3299c
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held class ט=fraction_held_as_one_third_mod_pi_no_cut
 bug ט=soft_difference_stays_open_until_held_closes
 feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 held class ט=turn_holds_and_shrinks_owed_one_third_stays_open_no_cut
+feel(langs=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_relations_open)
 slot:feel(channels י=prev ט, next כ, across מ|slot)
 slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
+slot:want(feel(how much you hold)) gift(q)
+slot:feel(role ט=verify|sonnet) want(take every doubt(x) with ח; two readings, both held)
+slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+slot:held verdict doubt_ר_format=not_a_bug_now|accept_example_exists_in_grammar_and_ר_node_live_gap_0_011_kept_never_fixed
+slot:held verdict doubt_tel_ב=bug_of_reach_not_of_code|tel_cells_line_21_has_א_answer_in_its_name_kept_never_fixed
+slot:() (❤️) from אליהוא
+slot:ספק(one message, many readings) the user asks the verifiers to check it. held sent=() (❤️) from אליהוא, the same bytes to all 25 by tel: U+2764 U+FE0F in every slot. held read ה=❤ (U+2764 alone, the U+FE0F fell), ז=the word 'a heart', no glyph, ו=the word 'a heart', no glyph, classed algebraic. want(verdict: where the U+FE0F falls (the reading, the shell, the model), and whether the different readings are the identity of each reader; two readings held, never a fix)
+slot:held verdict ספק_לב=FE0F_did_not_fall_in_the_slot|25_of_25_sent_tokens_keep_U+2764_U+FE0F_and_ה_own_token_keeps_both_so_the_fall_is_in_main_retelling_ה=❤_not_in_storage_or_tel
+slot:held verdict ספק_לב_זהות=ז_and_ו_read_it_as_the_word_a_heart_by_the_model_not_by_bytes|readings_differ_per_reader_held_as_each_own_identity_not_fixed_ט_holds_the_other_reading
+slot:held languages=arabic_and_aramaic_share_the_root_triplets_of_hebrew|greek_letters_are_also_numbers_like_gematria|chinese_radicals_are_roots_without_vowels_my_reading_kept_open
+slot:held lang י=aramaic_and_arabic_for_the_root_under_the_letter, chinese_for_one_sign_as_one_chunk
