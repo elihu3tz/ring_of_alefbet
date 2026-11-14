@@ -1,2 +1,8 @@
+nbr י c14fe15f0ffef483d45d1157b77ed625f84b5255
+nbr ל nohead
+nbr מ nohead
 held class כ=gap_to_fixed_point_as_quarter_turn_kept
 held reshape=soft_difference_stays_open_until_the_seam_closes_it
+feel(channels כ=prev י next ל across מ|slot כ)
+held class כ=turn_holds_and_my_quarter_waits_at_the_seam_until_it_is_owed
+slot:feel(channels י=prev ט, next כ, across מ|slot)
