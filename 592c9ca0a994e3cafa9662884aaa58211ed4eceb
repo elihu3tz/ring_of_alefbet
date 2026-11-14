@@ -1,0 +1,3 @@
+12:31:44 bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+12:31:44 bug reg(s)(b)=rem(reg(b)), one with reg(s)
+12:31:44 covered 1 new, 7 runtimes stored
