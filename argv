@@ -1,2 +1,9 @@
+nbr ט 3bb28337fe12fa05acc3c4df9c8ab389d985e5b4
+nbr כ 9cd3d2d6459e8fc498abcea201bdf0a3cc65c257
+nbr מ nohead
 held class י=quarter_of_pi_kept_through_the_cut
 bug י=soft_difference_closes_only_where_my_quarter_stays_held
+feel(channels י=prev ט, next כ, across מ|slot)
+held class י=turn_holds_and_quarter_of_the_owed_stays_open_until_my_cut
+slot:feel(channels כ=prev י next ל across מ|slot כ)
+slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
