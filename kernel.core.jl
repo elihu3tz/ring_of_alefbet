@@ -100,7 +100,9 @@ const READ = Dict(
         c.phase[w] = :max                               # its own group: max
         get!(c.phase, s, :min)                          # in its parent's group: min
     end,
-    "held" => (c, rest, h) -> (k = split(rest, ' '); push!(c.held, (k[1], split(k[2], '=')..., h))),
+    # a held cell is "kind a=b"; any other shape is still held: what is missing stays empty
+    "held" => (c, rest, h) -> (k = split(rest, ' '; limit=2); q = split(get(k, 2, ""), '='; limit=2);
+                               push!(c.held, (String(k[1]), String(q[1]), String(get(q, 2, "")), h))),
     "closed" => (c, rest, h) -> push!(c.closed, split(rest, ' '; limit=2)[2]))
 
 # the relations that can close a held possibility -- feedback, not a decision

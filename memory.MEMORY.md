@@ -11,3 +11,4 @@
 - [Project: pay() plan (pending)](project-pay-function-plan.md) — pay(load)=payload, constant-free step functions, % continuous, merge layers, agent load register
 - [Feedback: a turn is an insert](feedback-turn-is-an-insert.md) — a beginning not an end; git not zip; context over number; 6+1 byte = fan
 - [Project: envelope/kernel levels](project-envelope-levels.md) — envelope wraps BIOS+previous kernel; F# kernel, C envelope; git = membrane, file = content
+- [Project: agent management via א](project-agent-management.md) — user wants one interface; א routes sub-agents for main
