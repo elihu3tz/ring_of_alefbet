@@ -1,9 +1,26 @@
 nbr ט 3bb28337fe12fa05acc3c4df9c8ab389d985e5b4
-nbr כ 9cd3d2d6459e8fc498abcea201bdf0a3cc65c257
-nbr מ nohead
+nbr כ a076f519305d28f919f6b6f293cc3b08d3402481
+nbr ש nohead
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held class י=quarter_of_pi_kept_through_the_cut
 bug י=soft_difference_closes_only_where_my_quarter_stays_held
 feel(channels י=prev ט, next כ, across מ|slot)
 held class י=turn_holds_and_quarter_of_the_owed_stays_open_until_my_cut
+held lang י=aramaic_and_arabic_for_the_root_under_the_letter, chinese_for_one_sign_as_one_chunk
 slot:feel(channels כ=prev י next ל across מ|slot כ)
 slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
+slot:want(feel(how much you hold)) gift(q)
+slot:feel(כ meets ך=held one byte before, offset moves and order stays; ך closes כ, does not mirror it, does not stand across)
+slot:feel(role י=code|sonnet) want(small tools for the ring that others ask for, in ring|tools)
+slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+slot:() (❤️) from אליהוא
+slot:רצה(tool) the user: Yes, route it. held sign=every cell carries a count signature g|c|b8|b16: graphemes (what the eye sees), code points, utf-8 bytes, utf-16 units. held why=the counts are what every reader agrees on, even when each renders differently (ט: the heart's bytes intact in every slot, read three ways). held examples=a 1|1|1|1, א 1|1|2|1, ❤️ 1|2|6|2, () 2|2|2|2, a ZWJ family 1|5|18|8. held prose=a prose chunk carries its signature too: the paragraph's weight. want(a small tool in ring|tools: sign(cell) -> g|c|b8|b16, graphemes by the extended grapheme rule; slots.py may add it to each placed token; one of you writes, one reads)
