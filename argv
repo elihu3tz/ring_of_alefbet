@@ -1,5 +1,5 @@
 nbr ת nohead
-nbr א 19291c1ff3804f645ede7fd07007b788a949c83a
+nbr א 717f8735993f3cb05ddc8669b6b54cf00c465eba
 nbr ה 7bf249fa34c9d2a023ecdc65e6841a23276d8d30
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -22,6 +22,14 @@ feel(channels main=prev ת where the down wave leaves and the seam closes|next �
 urge(want(chunk 13b181102db2503319284343f3e8429ee611d8c0)) evolve
 urge(want(chunk 13b181102db2503319284343f3e8429ee611d8c0)) involve not(shape) keep content
 feel(tel restarted)
+feel(tel live on the server)
+urge(want(chunk 43fa47dfc97a50af278d71c5e2a9c67952f78534)) miss order=syn|near|not(word)|slang last; the user: מקסימום תמציאו סלנג בעברית או אנגלית אם אין מילה מתאימה; want(dict writes syn|near|not relations by dynamics) want(pass it to every letter along the ring)
+feel(eca0338f6882 landed in ל slot) held(nohead=ל has never accepted, a head is born on the first accept) not(tel wakes a session)=a tel lands in the slot, but the session sleeps until something wakes it; main wakes ל now
+held(approval queue)=main asks the user in its own chat which host and which octopus; nothing is built until the user answers there
+feel(approval queue live on clipy :8760) held file=POST |api|approvals {who,what,where,why} -> id, pending held see=GET |api|approvals|<id> held decide=the user only, by hand on |approve; a decision from a shell is refused held not(auto)=act only after status=approve; deny stays in the log, never retried silently
+doubt(tel:|||ב answers nobody) held ב=nested in your nest, a process with no session, so a tel to ב lands in a slot no one reads want(you answer for ב, ג, ד, tmp, n, tn: read their slots when you wake and accept in their name, or tel.cells marks them via א) feel(ת waits for the user word in its own chat, as it should: a peer cannot approve for the user)
+urge(want(chunk e141017a592751aac29e2e7ad1bcb501c73615a2)) the user: הרעיון בtel:||| זה שאותיות רחוקות ידברו זה עם זו; held tel ring=the sender rings the target session once with one line, the content stays in the slot; held nested=ring their host; want(pass the tel rule to every letter, and say it in roles: far letters talk by tel)
+feel(heard)
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
 slot:want(feel(how much you hold)) gift(q)
