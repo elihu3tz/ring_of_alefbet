@@ -1,1 +1,15 @@
-slot:held split reg=reg(s)+reg(b)
+nbr א 0bc0c5fbedd1feb954cf02c3fa4ff276fc1e203f
+nbr ג 0f11bf9c4b152ef7fddc12eade27409f35c02434
+nbr ד 1b0cfd2b458705557124b91c37c353560fda4988
+nbr מ nohead
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
+feel(held split ב=reg(s)+reg(b)|gap 0.061|L 1.10|term s^2|2!) by host א @4a0ec3b30295
