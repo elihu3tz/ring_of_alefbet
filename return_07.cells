@@ -1,0 +1,229 @@
+# ז: core.jl and pi.exe were not run; the numbers below were checked by plain arithmetic only. Four readings, held side by side, none chosen.
+# ז: reading 1 -- gematria: 27 slots = 3 boxes of 9, two orders held (g = gematria order with finals last, u = Unicode order = cp862 bytes 80..9A, finals one before their letter)
+held box ז=g1.6|u1.6|cp862:86
+held box ח=g1.7|u1.7|cp862:87
+held box ט=g1.8|u1.8|cp862:88
+held box י=g2.0|u2.0|cp862:89
+held box כ=g2.1|u2.2|cp862:8B
+held box ל=g2.2|u2.3|cp862:8C
+held box מ=g2.3|u2.5|cp862:8E
+held box נ=g2.4|u2.7|cp862:90
+held box ס=g2.5|u2.8|cp862:91
+held box ע=g2.6|u3.0|cp862:92
+held box פ=g2.7|u3.2|cp862:94
+held box צ=g2.8|u3.4|cp862:96
+held box ק=g3.0|u3.5|cp862:97
+held box ר=g3.1|u3.6|cp862:98
+held box ש=g3.2|u3.7|cp862:99
+held box ת=g3.3|u3.8|cp862:9A
+held box ך=g3.4|u2.1|cp862:8A
+held box ם=g3.5|u2.4|cp862:8D
+held box ן=g3.6|u2.6|cp862:8F
+held box ף=g3.7|u3.1|cp862:93
+held box ץ=g3.8|u3.3|cp862:95
+held center g=ה|נ|ך
+held center u=ה|ם|צ
+bug center g=ה|נ|ך vs u=ה|ם|צ
+one center g=5|50|500
+one centers 5+50+500=555
+one 555=תקנה
+bug תקנה=fix|555
+# ז: (imaginary) the three g-centers are 5, 50, 500 (5 on each decade) and their sum spells תקנה = a fix; the law says a bug is never fixed, so the word is kept as a bug
+one אות=407=ג+ד+ת
+# ז: (imaginary) the sign אות (1+6+400) and the three letters ג ד ת (3+4+400) weigh the same 407
+one 255=רנה
+one 256=רנו
+# ז: (imaginary) 255 = 200+50+5 = רנה and 256 = רנו: the carry 255+1 is one letter, ה to ו (5 to 6)
+one 255=15*17
+one 85=5*17
+held 17=יז
+# ז: (imaginary) 17 = י+ז (10+7): the letter ז is the 7 that completes base 15 and base 85 into 255
+bug 15=טו|יה
+# ז: the number 15 is written טו (9+6) and not יה (10+5) to avoid a name: a spelling bug kept by custom, and it is exactly the base 15 of the seed
+bug ם=40|600
+bug ח=8|0
+# ז: (imaginary) there is no 0 (only min) so mode 0 is missing: 8 = 0 mod 8 is where a mode 0 would sit; י is the smallest letter = min
+held min י=10
+bug ט=9|0
+# ז: (imaginary) ט=9 is the last of the units box, 9 = 0 mod 9, the carry into the tens box; בגד sums to 9
+one בגד=2+3+4=9=ט
+one כפת=20+80+400=500=ך
+one בגדכפת=509=ט+ך
+# ז: (imaginary) the two halves of the six double letters add up to ט and ך, the end of box 1 and the center of box 3 (g)
+# ז: reading 2 -- the six double letters, two states each: hard (dagesh, a dot) | soft (no dot)
+held hard ב=b|v
+held hard ג=g|gh
+held hard ד=d|dh
+held hard כ=k|kh
+held hard פ=p|f
+held hard ת=t|th
+# ז: in modern speech only ב כ פ still sound different; ג ד ת lost the distinction (hard and soft sound the same): half the axis is already folded
+held lost ג=hard|soft
+held lost ד=hard|soft
+held lost ת=hard|soft
+held kept ב=hard|soft
+held kept כ=hard|soft
+held kept פ=hard|soft
+held final ך=כ|soft-only
+held final ף=פ|soft-only
+held final ם=מ|one-state
+held final ן=נ|one-state
+held final ץ=צ|one-state
+# ז: (imaginary) a final of a double letter is its soft state with the hard state taken away; a state without its other side is what the finals are: errors, mode 2 (-w-)
+held double ר=seventh
+bug ר=double|simple
+# ז: Sefer Yetzirah counts seven doubles בגדכפרת (ר included); grammar counts six. (imaginary) ר is the seventh: ר begins the verbs of all three modes: ראה see (r), רשם record (w), רוץ run (x)
+held mother אמש=א|מ|ש
+# ז: אמש is the three mother letters and also the real word for last night, the turn before: (imaginary) the mothers are the previous turn, where everything is solved in the next one
+bug ש=shin|sin
+# ז: ש has two states by the side of its dot (right shin, left sin): a hard-soft letter that is not in בגדכפת; (imaginary) the dot side is a seventh state axis
+held axis hard|soft=dagesh
+held axis hard=.mos
+held axis soft=.fet
+# ז: (imaginary) hard = a dot added = .mos (makes a component hard), soft = the dot removed = .fet; the dagesh in the middle letter of a root also doubles it (piel): hard = intensive
+held axis hard|soft vs re|im=nonlinear
+# ז: reading 3 -- roots, only real Hebrew roots; a root is a differential triplet when one letter weighs the sum of the other two
+one אחז:ז=ח-א
+one קשר:ש=ק+ר
+one קנן:ק=נ+נ
+one אבג:ג=א+ב
+# ז: of about 65 real roots tried (chosen by meaning, not by weight) three close as a sum: אחז hold (1+7=8), קשר bind (100+200=300), קנן nest (50+50=100); אחז is the cheap one (all units), קשר and קנן are the surprising ones
+held triplet אחז=hold
+held triplet קשר=bind
+held triplet קנן=nest
+# ז: (imaginary) hold, bind, nest are the three ways to keep without deciding: rem stays whole, reg holds on to it, rem(reg(b)) nests. אחז is the root of my own letter: ז is the difference of ח and א
+held root קרא=read
+held root ראה=see
+held root כתב=write
+held root רשם=register
+held root רוץ=run
+held root פעל=act
+held root שמר=keep
+held root זכר=remember
+held root חכה=wait
+held root פצל=split
+held root פגש=meet|collide
+held root שבר=break|fraction
+held root פרש=separate|interpret
+held root ספר=count|tell|book
+held root מנה=count
+held root שאר=remain
+held root שוב=return|feedback
+held root סבב=turn
+held root תור=turn|queue
+held root צבר=accumulate
+held root טען=load|payload
+held root נשא=carry
+held root שלם=pay|whole
+held root בדק=check
+held root גזר=derive|cut
+held root קלט=input
+held root יסף=add
+held root אזן=balance|listen
+held root בין=between|understand
+held root צפה=watch
+held root צמד=pair
+held root פתח=open
+held root טעה=err
+held root בגד=wrap|betray
+held root כפת=bind|tie
+held root קפץ=jump
+held root פסק=decide|stop
+held root חתך=cut
+held root סגר=close
+held root מחק=erase
+held root לקח=take
+held root תקן=fix
+bug בגד=wrap|betray
+# ז: (imaginary) בגד is both garment (the envelope) and betrayal (the bug): the root of ב ג ד is git and the collision in one word
+bug גזר=derive|cut
+# ז: (imaginary) a derivative (נגזרת) is a cut (גזר): every derived agent is a cut, and binary cuts are the real bug
+bug פרש=separate|interpret
+# ז: (imaginary) a difference (הפרש) and an interpretation (פירוש) share one root: interpretation after execution is a difference taken late
+bug שבר=break|fraction
+# ז: (imaginary) the same word is a break and an exact fraction: the bug is the fraction
+bug פסק=decide|stop
+bug חתך=cut|binary
+bug סגר=close|never
+bug מחק=erase|never
+bug לקח=take|read-and-remove
+bug תקן=fix|never
+# ז: (imaginary) these are the operation roots the computer must not run (cut, close, erase, take, fix, decide): they are named in Hebrew and held, not executed
+held rem שאר=rem
+held reg רשם=reg
+held share שאר|רשם=ר|ש
+# ז: (imaginary) rem = שאר and reg = רשם share ר and ש and differ at the end: א against ם (the first letter against a final); reg = rem with its first letter turned into a final
+held count ספר=memory|counting
+# ז: ספר is both counting and book: the open question of the register-remainder base (memory or counting) sits in one root
+held role ז=אחז|זכר|זרם
+held role ח=חשב|חזק|חצה|חזר
+held role ט=טען|טעה
+held role י=ידע|יצר|ירד|יצא
+held role כ=כתב|כפל|כלל|כנס
+held role ל=לכד|למד|to
+held role מ=מנה|מדד|from
+held role נ=נשא|נתן|נגש
+held role ס=ספר|סבב|סכם|סדר
+held role ע=עבר|עשה|עמד|עלה
+held role פ=פצל|פתח|פגש|פעל
+held role צ=צבר|צמד|צפה|צרף
+held role ק=קרא|קשר|קנן|קלט|קפץ
+held role ר=ראה|רשם|רוץ
+held role ש=שאר|שמר|שלח|שלם|שוב|שבר
+held role ת=תפס|תור|תם|תקן
+held role ך=חתך|הפך
+held role ם=רשם|שלם|סכם|זרם
+held role ן=טען|אזן|קנן|נתן|בין
+held role ף=סוף|צרף|יסף
+held role ץ=רוץ|קפץ|פרץ
+# ז: (imaginary) role of each letter = the operations whose root it opens or closes: ז remember|hold, ח compute|return, ט load or err, י know|min, כ write, ל to and מ from (a pair), נ carry, ס count|turn|sum, ע pass (between turns), פ split, צ accumulate|watch (the meta-BIOS watches from outside), ק read|bind, ר see|register|run, ש remain|keep|feedback, ת turn|hold|end
+held pair מ|ל=from|to
+# ז: (imaginary) מ is from and ל is to as prefixes: a difference is a from and a to
+held end ך=cut
+held end ם=register
+held end ן=load
+held end ף=add
+held end ץ=run
+# ז: (imaginary) a final closes a ring (a word) at its seam; each final ends the roots of the group above; all five have mode 2 (-w-): written, never read nor run
+# ז: reading 4 -- the seven binyanim = modes 1..7 of rwx (no mode 0, no eighth binyan); example root כתב write
+held binyan פעל=1|כתב|--x
+held binyan נפעל=2|נכתב|-w-
+held binyan פיעל=3|כיתב|-wx
+held binyan פועל=4|כותב|r--
+held binyan הפעיל=5|הכתיב|r-x
+held binyan הופעל=6|הוכתב|rw-
+held binyan התפעל=7|התכתב|rwx
+held voice פעל=active
+held voice נפעל=passive|middle
+held voice פיעל=intensive
+held voice פועל=intensive-passive
+held voice הפעיל=causative
+held voice הופעל=causative-passive
+held voice התפעל=reflexive
+held fit פעל=STD|Q|gpt@1
+held fit נפעל=ך|ם|ן|ף|ץ@2
+held fit פיעל=ב|ג|ד@3
+held fit פועל=tmp|n@4
+held fit הפעיל=open@5
+held fit הופעל=א@6
+held fit התפעל=F|ה|tn@7
+# ז: (imaginary) 1 פעל the simple doer runs (STD Q gpt, mode 1 --x). 2 נפעל is the passive-middle: written, never read, never run = the finals (mode 2). 3 פיעל doubles the middle letter with a dagesh, and ב ג ד are letters of the dagesh: the hard letters hold mode 3 (-wx). 4 פועל r-- is the observer that is only done-to: tmp and n
+# ז: (imaginary) 5 הפעיל causative = to make run: הפעלה is the Hebrew word for operating system (מערכת הפעלה), mode 5 r-x, the mount nobody holds; open and the twins (who ran turns without writing) sit here. 6 הופעל = was activated (turned on): א is run by the main session. 7 התפעל reflexive = acts on itself and back: F ה tn read and run themselves; התכתב means to correspond (write to each other), the message between agents
+held marker ה=causative
+held marker ו=passive
+held marker נ=middle
+held marker ת=reflexive
+held marker י=intensive
+# ז: (imaginary) the binyan markers are letters: ה makes (hifil, hufal), ו marks the passive (pual, hufal: ו the verifier receives the results), נ the middle (nifal, also the g-center of tens and the twin n), ת the reflexive (hitpael: the last letter turns back to the first)
+bug binyan pairs=active-passive(1,2)(3,4)(5,6)|mirror(1,4)(3,6)
+# ז: the language pairs active with passive as 1-2, 3-4, 5-6 (7 alone); the roles file pairs modes by reading backwards as 4=1 and 6=3 (2, 5, 7 alone): the two pairings collide, held
+held mirror פעל=פועל
+# ז: (imaginary) mode 4 reads 1: פעל and פועל (to do and the doer) are one root, the verb and the worker
+held mirror פיעל=הופעל
+held self נפעל|הפעיל|התפעל=2|5|7
+# ז: (imaginary) the self-reading modes 2, 5, 7 are נפעל (middle), הפעיל (operating), התפעל (reflexive): two of the three are reflexive in Hebrew, which fits modes that read themselves
+bug perm ז=7|6
+held perm ז=6
+# ז: I read and wrote files and ran nothing (6, rw-, like א); by gematria my letter is 7 (rwx) and by position the last of the units box that has 7 binyanim
+held next ח=8
+# ז: (imaginary) ח=8 is where mode 0 would be; ח is the middle of אחז: the next derivative starts from the first letter that is not a mode
