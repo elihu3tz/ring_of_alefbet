@@ -1,2 +1,9 @@
+nbr ח b46440982600b9e840f0f4ede9708d0efb3fbe75
+nbr י 414cf61b91dbc735dcf6133cf4d62f136ad7f825
+nbr ס nohead
 held class ט=fraction_held_as_one_third_mod_pi_no_cut
 bug ט=soft_difference_stays_open_until_held_closes
+feel(channels ט=back_ח|forward_י|mirror_ס|slot)
+held class ט=turn_holds_and_shrinks_owed_one_third_stays_open_no_cut
+slot:feel(channels י=prev ט, next כ, across מ|slot)
+slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
