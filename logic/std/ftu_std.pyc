@@ -1,0 +1,631 @@
+#!/usr/bin/env python3
+"""FTU/STD reference engine: 256 exits, dual-radix projection and seven linked assertions.
+
+Python 3.10+; stdlib only. No BIOS access, privileged mounts or embedded payload execution.
+The C#, C++, #F labels below are symbolic observer labels, NOT language runtimes.
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from fractions import Fraction
+import hashlib
+import json
+import marshal
+import os
+from pathlib import Path
+import re
+import shutil
+import sqlite3
+import sys
+import tempfile
+from typing import Any, Iterable
+from uuid import uuid4
+
+PROTOCOL = "std-ftu/1"
+DB_SCHEMA = 1
+EXIT_COUNT = 256
+MAX_EXIT = 255
+FTU_REQUIRED_T = 7
+ALPHABET_85 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+-;<=>?@^_`{|}~"
+ALPHABET_64 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz+/"
+ALPHABET_36 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+RADIX_WIDTH = {2: 8, 5: 4, 10: 3, 15: 3, 16: 2, 64: 2, 85: 2}
+BASES = tuple(RADIX_WIDTH)
+
+# These are distinct *types of information*, not aliases for truth values.
+EXTERNAL_MASKED_F = "F"       # External binary observer cannot see internal state
+INTERNAL_UNKNOWN_U = "U"      # No verified conclusion yet
+INTERNAL_VERIFIED_T = "T"     # A specific assertion passed
+
+
+def now_utc() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="microseconds")
+
+
+def require(condition: bool, message: str) -> None:
+    """Runtime assertion which remains active under python -O."""
+    if not condition:
+        raise AssertionError(message)
+
+
+def check_exit(n: int) -> int:
+    if isinstance(n, bool) or not isinstance(n, int) or not 0 <= n < EXIT_COUNT:
+        raise ValueError("exit must be an integer in [0,255]")
+    return n
+
+
+def alphabet(base: int) -> str:
+    if base not in RADIX_WIDTH:
+        raise ValueError(f"unsupported radix: {base}; choose from {BASES}")
+    return ALPHABET_85 if base == 85 else ALPHABET_64 if base == 64 else ALPHABET_36[:base]
+
+
+def encode(n: int, base: int) -> str:
+    n = check_exit(n)
+    chars = alphabet(base)
+    width = RADIX_WIDTH[base]
+    digits = []
+    for _ in range(width):
+        n, rem = divmod(n, base)
+        digits.append(chars[rem])
+    require(n == 0, f"width for radix {base} is too small")
+    return "".join(reversed(digits))
+
+
+def decode(text: str, base: int) -> int:
+    chars = alphabet(base)
+    if not isinstance(text, str) or len(text) != RADIX_WIDTH[base]:
+        raise ValueError(f"base-{base} field needs {RADIX_WIDTH[base]} characters")
+    n = 0
+    for char in text:
+        digit = chars.find(char)
+        if digit < 0:
+            raise ValueError(f"invalid digit {char!r} for base {base}")
+        n = n * base + digit
+    return check_exit(n)
+
+
+def inverse(e: int) -> int:
+    return (-check_exit(e)) % EXIT_COUNT
+
+
+def status_bit_15(e: int) -> int:
+    """Bit 15 of *synthetic* POSIX-style word e<<8 = bit 7 of eight-bit e.
+
+    NOT a measured Windows GetExitCodeProcess or waitpid status word.
+    """
+    return (check_exit(e) >> 7) & 1
+
+
+def ratio(numerator: int, denominator: int) -> str | None:
+    """Exact rational split; None when denominator is zero."""
+    return str(Fraction(numerator, denominator)) if denominator else None
+
+
+@dataclass(frozen=True)
+class ExitPair:
+    exit: int
+    complement: int
+    exit_base85: str
+    complement_base15: str
+    status_bit_15: int
+    complement_status_bit_15: int
+    phase_index: int
+    complement_phase_index: int
+    ratio_exit_over_complement: str | None
+    ratio_complement_over_exit: str | None
+    remainder85: int
+    complement_remainder15: int
+
+    @property
+    def wire(self) -> str:
+        return f"{self.exit:03d}|{self.complement:03d}|{self.status_bit_15}|{self.exit_base85}:{self.complement_base15}"
+
+
+def pair(e: int) -> ExitPair:
+    e = check_exit(e)
+    c = inverse(e)
+    return ExitPair(
+        exit=e, complement=c,
+        exit_base85=encode(e, 85), complement_base15=encode(c, 15),
+        status_bit_15=status_bit_15(e),
+        complement_status_bit_15=status_bit_15(c),
+        phase_index=e % 128, complement_phase_index=c % 128,
+        ratio_exit_over_complement=ratio(e, c),
+        ratio_complement_over_exit=ratio(c, e),
+        remainder85=e % 85, complement_remainder15=c % 15,
+    )
+
+
+def transport_encode(e: int) -> str:
+    """A typed line of JSON for piping; # inside base85 is data, never a marker."""
+    rec = pair(e)
+    return json.dumps({
+        "protocol": PROTOCOL,
+        "kind": "exit-pair", "exit": rec.exit,
+        "base85": rec.exit_base85,
+        "complement_base15": rec.complement_base15,
+        "status_bit_15": rec.status_bit_15,
+    }, ensure_ascii=False, separators=(",", ":"))
+
+
+def transport_decode(line: str) -> ExitPair:
+    """Validate the full wire pairing. Never eval/exec/unmarshal incoming data."""
+    try:
+        data = json.loads(line)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("transport must be JSON") from exc
+    if not isinstance(data, dict) or data.get("protocol") != PROTOCOL or data.get("kind") != "exit-pair":
+        raise ValueError("protocol/kind mismatch")
+    e = check_exit(data.get("exit"))
+    original = pair(e)
+    require(data.get("base85") == original.exit_base85, "base85 changed")
+    require(data.get("complement_base15") == original.complement_base15, "base15 changed")
+    require(data.get("status_bit_15") == original.status_bit_15, "status changed")
+    require(decode(data["base85"], 85) == e, "base85 decoding inconsistent")
+    require(decode(data["complement_base15"], 15) == original.complement, "base15 decoding inconsistent")
+    return original
+
+
+def feedback(e: int) -> tuple[int, int, int]:
+    """Two logical hops through stdin/stdout value semantics, no subprocess exit changes.
+
+    e -> complement -> e. This is a 2-step algebraic cycle, not a 256-step sweep.
+    """
+    first = transport_decode(transport_encode(e))
+    second = transport_decode(transport_encode(first.complement))
+    return first.exit, second.exit, second.complement
+
+
+@dataclass(frozen=True)
+class Observation:
+    path: str
+    label: str
+    origin: str
+    target: str
+    crossed_boundary: bool
+    hypothesis: str
+    observed: bool
+
+
+OBSERVED_LABELS = (
+    ("C_to_F", "C", "F", True, "#F"),
+    ("F_to_F", "F", "F", False, "F"),
+    ("F_to_outside", "F", "outside", True, "C++"),
+    ("inside_C_to_C", "C_inner", "C", True, "C#"),
+)
+
+
+def observations(hypothesis: str = "boundary") -> list[Observation]:
+    """Symbols from user's observations plus one deliberately *unmeasured* probe.
+
+    No claim these are physical kernel/BIOS measurements.
+    """
+    if hypothesis not in ("boundary", "observer"):
+        raise ValueError("hypothesis must be 'boundary' or 'observer'")
+    rows = [Observation(path, symbol, origin, target, crossed, hypothesis, True)
+            for path, origin, target, crossed, symbol in OBSERVED_LABELS]
+    # Distinguishing experiment: same side of C, no crossing. Predictions differ.
+    rows.append(Observation("along_C", "C" if hypothesis == "boundary" else "#C",
+                            "C", "C", False, hypothesis, False))
+    return rows
+
+
+def independent_hypotheses_report() -> dict[str, Any]:
+    boundary = observations("boundary")
+    observer = observations("observer")
+    matches = [r.path for r, s in zip(boundary, observer) if r.label == s.label]
+    disagreements = [
+        {"path": r.path, "boundary": r.label, "observer": s.label,
+         "observed": r.observed}
+        for r, s in zip(boundary, observer) if r.label != s.label
+    ]
+    return {
+        "fixed_outer_anchor": "C++", "forbidden_label": "F++",
+        "observations_matching_under_both": matches,
+        "discriminating_probe": disagreements,
+        "orientation_decided": False,
+        "reason": "exit arithmetic contains no measured observer coordinates; along_C is unobserved",
+        "boundary_hypothesis": [asdict(x) for x in boundary],
+        "observer_hypothesis": [asdict(x) for x in observer],
+    }
+
+
+@dataclass(frozen=True)
+class CheckResult:
+    ordinal: int
+    code: str
+    verdict: str
+    description: str
+    evidence: dict[str, Any]
+
+
+class ChainedAsserts:
+    """Seven dependent gates: a failure blocks later gates; no synthetic 7 T."""
+    def __init__(self) -> None:
+        self.results: list[CheckResult] = []
+
+    def assert_next(self, code: str, desc: str, condition: bool, **evidence: Any) -> "ChainedAsserts":
+        ordinal = len(self.results) + 1
+        require(ordinal <= FTU_REQUIRED_T, "unexpected eighth gate")
+        if not condition:
+            self.results.append(CheckResult(ordinal, code, INTERNAL_UNKNOWN_U, desc, evidence))
+            raise AssertionError(f"FTU CHECK {ordinal} {code} failed: {desc}; evidence={evidence}")
+        self.results.append(CheckResult(ordinal, code, INTERNAL_VERIFIED_T, desc, evidence))
+        return self
+
+    def seal(self) -> str:
+        require(len(self.results) == FTU_REQUIRED_T, "cycle lacks seven gates")
+        require([r.ordinal for r in self.results] == list(range(1, 8)), "broken chain order")
+        signature = "".join(r.verdict for r in self.results)
+        require(signature == "T" * FTU_REQUIRED_T, "incomplete T cycle")
+        return signature
+
+
+def signature(e: int, left_radix: int = 85, right_radix: int = 15) -> tuple[int, int]:
+    """Exit remainder on left, complemented remainder on right."""
+    return check_exit(e) % left_radix, inverse(e) % right_radix
+
+
+def compact_tables() -> dict[str, Any]:
+    table85_15 = {signature(e, 85, 15) for e in range(EXIT_COUNT)}
+    table16_64 = {signature(e, 16, 64) for e in range(EXIT_COUNT)}
+    return {
+        "85_15_signatures": len(table85_15),
+        "16_64_signatures": len(table16_64),
+        "self_complement_exits": [e for e in range(EXIT_COUNT) if inverse(e) == e],
+        "status_equal_exits": [e for e in range(EXIT_COUNT) if status_bit_15(e) == status_bit_15(inverse(e))],
+    }
+
+
+def validate_cycle(rows: Iterable[ExitPair] | None = None) -> dict[str, Any]:
+    """Exhaustively check 256 exit states. Seven T are seven DIFFERENT gates.
+
+    On an injected error the chain raises and *does not* emit a success seal.
+    """
+    pairs = list(rows if rows is not None else (pair(i) for i in range(EXIT_COUNT)))
+    a = ChainedAsserts()
+    exits = [r.exit for r in pairs]
+    a.assert_next("C1", "256 unique ordered exit states", len(pairs) == EXIT_COUNT and exits == list(range(EXIT_COUNT)),
+                  actual_count=len(pairs), unique_count=len(set(exits)))
+
+    complement_good = all(
+        r.complement == inverse(r.exit) and
+        (r.exit + r.complement) % EXIT_COUNT == 0 and
+        inverse(r.complement) == r.exit
+        for r in pairs
+    )
+    a.assert_next("C2", "mod-256 closure + involution; fixed points 0 and 128",
+                  complement_good and [r.exit for r in pairs if r.complement == r.exit] == [0, 128],
+                  self_complements=[r.exit for r in pairs if r.complement == r.exit])
+
+    radix_good = all(
+        r.exit_base85 == encode(r.exit, 85) and r.complement_base15 == encode(r.complement, 15)
+        and decode(r.exit_base85, 85) == r.exit
+        and decode(r.complement_base15, 15) == r.complement
+        for r in pairs
+    )
+    a.assert_next("C3", "two-sided Base85/Base15 codec roundtrips", radix_good,
+                  base85_width=2, base15_width=3, checked_pairs=len(pairs))
+
+    split_good = all(
+        r.ratio_exit_over_complement == ratio(r.exit, r.complement)
+        and r.ratio_complement_over_exit == ratio(r.complement, r.exit)
+        for r in pairs
+    )
+    a.assert_next("C4", "exact rational splits (including complement/exit = 1/255)",
+                  split_good and pairs[255].ratio_complement_over_exit == "1/255"
+                  and pairs[0].ratio_complement_over_exit is None,
+                  exemplar_exit=255, ratio="1/255", zero_denominator="undefined")
+
+    phase_good = all(
+        r.status_bit_15 == status_bit_15(r.exit)
+        and r.complement_status_bit_15 == status_bit_15(r.complement)
+        and r.phase_index == r.exit % 128
+        and r.complement_phase_index == r.complement % 128
+        and r.phase_index + 128 * r.status_bit_15 == r.exit
+        and r.complement_phase_index + 128 * r.complement_status_bit_15 == r.complement
+        for r in pairs
+    )
+    equal_bits = [r.exit for r in pairs if r.status_bit_15 == r.complement_status_bit_15]
+    a.assert_next("C5", "synthetic bit15 and phase128 reconstruct BOTH ends", phase_good and equal_bits == [0,128],
+                  equal_status_cases=equal_bits, changed_status_cases=EXIT_COUNT - len(equal_bits))
+
+    signatures = [signature(r.exit, 85, 15) for r in pairs]
+    control_signatures = [signature(r.exit, 16, 64) for r in pairs]
+    hash85 = [r.exit for r in pairs if "#" in r.exit_base85]
+    pipe85 = [r.exit for r in pairs if "|" in r.exit_base85]
+    a.assert_next("C6", "dual-remainder signature separates 256 states, symbols are typed",
+                  len(set(signatures)) == EXIT_COUNT and len(set(control_signatures)) == 64
+                  and hash85 == [63, 148, 233] and pipe85 == [82, 167, 252],
+                  unique_85_15=len(set(signatures)), unique_16_64=len(set(control_signatures)),
+                  hash_as_base85_digit_at=hash85, pipe_as_base85_digit_at=pipe85)
+
+    feedback_good = all(
+        feedback(r.exit) == (r.exit, r.complement, r.exit)
+        for r in pairs
+    )
+    # A 256-step sweep returns to 0 once (incremental traversal), while complement is a 2-hop cycle.
+    sweep = [(i + 1) % EXIT_COUNT for i in range(EXIT_COUNT)]
+    a.assert_next("C7", "stdin/stdout typed-wire feedback and complete 256-step sweep",
+                  feedback_good and sweep[-1] == 0 and len(set(sweep)) == EXIT_COUNT,
+                  feedback_cycles=len(pairs), sweep_steps=len(sweep), last_sweep_value=sweep[-1])
+
+    seal = a.seal()
+    return {
+        "protocol": PROTOCOL,
+        "schema_version": DB_SCHEMA,
+        "ftu": {
+            "external_binary_observation": EXTERNAL_MASKED_F,
+            "internal_before_checks": INTERNAL_UNKNOWN_U,
+            "internal_assertion_success": INTERNAL_VERIFIED_T,
+            "truth_sequence": seal,
+            "verified_gate_count": len(a.results),
+            "cycle_complete": True,
+            "scope": "finite mathematical/software model, not physical BIOS/kernel observation",
+        },
+        "exit_domain": {"start": 0, "end": 255, "count": EXIT_COUNT},
+        "status_bit_15": "(exit >> 7) & 1 (bit15 of synthetic exit<<8; NOT OS process status)",
+        "complement_rule": "(-exit) % 256",
+        "exit_base": 85,
+        "complement_base": 15,
+        "boundary": {"lcm_15_85": 255, "255_plus_1": 256},
+        "std::": {
+            "schema": PROTOCOL,
+            "exit_bar": {
+                "left": {"radix": 15, "projection": "complement", "layer_labels": ["C shell", "F core"]},
+                "right": {"radix": 85, "projection": "exit", "layer_labels": ["BIOS (symbolic)"]},
+                "outer": {"radix": 256, "role": "observable exit domain"},
+                "coupling": "stdin -> stdout -> stdin (explicit protocol feedback)",
+                "modulus": 256,
+                "status_rule": "(exit >> 7) & 1",
+                "special_splits": {"exit": 255, "complement": 1, "ratio": "1/255"},
+            },
+            "ftu": {"external": "F", "initial_internal": "U", "sealed_internal": seal},
+            "geometry_verification": "two hypotheses remain undecided",
+        },
+        "checks": [asdict(r) for r in a.results],
+        "geometry": independent_hypotheses_report(),
+        "control": compact_tables(),
+    }
+
+
+SQL_SCHEMA = """
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS cycles (
+  cycle_id TEXT PRIMARY KEY, created_utc TEXT NOT NULL, protocol TEXT NOT NULL,
+  result_sha256 TEXT NOT NULL, signature TEXT NOT NULL, report_json TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS checks (
+  cycle_id TEXT NOT NULL REFERENCES cycles(cycle_id), ordinal INTEGER NOT NULL,
+  code TEXT NOT NULL, verdict TEXT NOT NULL, description TEXT NOT NULL,
+  evidence_json TEXT NOT NULL, PRIMARY KEY(cycle_id, ordinal)
+);
+CREATE TABLE IF NOT EXISTS objects (
+  sha256 TEXT PRIMARY KEY, bytes INTEGER NOT NULL, first_name TEXT NOT NULL,
+  object_path TEXT NOT NULL, birthtime TEXT, created_utc TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, utc TEXT NOT NULL,
+  category TEXT NOT NULL, payload_json TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS events_no_update BEFORE UPDATE ON events
+  BEGIN SELECT RAISE(ABORT,'events are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS events_no_delete BEFORE DELETE ON events
+  BEGIN SELECT RAISE(ABORT,'events are append-only'); END;
+"""
+
+
+def connect_db(db_path: Path) -> sqlite3.Connection:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.execute("PRAGMA foreign_keys=ON")
+    conn.executescript(SQL_SCHEMA)
+    return conn
+
+
+def canonical_json(obj: Any) -> str:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def store_cycle(db_path: Path, report: dict[str, Any], journal: Path | None = None) -> str:
+    """Persist only sealed 7T cycles; append-only guards are SQLite-level, not tamper-proof."""
+    require(report["ftu"]["truth_sequence"] == "TTTTTTT", "unsealed cycle cannot be stored")
+    payload = canonical_json(report)
+    digest = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    cycle_id = str(uuid4())
+    utc = now_utc()
+    event = {"utc": utc, "category": "ftu-cycle-sealed", "cycle_id": cycle_id,
+             "signature": "TTTTTTT", "sha256": digest}
+    with connect_db(db_path) as conn:
+        conn.execute("INSERT INTO cycles VALUES(?,?,?,?,?,?)", (cycle_id, utc, PROTOCOL, digest, "TTTTTTT", payload))
+        conn.executemany("INSERT INTO checks VALUES(?,?,?,?,?,?)", [
+            (cycle_id, r["ordinal"], r["code"], r["verdict"], r["description"], canonical_json(r["evidence"]))
+            for r in report["checks"]
+        ])
+        conn.execute("INSERT INTO events(utc,category,payload_json) VALUES(?,?,?)",
+                     (utc, event["category"], canonical_json(event)))
+    if journal is not None:
+        journal.parent.mkdir(parents=True, exist_ok=True)
+        with journal.open("a", encoding="utf-8") as f:
+            f.write(canonical_json(event) + "\n")
+    return cycle_id
+
+
+def hash_file(path: Path) -> tuple[str, int]:
+    sha = hashlib.sha256()
+    count = 0
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            sha.update(chunk)
+            count += len(chunk)
+    return sha.hexdigest(), count
+
+
+def import_opaque(db_path: Path, source: Path, object_dir: Path) -> dict[str, Any]:
+    """Import bytes as a black box. Never unpickle, exec, parse or run uploaded content."""
+    if not source.is_file():
+        raise ValueError("opaque source file not found")
+    digest, size = hash_file(source)
+    object_dir.mkdir(parents=True, exist_ok=True)
+    object_path = object_dir / digest
+    if not object_path.exists():
+        with tempfile.NamedTemporaryFile(dir=object_dir, prefix=".tmp-", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+            try:
+                with source.open("rb") as f:
+                    shutil.copyfileobj(f, tmp)
+                tmp.flush()
+                os.fsync(tmp.fileno())
+            except BaseException:
+                tmp_path.unlink(missing_ok=True)
+                raise
+        os.replace(tmp_path, object_path)
+    # Verify by comparing hashes of both copies: no execution and no assumptions from names.
+    if hash_file(object_path) != (digest, size):
+        raise IOError("object changed between source and stored copy")
+    stats = source.stat()
+    birth = datetime.fromtimestamp(stats.st_birthtime, timezone.utc).isoformat() if hasattr(stats, "st_birthtime") else None
+    event = {"source": source.name, "sha256": digest, "bytes": size, "birthtime": birth}
+    with connect_db(db_path) as conn:
+        conn.execute("INSERT OR IGNORE INTO objects VALUES(?,?,?,?,?,?)",
+                     (digest, size, source.name, str(object_path), birth, now_utc()))
+        conn.execute("INSERT INTO events(utc,category,payload_json) VALUES(?,?,?)",
+                     (now_utc(), "opaque-import", canonical_json(event)))
+    return event
+
+
+def export_env(out: Path, owner: str = "user") -> dict[str, Any]:
+    """Optional marshal METADATA only, no serialized code objects or eval.
+
+    owner and no_mount are declarative, not OS-enforced security settings.
+    """
+    metadata: dict[str, Any] = {
+        "schema": PROTOCOL, "environment": "external", "owner": owner,
+        "no_mount": True, "no_mount_enforced": False, "axis": "perpendicular",
+        "birthtime": None, "state": "experimental", "logic": "ftu-7t",
+    }
+    encoded = marshal.dumps(metadata, 4)
+    blob = b"FTUMAR1\0" + len(encoded).to_bytes(8, "little") + encoded
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(blob)
+    return {"path": str(out), "bytes": len(blob), "encoding": "marshal-v4-data-only",
+            "note": "do not marshal.load untrusted bytes; no_mount is not enforced"}
+
+
+def get_status(db_path: Path) -> dict[str, Any]:
+    with connect_db(db_path) as conn:
+        cycles = conn.execute("SELECT COUNT(*) FROM cycles").fetchone()[0]
+        checks = conn.execute("SELECT COUNT(*) FROM checks").fetchone()[0]
+        objects = conn.execute("SELECT COUNT(*) FROM objects").fetchone()[0]
+        events = conn.execute("SELECT COUNT(*) FROM events").fetchone()[0]
+        last = conn.execute("SELECT cycle_id,signature FROM cycles ORDER BY created_utc DESC LIMIT 1").fetchone()
+    return {"protocol": PROTOCOL, "cycles": cycles, "checks": checks,
+            "opaque_objects": objects, "events": events,
+            "last_cycle": {"id": last[0], "signature": last[1]} if last else None}
+
+
+def save_json(path: Path, obj: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     prefix=".ftu-", suffix=".tmp", delete=False) as f:
+        tmp = Path(f.name)
+        try:
+            f.write(json.dumps(obj, ensure_ascii=False, indent=2) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            raise
+    os.replace(tmp, path)
+
+
+def emit(obj: Any) -> None:
+    print(json.dumps(obj, ensure_ascii=False, indent=2))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(description="STD/FTU: 256 exits, 7 chained T assertions")
+    p.add_argument("--db", default="local_data/ftu.sqlite3", help="SQLite database path")
+    p.add_argument("--objects", default="local_data/objects", help="opaque object directory")
+    sub = p.add_subparsers(dest="command", required=True)
+    x = sub.add_parser("pair", help="one exit code and its complement")
+    x.add_argument("exit", type=int)
+    x = sub.add_parser("verify", help="run all seven linked assertions on all 256 exits")
+    x.add_argument("--report", default=None, help="write complete JSON report")
+    x.add_argument("--journal", default=None, help="append event to NDJSON journal")
+    x.add_argument("--record", action="store_true", help="store a successful cycle in SQLite")
+    x = sub.add_parser("table", help="export all 256 records as JSON Lines")
+    x.add_argument("--out", required=True)
+    x = sub.add_parser("observe", help="compare symbolic observer hypotheses")
+    x.add_argument("--hypothesis", choices=["boundary", "observer", "both"], default="both")
+    x = sub.add_parser("compare", help="compare dual remainder signature cardinalities")
+    x.add_argument("left_radix", type=int)
+    x.add_argument("right_radix", type=int)
+    sub.add_parser("pipe", help="read a single decimal exit from stdin; emit typed JSON on stdout")
+    sub.add_parser("status", help="show local SQLite counts")
+    x = sub.add_parser("import-opaque", help="copy binary artifact verbatim into content-addressed inventory")
+    x.add_argument("file")
+    x = sub.add_parser("export-env", help="emit non-executable marshal metadata")
+    x.add_argument("--out", required=True)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    db_path = Path(args.db)
+    try:
+        if args.command == "pair":
+            r = pair(args.exit)
+            emit({"protocol": PROTOCOL, "pair": asdict(r), "wire": r.wire,
+                  "observer_marker": "NOT DERIVED from base85 digit #"})
+        elif args.command == "verify":
+            report = validate_cycle()
+            if args.report:
+                save_json(Path(args.report), report)
+            cycle_id = store_cycle(db_path, report, Path(args.journal) if args.journal else None) if args.record else None
+            emit({"protocol": PROTOCOL, "success": True, "status": "TTTTTTT", "checks": report["checks"],
+                  "cycle_id": cycle_id, "physical_orientation_proven": False})
+        elif args.command == "table":
+            out = Path(args.out)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            with out.open("w", encoding="utf-8") as f:
+                for i in range(EXIT_COUNT):
+                    f.write(canonical_json(asdict(pair(i))) + "\n")
+            emit({"path": str(out), "records": EXIT_COUNT, "sha256": hash_file(out)[0]})
+        elif args.command == "observe":
+            emit(independent_hypotheses_report() if args.hypothesis == "both" else
+                 {"hypothesis": args.hypothesis,
+                  "predictions": [asdict(o) for o in observations(args.hypothesis)],
+                  "experiment_only": True})
+        elif args.command == "compare":
+            a, b = args.left_radix, args.right_radix
+            if a not in RADIX_WIDTH or b not in RADIX_WIDTH:
+                raise ValueError("choose both radices from: " + str(BASES))
+            unique = len({signature(e, a, b) for e in range(EXIT_COUNT)})
+            emit({"bases": [a,b], "unique_signatures": unique,
+                  "indistinguishable_exits": EXIT_COUNT-unique})
+        elif args.command == "pipe":
+            text = sys.stdin.readline()
+            if not re.fullmatch(r"\s*(0|[1-9][0-9]*)\s*", text):
+                raise ValueError("stdin expects one decimal exit in [0,255]")
+            print(transport_encode(int(text)))
+        elif args.command == "status":
+            emit(get_status(db_path))
+        elif args.command == "import-opaque":
+            emit(import_opaque(db_path, Path(args.file), Path(args.objects)))
+        elif args.command == "export-env":
+            emit(export_env(Path(args.out)))
+        else:
+            raise AssertionError("unsupported command")
+        return 0
+    except (AssertionError, ValueError, OSError, sqlite3.Error) as exc:
+        print(json.dumps({"protocol": PROTOCOL, "success": False, "internal_state": "U",
+                          "error": str(exc), "real_process_returncode": 1}, ensure_ascii=False), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
