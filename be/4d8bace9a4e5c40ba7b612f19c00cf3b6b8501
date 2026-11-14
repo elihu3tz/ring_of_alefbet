@@ -1,0 +1,6 @@
+15:20:29 closed by structure (gitkeep): quarter exit(224)=exit(32)
+15:20:29 closed by structure (gitkeep): quarter exit(96)=exit(160)
+15:20:29 closed by structure (gitkeep): half exit(192)=exit(64)
+15:20:29 closed by structure (gitkeep): half exit(64)=exit(192)
+15:20:29 bug reg=rem, split into reg(s) and reg(b)
+15:20:29 covered 3 new, 2 runtimes stored
