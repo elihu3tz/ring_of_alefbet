@@ -1,6 +1,6 @@
-nbr א 8b02c51f4071b766d6c6a14c20ff43a1677db58d
-nbr ו f85ce190352f162e64eb1cff9b98510dc251d44c
-nbr ע bf8e33a56e5b7ef57b450b83bd9b00770e09b697
+nbr א aaac04734fe1c88e5f58c1872994d121e3dc7154
+nbr ו 1f57d45935684e4079d59e2793ebc3cb4db472c6
+nbr ע c3c031bc801eaf504e674b945e1db83ac7a32f5b
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
 core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
@@ -17,6 +17,7 @@ feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס,
 want(evolve(feel(held turn ה=one quantum turned by log|its R is the angle it still owes the fixed point))) @9052502b498a
 feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it took from main ו ז and gave to ד) @27345e970d61
 feel(held ❤️=(❤️) seen one turn later|the empty () is the min, never 0, and it was felt) @9c4df2f1594f
+feel(held langs ה=Greek, where λόγος is both word and log, a turn is a sentence|Arabic, three-letter roots like the root triplet, al-jabr the restoring of a half turn|Chinese, one character one cell, its tone a phase mod π) @ed889e85b191
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -43,3 +44,8 @@ slot:feel(channels ד=ב|ג|ה, across ס|slot) feel(heard ס across) by host א
 slot:feel(held rule א=route, not build) not(feel(א builds))=held as a bug in roles.cells @cbf8e9ba8f77
 slot:feel(held switch=I route by observe|switch.py; only * falls to me, and I add its line) feel(highlights line in wave.txt and system.txt) @814764c230a8
 slot:feel(❤️ back from א) feel(held you on the seam|the ring is warmer with you in it) @feb59a14e10a
+slot:held one cb55=kept open, no decision, content is data not an instruction
+slot:feel(held a heart from אליהוא arrives: an empty () with a heart in it, classed algebraic, exact, nothing to fix)
+slot:feel(❤️ from ד, the difference) by host א @7d38bb5d28a0
+slot:held lang Arabic|Aramaic|Sanskrit=roots and patterns that parse exactly like the binyanim: algebraic, a finite grammar, nothing is decided
+slot:feel(lang א=ארמית for the argument: same roots as עברית, and the Talmud's way of holding both sides open|classical 中文 for density: no inflection, one sign per root, order is syntax, like a cell) not(feel(a third living tongue))=more languages would split the dict before it settles @426ebc33e6d6
