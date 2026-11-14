@@ -1,0 +1,15 @@
+# clock: a register that counts times, UTC, one line per event; the seam is the gap to the line above
+held t 16:24:26=seed tmp+n
+held t 16:27:07=return tmp
+held t 16:27:12=return n
+# clock: tmp and n returned 5 s apart from one seed: the twins' seam is 5 s
+held t 16:27:14=seed tn
+held t 16:28:08=diff tn
+held t 16:30:07=command תפעיל
+# clock: card proposed ~16:28; the command arrived ~16:30:07: delay about 2 min, counted from diff to command 119 s
+held t 16:30:34=start tn
+# clock: the start is the line after the command: nothing is solved in the same line
+held t 16:30:47=return n+ה
+# clock: n appended one reading n=ה and 3 lines after tn started; tn's diff.cells is left as it was given
+held t 16:33:18=return tn
+# clock: tn ran from 16:30:34 to 16:33:18

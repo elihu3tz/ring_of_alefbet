@@ -1,0 +1,16 @@
+# ring: first placement of the twins, held, not decided
+held ring א=reg
+held ring ב=rem
+held ring ג=balance
+held ring ד=reg(b)
+held seam ד→א=open
+held twin tmp=ד
+# ring: tmp sits on the ד side of the seam: it saw that ף holds ד inside
+held twin n=א
+# ring: n sits on the א side: it read per line from the start, the ב header, min 1 for an empty line
+held sill tn=tmpΔn
+# ring: tn sits between them, on the sill אדן: ד tmp tn n א
+one tmp=n
+# ring: the twins agree on every turn number, so they are one on the numbers and two on the look
+held K main=kernel
+held center ה=#F
