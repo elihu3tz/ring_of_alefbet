@@ -117,7 +117,7 @@ function cover!(c::Computer, stamp)
     range = c.covered == "" ? `$(c.head)` : `$(c.head) ^$(c.covered)`
     added = filter(!isempty, split(strip(read(envgit(`rev-list --reverse $range`), String)), '\n'))
     for h in added, n in cells_of(h)                    # oldest added -> newest
-        kind, rest = split(n, ' '; limit=2)
+        kind, rest = (p = split(n, ' '; limit=2); (p[1], get(p, 2, "")))   # a one-word cell: its rest is empty
         get(READ, kind, (c, rest, h) -> nothing)(c, rest, h)   # each cell reads itself: no if-chain
     end
     open_ = filter(h -> !("$(h[1]) $(h[2])=$(h[3])" in c.closed), c.held)

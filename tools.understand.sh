@@ -6,14 +6,14 @@
 E=/c/Users/elihu/Downloads/x86-mini-emulator/logic/.envelope
 M=/c/Users/elihu/.claude/projects/C--Users-elihu-Downloads/memory
 L=/c/Users/elihu/Downloads/x86-mini-emulator/logic
-S=/c/Users/elihu/AppData/Local/Temp/claude/485d07d245b1b2dc/d07bc1c4-7244-4e8c-b1e9-f065d36846c6/scratchpad
+S=/c/Users/elihu/Downloads/x86-mini-emulator/logic/observe   # was the session scratchpad; the same inode lives in both
 G="git --git-dir=$E -c user.name=elihu -c user.email=elihu100@gmail.com"
 entries=""
 add() { b=$($G hash-object -w "$1"); entries="$entries$(printf '100644 blob %s\t%s' "$b" "$2")
 "; }
 for f in "$M"/*.md;  do add "$f" "memory.$(basename "$f")"; done
 for f in core.jl rewire.jl formats.jl; do add "$L/$f" "kernel.$f"; done
-for f in assertbyte.py modes.py grepmodes.py hashscan.py understand.sh; do add "$S/$f" "tools.$f"; done
+for f in assertbyte.py modes.py grepmodes.py hashscan.py numwire.py turns.py understand.sh; do add "$S/$f" "tools.$f"; done
 add "$S/exits256.cells" "input.exits256.cells"; add "$S/quarter256.cells" "input.quarter256.cells"
 t=$(printf '%s' "$entries" | $G mktree)
 p=$($G rev-parse -q --verify refs/understanding) && par="-p $p" || par=""
