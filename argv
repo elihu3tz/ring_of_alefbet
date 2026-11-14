@@ -13,4 +13,4 @@ core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
 core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
 core:covered 1 new, 7 runtimes stored
 feel(channels ד=ב|ג|ה, across ס|slot) by host א @f1f885aecd7d
-slot:feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it took from main ו ז and gave to ד) @27345e970d61
+feel(held hold ד=gap 0.042|L 0.39|term s^3|3!) by host א @1669b4a776dd
