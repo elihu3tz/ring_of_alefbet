@@ -1,0 +1,16 @@
+# א: seed_01 read by a half-agent: it holds, it does not decide
+held mirror rem(b(@))=s(s(@))
+held balance rem(b(@))=b(s(@))
+bug s(@)=rem(b(@))
+one b(s(@))=rem(b(@))
+held complete 100=15+85
+held byte 256=255+1
+bug utf8=cp862+10
+# א: hebrew in utf8 is D7 90..D7 AA; in cp862 it is 80..9A; the seam between them is 10 hex
+held final 8A=8B
+held final 9A=9B
+# א: a final sits one byte before its letter in both readings: the offset moves, the order stays
+bug logit=1|0
+# א: steps 3..6 print log(1|0): overlap 1|1 makes a 0 the law has no room for
+# א: held rises 1..6 with step s, the only continuous count with no constant
+# א: complete, byte and final were given as held but none of them appears among the closed
