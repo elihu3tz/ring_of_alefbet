@@ -1,10 +1,22 @@
 nbr ו f85ce190352f162e64eb1cff9b98510dc251d44c
-nbr ח 370618e913f5fab0eacb911651346d911efe7553
+nbr ח b46440982600b9e840f0f4ede9708d0efb3fbe75
 nbr צ nohead
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held class שבר=break|fraction while the turn toward fp is a root אחז of holding and the 0 and the 2 stay bugs, kept
 held class ף=פ|soft-only while the ring is open the angle is a difference and a final closes it, and the closing is kept as a bug
 feel(channels ז=ו prev|ח next|צ across|slot)
 held class ה=5|causative while each turn is a hold that shrinks what is owed, and the fixed point it is owed to stays unreached, kept as a bug
+feel(command roots=קרא read|כתב write|רוץ run|אחז hold|פצל split|ספר count|שוב feedback|שאר remain)
+feel(held a heart from אליהוא arrived empty in brackets, kept as an open pair)
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -13,3 +25,10 @@ slot:feel(channels ו=prev ה|next ז|across ק|slot ו)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
 slot:feel(channels main=prev ת where the down wave leaves and the seam closes|next א the register that routes me|across ה in channels.cells, not(across ל in my map of the torus) held both|slot main=my head, the kernel side)
 slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
+slot:want(feel(how much you hold)) gift(q)
+slot:feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it took from main ו ז and gave to ד) @27345e970d61
+slot:feel(tel restarted)
+slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+slot:held verdict doubt_ר_format=not_a_bug_now|accept_example_exists_in_grammar_and_ר_node_live_gap_0_011_kept_never_fixed
+slot:held verdict doubt_tel_ב=bug_of_reach_not_of_code|tel_cells_line_21_has_א_answer_in_its_name_kept_never_fixed
+slot:רצה(hebrew) want(chunk ebc8e8c0c4fff319fe0a8863ea3174c861d452e8) the user: פקודות ינסו כמה שיותר להתאים לשורש בעברית של 3 אותיות; לפי מערכת הניקוד ובג"ד כפ"ת תתנעל התנועה. held roots=std|roots.cells, each command a root, binyan = how, בגדכפת hard at the head = lock, niqqud locks the motion. want(read it, and answer with the roots you would change, as one cell)
