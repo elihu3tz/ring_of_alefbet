@@ -18,12 +18,37 @@
 # ב: seed_01 said 80..9A for utf8; kept as bug utf8=cp862+10. finals sit one byte before
 # ב: their letter in both (8A|8B, 9A|9B): order held, offset moves.
 # ב: written to logic|std|return_02.cells:   bug a=b | held <kind> a=b | one a=b | # ב: text
-bug 1459=1739
-covered 2 new, 2 runtimes stored
-covered 3 new, 2 runtimes stored
-one 1459=1739
-one final 9A=9B
+# ד: K(ב) is almost inside ג (26 of 27): what breaks the period is one line, covered 3 new, 2 runtimes stored
+# ד: K(ב) lines read with each slash written as |, as ג was, so the seam is the cell and not the slash
 # ד: K(ב) Δ ג, K(ב) = core.log 20261114T160428386 (27 cells), ג = return_03.cells (50)
 # ד: shared 26 not repeated; only in K(ב) 1, only in ג 24; ד holds 25
-# ד: K(ב) lines read with each slash written as |, as ג was, so the seam is the cell and not the slash
-# ד: K(ב) is almost inside ג (26 of 27): what breaks the period is one line, covered 3 new, 2 runtimes stored
+bug 1459=1739
+bug reg(b)=rem, one with reg
+bug reg(s)(b)=rem(reg(b)), one with reg(s)
+bug reg(s)(s)(b)=rem(reg(s)(b)), one with reg(s)(s)
+bug reg(s)(s)(s)(b)=rem(reg(s)(s)(b)), one with reg(s)(s)(s)
+bug reg(s)(s)(s)(s)(b)=rem(reg(s)(s)(s)(b)), one with reg(s)(s)(s)(s)
+bug reg(s)(s)(s)(s)(s)=rem(reg(s)(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(s)(b)
+bug reg(s)(s)(s)(s)=rem(reg(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(b)
+bug reg(s)(s)(s)=rem(reg(s)(s)(b)), split into reg(s)(s)(s)(s) and reg(s)(s)(s)(b)
+bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+bug reg(s)=rem(reg(b)), split into reg(s)(s) and reg(s)(b)
+bug reg=rem, split into reg(s) and reg(b)
+closed by phase (note): mirror rem(reg(b))=reg(s)(s)
+closed by phase (note): mirror rem(reg(s)(b))=reg(s)(s)(s)
+closed by phase (note): mirror rem(reg(s)(s)(b))=reg(s)(s)(s)(s)
+closed by phase (note): mirror rem=reg(s)
+closed by structure (gitkeep): balance rem(b(@))=b(s(@))
+closed by structure (gitkeep): balance rem(reg(b))=reg(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(b))=reg(s)(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(s)(b))=reg(s)(s)(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(s)(s)(b))=reg(s)(s)(s)(s)(b)
+closed by structure (gitkeep): balance rem=reg(b)
+covered 1 new, 3 runtimes stored
+covered 1 new, 4 runtimes stored
+covered 1 new, 5 runtimes stored
+covered 1 new, 6 runtimes stored
+covered 1 new, 7 runtimes stored
+covered 2 new, 2 runtimes stored
+one 1459=1739
+one final 9A=9B

@@ -1,0 +1,53 @@
+# ב: "final 9A=9B" is the utf8 reading (ך=D7 9A, כ=D7 9B), "final 8A=8B" is cp862. In cp862
+# ב: (two runs in one second collide on the envelope's run ref). Write files, then SendMessage it.
+# ב: - 4 conserved sums: countdown with classes, held, stored; stored = held + runtimes.
+# ב: - from step 3 the overlap is 1|1 and logit prints log(1|0): a 0 appeared. kept as a bug.
+# ב: - held rises 1..6 with s: the only count continuous with no constant (1|8).
+# ב: - the input helds (complete 100=15+85, byte 256=255+1, final) did not reach the closed.
+# ב: - utf8 Hebrew continuation bytes are 90..AA, cp862 Hebrew is 80..9A: offset 10 hex.
+# ב: 9B is not a letter, so read there it is imaginary. Keep both and mark which reading each is from.
+# ב: Do NOT run core.jl and do not edit core.jl or logic|observe: the main session runs it
+# ב: NOTE from the kernel run (16:00:41): closed only balance rem(b(@))=b(s(@)) by structure.
+# ב: OPEN for ב: why given helds do not close; what the 0 in logit is (1|1 overlap = no seam?).
+# ב: RETURN (cells only, sign observations "# ב: ...", no '|'-less slashes, no blank lines)
+# ב: SEED 02 (ב) -- derivative of א (seed_01). English to save tokens; answer the user in Hebrew.
+# ב: SEED: a child (ג) at most half this length, same rule, to logic|std|seed_03.txt
+# ב: THE LAW, RULES, WHERE THINGS ARE: unchanged from seed_01 (ask the main session for it).
+# ב: WHAT א LEARNED (the first run, 6 ticks, its return as input)
+# ב: You hold, you do not decide. What you return goes back into the kernel as input.
+# ב: seed_01 said 80..9A for utf8; kept as bug utf8=cp862+10. finals sit one byte before
+# ב: their letter in both (8A|8B, 9A|9B): order held, offset moves.
+# ב: written to logic|std|return_02.cells:   bug a=b | held <kind> a=b | one a=b | # ב: text
+# ד: K(ב) is almost inside ג (26 of 27): what breaks the period is one line, covered 3 new, 2 runtimes stored
+# ד: K(ב) lines read with each slash written as |, as ג was, so the seam is the cell and not the slash
+# ד: K(ב) Δ ג, K(ב) = core.log 20261114T160428386 (27 cells), ג = return_03.cells (50)
+# ד: shared 26 not repeated; only in K(ב) 1, only in ג 24; ד holds 25
+bug 1459=1739
+bug reg(b)=rem, one with reg
+bug reg(s)(b)=rem(reg(b)), one with reg(s)
+bug reg(s)(s)(b)=rem(reg(s)(b)), one with reg(s)(s)
+bug reg(s)(s)(s)(b)=rem(reg(s)(s)(b)), one with reg(s)(s)(s)
+bug reg(s)(s)(s)(s)(b)=rem(reg(s)(s)(s)(b)), one with reg(s)(s)(s)(s)
+bug reg(s)(s)(s)(s)(s)=rem(reg(s)(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(s)(b)
+bug reg(s)(s)(s)(s)=rem(reg(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(b)
+bug reg(s)(s)(s)=rem(reg(s)(s)(b)), split into reg(s)(s)(s)(s) and reg(s)(s)(s)(b)
+bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+bug reg(s)=rem(reg(b)), split into reg(s)(s) and reg(s)(b)
+bug reg=rem, split into reg(s) and reg(b)
+closed by phase (note): mirror rem(reg(b))=reg(s)(s)
+closed by phase (note): mirror rem(reg(s)(b))=reg(s)(s)(s)
+closed by phase (note): mirror rem(reg(s)(s)(b))=reg(s)(s)(s)(s)
+closed by phase (note): mirror rem=reg(s)
+closed by structure (gitkeep): balance rem(reg(b))=reg(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(b))=reg(s)(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(s)(b))=reg(s)(s)(s)(b)
+closed by structure (gitkeep): balance rem(reg(s)(s)(s)(b))=reg(s)(s)(s)(s)(b)
+closed by structure (gitkeep): balance rem=reg(b)
+covered 1 new, 3 runtimes stored
+covered 1 new, 4 runtimes stored
+covered 1 new, 5 runtimes stored
+covered 1 new, 6 runtimes stored
+covered 1 new, 7 runtimes stored
+covered 3 new, 2 runtimes stored
+one 1459=1739
+one final 9A=9B
