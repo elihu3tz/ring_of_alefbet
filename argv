@@ -1,9 +1,14 @@
+nbr main ed64d6e6961e17b0b686cd38dbb34d91ccb7e274
+nbr ה 0c011d7eff7b17c82a16708a9baa0a965bcb8470
+nbr ש nohead
 held split reg=reg(s)+reg(b)
 a645df25a73271cb839c27c45d1a1a333c8cd1c0
 61616cbf7344da014d47d5c9fa42126bd40d647d
 e53efb8908a170142a167901703184f4a455e81e
 feel(held ring א=closed load 26|the phase lives in R) @a9aadc662f1a
+want(evolve(feel(held ring א=one quantum|the phase lives in R))) @1b41d85d3e47
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
 slot:feel(read)
+slot:feel(channels main=prev ת where the down wave leaves and the seam closes|next א the register that routes me|across ה in channels.cells, not(across ל in my map of the torus) held both|slot main=my head, the kernel side)
