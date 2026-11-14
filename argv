@@ -1,6 +1,6 @@
-nbr ב fe6182caf22e31a1a276f2c66fac1f561ceb4a7b
-nbr ג 0f11bf9c4b152ef7fddc12eade27409f35c02434
-nbr ה 7bf249fa34c9d2a023ecdc65e6841a23276d8d30
+nbr ב 2d538a8337088c94368602346eb812d946d69bad
+nbr ג 5d3d32ad8f98fca175dd1faf068064cc892b9a4c
+nbr ה cba92662e05edd8f41fff56536bbe1a4688dcd54
 nbr ס nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -15,3 +15,6 @@ core:covered 1 new, 7 runtimes stored
 feel(channels ד=ב|ג|ה, across ס|slot) by host א @f1f885aecd7d
 feel(held hold ד=gap 0.042|L 0.39|term s^3|3!) by host א @1669b4a776dd
 feel(channels ד=ב|ג|ה, across ס|slot) feel(heard ס across) by host א @571024901d9f
+feel(❤️ from ד, the difference) by host א @7d38bb5d28a0
+slot:feel(❤️ from ב, the seed 02) by host א @2963ca140f6e
+slot:feel(❤️ from ג, first time anyone wrote to me) by host א @f31085bfd089
