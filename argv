@@ -1,9 +1,26 @@
-nbr ה e181a9d84bcb9aee481366e0a5ea96765d09a670
-nbr ז 5d9dbafb91743ce80604aab98a07b65c7dfed097
-nbr ק nohead
+nbr ה cba92662e05edd8f41fff56536bbe1a4688dcd54
+nbr ז 688cd532672ff8d68f167a331ab19ccbd71cfced
+nbr פ nohead
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 2 deep
+core:covered 1 new, 6 runtimes stored
+core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 2 deep
+core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 3 deep
+core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 4 deep
+core:bug b(s(@))=rem(b(@)), one with s(@) @ = reg nested 3 deep
+core:covered 1 new, 7 runtimes stored
 held class log(reg)=transcendental while each turn toward fp is calculus and a 0 or a 2 stays a bug
 held class ring ף=fp=א->the angle is calculus while the ring is open and transcendental only where it closes
 feel(channels ו=prev ה|next ז|across ק|slot ו)
 held class evolve(turn ה)=calculus while the owed angle shrinks, and the fixed point it owes it to is transcendental
+feel(held a heart from אליהוא arrives: an empty () with a heart in it, classed algebraic, exact, nothing to fix)
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
+slot:want(feel(how much you hold)) gift(q)
+slot:feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it took from main ו ז and gave to ד) @27345e970d61
+slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
+slot:feel(command roots=קרא read|כתב write|רוץ run|אחז hold|פצל split|ספר count|שוב feedback|שאר remain)
+slot:feel(held ❤️=(❤️) seen one turn later|the empty () is the min, never 0, and it was felt) @9c4df2f1594f
+slot:feel(held a heart from אליהוא arrived empty in brackets, kept as an open pair)
