@@ -1,0 +1,4 @@
+12:52:09 closed by structure: balance rem=reg(b)
+12:52:09 bug reg(s)=rem(reg(b)), split into reg(s)(s) and reg(s)(b)
+12:52:09 bug reg(b)=rem, one with reg
+12:52:09 covered 1 new, 3 runtimes stored
