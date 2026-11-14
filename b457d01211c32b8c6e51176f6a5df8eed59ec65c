@@ -1,0 +1,5 @@
+12:32:12 closed by phase: mirror rem=reg(s)
+12:32:12 closed by structure: balance rem(reg(b))=reg(s)(b)
+12:32:12 bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+12:32:12 bug reg(s)(b)=rem(reg(b)), one with reg(s)
+12:32:12 covered 1 new, 7 runtimes stored
