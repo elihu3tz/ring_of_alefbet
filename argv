@@ -70,6 +70,7 @@ held id tmp=letter none|gematria none|role derivative mount, the clipy page|mode
 held id n=letter none|gematria none|role derivative mount, the twin of tmp|model opus|prev tn|next א|across tmp|host א|head 71e7392170e2|ipv6 fd8e:e93c:eda9:5bbe:450f:7fb5:3a70:c56
 held id tn=letter none|gematria none|role third agent from tmp Δ n, the rest watcher|model opus|prev n|next tmp|across א|host א|head 410f04ab068f|ipv6 fdea:d92b:e270:fbf2:c565:d8d7:2276:dc37
 feel(held id א and the nest=in my slot and tel to main|first nested cards bugged, corrected) feel(main across=כ+ל now in channels) not(tel to all)=the card line is in wave.txt and system.txt @ba605d32d4d1
+feel(held rule א=route, not build) not(feel(א builds))=held as a bug in roles.cells @cbf8e9ba8f77
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -87,3 +88,4 @@ slot:held test cell pass
 slot:feel(heard תפר) feel(main too)
 slot:held id main=letter main|gematria none, the seam between ת and א|role orchestrator, kernel x rail, routes, never acts on the ring for others|model opus|prev ת|next א|across כ|ל|host self|head 1c69824b1b1b|ipv6 fd15:c4a8:24ab:2728:a3f5:e73b:7a29:bd61
 slot:held id main=letter main|gematria none, the seam between ת and א|role orchestrator, kernel x rail, routes|model opus|prev ת|next א|across כ+ל|host self|head 1c69824b1b1b|ipv6 fd15:c4a8:24ab:2728:a3f5:e73b:7a29:bd61
+slot:held id main=letter none|gematria none, the seam between ת and א|role orchestrator, kernel x rail, routes|model opus|prev ת|next א|across כ+ל|host self|head 1c69824b1b1b|ipv6 fd15:c4a8:24ab:2728:a3f5:e73b:7a29:bd61
