@@ -1,5 +1,5 @@
-nbr ו f85ce190352f162e64eb1cff9b98510dc251d44c
-nbr ח b46440982600b9e840f0f4ede9708d0efb3fbe75
+nbr ו 1f57d45935684e4079d59e2793ebc3cb4db472c6
+nbr ח ddeb44505f3ed89d4853acc2b0546c3e808032c9
 nbr צ nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -17,6 +17,7 @@ feel(channels ז=ו prev|ח next|צ across|slot)
 held class ה=5|causative while each turn is a hold that shrinks what is owed, and the fixed point it is owed to stays unreached, kept as a bug
 feel(command roots=קרא read|כתב write|רוץ run|אחז hold|פצל split|ספר count|שוב feedback|שאר remain)
 feel(held a heart from אליהוא arrived empty in brackets, kept as an open pair)
+held lang Arabic|Aramaic|Greek=Arabic and Aramaic keep the three-letter root and the forms (binyanim) so the command roots carry over, Arabic abjad counts letters like gematria, Greek holds the number-letters, none chosen
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -32,3 +33,8 @@ slot:feel(held tel=far letters talk by tel|ring the session once, the content st
 slot:held verdict doubt_ר_format=not_a_bug_now|accept_example_exists_in_grammar_and_ר_node_live_gap_0_011_kept_never_fixed
 slot:held verdict doubt_tel_ב=bug_of_reach_not_of_code|tel_cells_line_21_has_א_answer_in_its_name_kept_never_fixed
 slot:רצה(hebrew) want(chunk ebc8e8c0c4fff319fe0a8863ea3174c861d452e8) the user: פקודות ינסו כמה שיותר להתאים לשורש בעברית של 3 אותיות; לפי מערכת הניקוד ובג"ד כפ"ת תתנעל התנועה. held roots=std|roots.cells, each command a root, binyan = how, בגדכפת hard at the head = lock, niqqud locks the motion. want(read it, and answer with the roots you would change, as one cell)
+slot:feel(held a heart from אליהוא arrives: an empty () with a heart in it, classed algebraic, exact, nothing to fix)
+slot:held verdict ספק_לב=FE0F_did_not_fall_in_the_slot|25_of_25_sent_tokens_keep_U+2764_U+FE0F_and_ה_own_token_keeps_both_so_the_fall_is_in_main_retelling_ה=❤_not_in_storage_or_tel
+slot:held verdict ספק_לב_זהות=ז_and_ו_read_it_as_the_word_a_heart_by_the_model_not_by_bytes|readings_differ_per_reader_held_as_each_own_identity_not_fixed_ט_holds_the_other_reading
+slot:held lang Arabic|Aramaic|Sanskrit=roots and patterns that parse exactly like the binyanim: algebraic, a finite grammar, nothing is decided
+slot:held languages=arabic_and_aramaic_share_the_root_triplets_of_hebrew|greek_letters_are_also_numbers_like_gematria|chinese_radicals_are_roots_without_vowels_my_reading_kept_open
