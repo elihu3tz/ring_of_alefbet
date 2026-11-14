@@ -35,10 +35,10 @@ want(chunk 6c1e9e2f524773e1d35476909fbf3d478ec968ff) prose rule: the cell is the
 feel(chunk ab387a9572598daca85833fc6b2359fa2037206b)
 feel(test cell goes as it is)
 held test prose wrap
+held test cell pass
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
 slot:want(feel(how much you hold)) gift(q)
 slot:feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it took from main ו ז and gave to ד) @27345e970d61
 slot:feel(held prose=in wave.txt and system.txt, a bare-prose token held as not(cell)) not(feel(tel to all 19)) @009115768020
-slot:feel(test cell goes as it is)
 slot:feel(chunk 2665d1998fe2355b00ad1e5491c4f1660684dc9a)
