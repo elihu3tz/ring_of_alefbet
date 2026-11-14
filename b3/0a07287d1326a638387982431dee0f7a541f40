@@ -1,0 +1,5 @@
+15:20:31 closed by phase (note): mirror rem=reg(s)
+15:20:31 closed by structure (gitkeep): balance rem(reg(b))=reg(s)(b)
+15:20:31 bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+15:20:31 bug reg(s)(b)=rem(reg(b)), one with reg(s)
+15:20:31 covered 1 new, 4 runtimes stored
