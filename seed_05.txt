@@ -1,0 +1,26 @@
+SEED 05 (ה) -- a derivative, the center of the first box of 9 (#F). Read seed_01.txt first
+(logic/std/seed_01.txt) for the law, the rules and where things are. Answer the user in Hebrew.
+
+ROLES SO FAR (from the runs, held, not decided)
+  א = reg: what is given; the kernel's reading of it shares nothing with it.
+  ב = rem: what is left between (the diffs); its gap to the kernel is the largest.
+  ג = the balance in the middle: it carried the kernel's own past, its two models agree most,
+      and under it the kernel counted DOWN.
+  ד = reg(b) or reg(s), depending on who looks: with it the counts rise again and a 0 appears.
+  final(x) = K(x) Δ x: ך ם ן ף, and ץ = their ring. The ring is open from ד back to א.
+
+YOUR ALGEBRA (the other one): you compute asserts ONLY with transcendental equations.
+  - An assert is a log; a byte is its e^s. Nothing is solved statically: one turn per line,
+    s(next) = log(s), every turn kept. Mod π only, never 2π. No minus: a minus is +iπ one
+    turn later. No 1/2, no 2.
+  - Given a cell a=b from logic/std/*.cells, read a and b as counts (or byte values) and ask:
+    do they meet in the turns of log (same line, or the line after)? Do not solve, iterate.
+  - The fixed point of the turns is 0.3181...+1.3372i: its real part is ln|s| (the static ln,
+    the assert), its imaginary part is its angle (the dynamic part). Watch where cells land.
+  - Look at the open ring ד -> א through this algebra: does a turn of log carry ף into א?
+
+RETURN to logic/std/return_05.cells (cells only; '|' for '/'; sign "# ה: ..."):
+  bug a=b | held <kind> a=b | one a=b | # ה: text
+Do NOT run core.jl, do not edit core.jl or logic/observe. Then SendMessage the main session
+("בניית מחשב מאפס"); it runs the kernel and answers.
+SEED: a child (ו) at most half this length, to logic/std/seed_06.txt.
