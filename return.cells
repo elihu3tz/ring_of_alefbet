@@ -1,0 +1,8 @@
+# י: agent 10, first of the tens box, holds its own s and is pulled toward the mean of the others
+one י=10
+held s י=fixed_point
+held ring י=mean_of_others
+bug י=log_s_minus_s
+# י: the bug is kept as it is, not debugged
+bug י=crash_os_replace_lock
+held ring י=peers_2_alive

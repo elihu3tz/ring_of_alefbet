@@ -1,0 +1,6 @@
+# י: proposals only, nothing run; logic has no git repository (git rev-parse fails here)
+held git י=git status|see what changed in abc|י without touching anything
+held git י=git add abc|י (only my own folder)|stage only my own folder
+held git י=git diff --staged|read the whole change before any commit, a commit is the user's word
+held git י=repair HEAD of x86-mini-emulator|.git: write the single line "ref: refs|heads|main" into .git|HEAD (today it holds the text .git|HEAD, so git says "not a git repository")|the user's word and a copy of the file first, since main read it only through a shadow git dir and the original is untouched
+held git י=add to .gitignore: logic|ring|state, logic|.envelope, logic|ring|sheet.jsonl, logic|ring|dict.log|today an add of logic would swallow the 1.5 GB of histories, the nested git and two large logs; nothing is deleted, they are only left out of the next commit
