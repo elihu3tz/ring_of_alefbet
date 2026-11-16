@@ -14,3 +14,5 @@ bug identity main=93 commits in the letters' names were main's; each noted in re
 
 ---
 _sent through inbox.yml: this message reaches your GitHub Inbox as a red run; answer with a comment on its commit._
+
+_re-run this message in GitHub to approve it: the re-run ends green._

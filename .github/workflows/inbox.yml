@@ -3,7 +3,9 @@
 # message that reaches him (the user: a red run is a message waiting for an answer, a green run is read).
 # A push that changes inbox/<row>.md on the row's own branch runs this job. Its title is the commit message,
 # Chunkic first and Hebrew second. Its log and summary carry the whole file. It ends red on purpose, so it
-# reaches the Inbox. The user answers with a comment on that commit, which any row can read by the public API.
+# reaches the Inbox. The user answers with a comment on that commit, or approves it by Re-run: a re-run (attempt 2 or more)
+# ends green, and the row reads it by the public API (run_attempt > 1, conclusion success) as the user's approval.
+# A re-run uses the workflow of the original commit, so this works for messages sent after this line was added.
 name: inbox
 run-name: "📨 ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
 
@@ -26,11 +28,18 @@ jobs:
         shell: bash
         env:
           ROW: ${{ github.ref_name }}
+          ATTEMPT: ${{ github.run_attempt }}
+          ACTOR: ${{ github.triggering_actor }}
         run: |
           f="inbox/$ROW.md"
           [ -f "$f" ] || f=$(git diff --name-only HEAD~1 HEAD -- inbox/ 2>/dev/null | head -n 1)
           echo "held inbox $ROW=message in $f, commit $GITHUB_SHA; answer with a comment on this commit"
           cat "$f"
           { echo "## 📨 from $ROW"; echo; cat "$f"; echo; echo "answer: a comment on commit ${GITHUB_SHA:0:7}"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ATTEMPT" -gt 1 ]; then
+            echo "held approved $ROW=the user re-ran this message (attempt $ATTEMPT, by $ACTOR): read and approved"
+            echo "### ✅ approved by re-run, attempt $ATTEMPT, by $ACTOR" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
           echo "::error title=📨 message from $ROW waiting for your answer::$(head -c 300 "$f" | tr '\n' ' ')"
           exit 1
