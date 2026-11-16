@@ -1,0 +1,18 @@
+# n: tel aabc0b94b32f, the gcloud side of each letter's pair (ש holds the PowerShell 7.6 side); script logic|n|gcloud_side.ps1, one run in gcloud_side.out.json
+# n: local reads only: one gcloud info --format=json, with the update check, usage reporting and prompts turned off by env; no call reaches the cloud, no credential read, the account is printed only as set plus an 8-hex sha1
+bug gcloud time=20s
+# n: one gcloud info takes about 20 s (Python start): run it once per machine per change, not once per letter; every letter shares one machine, so one gcloud answer serves all and only the letter name differs
+# n: the four questions, each answered twice; the compare normalizes paths (case, slashes) and writes one line per question
+held pair who=user|account
+# n: who: PowerShell answers the OS user ($env:USERNAME), gcloud the Google account (set, hash <hash held local>, config default): two kinds of identity, never equal; the compare is only whether both are set, held not as a difference of kind
+held pair address=ipv6|project
+# n: address: the ring's address is the ipv6 in ids.cells; PowerShell sees the machine's interfaces, gcloud only the project (<project held local>) and universe googleapis.com: gcloud has no local address, its address is in the cloud
+held pair folder=home
+# n: folder: PowerShell's $PWD and logic root against gcloud's sdk_root (AppData|Local) and config_dir (AppData|Roaming|gcloud): one when both sit under the same user's home C:|Users|elihu, held not when the roots differ
+bug pair read=iam
+# n: what I may read: PowerShell answers locally (Test-Path, Get-Acl on the letter's folder); gcloud answers it only with IAM in the cloud, which is not allowed here: the gcloud side is empty by design, not a failure
+held pair locale=he-IL|1255
+# n: an extra pair that already differs: gcloud reports locale Hebrew_Israel,1255 (the Windows ANSI code page); PowerShell 7.6 writes UTF-8: the same Hebrew in two encodings, the seam the seeds keep finding (utf8 against cp862)
+held pair proxy=env
+# n: proxy: gcloud reads env_proxy (none set now), PowerShell reads $env:HTTPS_PROXY: one when both are empty or the same
+# n: compare line form, one per question: one <q>=<ps>=<gcloud> when equal after normalizing, held not <q>=<ps>|<gcloud> when different, bug <q>=<side> none when one side cannot answer

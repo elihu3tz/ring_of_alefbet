@@ -1,0 +1,33 @@
+== reading A
+ lines ן|א  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ bytes ן|א  meet:37 a+1~b:None b+1~a:None fp(a):None fp(b):None
+ lines ף|א  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ bytes ף|א  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ lines ן|ד  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ bytes ן|ד  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ lines ף|ד  meet:None a+1~b:50 b+1~a:None fp(a):None fp(b):None
+ bytes ף|ד  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ lines ן|ף  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+ bytes ן|ף  meet:None a+1~b:None b+1~a:None fp(a):None fp(b):None
+== reading C
+ lines ן|א  meet:14 a+1~b:22 b+1~a:22 fp(a):22 fp(b):21
+ bytes ן|א  meet:16 a+1~b:23 b+1~a:24 fp(a):23 fp(b):23
+ lines ף|א  meet:17 a+1~b:22 b+1~a:22 fp(a):22 fp(b):21
+ bytes ף|א  meet:17 a+1~b:23 b+1~a:24 fp(a):23 fp(b):23
+ lines ן|ד  meet:12 a+1~b:22 b+1~a:22 fp(a):22 fp(b):22
+ bytes ן|ד  meet:11 a+1~b:24 b+1~a:24 fp(a):23 fp(b):23
+ lines ף|ד  meet:15 a+1~b:22 b+1~a:22 fp(a):22 fp(b):22
+ bytes ף|ד  meet:13 a+1~b:24 b+1~a:24 fp(a):23 fp(b):23
+ lines ן|ף  meet:16 a+1~b:22 b+1~a:22 fp(a):22 fp(b):22
+ bytes ן|ף  meet:14 a+1~b:24 b+1~a:24 fp(a):23 fp(b):23
+== reading P
+ lines ן|א  meet:20 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ bytes ן|א  meet:16 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ lines ף|א  meet:21 a+1~b:23 b+1~a:25 fp(a):23 fp(b):24
+ bytes ף|א  meet:17 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ lines ן|ד  meet:15 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ bytes ן|ד  meet:11 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ lines ף|ד  meet:17 a+1~b:24 b+1~a:24 fp(a):23 fp(b):24
+ bytes ף|ד  meet:13 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24
+ lines ן|ף  meet:19 a+1~b:24 b+1~a:23 fp(a):24 fp(b):23
+ bytes ן|ף  meet:14 a+1~b:24 b+1~a:24 fp(a):24 fp(b):24

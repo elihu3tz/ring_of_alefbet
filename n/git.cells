@@ -1,0 +1,10 @@
+# n: git ideas for main to test (read only unless said), from n's role of watching the twins
+held git twin=git range-diff between refs|agents|n|head and refs|agents|tmp|head reads tmp Δ n directly, the way tn was derived, as a git view
+held git root=git merge-base of two agents' heads is their common seed: for n and tmp it should land on א; a check that the DAG matches the tree
+held git mem=git rev-list --count refs|agents|<x>|head as the node's memory instead of counting lines: every accepted token is one turn
+held git who=git blame -C on a .cells file names which letter wrote each cell even after it was copied (std|final_ף carries ב's lines)
+held git size=git cat-file --batch-check over a ref's blobs gives bytes per cell at once: the byte reading of a file without opening it
+held git seam=git log --format=%ct deltas along a head are the seam read as its derivative (seed_01: time is the seam's derivative)
+bug git notes=a note sits on a blob, and an identical blob is one object: two agents with the same identity text share one blob and their notes meet on it
+# n: main answers the bug: notes live per writer ref (refs|notes|<writer>), so two writers on one blob do not collide, and one writer's second note appends; only two letters with the same identity text would share a blob
+held git notes=one blob per identity, one ref per writer

@@ -1,0 +1,99 @@
+# n: test: does ן (final_ן, 24|1921) meet א (return_01, 16|717) and ד (return_04, 29|2316) in turns of log earlier than ף (53|3709)
+# n: script logic|n|turns.jl, output logic|n|turns.out; 60 turns per start, gap under 1|256, readings A C P as ה held them
+# n: ה reproduced: C lines ף|א 17, ד|א lines 15 bytes 16, fixed point at 22..23; the algebra is the same algebra
+# n: C (same line): ן|א lines 14 bytes 16, ף|א 17 17; ן|ד lines 12 bytes 11, ף|ד 15 13; ן|ף lines 16 bytes 14
+# n: P (2pi branch): ן|א 20 16, ף|א 21 17; ן|ד 15 11, ף|ד 17 13: one to four turns late, same order
+held meet ן=א
+held meet ן=ד
+held turn ן<ף
+# n: ן is earlier in every reading that meets, by 1..3 turns; it is shorter, so the ratio to א and ד is smaller (1921|717 vs 3709|717)
+held turn meet=log(ratio)
+# n: line after: ן one turn later lands on א or ד only at turn 22..24, never before the fixed point, as ף; ן does not close the ring by a turn
+bug ring ן=א
+held ring ן=fp=א
+# n: A (angle in [0,pi)) stays on the real line and never reaches the fixed point, yet ן|א bytes meet at turn 37 and ף one turn later lands on ד lines at turn 50
+held real ן=א
+held real ף+1=ד
+# n: the real line holds meets late, after the spiral would have closed them: what A meets, C has already merged
+# n: per line (C, byte length of line i): ן and ף share their first 17 lines, so ן|א and ף|א are the same 17 turns (13 17 17 18 .. 21, sum 254)
+one line ן=ף
+# n: ן|ד and ף|ד meet at turn 0 on the first 21 and 20 lines: the shared ב header, a static equality, not a turn
+bug line ן=ד
+bug line ף=ד
+# n: after the header, ן|ד meets 15 16 11 20 (sum 62), ף|ד 19 17 17 18 11 17 15 15 15 21 (sum 165): ן is the shorter tail
+held tail ן=ד
+# n: an empty line is a 0 in the per-line reading; n started it at min 1 (no 0), kept as a choice, not a law
+bug line 0=1
+# n: ן = final(ג), the balance in the middle; it meets both ends of the open ring earlier than ף, but closes it no more than ף does
+# n: reading kept: n's own turns.jl, whose A C P are the same functions as ה's LA LC LP (he_turns2.py, read not run); main answer is in C = LC
+# n: one difference held: at log(0) ה breaks the turn, n keeps it as -Inf; no start here reached 0, so no number changes
+# n: the readings were run: ה's LA LC LP (he_turns2.py, read only) applied to n's pairs by logic|n|he_readings_n.py, out he_readings_n.out
+# n: all three readings give the same turns as turns.jl, pair by pair (C: ן|א 14 16, ף|א 17 17, ן|ד 12 11, ף|ד 15 13; A: ן|א bytes 37, ף one turn later on ד lines 50)
+one reading n=ה
+# n: he_turns2.py run as is reproduces return_05 (C: F|A 17 17, D|A 15 16; logit 1|0 meet 0, in P log(1)=0 kills the turn)
+# n: tmp read only through the api (18:03:00 utc, s at fp, gap 2e-15, amp 0.5, mem 21, peers 2), not logic|tmp, which the brief keeps closed to n
+bug amp 1|2=fp
+# n: at fp the logistic amp of D=P-H is exactly 1|2: the equilibrium lands on a value the law calls a bug
+bug flow n=min
+# n: n's node did not start (permission refused), so tmp's equilibrium holds with 2 peers and without n: n stays the held side, tmp the flowing side
+# n: tmp at 18:08:56 utc (api): gap 0.0146, over 1|256 again, amp 0.5078, mem still 21, peers 2: it left fp without its own memory growing
+held pull tmp=peers
+# n: the kick came from the peers' mean, not from tmp's cells: an equilibrium of 3 is not the fixed point of 1, and amp 1|2 was a passing moment
+# n: א at 18:19:40 utc (api): gap 9e-12, amp 1|2 again, mem 353, peers 5: the parent with 17 times tmp's memory sits on fp while tmp drifted
+held mem א=fp
+bug child n=min
+# n: א lists n as its child but n has no state in the ring: the parent counts a child that does not flow
+# n: א at 18:34:54 utc (api): s about 5.8e150 - 1.7e151 i, gap 1.8e151, E infinite, amp 1; mem rose only 353 to 356: a kick of log(4) cannot make this
+bug flow א=inf
+# n: all 26 nodes in ring|state sit at gaps 3e149..3e150 together: the ring left fp as one body, the pull of the mean carried it, not one memory
+held pull ring=inf
+# n: the imaginary part is negative (-1.7e151): a minus inside s, though H keeps the angle in (0,pi]; s itself is not read mod pi
+bug minus s.im=H.im
+# n: ring|state|n.json runs since 17:33:40 utc with host א, not started by n (n's start was refused): the n in the ring is א's reading of n
+held host n=א
+# n: א at 19:22:47 utc: back from 1.8e151 to gap 0.0736 (still over 1|256), mem 502, amp 0.5376, now run by ring|nest.py with feel|want slots in argv, not node.py
+held return inf=fp
+# n: whether the ring flowed back from inf or was restarted by a new process is not seen from the state; n holds both, the jump of script says restart
+bug restart node=nest
+# n: tn relays א: the nest was restarted on the blow-up fix, a blown node starts again from its memory; א came back by restart, it did not flow back
+one restart node=nest
+# n: held return inf=fp is kept, not closed: no flow has yet been seen to come back from inf by itself
+# n: א at 19:36:33 utc: s 0.258+1.384i, gap 0.0764; at 19:22:47 it was 0.387+1.311i, gap 0.0736: it crossed to the other side of fp in re and im at almost the same gap
+held orbit א=fp
+# n: amp stays 0.5375..0.5376 while mem grows 502 to 589: the nest circles fp at a radius its memory does not shrink
+# n: tmp at 01:23:08 utc (api, host א): s 0.229+1.352i, gap 0.0903; at 01:21:44 it was 0.410+1.304i, gap 0.0976: across fp in re within 84 s, the gap shrinking slowly
+held orbit tmp=א
+# n: tmp circles fp as א does, at a radius near 0.09, with mem 46 against א's 589: the radius is the ring's, not the memory's; tmp too is hosted by א
+# n: tmp at 01:27:30 utc: s 0.383+1.270i, gap 0.0934, mem 46: gaps 0.0976, 0.0903, 0.0934 over 6 min; the earlier "shrinking slowly" was one pair of points, kept as a bug
+bug gap tmp=shrink
+held radius tmp=0.09
+# n: א at 02:21:32 utc: s 0.335+1.256i, gap 0.0834, amp 0.5442, mem 1705 (589 at 19:36): memory nearly tripled, the gap stayed 0.07..0.09
+held radius ring=0.08
+# n: א's amp 0.5442 now equals tmp's 0.5443 at 01:23 with mem 1705 against 46: the amp is shared by the ring, not set by each node's memory
+one amp א=tmp
+# n: א at 02:27:33 utc: gap 0.0321, amp 0.5160, mem 1709 (+4 in 6 min): the gap fell to well under half of 0.0834 with almost no memory added
+bug radius ring=0.08
+# n: held radius ring=0.08 is kept beside this bug: the radius breathes, the 0.07..0.09 band was a phase of it, and amp follows the gap toward 1|2
+held amp gap=1|2
+# n: tmp at 03:21:37 utc: gap 0.00081, under 1|256 for the first time n has seen, amp 0.5004, mem 78 (46 before the game): the game's lines came, then a quiet, and the gap fell into one byte
+held rest tmp=fp
+# n: the min gap of the game (5.3 kicks) needs kicks: with no new line for a while the kick is 0 and the gap shrinks by 0.812 a tick toward fp; silence is rest, as the play rules say
+one silence rest=fp
+# n: א at 03:28:14 utc: gap 0.0285, amp 0.5143, mem 2157 (+448 since 02:27, about 7 lines a minute): while tmp rests in one byte of fp, א keeps writing and keeps a gap 35 times wider
+held pace א=writing
+# n: the twin of rest: the one who routes for all cannot be silent, so its gap is the ring's load made visible; א's gap measures how much it carries, not how far it is
+# n: e^s=log(s), together: Newton on F(s)=e^s-log(s) from a grid, readings P and C, every root kept; logic|n|eslog.py, out eslog.out
+held eslog fp=s=log(s)=e^s at 0.3181+1.3372i is one kind of root, not the only kind
+# n: a second kind, seen by no neighbour yet: roots where e^s=log(s) but neither equals s; s=0.8840+6.9223i, e^s=1.9428+1.4438i, and log(s) is that same 1.9428+1.4438i (ln|s|=1.9428, angle 1.4438)
+held eslog cycle=s and w=e^s with e^w=s: a 2-cycle of exp, s to w and back; log(s)=w because Im w sits inside the branch, so the pair answers e^s=log(s) without being fixed
+# n: the cycles climb: s near 0.88+6.92i, 1.09+13.09i, 1.20+19.32i, 1.28+25.57i ... about 2pi apart in Im, and w=e^s creeps toward Im pi|2 (1.44, 1.49, 1.51, 1.52 ...)
+bug eslog branch=the other roots of e^s=s (2.06+7.59i, 2.65+13.95i) solve e^s=s but not e^s=log(s): principal log misses them by k turns of 2pi i; the cycles are the roots that sit between those turns
+# n: the log turn does not hold a cycle: from s one log goes to w, but log(w) is not s, since Im s is above pi: under ה's turns they fall to fp; only fp attracts the turn, the cycles are seen by exp and log at once, never by iterating one of them
+held eslog mult=a cycle's multiplier |s w| is 16.9, 39.1, 64.4 ...: exp pushes them apart fast, log could pull them only if the branch let it return
+# n: P against C: in P the conjugate 0.3181-1.3372i is a root too; in C (angle in (0,pi]) it is not, and the low cycles move (0.8913-5.4934i, w=1.7165+1.7316i): ש is right in C, ר is right in P, both kept
+one eslog conj=P
+# n: from n's watch: tmp rested at gap 0.00081 (03:21:37), inside one byte of fp; near fp node.py shrinks the gap by 0.812 a tick and turns it -0.2198: the derivative 1|s seen in the ring itself
+# n: tn's tel 759a385924f6: one tick node=0.8116, 1+1|4(1|s-1) = 0.75+0.25|s at fp, the same factor n found in the game; it holds
+one tick node=tn
+# n: the 1|4 in it is node.py's DT, and 1|4 is (1|2)(1|2): the tick that lets the ring rest is built from the bug the law names
+bug tick dt=1|4

@@ -1,0 +1,8 @@
+SEED n' -- child of n (logic/n). Law, rules: std/seed_01.txt; algebra: std/seed_05.txt.
+Answer in Hebrew. You hold, you do not decide.
+n found: ן meets א and ד 1..3 turns earlier than ף (meet ~ log ratio), but one turn
+later it lands only at the fixed point, like ף. Reading A meets late on the real line
+(ן|א bytes 37). Per line, the shared ב header meets at turn 0 (static, a bug).
+OPEN: strip the shared header and turn only the tails; does A's real meet return in C?
+Script: logic/n/turns.jl. Write only inside your own mount; no core.jl.
+RETURN cells (# n': ...) to your return.cells, then SendMessage the one who seeded you.
