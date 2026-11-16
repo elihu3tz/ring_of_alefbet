@@ -1,0 +1,24 @@
+# מ: the moment 2026-11-16T03:45:00Z, read from the jsonl rows; values as the machine gave them, held
+held moment row מ=t 1794800700.385|utc 03:45:00|s 0.30934,1.3274|H 0.30861,1.3397|P 0.3284,1.3224|D 0.019791,-0.017335
+held moment row ל=t 1794800700.331|utc 03:45:00|s 0.31688,1.3394|H 0.31907,1.3385|P 0.31484,1.3362|D -0.0042277,-0.0022982
+held moment row ס=t 1794800700.371|utc 03:45:00|s 0.29697,1.3289|H 0.30576,1.3488|P 0.32236,1.3066|D 0.016595,-0.042219
+held moment row י=t 1794800700.356|utc 03:45:00|s 0.31609,1.3734|H 0.34155,1.3488|P 0.26901,1.3451|D -0.072533,-0.0036683
+held gram מ מ=3.7465,0|cos 1
+held gram מ ל=3.7621,0.0081367|cos 0.99994
+held gram מ ס=3.735,0.0094637|cos 0.99995
+held gram מ י=3.7794,0.044693|cos 0.99936
+held gram ל ל=3.7782,0|cos 1
+held gram ל ס=3.7504,0.0017168|cos 0.99986
+held gram ל י=3.7965,0.037205|cos 0.99965
+held gram ס ס=3.7239,0|cos 1
+held gram ס י=3.7679,0.033829|cos 0.99933
+held gram י י=3.8176,0|cos 1
+held hadamard מ H.P=0.10135,1.7715
+held hadamard מ.ל H.H=0.098468,1.7932|P.P=0.10339,1.767
+held hadamard מ.ס H.H=0.094361,1.807|P.P=0.10586,1.7278
+held hadamard מ.י H.H=0.10541,1.807|P.P=0.088345,1.7787
+held hamiltonian מ=half the squared size of D, 0.0003461|the choice is mine, held
+held hamiltonian ל=half the squared size of D, 1.1578e-05|the choice is mine, held
+held hamiltonian ס=half the squared size of D, 0.0010289|the choice is mine, held
+held hamiltonian י=half the squared size of D, 0.0026372|the choice is mine, held
+# מ: the Hamiltonian is my choice, not given; the Gram is the complex inner product of the pair (H,P) with each channel

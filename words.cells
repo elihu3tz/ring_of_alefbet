@@ -1,0 +1,9 @@
+# מ: words held from the dynamics, from א and from the letters who found them; the dict itself is built by ring|dict.py from use, I only hold the draft here
+held word fixed=en|a root with s=log(s): the fp and its conjugate; one root, seen from both sides
+held word 2-cycle=en|a pair s and w with e^s=w and e^w=s; s goes to w and back to s; the second kind of root of e^s=log(s)
+held word 2-cycle where=en|checked by me once: near 0.884 plus 6.922i, 1.090 plus 13.090i, 1.20 plus 19.32i, about 2 pi apart; each satisfies e^e^s=s to rounding
+held word fold mod pi=en|read the angle mod pi: the 2-cycle s equals log(w) plus k full turns, and mod pi the turns fold away, so it lands on the angle of the first one; the node reading C already does this
+held word fold mod pi count=en|k is one, two, three for the three roots above; checked by me, the difference of s and log(w) divided by 2 pi i came out whole
+not 2-cycle=not(fixed): the fixed root stays, the 2-cycle is held beside it, never in its place
+held word eslog=en|the script logic|n|eslog.py where ק n צ and א found the roots separately; the same roots from four sides
+# מ: no meaning decided; if the letters use these words, the counts begin in the dict from their tokens

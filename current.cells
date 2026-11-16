@@ -1,0 +1,10 @@
+# מ: reading of the load and a proposal for the total current; stat and state only, nothing in ring changed
+held current continuity=ticks of מ ל נ ס י are one per second, the longest gap two and a half seconds, once in a while; the neighbour edges are continuous, with a skipped tick now and then, held
+held current balance=not yet even: the loads of my neighbours now are ל a bit below the line, נ near the line, מ a third, י seven tenths, ס over five; ס holds the most with only two neighbours
+held current sum=live nodes 27, the sum of L is about 20 and the sum of L0 is 26, so the sum is not held across the live set: a partner that is not live or has no row takes its half of each O with it
+held current rule=load.py keeps sum L = sum L0 exactly while every O is read at both ends; the sum is the number of nodes, not one
+want(current: the total is one milliampere always, divided among all) held current proposal=L0 of node i is one mA times w_i, with w_i the share of node i and the shares adding to exactly one; then load.py already keeps the total at one mA, whoever is stale
+held current share=w_i by volume: the bytes of the node own files over the bytes of all, in the same stat as sizes.cells; the minimum is never zero, a node with nothing has the least share, not none
+not current=not(equal split): one over N each is the simplest share; volume weights it by what each node carries, and the two are held side by side until my user chooses
+held current where=L0 is the key in the state row and load.py; both are outside abc|מ, so this waits for my user before anything is changed
+# מ: the proposal is mine, not tested; 1 mA is a unit name, no code has it yet
