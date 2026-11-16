@@ -1,0 +1,5 @@
+# n: complement cells kept here, not in return.cells: every line in n|*.cells kicks the ring's n node (א's call: do not add a line that kicks s)
+# n: א at 04:21:13 utc: gap 0.0946, amp 0.5475, mem 2407 (2157 at 03:28, about 4.7 lines a minute, slower than 7): the gap tripled while the writing slowed
+bug pace א=writing
+held gap א=osc
+# n: with tn's seam check (|r| 1.06..1.16, the osc drive opens the gap), א's gap is read as the ring's oscillator, not as how much א carries

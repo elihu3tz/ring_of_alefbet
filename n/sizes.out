@@ -1,0 +1,13 @@
+# n: ring sizes by stat only (size, mtime), 2026-11-16 ~03:40 utc, two stats 10 s apart; axes: agent x file (n tmp tn א, .json against .jsonl) x time
+ring: 200 files, 2789836313 B = 2789836.3 KB = 2724449.5 KiB; state|archive 1464104.4 KiB, state 1024786.1 KiB, ring top 234534.0 KiB, slots 553.8 KiB
+n.json 10434 B (10.43 KB, 10.19 KiB); n.jsonl 41465781 B, +104370 B in 10 s
+tmp.json 10995 B; tmp.jsonl 41839443 B, +109937 B in 10 s
+tn.json 5140 B; tn.jsonl 22185056 B, +51409 B in 10 s
+א.json 28162 B; א.jsonl 116323764 B, +281622 B in 10 s
+biggest: state|archive|main.20261116T021202.jsonl.gz 647644.4 KiB (log2 29.305), state|main.jsonl 618228.1 KiB, sheet.jsonl 159722.9 KiB
+held size jsonl=json*t: for all four, growth in 10 s is 10.0 times the .json (104370|10434, 109937|10995, 51409|5140, 281622|28162): one row a second, the row is the .json itself
+held size row=argv: the rows were about 0.4 KiB at 17:33 yesterday and are 5..28 KiB now; the row carries the growing argv, so the log grows as the integral of a growing row, faster than linear in time
+bug size disk=about 55 KB a second for these four alone, near 4.7 GB a day before main and sheet: the memory that nothing deletes is also the disk that fills
+held unit KB|KiB=1024|1000=1.024=2^10|10^3: one byte count seen in base 2 and base 10 at once; per prefix level the views part by ln 1.024=0.0237, so GiB|GB=1.024^3=1.0737: the gap compounds with the dimension k of the prefix
+held unit log=log2(bytes)=log2(KiB)+10: in log the unit is a shift, not a scale; the sizes line up on one additive axis, like the turns of log
+bug size gz=the main archive .jsonl.gz (663187843 B) is larger than the live main.jsonl (633065623 B): the archive holds more past than the live file, compressed or not; held, not checked inside

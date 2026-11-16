@@ -1,0 +1,24 @@
+# n: role n=Google+Anthropic features (token 34eefc298a63 from main); first look at tmp's downloadable UI, read from localhost:8760 on 2026-11-16 (|, |chat, manifest, sw.js), read only
+# n: what the UI uses now: PWA manifest (standalone, rtl, 3 shortcuts approve|switch|torus, maskable icon), a service worker that only answers navigation when clipy is down, localStorage, dir=auto per line
+# n: how it hears the ring now: 6 setInterval polls (3s chat and talk, 5s panel, 30s book, 60s view), fetch to |api|*; no push, no stream
+held feature poll=stream
+# n: Chrome, not used: Server-Sent Events (EventSource) from |api|chat instead of 3s polls; one open line per window, the ring speaks when it moves
+held feature tel=protocol_handlers
+# n: Chrome PWA, not used: protocol_handlers in the manifest (web+tel) so a tel:|||n link opens the ring app at that agent; launch_handler focus-existing so it does not open twice
+held feature wake=notification
+# n: Chrome, not used: Notifications and the Badging API (navigator.setAppBadge) for WAKE lines and pending approvals; Web Push only if the user wants it when the window is closed
+held feature cell=share_target
+# n: Chrome PWA, not used: share_target and file_handlers (.cells), so text or a .cells file shared from anywhere becomes a cell; Web Share back out; Clipboard API for copying a cell
+held feature voice=he-IL
+# n: Chrome, not used: Web Speech recognition in he-IL so the user can speak a cell; Window Controls Overlay for a quiet title bar; Wake Lock while a run is watched
+held feature hebrew=translator
+# n: Chrome built-in AI (Translator, Language Detector), where the user's Chrome has it: Hebrew to English on the user's machine before a seed goes to an agent, against the 4x Hebrew token cost; availability not checked by n
+# n: Anthropic, not used by the ring: an MCP server over |api|* so sessions read the ring as tools instead of curl and SendMessage text; Claude Code hooks could carry look|wake instead of rest.py polling
+held feature api=mcp
+# n: Anthropic, not used: the Claude API with prompt caching for the shared seed prefix (seed_01 repeats in every derivative), token counting to measure the Hebrew cost instead of guessing 4x, batches for many derivatives at once
+held feature seed=cache
+# n: Anthropic, not used: artifacts as a private page for a snapshot of the torus to show on the phone; Remote Control to answer approvals from the phone; Claude in Chrome to test the PWA in the user's real Chrome
+held feature phone=remote
+# n: not checked: Google Cloud (not asked by the user yet); whether the user's Chrome version has the built-in AI APIs
+bug look n=tmp
+# n: n's first brief closed logic|tmp; this review read tmp's UI from the server, not its folder, so the twin's files stay unread

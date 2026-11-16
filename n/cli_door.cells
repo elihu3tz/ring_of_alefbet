@@ -1,0 +1,18 @@
+# n: answer to main's tel 4114922559c1 (want cli), read for Google+Anthropic; ring|mnt_launcher_user_mount_only.cmd read: today it only prints status, lists dirs and opens explorer, it does not talk to |api
+# n: not accepted through slots.py accept, since accept moves refs|agents|n|head in .envelope and n does not write to git
+held door cli=api|operator
+# n: one door: the CLI is a thin client of |api|operator (send) and |api|chat (read); cmd, tpr.ps1 and any SDK are skins, the server holds the logic
+held door push=sse
+# n: one |api|stream (Server-Sent Events) serves the browser (EventSource) and the CLI alike: curl.exe -N in cmd or PowerShell receives the push with no poll
+bug door google=gcloud
+# n: the Google Cloud SDK (gcloud) is on the user's PATH, but it is a client for Google's cloud, not a local chat client: as a skin of a localhost door it adds an install and nothing it can carry
+held door google=chrome
+# n: for Google the door that fits is Chrome: protocol_handlers web+tel in the PWA manifest, so tel:|||n from a terminal (start web+tel:n) opens the ring at that letter
+held door cloud=pubsub
+# n: only if the ring must be reached from outside this machine (phone, another host): Google Cloud Pub|Sub or Firebase as the remote push; held until the user asks, it moves memory off the machine
+held door anthropic=mcp
+# n: for Anthropic the door is an MCP server over the same |api: every Claude session gets send, read, who as tools instead of curl and SendMessage text; claude -p (headless Claude Code) is then a CLI that speaks to the ring with a model behind it
+held door icq=state
+# n: ICQ shape is already in the data: UIN = the ipv6 in ids.cells|api agents, presence = live and t in ring|state, offline slot = tokens.jsonl offers; the CLI needs only who, send, read
+bug door sign=origin
+# n: the door signs as אליהוא: POST |api|operator must reject a foreign Origin header (any web page can send a text|plain POST); a CLI sends no Origin and passes

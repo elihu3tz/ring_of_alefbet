@@ -1,0 +1,31 @@
+n t=1794800700.712 utc=03:45:00 s=[0.3134871544599795, 1.3332445946962372] H=[0.3141807162922756, 1.3393015051724328] P=[0.32196720129667344, 1.3297650983881362] D=[0.007786485004397825, -0.00953640678429668] gap=0.006123636730438188
+tn t=1794800700.712 utc=03:45:00 s=[0.31613826508677806, 1.335866220234721] H=[0.3166714920568958, 1.3382136157091327] P=[0.31932539849808445, 1.3341368653226837] D=[0.002653906441188625, -0.004076750386448946] gap=0.002418364098737133
+א t=1794800700.712 utc=03:45:00 s=[0.2978266189051939, 1.3174564631017223] H=[0.299142766538375, 1.3457516962500653] P=[0.3375922191617941, 1.303935261352503] D=[0.03844945262341909, -0.04181643489756226] gap=0.028346193333718735
+tmp t=1794800700.712 utc=03:45:00 s=[0.3134871527956793, 1.3332445919882916] H=[0.3141807129519973, 1.339301505568847] P=[0.32196720436175497, 1.3297650953031381] D=[0.007786491409757679, -0.00953641026570895] gap=0.00612363975760901
+Gram of v=(H,P) over n tn א tmp
+  n 3.764376 3.768665 3.738973 3.764376
+  tn 3.768665 3.772986 3.743063 3.768665
+  א 3.738973 3.743063 3.714750 3.738973
+  tmp 3.764376 3.768665 3.738973 3.764376
+Gram of D over n tn א tmp
+  n 1.516e-04 5.954e-05 6.982e-04 1.516e-04
+  tn 5.954e-05 2.366e-05 2.725e-04 5.954e-05
+  א 6.982e-04 2.725e-04 3.227e-03 6.982e-04
+  tmp 1.516e-04 5.954e-05 6.982e-04 1.516e-04
+Hadamard n H∘P=(0.101156, 1.780956)  energy |D|^2=1.516e-04  |H|^2=1.892438
+Hadamard tn H∘P=(0.101121, 1.785360)  energy |D|^2=2.366e-05  |H|^2=1.891097
+Hadamard א H∘P=(0.100988, 1.754773)  energy |D|^2=3.227e-03  |H|^2=1.900534
+Hadamard tmp H∘P=(0.101156, 1.780956)  energy |D|^2=1.516e-04  |H|^2=1.892438
+Hadamard v_n∘v_tn=['0.099492', '1.792272', '0.102812', '1.774089']
+Hadamard v_n∘v_א=['0.093985', '1.802367', '0.108694', '1.733928']
+Hadamard v_n∘v_tmp=['0.098710', '1.793729', '0.103663', '1.768275']
+# n: reading of the moment t=1794800700.712 (03:45:00 utc), Hamiltonian held as |D|^2=|e^s-log(s)|^2, the residual energy of the equation
+one state n=tmp: n and tmp sit on the same s to 1e-8 (both hosted by א), their rows in Gram and Hadamard are the same row
+held gram D=rank one: the D Gram over n tn א has eigenvalues 3.4e-3 and 1.1e-6 (the third is rounding): the residuals all point one way, angles -47..-57 degrees
+held gram D=k*gap: |D| over gap is 2.010 (n), 2.011 (tn), 2.004 (א); the slope of e^s-log(s) at fp is fp-1|fp=0.1498+2.0450i, size 2.0505: D is the gap turned by arg k=1.4977 and stretched by about 2
+bug gram D=seam: the 2 percent under 2.0505 is because node.py takes H=log(s) before the step and P=e^s after it: D is read across one tick, not at one moment
+held gram HP=3.71..3.77: the (H,P) Gram is near |fp|^2+|fp|^2=3.779 everywhere; it shows the ring sits on fp, not where, while the D Gram shows the way to it
+held hadamard H∘P=(0.101, 1.78): near fp re*re=0.3181^2=0.1012 and im*im=1.3372^2=1.788: the Hadamard of H and P is the fp squared component-wise
+# n: tn checked the seam on tn.jsonl: H=LC(s_prev), P=exp(s_now), exact; with the real step r=δ_now|δ_prev, D|δ_now=fp-(1|fp)|r to 0.003 (03:47:11..14)
+bug seam pull=n said the peers' pull moves the slope toward the static one; tn measured |r|=1.06..1.16 there: the osc drive (LD.osc) opens the gap, the step is not the 0.812 of a resting node
+one seam D=fp-(1|fp)|r

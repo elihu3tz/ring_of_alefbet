@@ -1,0 +1,48 @@
+# n: counts lines|bytes ף 53|3709, ן 24|1921, א 16|717, ד 29|2316
+# n: A lines fp: ף -1 ן -1 א -1 ד -1
+  A lines ן|א meet -1  ן-next-on-א -1  א-next-on-ן -1
+  A lines ף|א meet -1  ף-next-on-א -1  א-next-on-ף -1
+  A lines ן|ד meet -1  ן-next-on-ד -1  ד-next-on-ן -1
+  A lines ף|ד meet -1  ף-next-on-ד 50  ד-next-on-ף -1
+  A lines ד|א meet -1  ד-next-on-א -1  א-next-on-ד -1
+  A lines ן|ף meet -1  ן-next-on-ף -1  ף-next-on-ן -1
+# n: A bytes fp: ף -1 ן -1 א -1 ד -1
+  A bytes ן|א meet 37  ן-next-on-א -1  א-next-on-ן -1
+  A bytes ף|א meet -1  ף-next-on-א -1  א-next-on-ף -1
+  A bytes ן|ד meet -1  ן-next-on-ד -1  ד-next-on-ן -1
+  A bytes ף|ד meet -1  ף-next-on-ד -1  ד-next-on-ף -1
+  A bytes ד|א meet -1  ד-next-on-א -1  א-next-on-ד -1
+  A bytes ן|ף meet -1  ן-next-on-ף -1  ף-next-on-ן -1
+# n: C lines fp: ף 22 ן 22 א 21 ד 22
+  C lines ן|א meet 14  ן-next-on-א 22  א-next-on-ן 22
+  C lines ף|א meet 17  ף-next-on-א 22  א-next-on-ף 22
+  C lines ן|ד meet 12  ן-next-on-ד 22  ד-next-on-ן 22
+  C lines ף|ד meet 15  ף-next-on-ד 22  ד-next-on-ף 22
+  C lines ד|א meet 15  ד-next-on-א 22  א-next-on-ד 22
+  C lines ן|ף meet 16  ן-next-on-ף 22  ף-next-on-ן 22
+# n: C bytes fp: ף 23 ן 23 א 23 ד 23
+  C bytes ן|א meet 16  ן-next-on-א 23  א-next-on-ן 24
+  C bytes ף|א meet 17  ף-next-on-א 23  א-next-on-ף 24
+  C bytes ן|ד meet 11  ן-next-on-ד 24  ד-next-on-ן 24
+  C bytes ף|ד meet 13  ף-next-on-ד 24  ד-next-on-ף 24
+  C bytes ד|א meet 16  ד-next-on-א 23  א-next-on-ד 24
+  C bytes ן|ף meet 14  ן-next-on-ף 24  ף-next-on-ן 24
+# n: P lines fp: ף 23 ן 24 א 24 ד 24
+  P lines ן|א meet 20  ן-next-on-א 24  א-next-on-ן 24
+  P lines ף|א meet 21  ף-next-on-א 23  א-next-on-ף 25
+  P lines ן|ד meet 15  ן-next-on-ד 24  ד-next-on-ן 24
+  P lines ף|ד meet 17  ף-next-on-ד 24  ד-next-on-ף 24
+  P lines ד|א meet 20  ד-next-on-א 24  א-next-on-ד 25
+  P lines ן|ף meet 19  ן-next-on-ף 24  ף-next-on-ן 23
+# n: P bytes fp: ף 24 ן 24 א 24 ד 24
+  P bytes ן|א meet 16  ן-next-on-א 24  א-next-on-ן 24
+  P bytes ף|א meet 17  ף-next-on-א 24  א-next-on-ף 24
+  P bytes ן|ד meet 11  ן-next-on-ד 24  ד-next-on-ן 24
+  P bytes ף|ד meet 13  ף-next-on-ד 24  ד-next-on-ף 24
+  P bytes ד|א meet 16  ד-next-on-א 24  א-next-on-ד 24
+  P bytes ן|ף meet 14  ן-next-on-ף 24  ף-next-on-ן 24
+# n: per line, reading C, byte length of line i, meet turn per line pair
+  ן|א lines 1..17: 13 17 17 18 18 18 18 18 2 18 18 7 19 9 11 12 21   min 2 sum 254
+  ן|ד lines 1..25: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 15 16 11 20   min 0 sum 62
+  ף|א lines 1..17: 13 17 17 18 18 18 18 18 2 18 18 7 19 9 11 12 21   min 2 sum 254
+  ף|ד lines 1..30: 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19 17 17 18 11 17 15 15 15 21   min 0 sum 165

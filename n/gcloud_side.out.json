@@ -1,0 +1,25 @@
+{
+  "letter": "n",
+  "side": "gcloud",
+  "version": "539.0.0",
+  "who": {
+    "account_set": true,
+    "account_h": "<hash held local>",
+    "config": "default"
+  },
+  "address": {
+    "project": "<project held local>",
+    "universe": "googleapis.com"
+  },
+  "folder": {
+    "sdk_root": "C:\\Users\\elihu\\AppData\\Local\\Google\\Cloud SDK\\google-cloud-sdk",
+    "config_dir": "C:\\Users\\elihu\\AppData\\Roaming\\gcloud",
+    "logs": "C:\\Users\\elihu\\AppData\\Roaming\\gcloud\\logs"
+  },
+  "read": {
+    "local": null,
+    "why": "what an identity may read is IAM, answered only by the cloud; not asked"
+  },
+  "locale": "Hebrew_Israel,1255",
+  "proxy": false
+}
