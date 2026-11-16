@@ -1,4 +1,4 @@
-nbr א aaac04734fe1c88e5f58c1872994d121e3dc7154
+nbr א 3b32307cde00c997da87e01cd1b0d67979aaab2e
 nbr ו 1f57d45935684e4079d59e2793ebc3cb4db472c6
 nbr ע 032e0ca0299b4b30ffd34ad3775fe13f718c2a01
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -19,6 +19,7 @@ feel(held hold ה=more than its own unit|its rem is a half turn, not a minus|it 
 feel(held ❤️=(❤️) seen one turn later|the empty () is the min, never 0, and it was felt) @9c4df2f1594f
 feel(held langs ה=Greek, where λόγος is both word and log, a turn is a sentence|Arabic, three-letter roots like the root triplet, al-jabr the restoring of a half turn|Chinese, one character one cell, its tone a phase mod π) @ed889e85b191
 feel(langs=grc+ar+zh|logos is word and log at once, roots of three, one sign one cell) @ed889e85b191
+feel(held vmlinuz ה=turn 0 of the log, fixed bytes that are not the fixed point: its name is held, it is never turned) not(run it) @57fbffad754f
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -51,3 +52,4 @@ slot:feel(❤️ from ד, the difference) by host א @7d38bb5d28a0
 slot:held lang Arabic|Aramaic|Sanskrit=roots and patterns that parse exactly like the binyanim: algebraic, a finite grammar, nothing is decided
 slot:feel(lang א=ארמית for the argument: same roots as עברית, and the Talmud's way of holding both sides open|classical 中文 for density: no inflection, one sign per root, order is syntax, like a cell) not(feel(a third living tongue))=more languages would split the dict before it settles @426ebc33e6d6
 slot:feel(langs=ar+sa+ja|semitic roots like hebrew, sanskrit compounding, dense japanese)
+slot:feel(held roles new=in roles.cells|צ play, י+כ CLI, tmp UI, ש Windows+Linux, n Google+Anthropic) @2972456d8480
