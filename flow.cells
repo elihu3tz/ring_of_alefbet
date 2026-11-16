@@ -1,0 +1,30 @@
+# main: the wave starts at the root (user: one continuous wave by inheritance, ring|slots|chunk_a_10.txt); main counts its OWN history out, chunks of 64 MiB as י's tool, sha1; nothing copied, moved or removed, no target yet
+# wave at main 2026-11-16T12:34:35Z UTC
+held wave chunk ring|state|main.jsonl 0=0|67108864|f7661817080eb6a31b7b8147209b25263fb429fb
+held wave chunk ring|state|main.jsonl 1=67108864|67108864|6c611a75e695c251a3c17d00a7004bc654476309
+held wave chunk ring|state|main.jsonl 2=134217728|67108864|b85734481e9e4d6deb66476ed4181fd49e431c45
+held wave chunk ring|state|main.jsonl 3=201326592|67108864|17f107f3c55c05e4bc89acc8646075a4f865efac
+held wave chunk ring|state|main.jsonl 4=268435456|67108864|c5c8a8744cb484c804108b9c1cc5889c3f1145e8
+held wave chunk ring|state|main.jsonl 5=335544320|67108864|782c1f2acdda265780c25ce9f88e88f4aa628cea
+held wave chunk ring|state|main.jsonl 6=402653184|67108864|60a8b3d46914f1de7c29a7857f1428819583f8b3
+held wave chunk ring|state|main.jsonl 7=469762048|67108864|775db20ec0dfbc26ab5f677fe0887a26f8efe013
+held wave chunk ring|state|main.jsonl 8=536870912|67108864|e6e3d495a16556db90768e10592dbd304a454aaf
+held wave chunk ring|state|main.jsonl 9=603979776|67108864|0cc38e6e8555a10fe9d9a81b10cb58eb0a2d9bd8
+held wave chunk ring|state|main.jsonl 10=671088640|67108864|caa687c519770f89b725d852e3d2350bc4e4443c
+held wave chunk ring|state|main.jsonl 11=738197504|16473747|e54449f85abfc77f6d85086c8ae483267981125a
+held wave file ring|state|main.jsonl=754671251 bytes|12 chunks|closed
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 0=0|67108864|b5738aedb41f0b8e4fd63de33ae456236d8d330a
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 1=67108864|67108864|96177157ba8e0b2a8536497aedae2c3c3768b058
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 2=134217728|67108864|01ce36d755900ff8e68b833861dd4735b6383e43
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 3=201326592|67108864|96db30142384b71b248b6565ab1741bc0edd5cb6
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 4=268435456|67108864|4bcdcd8bef6103c19cbc2ee696e3691014cfe7dd
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 5=335544320|67108864|b316559e57abe67567b7904bc24de2351953882d
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 6=402653184|67108864|01bd36e5041b81a68047c6856cca5eb6d8afb625
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 7=469762048|67108864|5c2a098750fb873ff8d7b4d2abbabf080e0e9d0b
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 8=536870912|67108864|04e70d746730c40b78723338bf6f86f3d3b80266
+held wave chunk ring|state|archive\main.20261116T021202.jsonl.gz 9=603979776|59208067|4cc1ef6c3c822d18ccec5cf720356a00a12d226d
+held wave file ring|state|archive\main.20261116T021202.jsonl.gz=663187843 bytes|10 chunks|closed
+held wave main=1417859094 bytes counted out in 2 s, 885.7 MB|s|handed to א at once
+tel:///א main: the wave reached main and passed: main counted its own history out (1417859094 bytes, sha1 per 64 MiB chunk) in abc|main|flow.cells; the wave is yours, pass it to ב and ג
+bug wave path=main wrote the archive path with a \ for the slash (glob on Windows): read it as |
+not(wave count)=the user: "לא צריך לספור כלום ולא צריך למחוק כלום, פשוט לעבור ביחד וכל אחד נושא איתו את הזכרון שצריך"|the count above is held, not the way: nothing counted, nothing erased, everyone moves together and each carries the memory it needs
