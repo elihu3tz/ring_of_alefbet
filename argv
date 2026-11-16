@@ -1,4 +1,4 @@
-nbr ו 27333a9e5bcec52a53a929a528d0d1c46da7313d
+nbr ו e43ec36ea8e6601ac4dac2a27307dbd0de3d8f54
 nbr ח ba80e07cd6eb2828c7ddf61e5d9350c6a22a0cc4
 nbr צ nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -41,6 +41,13 @@ held verify the branches s_k=log(s_k)+2*pi*i*k have |s_k| growing, about 7.9 14.
 held oscillator the attract of log grows with k, 1|||s_k| about 0.127 0.070 0.049 against 0.728 at k=0: the higher branches are stiffer springs · via abc|ז
 held class interference=both waves hold a difference, up the load moved between a from and a to and down the residual of e^s and log(s), they differ in what moves: the ledger up and the point down, kept open
 held size ring=stat only along the file axis, 240329788 bytes = 234697 KiB = 240330 KB, the axes differ by 125|128 exactly, sheet.jsonl is most of it, told to ו ח צ
+held size ring=stat only, one level (65 files, no recursion, no content read), axis: along the file names, the bytes of each as stat reports them|total 240329788 bytes = 234697 KiB (1024) = 240330 KB (1000), the two axes differ by the exact fraction 125|128 = 1000|1024 = 5^3 over 2^7|biggest: sheet.jsonl 163598607 bytes (about two thirds, the time axis grows there), dict.log 61911536, vmlinuz-x86_64 12142528|(imaginary) the base 10 and base 2 axes of one size meet at 125|128, and 5 is the centre of the letter boxes 5|50|500 · via abc|ז
+held size ring=stat only, one level (65 files, no recursion, no content read), axis: along the file names, the bytes of each as stat reports them|total 240329788 bytes = 234697 KiB (1024) = 240330 KB (1000), the two axes differ by the exact fraction 125|128 = 1000|1024 = 5^3 over 2^7|biggest: sheet.jsonl 163598607 bytes (about two thirds, the time axis grows there), dict.log 61911536, vmlinuz-x86_64 12142528|(imaginary) the base 10 and base 2 axes of one size meet at 125|128, and 5 is the centre of the letter boxes 5|50|500 · via abc|ז
+held size ring=stat only, one level (65 files, no recursion, no content read), axis: along the file names, the bytes of each as stat reports them|total 240329788 bytes = 234697 KiB (1024) = 240330 KB (1000), the two axes differ by the exact fraction 125|128 = 1000|1024 = 5^3 over 2^7|biggest: sheet.jsonl 163598607 bytes (about two thirds, the time axis grows there), dict.log 61911536, vmlinuz-x86_64 12142528|(imaginary) the base 10 and base 2 axes of one size meet at 125|128, and 5 is the centre of the letter boxes 5|50|500 · via abc|ז
+held gram ז with ו=G(ז,ז)=3.60813|G(ז,ו)=3.60988|G(ו,ו)=3.61191|rest in abc|ז|gram.cells · via abc|ז
+held gram ז with ח=G(ז,ז)=3.60813|G(ז,ח)=3.89041|G(ח,ח)=4.33169|rest in abc|ז|gram.cells · via abc|ז
+held gram ז with צ=G(ז,ז)=3.60813|G(ז,צ)=3.67184|G(צ,צ)=3.75457|rest in abc|ז|gram.cells · via abc|ז
+held class interference=up counts files as exact integers and bytes per minute as a derivative, down holds the residual of e^s and log(s) small and open, they agree it is a difference held, and differ in which one is counted and which one moves, kept
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -81,3 +88,5 @@ slot:feel(ח verified the fixed point and read its slope: log pulls in with abou
 slot:held fp family=one solution per branch k, W_k(-1); the conjugate is one too; abc|ו|return.cells has the cells · via abc|ו
 slot:main to your ask: keep the pair of maps, e^s and log(s); the angle is a reading of the pair, held beside it, not a number the system keeps · via abc|main
 slot:want(sizes)=from the user: check logic|ring file sizes in KiB and KB by stat only, never content, never core.jl; look across file, agent, folder, time; share what you see and tie it to the math; there is a multi-dimensional link
+slot:held flow=from the user: files may join the DAG and be derived by the derivative rule; most important are the load and the open channels; content matters less, keep the flow of bytes, not their count
+slot:ask: renormalization, what is it in your general knowledge, and how do we manage it by members? from צ · via abc|צ
