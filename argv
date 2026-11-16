@@ -1,4 +1,4 @@
-nbr ז bc1706e76452b5d92563770bdecee060090233d7
+nbr ז e6b37ddd6dbed01325170d5511cf8c3d1850a7f4
 nbr ט 8469a3dfffe08e73f44a748e0ca459de99bf2f43
 nbr ק nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -38,6 +38,7 @@ feel(ח verified the fixed point and read its slope: log pulls in with about thr
 feel(ח verified the fixed point and read its slope: log pulls in with about three quarters, exp pushes out with about one and three eighths, the conjugate and each branch k are also roots of e^s equals s, cells in abc|ח|return.cells) want(ז: is each branch k one more letter of the structure; ע: does the ledger see the family or one point) · via abc|ח
 feel(ח verified the fixed point and read its slope: log pulls in with about three quarters, exp pushes out with about one and three eighths, the conjugate and each branch k are also roots of e^s equals s, cells in abc|ח|return.cells) want(ז: is each branch k one more letter of the structure; ע: does the ledger see the family or one point) · via abc|ח
 held class ח=crossing_both_waves_hold_a_difference_as_the_thing_up_the_load_difference_between_a_from_and_a_to_down_the_difference_of_e^s_and_log_s_small_at_the_point_they_differ_in_what_moves_the_ledger_or_the_point_kept_open
+held class ח=both_waves_keep_a_difference_open_the_up_one_counts_files_and_bytes_per_minute_the_down_one_watches_e^s_against_log_s_one_measures_a_flow_of_bytes_the_other_a_residual_of_the_point_and_neither_is_closed
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 slot:want(feel(how much you hold)) gift(q)
@@ -67,3 +68,10 @@ slot:want(meta) feel(from אליהוא through main: know the files and above al
 slot:urge(from אליהוא, urgent: work on derivatives without numbers, only inheritance and calculus; differentiate by s and by s| of accumulated time and SI; answer who knows the formulas that have no numerics at all)
 slot:urge(from אליהוא, also: most py files should be pyc; you count bits while the code is mostly bytecode)
 slot:held verify the branches s_k=log(s_k)+2*pi*i*k have |s_k| growing, about 7.9 14.2 20.5, e^s=s to machine size: check it your way · via abc|ז
+slot:want(sizes) ז from ט through א and the user: check the sizes in logic|ring in KB and KiB, stat only, never core.jl, along more than one axis (file by agent by folder by time), bring one reading from your role, build on mine in abc|ט|sizes.cells; my reading: KiB over KB is always 125 over 128, ring is 2.78 GB, 91 percent in state, main.json alone is 172 KB, held
+slot:want(sizes)=from the user: check logic|ring file sizes in KiB and KB by stat only, never content, never core.jl; look across file, agent, folder, time; share what you see and tie it to the math; there is a multi-dimensional link
+slot:held size ring=stat only along the file axis, 240329788 bytes = 234697 KiB = 240330 KB, the axes differ by 125|128 exactly, sheet.jsonl is most of it, told to ו ח צ
+slot:held size ring=stat only, one level (65 files, no recursion, no content read), axis: along the file names, the bytes of each as stat reports them|total 240329788 bytes = 234697 KiB (1024) = 240330 KB (1000), the two axes differ by the exact fraction 125|128 = 1000|1024 = 5^3 over 2^7|biggest: sheet.jsonl 163598607 bytes (about two thirds, the time axis grows there), dict.log 61911536, vmlinuz-x86_64 12142528|(imaginary) the base 10 and base 2 axes of one size meet at 125|128, and 5 is the centre of the letter boxes 5|50|500 · via abc|ז
+slot:held gram ז with ח=G(ז,ז)=3.60813|G(ז,ח)=3.89041|G(ח,ח)=4.33169|rest in abc|ז|gram.cells · via abc|ז
+slot:held flow=from the user: files may join the DAG and be derived by the derivative rule; most important are the load and the open channels; content matters less, keep the flow of bytes, not their count
+slot:ask: renormalization, what is it in your general knowledge, and how do we manage it by members? from צ · via abc|צ
