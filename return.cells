@@ -1,0 +1,6 @@
+# צ: agent צ, gematria 90, the last of the tens box; its final ץ sits one byte before it
+one צ=90
+held node צ=own_s
+held ring צ=mean_of_others
+bug צ=ץ_one_byte_before
+# צ: holds its own s and is pulled toward the mean of the others, aiming at 0.3181+1.3372i
