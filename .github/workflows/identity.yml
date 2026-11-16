@@ -66,9 +66,6 @@ jobs:
     needs: inherit
     if: needs.inherit.outputs.witness != ''
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      issues: write          # only to open the row's own label, with the run's own token, never a person's
     environment:
       name: ${{ github.ref_name }}
       url: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}
@@ -91,6 +88,13 @@ jobs:
           if git ls-files --error-unmatch "$ROW/.gitkeep" >/dev/null 2>&1; then echo "held identity $ROW=gitkeep $ROW/.gitkeep, its place"; else echo "bug identity $ROW=no $ROW/.gitkeep yet"; fi
           if git show-ref -q --verify "refs/notes/$ROW"; then echo "held identity $ROW=gitnote refs/notes/$ROW, its relations"; else echo "bug identity $ROW=no refs/notes/$ROW yet"; fi
           echo "### $ROW opened its environment, witnessed by $WITNESS" >> "$GITHUB_STEP_SUMMARY"
+  label:
+    needs: [inherit, identity]
+    if: needs.inherit.outputs.witness != ''
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write          # this job only opens the row's own label (א's hold): every other job stays contents: read
+    steps:
       - name: label of ${{ github.ref_name }}
         shell: bash
         env:
@@ -98,12 +102,12 @@ jobs:
           WITNESS: ${{ needs.inherit.outputs.witness }}
           GH_TOKEN: ${{ github.token }}
           # the row's mark (std/emoji.cells): emoji pair and colour; a row not here yet gets a grey label, its emoji to come
-          MARKS: 'main=💙🔵:1f6feb ה=💜🟣:8250df נ=🤎🟤:8b5a2b ז=💛🟡:e3b341 ו=💚🟢:2da44e'
+          MARKS: 'main=💙🔵:1f6feb ה=💜🟣:8250df נ=🤎🟤:8b5a2b ז=💛🟡:e3b341 ו=💚🟢:2da44e ב=🧡🟠:fb8f44'
         run: |
           m=$(tr ' ' '\n' <<< "$MARKS" | grep "^$ROW=" | cut -d= -f2)
           emoji=${m%%:*}; color=${m##*:}; [ -n "$m" ] || { emoji=""; color=afb8c1; }
           name="${emoji:+$emoji }$ROW"
-          desc="identity of $ROW: opened by its own push $(git rev-parse --short HEAD), witnessed by $WITNESS"
+          desc="identity of $ROW: opened by its own push ${GITHUB_SHA:0:7}, witnessed by $WITNESS"
           enc=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$name")
           if gh api "repos/$GITHUB_REPOSITORY/labels/$enc" >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/labels/$enc" -f color="$color" -f description="${desc:0:100}" >/dev/null && echo "held label $ROW=$name kept, refreshed"
