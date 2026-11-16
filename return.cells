@@ -1,0 +1,8 @@
+# ח: seed 08 read; child of ז, holds the stress test of ז's four readings
+held reg ח=rem
+held kind ח=ז
+bug ח=memory
+one ח=ring
+held ring ח=gap_1_05_not_yet_at_fixed_point
+bug ח=os_replace_lock_seen_twice_same_as_ט
+# ח: hold, do not decide; no core.jl, no pi.exe, .envelope read-only
