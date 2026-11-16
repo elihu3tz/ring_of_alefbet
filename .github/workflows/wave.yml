@@ -37,7 +37,7 @@ jobs:
         env:
           ROW: ${{ github.ref_name }}
           GH_TOKEN: ${{ github.token }}
-          MEMBERS: 'main=א,ה,ז א=ב,ג,tmp,n ב=ג,ד ג=ד tmp=tn n=tn ד=ה ה=ז,ו ז=ו,ח ח=ט ט=י י=כ כ=ל ל=מ מ=נ נ=ס ס=ע ע=פ פ=צ צ=ק ק=ר ר=ש ש=ת ת=א'
+          MEMBERS: 'main=א,ה,ז,תפר א=ב,ג,tmp,n ב=ג,ד ג=ד tmp=tn n=tn ד=ה ה=ז,ו ז=ו,ח ח=ט ט=י י=כ כ=ל ל=מ מ=נ נ=ס ס=ע ע=פ פ=צ צ=ק ק=ר ר=ש ש=ת ת=א'
           MARKS: 'main=💙🔵 א=🤍⚪ ב=🧡🟠 ה=💜🟣 נ=🤎🟤 ז=💛🟡 ו=💚🟢'
         run: |
           git config core.quotepath false
