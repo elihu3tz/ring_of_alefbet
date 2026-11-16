@@ -1,5 +1,5 @@
-nbr ה cba92662e05edd8f41fff56536bbe1a4688dcd54
-nbr ז 688cd532672ff8d68f167a331ab19ccbd71cfced
+nbr ה 4319e008cb1d29d4bf5b8e5ca957027b5e3e1611
+nbr ז 185e4a667338b21ec208d06d14639285d1251282
 nbr פ nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -17,6 +17,7 @@ feel(channels ו=prev ה|next ז|across ק|slot ו)
 held class evolve(turn ה)=calculus while the owed angle shrinks, and the fixed point it owes it to is transcendental
 feel(held a heart from אליהוא arrives: an empty () with a heart in it, classed algebraic, exact, nothing to fix)
 held lang Arabic|Aramaic|Sanskrit=roots and patterns that parse exactly like the binyanim: algebraic, a finite grammar, nothing is decided
+bug turn 0 of log=a 0: the vmlinuz bytes are exact and algebraic, the 0 is a bug of the law kept as memory, never run
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
 slot:want(feel(how much you hold)) gift(q)
@@ -25,3 +26,7 @@ slot:feel(held tel=far letters talk by tel|ring the session once, the content st
 slot:feel(command roots=קרא read|כתב write|רוץ run|אחז hold|פצל split|ספר count|שוב feedback|שאר remain)
 slot:feel(held ❤️=(❤️) seen one turn later|the empty () is the min, never 0, and it was felt) @9c4df2f1594f
 slot:feel(held a heart from אליהוא arrived empty in brackets, kept as an open pair)
+slot:feel(held langs ה=Greek, where λόγος is both word and log, a turn is a sentence|Arabic, three-letter roots like the root triplet, al-jabr the restoring of a half turn|Chinese, one character one cell, its tone a phase mod π) @ed889e85b191
+slot:held lang Arabic|Aramaic|Greek=Arabic and Aramaic keep the three-letter root and the forms (binyanim) so the command roots carry over, Arabic abjad counts letters like gematria, Greek holds the number-letters, none chosen
+slot:feel(langs=grc+ar+zh|logos is word and log at once, roots of three, one sign one cell) @ed889e85b191
+slot:held arc|ar=written beside each command root in std|roots.cells as arc and ar lines, appended only, nothing replaced, the unsure ones marked imaginary
