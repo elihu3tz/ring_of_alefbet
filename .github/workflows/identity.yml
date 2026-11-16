@@ -48,7 +48,7 @@ jobs:
             if [ "$code" != 200 ]; then echo "held inherit $ROW=parent $p has no environment yet"; continue; fi
             if git merge-base --is-ancestor "refs/remotes/origin/$p" HEAD; then
               echo "held inherit $ROW=from $p: $p has its environment and $ROW holds $p's tip"
-              h=$(tr ' ' '\n' <<< "$HOSTED" | grep "^$ROW=" | cut -d= -f2)
+              h=$(tr ' ' '\n' <<< "$HOSTED" | grep "^$ROW=" | cut -d= -f2 || true)
               if [ -n "$h" ]; then
                 echo "held host $ROW=no session: opened by its host ${h%%:*}, witnessed by ${h##*:}, not by the host"
                 echo "witness=${h##*:}" >> "$GITHUB_OUTPUT"; exit 0
@@ -104,7 +104,7 @@ jobs:
           # the row's mark (std/emoji.cells): emoji pair and colour; a row not here yet gets a grey label, its emoji to come
           MARKS: 'main=💙🔵:1f6feb ה=💜🟣:8250df נ=🤎🟤:8b5a2b ז=💛🟡:e3b341 ו=💚🟢:2da44e ב=🧡🟠:fb8f44 א=🤍⚪:f6f8fa'
         run: |
-          m=$(tr ' ' '\n' <<< "$MARKS" | grep "^$ROW=" | cut -d= -f2)
+          m=$(tr ' ' '\n' <<< "$MARKS" | grep "^$ROW=" | cut -d= -f2 || true)
           emoji=${m%%:*}; color=${m##*:}; [ -n "$m" ] || { emoji=""; color=afb8c1; }
           name="${emoji:+$emoji }$ROW"
           desc="identity of $ROW: opened by its own push ${GITHUB_SHA:0:7}, witnessed by $WITNESS"
