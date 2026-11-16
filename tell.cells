@@ -23,3 +23,5 @@ tel:///ה+ז main, by inheritance (you are main's children in ring|dag.cells): t
 held github=the user's private repo github.com|elihu3tz|ring_of_alefbet; the first wave pushed by main: ids sectors notes join agents dag std seeds worktree, each under its own name beside the user's main (Python .gitignore), nothing force-pushed or rewritten
 bug github dag=tree 1b6a312dd969 holds duplicate file entries (entropy_nats, logit, p_hi, p_lo, schema, surprise_hi_nats); GitHub's fsck refuses it, so the 14 refs of run refs|dag|20261114T154741 stay local only|held, not rewritten
 held github out=refs|versions|out|logs (System_prompt, Messages, MCP_tools…), refs|core, refs|agents-dag, refs|chunks wait for the user's word
+tel:///ח held notification ו→ז is closed (c802d07 took ו as parent); ח→ט waits: ט should take ח tip c312e0f as a parent (ours, an add) and push, then hand on
+tel:///ו held notification a bug or a red edge is a notification that waits for a push: the merge of the previous tip is the answer, an add, never a rewrite
