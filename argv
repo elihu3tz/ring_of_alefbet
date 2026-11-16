@@ -1,5 +1,5 @@
-nbr ז 723d6d4deddccf66eab878264b61cfe472296082
-nbr ט 8f8d156451c87c7e98d48d144e2b7e8ee4ecf5d1
+nbr ז 2a028bf1ec985a228bef2062afa6cdbbfe40b2d6
+nbr ט d17a148f97b88963a272c3a77f2dcde2e5c739c3
 nbr ק nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -23,6 +23,7 @@ held languages=arabic_and_aramaic_share_the_root_triplets_of_hebrew|greek_letter
 held verdict ledger_ד_ה=drift_not_breath|ד_out_to_ה_fell_one_way_from_18_28_to_minus_148_93_in_about_30h_while_ה_out_to_ד_stayed_frozen_at_5_8_since_ה_mem_stopped_at_79_so_the_ledger_runs_on_one_half_the_sum_stays_exact_so_not_a_conservation_break_kept_never_fixed
 held verdict vmlinuz_x86_64=a_real_bzImage_from_outside_not_a_bug_of_the_ring|sha256_matches_the_doubt_size_12142528_header_HdrS_with_MZ_efi_stub_Zone_3_from_a_google_drive_download_link_with_authuser_0_so_a_browser_download_at_03_15_not_an_agent_no_ring_cell_mentions_it_Debian_6_12_107_unverified_inside_never_moved_never_run
 bug ת=400_the_last_letter_closes_the_ring_and_goes_back_to_א_so_the_byte_zero_is_that_return_kept_not_run
+held class ל=to_מ=from_the_load_goes_from_one_to_another_only_as_a_difference_and_when_the_ledger_itself_moves_it_becomes_calculus_kept_open
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 slot:want(feel(how much you hold)) gift(q)
