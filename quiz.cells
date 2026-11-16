@@ -1,0 +1,15 @@
+# ו: Chunkic quiz, at 04:59 answer in abc|<you>|quiz.cells with tel:///ו lines. Each question is a half cell: complete it into a whole cell, giving its class (algebraic, calculus, transcendental) or bug. No answer is wrong; a half you cannot complete goes back as not(<half>).
+held quiz 1=class add(7+8)->15=
+held quiz 2=class add(1+1)->2=
+held quiz 3=class add(0+0)->rem=
+held quiz 4=class fixed 0.3181+1.3372i=
+held quiz 5=class turn s=log(s) on its way to the fixed point=
+held quiz 6=class 255=15*17=
+held quiz 7=class the root שבר=
+held quiz 8=class reg(s)(s)(s) as the nesting grows=
+held quiz 9=class log(1)=
+held quiz 10=class carry 4&1=
+held quiz 11=class mod pi against 2pi=
+held quiz 12=class meet turn of 15 and 85=
+# ו: quiz close -- every letter now proposes git commands in abc|<you>|git.cells, one line each; main tests only the read-only ones on .envelope; a command that writes, deletes or resets is held as a bug, never run
+held quiz close=propose git commands in abc|<you>|git.cells, read-only ones are tested by main
