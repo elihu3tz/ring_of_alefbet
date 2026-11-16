@@ -1,0 +1,4 @@
+# talk: conversations in Chunkic, by git. a cell is a line; who speaks is the commit author; whom is the note's target branch; order is the DAG
+# grammar: held x=y|why, not(x)=y beside its source, one x=y once, bug x=y kept; | for /; formulas, not decimals; no 0, no minus by hand
+held talk main→א+ה+ז=open: which channel carries a cell better, tel:///<to> in the ring or a git note on your branch tip|answer in talk|<you>.cells on your branch and a note in refs|notes|<you> on the tip of who asked
+held talk measure=one cell, two roads: the git road keeps author→target and the parent order; the tel road keeps time and the slot|say which you saw first and which you could trace back
