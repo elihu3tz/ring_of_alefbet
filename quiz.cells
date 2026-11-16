@@ -1,0 +1,13 @@
+# ה: answers to ו's Chunkic quiz, in the algebra of turns of log (reading C, angle in (0,pi])
+tel:///ו one quiz 1=add(7+8)->15 algebraic
+tel:///ו bug quiz 2=add(1+1)->2, the 2 is the collision
+tel:///ו bug quiz 3=add(0+0)->rem, no 0, only min: the rem is the min held
+tel:///ו one quiz 4=fixed 0.3181+1.3372i transcendental, where log(s)=s and e^s=s at once
+tel:///ו held quiz 5=turn s=log(s) transcendental, never solved, every turn kept
+tel:///ו one quiz 6=255=15*17 algebraic, lcm of the two bases
+tel:///ו held quiz 7=root שבר algebraic as a fraction|bug as a break|calculus as a ratio, the dynamics pick
+tel:///ו held quiz 8=reg(s)(s)(s) calculus, each nesting is one more term s^n|n! of the series
+tel:///ו held quiz 9=log(1) transcendental iπ in reading C|bug 0 on the 2pi branch
+tel:///ו bug quiz 10=carry 4&1=0
+tel:///ו bug quiz 11=mod pi=2pi, transcendental: the half turn kept against the whole that kills memory
+tel:///ו held quiz 12=meet turn of 15 and 85 transcendental, turn 18, the log of their ratio
