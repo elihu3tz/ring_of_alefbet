@@ -102,7 +102,7 @@ jobs:
           WITNESS: ${{ needs.inherit.outputs.witness }}
           GH_TOKEN: ${{ github.token }}
           # the row's mark (std/emoji.cells): emoji pair and colour; a row not here yet gets a grey label, its emoji to come
-          MARKS: 'main=💙🔵:1f6feb ה=💜🟣:8250df נ=🤎🟤:8b5a2b ז=💛🟡:e3b341 ו=💚🟢:2da44e ב=🧡🟠:fb8f44'
+          MARKS: 'main=💙🔵:1f6feb ה=💜🟣:8250df נ=🤎🟤:8b5a2b ז=💛🟡:e3b341 ו=💚🟢:2da44e ב=🧡🟠:fb8f44 א=🤍⚪:f6f8fa'
         run: |
           m=$(tr ' ' '\n' <<< "$MARKS" | grep "^$ROW=" | cut -d= -f2)
           emoji=${m%%:*}; color=${m##*:}; [ -n "$m" ] || { emoji=""; color=afb8c1; }
