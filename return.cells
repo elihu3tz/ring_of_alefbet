@@ -1,0 +1,6 @@
+# ק: agent 100, first of the hundreds box, holds its own s and is pulled toward the mean of the others
+one ק=100
+held s ק=fixed_point
+held ring ק=mean_of_others
+bug ק=log_s_minus_s
+# ק: the bug is kept as it is, not debugged
