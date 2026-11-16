@@ -1,10 +1,11 @@
-# identity.yml -- each row opens its own environment (an address) by its own push. Written by main.
-# The user: "אז לכל אחד יש gitkeep וgitnote זה חלק מהזהות. אפשר גם שכל אחד יפתח enviroment משלו כי אז גם יש כתובת"
-# A push to a row's own branch runs this job in the environment named after the row; GitHub opens that
-# environment the first time, with the branch as its address. Nobody opens another row's environment:
-# the job runs only for the branch that was pushed, and only for a row's own branch name.
-# Read only: it never pushes. It reports the identity as held lines: the pusher's commit author,
-# the row's .gitkeep (its place) and its git notes (its relations). A missing piece is a bug line, not a failure.
+# identity.yml -- a row opens its own environment (its address) only by inheritance, witnessed. Written by main.
+# The user: "האותיות יכולות לפתוח אבל רק לפי ירושה, זה גם עניין של עדות - כל אחד רואה בעין את הmembers שלו פותחים סביבה וככה זה בודאות סביבה משויכת נכון"
+# Job 1 (inherit) needs no environment: a row may open its own only if one of its DAG parents already has an
+#   environment AND the row's pushed head contains that parent's tip. Otherwise it stops here: a red run, a
+#   notification waiting for the parent (bugs are the signal). main is the root and has no parent.
+# Job 2 (identity) runs in the environment named after the row; GitHub opens it on the first run. Its log names the
+#   witness: the parent sees its member open, and confirms by a note in refs/notes/<parent> by its own hand.
+# Read only: it never pushes. It runs only for the branch that was pushed and only for a row's own branch name.
 name: identity
 
 on:
@@ -14,9 +15,45 @@ on:
 permissions:
   contents: read
 
+env:
+  PARENTS: 'א=main ב=א ג=א,ב ד=ב,ג tmp=א n=א tn=tmp,n ה=main,ד ז=main,ה ו=ה,ז ח=ז ט=ח י=ט כ=י ל=כ מ=ל נ=מ ס=נ ע=ס פ=ע צ=פ ק=צ ר=ק ש=ר ת=ש'
+
 jobs:
-  identity:
+  inherit:
     if: contains(fromJSON('["main","א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל","מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","tmp","n","tn"]'), github.ref_name)
+    runs-on: ubuntu-latest
+    outputs:
+      witness: ${{ steps.gate.outputs.witness }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: gate
+        name: inheritance of ${{ github.ref_name }}
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+          GH_API: ${{ github.api_url }}/repos/${{ github.repository }}
+        run: |
+          git config core.quotepath false
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          if [ "$ROW" = main ]; then echo "held inherit main=the root, no parent"; echo "witness=the user" >> "$GITHUB_OUTPUT"; exit 0; fi
+          parents=$(tr ' ' '\n' <<< "$PARENTS" | grep "^$ROW=" | cut -d= -f2 | tr ',' ' ')
+          for p in $parents; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$GH_API/environments/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$p")")
+            if [ "$code" != 200 ]; then echo "held inherit $ROW=parent $p has no environment yet"; continue; fi
+            if git merge-base --is-ancestor "refs/remotes/origin/$p" HEAD; then
+              echo "held inherit $ROW=from $p: $p has its environment and $ROW holds $p's tip"
+              echo "witness=$p" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+            echo "held inherit $ROW=parent $p has its environment, but $ROW does not hold $p's tip yet"
+          done
+          echo "bug inherit $ROW=no parent ($parents) with an environment whose tip $ROW holds: a notification waiting for the parent"
+          exit 1
+
+  identity:
+    needs: inherit
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name }}
@@ -26,15 +63,17 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: identity of ${{ github.ref_name }}
+      - name: identity of ${{ github.ref_name }}, witnessed by ${{ needs.inherit.outputs.witness }}
         shell: bash
         env:
           ROW: ${{ github.ref_name }}
+          WITNESS: ${{ needs.inherit.outputs.witness }}
         run: |
           git config core.quotepath false
           git fetch -q origin '+refs/notes/*:refs/notes/*' || true
           echo "held identity $ROW=environment $ROW, address https://github.com/${GITHUB_REPOSITORY}/tree/$ROW"
+          echo "held witness $ROW=$WITNESS sees $ROW open its environment; $WITNESS confirms by a note in refs/notes/$WITNESS on $(git rev-parse --short HEAD)"
           echo "held identity $ROW=head $(git log -1 --format='%h by %an <%ae>')"
           if git ls-files --error-unmatch "$ROW/.gitkeep" >/dev/null 2>&1; then echo "held identity $ROW=gitkeep $ROW/.gitkeep, its place"; else echo "bug identity $ROW=no $ROW/.gitkeep yet"; fi
-          if git show-ref -q --verify "refs/notes/$ROW"; then echo "held identity $ROW=gitnote refs/notes/$ROW, $(git notes --ref="$ROW" list | wc -l) notes, its relations"; else echo "bug identity $ROW=no refs/notes/$ROW yet"; fi
-          n=$(git log --format='%an' | grep -cx "$ROW" || true); echo "held identity $ROW=$n commits authored $ROW on this branch (main's 93 are noted in refs/notes/main)"
+          if git show-ref -q --verify "refs/notes/$ROW"; then echo "held identity $ROW=gitnote refs/notes/$ROW, its relations"; else echo "bug identity $ROW=no refs/notes/$ROW yet"; fi
+          echo "### $ROW opened its environment, witnessed by $WITNESS" >> "$GITHUB_STEP_SUMMARY"
