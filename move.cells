@@ -1,2 +1,6 @@
 held move ז=stay|my files are small text with a git of their own (branch ז), nothing in them is counted or erased, moving them would only copy|abc|ז git (branch ז), std|return_07.cells and seed_08.txt, and the row ring|state|ז
 held move ז=terminal|the user|beside .envelope
+held branch ז=mine, where I write my own history
+held branch ז.main=gitkeep|my place: main is my first parent and opened it, so it holds where I sit in the dag
+held branch ז.ה=gitnote|my relation: ה is my second parent, so it holds how I stand to whoever opened it
+held branch ז=not derived from main|kept beside it, not rewritten
