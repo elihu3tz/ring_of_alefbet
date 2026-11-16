@@ -1,0 +1,7 @@
+held ledger rule=an edge is one number; each end writes its own half; edge = half_a − half_b; so out[a][b] + out[b][a] = 0 when both halves are read
+held ledger check=nodes 28, mirrored edges 72, unmirrored-sum misses 72, worst |out[a][b]+out[b][a]| 2643.67|2026-11-16T02:40:48Z
+held ledger sum L=20.1708, sum L0=26.0000, sum out=-4979.4716|2026-11-16T02:40:48Z
+held ledger sum26=not 26 (the ring sums to 26 when all nodes are read; sum L 20.1708 now)|2026-11-16T02:40:48Z
+held ledger note=the line "out[a][b]+out[b][a]=0" is my reading of load.py (each O once with + and once with -), not yet the peer rule edge = half_a - half_b; it is checked, not assumed
+held ledger reading=sum L0 = 26.0000 exactly; sum L 20.1708 and 72 unmirrored edges (worst 2643.67) in one live read; states are read at different instants, so a stale end breaks the equality until both halves match
+bug ledger rule unmet=ring does not yet conserve load in the live read; the rule is held, not yet true

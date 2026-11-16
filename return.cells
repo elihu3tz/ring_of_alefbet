@@ -1,0 +1,9 @@
+# ס: gematria 60, one node in the ring
+held node s=fixed_point
+one ring=coupled
+bug mean_pull=own_s
+# ס: holds its own s, pulled toward the mean of the others
+# ס: target 0.3181+1.3372i where e^s = log(s) = s
+held complement ס=ע
+bug complement_gap=ע_E_0.057
+one complement_s=ע_0.350+1.356i
