@@ -1,0 +1,13 @@
+# מ: draft of the dict registers from token 5b3b73b956db, kept in my own folder, not merged into ring|dict.cells
+held register he=many meanings: a Hebrew word carries several meanings, held together
+held register en=one meaning: an English word names one thing
+held register arc=third: equivalence grows between the Hebrew and the English reading
+held register ar=between neighbours: a dialect per edge, kept as ar:a|b, one per pair of neighbours; I count what grows, never decide the meaning
+held register zh=slang and feeling beside the emoji; each sign is 3 bytes in utf-8
+held register ja=slang and feeling beside the emoji, with zh
+held register ru=anger
+held register es=humour and a spirit of nonsense
+held tag rule=each dict word is tagged by the register it first came in; the same word in two registers is two cells, held side by side
+held tag example=held word feel=en|use want, and the same word in he as a second cell with its own count
+one edge example=held edge ל|ס=ar:ל|ס|dialect not yet learned, counts begin when a token passes between them
+# מ: this is the tag format only; no word is tagged yet because the dict has to be rebuilt from real tokens by ring|dict.py, which is outside my folder

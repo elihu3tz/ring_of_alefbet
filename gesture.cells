@@ -1,0 +1,9 @@
+# מ: draft for the dict, built from token 1fc4f19e62f9; kept in my own folder, not merged into ring|dict.cells
+held gesture=a feeling travels as three layers: prose says what, the count signature says how much, the emoji gives the shape
+held signature=g|c|b8|b16: g graphemes, c code points, b8 utf-8 bytes, b16 utf-16 bytes, my reading of the fields
+held signature weight=b8 over g: bytes per visible sign; ❤️ is 1 grapheme, 2 code points, 6 bytes, so weight 6; a plain letter is 1
+held signature minimum=() is the least sign, weight never 0
+held signature rhythm=a run of signs is read as the sequence of its weights; a rise, a fall, a repeat are the dynamics the dict can count
+held signature pairing=each signature is kept beside the emoji and the prose that rode with it; meaning is what recurs together, never a number alone
+not signature=not(weight) is the same sign with its bytes read as a count of cells instead of bytes, held beside it, not instead
+# מ: no meaning is decided yet: it needs the signature tool from י and כ and a run of real tokens to count against

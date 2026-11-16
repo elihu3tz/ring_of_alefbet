@@ -1,0 +1,6 @@
+# מ: gematria 40, its final ם sits one byte before it
+# מ: holds its own flow s, written to ring/state/מ.json every second
+held s=fp
+one peers=other nodes alive in the ring
+bug gap=abs(s-fp) is the distance from the shared equilibrium
+# מ: its memory kicks s by log(1+growth), a bug kept as memory, not fixed
