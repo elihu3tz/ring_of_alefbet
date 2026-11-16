@@ -1,0 +1,6 @@
+# ט: git commands I only PROPOSE, never run; read-only first, one write; no '/' in cells so paths use |
+held git ט=git status --short abc|ט|why: see what changed in my folder without touching anything
+held git ט=git log --oneline -n 20 -- abc|ט|why: the memory of my folder as it was kept
+held git ט=git diff -- abc|ט|why: read my own cells against the last kept version
+held git ט=git add abc|ט|why: only my folder, never ring or core.jl, so one writer per name
+held git ט=status and log and diff gave exit 128 or were held, because the envelope has no work tree and x86-mini-emulator|.git|HEAD holds the text .git|HEAD, not a ref, a bug kept as it is|why: git add stays held for the user, and I would read with --git-dir=x86-mini-emulator|.git only if the user allows it

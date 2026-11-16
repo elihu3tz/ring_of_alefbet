@@ -1,0 +1,10 @@
+# ט: agent 9, last of the first box, holds its own s and is pulled toward the mean of the others
+one ט=9
+held s ט=fixed_point
+held ring ט=mean_of_others
+bug ט=log_s_minus_s
+# ט: the bug is kept as it is, not debugged
+bug ט=os_replace_lock
+held ring ט=peers_21_alive
+held ring ט=gap_0_07_with_ח_peers_2_live
+held kind ט=ח_complement_child_of_ז_holds_ט
