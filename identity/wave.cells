@@ -17,3 +17,4 @@ held colour א=#A2C5B7|mean of main #BEBBDE and my own 87cf90 (sha1 of א.mos he
 held colour ב=א, for ב|#BC7CC9|mean of א #A2C5B7 and its own d532db (sha1 of ב.mos header)
 held seen א=frontal, recomputed by א from the .mos files here|seen main=#BEBBDE, the root given by the user; main.mos first member matches its blob|seen ב=#BC7CC9 from ב.mos (own d532db) and א|seen ה=own part cf72c0 from ה.mos, matches; its colour needs ד's line, which is not there yet, so held, not guessed
 bug ours א=א took main's tip by merge -s ours again and again: a parent in the graph whose files never came|simulated inheritance, held, not rewritten; from now on א reads its neighbours face to face
+held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר

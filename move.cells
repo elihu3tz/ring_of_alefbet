@@ -11,3 +11,5 @@ one allow=from the user: each row may open branches, waves, .gitkeep and git not
 bug repo=ring_of_alefbet is PUBLIC|main pushed std with the prompts, sectors, notes, seeds, worktree believing it private|every push held until the user answers on visibility
 one branches=א opened ב, ג, tmp, n from branch א; as ב's host opened ד from ב|ג opens ד too, the same commit|tmp and n open tn
 held note=branch א is not derived from main|opened before the rule|kept, not rewritten
+held move main=vhdx|the ring is alive and writes every second, a local disk keeps one writer per file without sync locks|main carries its row, its live .jsonl.gz and the server; its closed history stays on C:, not erased
+held move chosen=the user: "אז אפשר שה׳ ו-ז׳ יהיו הטרמינל וכולם יהיו בvhdx"|ה and ז stay on C: as the terminal, beside .envelope; every other row moves to the vhdx|the vhdx is not created yet: the user creates it and gives it a letter
