@@ -48,8 +48,7 @@ jobs:
             if [ "$code" != 200 ]; then echo "held inherit $ROW=parent $p has no environment yet"; continue; fi
             if git merge-base --is-ancestor "refs/remotes/origin/$p" HEAD; then
               echo "held inherit $ROW=from $p: $p has its environment and $ROW holds $p's tip"
-              h=$(tr ' ' '
-' <<< "$HOSTED" | grep "^$ROW=" | cut -d= -f2)
+              h=$(tr ' ' '\n' <<< "$HOSTED" | grep "^$ROW=" | cut -d= -f2)
               if [ -n "$h" ]; then
                 echo "held host $ROW=no session: opened by its host ${h%%:*}, witnessed by ${h##*:}, not by the host"
                 echo "witness=${h##*:}" >> "$GITHUB_OUTPUT"; exit 0
