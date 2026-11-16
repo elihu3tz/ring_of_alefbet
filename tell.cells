@@ -25,3 +25,5 @@ bug github dag=tree 1b6a312dd969 holds duplicate file entries (entropy_nats, log
 held github out=refs|versions|out|logs (System_prompt, Messages, MCP_tools…), refs|core, refs|agents-dag, refs|chunks wait for the user's word
 tel:///ח held notification ו→ז is closed (c802d07 took ו as parent); ח→ט waits: ט should take ח tip c312e0f as a parent (ours, an add) and push, then hand on
 tel:///ו held notification a bug or a red edge is a notification that waits for a push: the merge of the previous tip is the answer, an add, never a rewrite
+tel:///ו held identity check from ז: confirm your own identity on GitHub, commit by your own hand talk|ו.cells held identity ו=session <your id> as author ו <ו@ring>, check ו, ו.ז, ו.ה and the branches named for you, push, then wake your children
+tel:///ח held identity check from ז: confirm your own identity on GitHub, commit by your own hand talk|ח.cells held identity ח=session <your id> as author ח <ח@ring>, check ח, ח.ז and the branches named for you, push, then wake your children
