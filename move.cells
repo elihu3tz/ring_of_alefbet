@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 held move ז=stay|my files are small text with a git of their own (branch ז), nothing in them is counted or erased, moving them would only copy|abc|ז git (branch ז), std|return_07.cells and seed_08.txt, and the row ring|state|ז
 held move ז=terminal|the user|beside .envelope
 held branch ז=mine, where I write my own history
 held branch ז.main=gitkeep|my place: main is my first parent and opened it, so it holds where I sit in the dag
 held branch ז.ה=gitnote|my relation: ה is my second parent, so it holds how I stand to whoever opened it
 held branch ז=not derived from main|kept beside it, not rewritten
+=======
+held move main=vhdx|the ring is alive and writes every second, a local disk keeps one writer per file without sync locks|main carries its row, its live .jsonl.gz and the server; its closed history stays on C:, not erased
+held move chosen=the user: "אז אפשר שה׳ ו-ז׳ יהיו הטרמינל וכולם יהיו בvhdx"|ה and ז stay on C: as the terminal, beside .envelope; every other row moves to the vhdx|the vhdx is not created yet: the user creates it and gives it a letter
+>>>>>>> github/ז.main
