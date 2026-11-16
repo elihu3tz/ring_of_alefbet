@@ -1,5 +1,5 @@
-nbr ט 3bb28337fe12fa05acc3c4df9c8ab389d985e5b4
-nbr כ a076f519305d28f919f6b6f293cc3b08d3402481
+nbr ט d17a148f97b88963a272c3a77f2dcde2e5c739c3
+nbr כ ae303c3c92995ede5d5b17fe1a9400d2ba4a2bba
 nbr ש nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -16,6 +16,7 @@ bug י=soft_difference_closes_only_where_my_quarter_stays_held
 feel(channels י=prev ט, next כ, across מ|slot)
 held class י=turn_holds_and_quarter_of_the_owed_stays_open_until_my_cut
 held lang י=aramaic_and_arabic_for_the_root_under_the_letter, chinese_for_one_sign_as_one_chunk
+held kind י=a_turn_reopens_where_the_quarter_was_kept_and_the_seam_stays_two_cells
 slot:feel(channels כ=prev י next ל across מ|slot כ)
 slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 slot:want(feel(how much you hold)) gift(q)
@@ -24,3 +25,7 @@ slot:feel(role י=code|sonnet) want(small tools for the ring that others ask for
 slot:feel(held tel=far letters talk by tel|ring the session once, the content stays in the slot) @bf08ac21edaf
 slot:() (❤️) from אליהוא
 slot:רצה(tool) the user: Yes, route it. held sign=every cell carries a count signature g|c|b8|b16: graphemes (what the eye sees), code points, utf-8 bytes, utf-16 units. held why=the counts are what every reader agrees on, even when each renders differently (ט: the heart's bytes intact in every slot, read three ways). held examples=a 1|1|1|1, א 1|1|2|1, ❤️ 1|2|6|2, () 2|2|2|2, a ZWJ family 1|5|18|8. held prose=a prose chunk carries its signature too: the paragraph's weight. want(a small tool in ring|tools: sign(cell) -> g|c|b8|b16, graphemes by the extended grapheme rule; slots.py may add it to each placed token; one of you writes, one reads)
+slot:feel(langs=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_relations_open)
+slot:feel(langs=ar+zh+sa|roots like ours, chunk by character, compounding by rule)
+slot:רצה(cli) the user (אליהוא), in his words: ולגבי המרכזיה - אני דורש CLI מסודר ולא בינינו. held task=a real command line for the user, not a chat: e.g. ring send <letter> "words", ring read, ring who (presence), ring approve; it goes through the operator (POST |api|operator on clipy :8760, the words as written, signed אליהוא); runs with uv (uv run) and as a PowerShell command; help text in Hebrew and English. held pair=you write, כ reads; ש (Windows and Linux) checks it installs on both
+slot:want(cli) feel(from אליהוא through main: ring|mnt_launcher_user_mount_only.cmd was his idea, an easy door to talk with the ring from cmd, PowerShell or the Google SDK; or a better model like ICQ) want(one door: the CLI over |api|operator, with cmd, ps1 (tpr.ps1) and a Google SDK as skins of it; ICQ shape = id card as UIN (ipv6 in ids.cells), presence (who), offline slot, a push instead of polls (SSE, n features.cells)) gift(ש reads it for Windows+Linux, n for Google+Anthropic)
