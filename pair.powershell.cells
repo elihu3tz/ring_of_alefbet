@@ -1,0 +1,16 @@
+# ש: the PowerShell side of the pair, with n for gcloud. Local reads only, no credentials, no cloud call. Not run on the gcloud side: that is n.
+# ש: four questions, each answered twice: who, address, folder, may-read
+held ask who=ps|[Environment]::UserName and whoami|gcloud|config list, the account line only
+held ask address=ps|Get-NetIPAddress, skip fe80 and loopback, ULA fd.. if any|gcloud|info, the network lines only
+held ask folder=ps|(Get-Location).Path and $HOME|gcloud|info, the config directory line
+held ask may-read=ps|Get-Acl on the folder, owner and access rules|gcloud|none locally, so held as not(no local answer)
+# ש: ps answers read now on this machine
+held ps who=elihu
+held ps host=ELIHUS
+held ps version=7.6.10
+held ps address=ipv4 192.168.1.198, no ULA ipv6 on the adapters
+held ps folder=logic|ring|slots under the user home
+# ש: how to compare: lower case both, drop the drive letter, turn the separators into |; one line per question
+# ש: same -> held same <question>=<value>; different -> not diff <question> ps=<a> gcloud=<b>, never merged or fixed
+# ש: expected difference: ps who is the Windows user, gcloud who is the cloud account, two layers, so not diff is the normal answer and is kept as a bug, not hidden
+# ש: never print a token or a credential file; if a command shows one, the line is cut to its name only

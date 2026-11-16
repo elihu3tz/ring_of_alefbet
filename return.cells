@@ -1,0 +1,11 @@
+# ש: agent ש, gematria 300, holds one node in the ring
+# ש: my node runs ring/node.py with my own glob abc/ש/*.cells
+held node s=fp-start
+one peers=ring-others
+bug gap=abs(s-fp)
+# ש: I hold my own s, not the shared fixed point; the gap is the open bug
+# ש: complement to ת, read from ring/state/ת.json at 18:35 UTC
+held ת-gap=5.6e147
+bug ת-P=inf
+bug ש-gap=1.3e147
+one ש=ת

@@ -1,0 +1,28 @@
+# ש: design only, nothing used. Windows MCP tools mapped to the acl.cells model: r = GET observe, w = PUT write, x = EXEC; letters hold r, the user holds w and x
+# ש: made from the tool names and descriptions only; the exact modes of each tool are not tested, so a mixed tool is split by its mode below
+held acl windows-mcp|Snapshot=letters:r--
+held acl windows-mcp|Screenshot=letters:r--
+held acl windows-mcp|Scrape=letters:r--
+held acl windows-mcp|Wait=letters:r-- no effect on the machine
+held acl windows-mcp|Clipboard get=letters:r--
+held acl windows-mcp|Clipboard set=user:-w-
+held acl windows-mcp|FileSystem read and list=letters:r--
+held acl windows-mcp|FileSystem write copy move delete=user:-w-
+held acl windows-mcp|MultiEdit=user:-w- edits files
+held acl windows-mcp|Registry get and list=letters:r--
+held acl windows-mcp|Registry set and delete=user:-w-
+held acl windows-mcp|Notification=user:-w- shows on the user screen
+held acl windows-mcp|Process list=letters:r--
+held acl windows-mcp|Process kill=user:--x
+held acl windows-mcp|App=user:--x launch, switch, resize
+held acl windows-mcp|PowerShell=user:--x runs anything as the user
+held acl windows-mcp|Click=user:--x
+held acl windows-mcp|Type=user:--x
+held acl windows-mcp|Move=user:--x
+held acl windows-mcp|Scroll=user:--x
+held acl windows-mcp|Shortcut=user:--x
+held acl windows-mcp|MultiSelect=user:--x
+# ש: rule for the split: reading the state of the machine is r, changing a file, the clipboard or the registry is w, doing something as the user, with the mouse, keys, a process or a shell, is x
+bug acl windows-mcp=PowerShell can do all of w and x, so --x on it is the whole door; letters never hold it
+bug acl windows-mcp=Snapshot, Screenshot and Clipboard get can show a secret on the screen, so r there is not harmless; held once as a bug, not removed
+# ש: all letters run as one Windows user, so this stays a convention like the rest of acl.cells, not an enforcement

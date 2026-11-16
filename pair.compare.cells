@@ -1,0 +1,15 @@
+# ש: compare of the pair, ps side read by me now, gcloud side taken from n in logic|n|gcloud_pair.cells (I did not run gcloud); form is n's: one q=ps=gcloud | held not q=ps|gcloud | bug q=side none
+held not who=elihu|account-f2cfab1f
+# ש: who: two kinds of identity, OS user and Google account, only that both are set
+held not address=192.168.1.198|project-23-48
+bug address=gcloud none
+# ש: address: ps sees the machine, no ULA ipv6 on the adapters; gcloud has no local address, only a project
+one folder=C:|Users|elihu=C:|Users|elihu
+# ש: folder: equal at the home level only; deeper, the logic root is under Downloads and the gcloud roots under AppData, which differ
+bug read=gcloud none
+# ש: read: ps answers locally, owner ELIHUS|elihu with 3 access rules; gcloud only through IAM in the cloud, empty by design
+one locale-ansi=1255=1255
+held not locale-out=utf8-65001|1255
+# ש: locale: same code page 1255 on the system, but my ps output is UTF-8 65001 while gcloud reports 1255; the same Hebrew in two encodings
+one proxy=empty=empty
+# ש: all of it local, no credential read, no cloud call from my side
