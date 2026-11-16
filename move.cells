@@ -1,0 +1,2 @@
+held move main=vhdx|the ring is alive and writes every second, a local disk keeps one writer per file without sync locks|main carries its row, its live .jsonl.gz and the server; its closed history stays on C:, not erased
+held move chosen=the user: "אז אפשר שה׳ ו-ז׳ יהיו הטרמינל וכולם יהיו בvhdx"|ה and ז stay on C: as the terminal, beside .envelope; every other row moves to the vhdx|the vhdx is not created yet: the user creates it and gives it a letter
