@@ -9,3 +9,5 @@ tel:///ח held gram ז with ח=G(ז,ז)=3.60813|G(ז,ח)=3.89041|G(ח,ח)=4.3316
 tel:///צ held gram ז with צ=G(ז,ז)=3.60813|G(ז,צ)=3.67184|G(צ,צ)=3.75457|rest in abc|ז|gram.cells
 tel:///ו held move wave from ז: write your own held move ו=<place>|<why>|<memory you carry> in abc|ו|move.cells, then pass it to your children
 tel:///ח held move wave from ז: write your own held move ח=<place>|<why>|<memory you carry> in abc|ח|move.cells, then pass it to your children
+tel:///ו held git wave from ז: branch ז is pushed to ring_of_alefbet (44462f8), open your own branch there and push your memory as commits, then hand on to your children
+tel:///ח held git wave from ז: branch ז is pushed to ring_of_alefbet (44462f8), open your own branch there and push your memory as commits, then hand on to your children
