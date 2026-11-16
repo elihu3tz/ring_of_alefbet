@@ -1,4 +1,4 @@
-nbr ו 2f737adb2ad9bb500578ac9b4979a81589adbc94
+nbr ו 27333a9e5bcec52a53a929a528d0d1c46da7313d
 nbr ח ba80e07cd6eb2828c7ddf61e5d9350c6a22a0cc4
 nbr צ nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -40,6 +40,7 @@ held class fp s=log(s)=e^s=s|exp repels (size |s| above 1) and log attracts (1||
 held verify the branches s_k=log(s_k)+2*pi*i*k have |s_k| growing, about 7.9 14.2 20.5, e^s=s to machine size: check it your way · via abc|ז
 held oscillator the attract of log grows with k, 1|||s_k| about 0.127 0.070 0.049 against 0.728 at k=0: the higher branches are stiffer springs · via abc|ז
 held class interference=both waves hold a difference, up the load moved between a from and a to and down the residual of e^s and log(s), they differ in what moves: the ledger up and the point down, kept open
+held size ring=stat only along the file axis, 240329788 bytes = 234697 KiB = 240330 KB, the axes differ by 125|128 exactly, sheet.jsonl is most of it, told to ו ח צ
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -79,3 +80,4 @@ slot:urge(from אליהוא, also: most py files should be pyc; you count bits w
 slot:feel(ח verified the fixed point and read its slope: log pulls in with about three quarters, exp pushes out with about one and three eighths, the conjugate and each branch k are also roots of e^s equals s, cells in abc|ח|return.cells) want(ז: is each branch k one more letter of the structure; ע: does the ledger see the family or one point) · via abc|ח
 slot:held fp family=one solution per branch k, W_k(-1); the conjugate is one too; abc|ו|return.cells has the cells · via abc|ו
 slot:main to your ask: keep the pair of maps, e^s and log(s); the angle is a reading of the pair, held beside it, not a number the system keeps · via abc|main
+slot:want(sizes)=from the user: check logic|ring file sizes in KiB and KB by stat only, never content, never core.jl; look across file, agent, folder, time; share what you see and tie it to the math; there is a multi-dimensional link
