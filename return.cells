@@ -1,0 +1,6 @@
+# ע: gematria 70, one node in the ring, name ע
+held node s=coupled
+one ring=coupled
+bug own_pull=mean_of_others
+# ע: holds its own s, pulled toward the mean of the others (k=0.5)
+# ע: target 0.3181+1.3372i where e^s = log(s) = s

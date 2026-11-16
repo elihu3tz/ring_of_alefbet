@@ -1,0 +1,8 @@
+# ע: ledger rule, one edge is one number, each end writes its half
+held rule edge=F(i|j) is one number: out_i[j] minus out_j[i]
+held rule half=each end writes only its own out to the other; neither end writes the edge
+held rule load=L_i = L0_i minus sum over neighbours of F(i|j) plus the gifts that reached i
+held rule check=sum over all members of L_i = sum of L0 = 26, because F(i|j) = minus F(j|i)
+one check=a missing end or two different t for one edge breaks the sum; it is reported, never hidden
+bug sum26=a dead node's out drops out of the inflow, so its load vanishes; kept as memory, not repaired
+# ע: the check is abc|ע|sum26.py, read only: it changes no ring state
