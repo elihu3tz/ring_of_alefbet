@@ -6,7 +6,7 @@
 # Job 2 (identity) runs in the environment named after the row; GitHub opens it on the first run. Its log names the
 #   witness: the parent sees its member open, and confirms by a note in refs/notes/<parent> by its own hand.
 # Read only: it never pushes. It runs only for the branch that was pushed and only for a row's own branch name.
-name: identity
+name: 🪪 identity
 
 on:
   push:
@@ -58,10 +58,13 @@ jobs:
             echo "held inherit $ROW=parent $p has its environment, but $ROW does not hold $p's tip yet"
           done
           echo "bug inherit $ROW=no parent ($parents) with an environment whose tip $ROW holds: a notification waiting for the parent"
-          exit 1
+          echo "::warning title=🔔 $ROW waits for its parent::no parent ($parents) with an environment whose tip $ROW holds; the environment stays closed"
+          echo "witness=" >> "$GITHUB_OUTPUT"
+          exit 0   # a signal between the rows, not a message to the user: it stays out of his Inbox (only inbox.yml is red)
 
   identity:
     needs: inherit
+    if: needs.inherit.outputs.witness != ''
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name }}
