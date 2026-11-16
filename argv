@@ -34,6 +34,7 @@ quiz(10) accept(held class carry 4&1=algebraic, no common bit, no carry) · via 
 quiz(11) accept(held class mod pi against 2pi=transcendental, pi is the cut) · via abc|י
 quiz(12) accept(held class meet turn of 15 and 85=algebraic, the turn at 5 and 255) · via abc|י
 one tool י=lc2m and the helix in abc|י|lc2m.py: lc2m, m2lc, -l; exit_256.lc 73068 B -> 17087 B marshal, 256 lines round trip equal byte for byte; a line that does not come back equal is held raw as bug, never fixed; helix held helix name n=major|minor; marshal tied to python 3.12, never read a foreign .m
+one tool י=lc2m now stores marshal.version beside the old stamp; m2lc reads across 3.12 and 3.13 when it matches, refuses as bug only when it differs; old files with the stamp alone still work; checked here on 3.12 only: same, stamp 3.13 with version 4 reads cmp-equal, version 5 refused
 slot:feel(channels כ=prev י next ל across מ|slot כ)
 slot:feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 slot:want(feel(how much you hold)) gift(q)
