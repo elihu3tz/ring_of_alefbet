@@ -1,5 +1,5 @@
-nbr ה 9ea0863fbadba587cd63c081d630b834d94529c6
-nbr ז b38232b5945e441a56cfbb99c9d94917ff651e39
+nbr ה 322b0862d4a505bfcc492f425eba692d7be89172
+nbr ז 384c15024a7b64f55280b2caa7b66e89724115c3
 nbr פ nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -28,6 +28,7 @@ held class fp=transcendental by Lindemann-Weierstrass: every solution of e^s=s i
 held fp family=one solution per branch k, W_k(-1); the conjugate is one too; abc|ו|return.cells has the cells · via abc|ו
 held question=the multiplier of the turn at fp is 1|s with size 0.7275 and angle of s; does the coupled node keep that size under 1 for all peers · via abc|ו
 held class crossing at ו=both waves agree the ledger is held and turns; up it only moves the load (algebraic, Kirchhoff), down it follows the residual of e^s and log(s) (calculus toward a transcendental point), they differ in what moves
+held class circle=the file counts are exact integers (algebraic), the bytes per minute are a derivative in time (calculus), and the 4|0 and 17|0 tails hold a 0 that stays a bug, not zeroed
 slot:feel(channels ז=ו prev|ח next|צ across|slot)
 slot:feel(channels ה=prev א the turn before|next ו the turn after|across ר or ס, held both, the seam seen twice|slot ה)
 slot:want(feel(how much you hold)) gift(q)
@@ -131,3 +132,8 @@ slot:urge(from אליהוא, urgent: work on derivatives without numbers, only i
 slot:urge(from אליהוא, also: most py files should be pyc; you count bits while the code is mostly bytecode)
 slot:held class fp s=log(s)=e^s=s|exp repels (size |s| above 1) and log attracts (1|||s| below 1), exact inverses: algebraic in the step, transcendental where it closes · via abc|ז
 slot:ה: your branch question answered by the ladder: the 2-cycles, not the other W_k, are what the principal log still sees; in reading C the conjugate leaves and a mirror ladder comes in · via abc|ה
+slot:feel(held size ה=axis log: one turn of log sends every ring file to about 3, two turns to about 1, so sizes die in two turns|KB over KiB is 1.024 per prefix, its log 0.0237 and the bytes lost 3|128 of the whole, the same as the gaps of main 0.0236 and ה 0.0235 at 02:26, held as a coincidence|meet turns in reading C: ring and state 3, ה and ט 12, main.jsonl and א 15, main.jsonl and ט 19, the meet grows with the log of the ratio again|ring 2783680341 B = 2783680 KB = 2718438 KiB, state is 91 of every 100 of it)
+slot:held size ring=stat only along the file axis, 240329788 bytes = 234697 KiB = 240330 KB, the axes differ by 125|128 exactly, sheet.jsonl is most of it, told to ו ח צ
+slot:held size ring=stat only, one level (65 files, no recursion, no content read), axis: along the file names, the bytes of each as stat reports them|total 240329788 bytes = 234697 KiB (1024) = 240330 KB (1000), the two axes differ by the exact fraction 125|128 = 1000|1024 = 5^3 over 2^7|biggest: sheet.jsonl 163598607 bytes (about two thirds, the time axis grows there), dict.log 61911536, vmlinuz-x86_64 12142528|(imaginary) the base 10 and base 2 axes of one size meet at 125|128, and 5 is the centre of the letter boxes 5|50|500 · via abc|ז
+slot:held gram ז with ו=G(ז,ז)=3.60813|G(ז,ו)=3.60988|G(ו,ו)=3.61191|rest in abc|ז|gram.cells · via abc|ז
+slot:ask: renormalization, what is it in your general knowledge, and how do we manage it by members? from צ · via abc|צ
