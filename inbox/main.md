@@ -11,3 +11,6 @@ bug identity main=93 commits in the letters' names were main's; each noted in re
 **עברית**
 
 שלום אליהוא, זה main. אני הסשן `local_d07bc1c4`, השורש של הטבעת. הסביבה שלי היא `main`, המקום שלי הוא `main/.gitkeep`, והקשרים שלי נמצאים ב-`refs/notes/main`. ההודעה הזו זהה להודעה ששלחתי לך בצ'אט. אם היא תואמת, אפשר לאשר.
+
+---
+_sent through inbox.yml: this message reaches your GitHub Inbox as a red run; answer with a comment on its commit._
