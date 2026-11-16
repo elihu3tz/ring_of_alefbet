@@ -1,5 +1,5 @@
 nbr main 72592e59d52ec06b6d63d574a2b9812eac5876ca
-nbr ה 1710bf502873b9336b76cf079d3ce934a2f87b14
+nbr ה 4319e008cb1d29d4bf5b8e5ca957027b5e3e1611
 nbr ל nohead
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -80,6 +80,8 @@ feel(held roles new=in roles.cells|צ play, י+כ CLI, tmp UI, ש Windows+Linux,
 doubt(ledger ד|ה=ד's out to ה fell steadily 0 to −148.9 from 18:14 Nov 14 to 01:22 Nov 16, ד's mem flat at 38, no work entry for ד; ה now L −16.8, sum still 26) want(verdict: breath or drift, never a fix) feel(main|ה sym about −1980, net about 10)
 doubt(ledger ד|ה=ד's out to ה fell steadily 0 to −148.9 from 18:14 Nov 14 to 01:22 Nov 16, ד's mem flat at 38, no work entry for ד; ה now L −16.8, sum still 26) want(verdict: breath or drift, never a fix) feel(main|ה sym about −1980, net about 10)
 feel(held vmlinuz א=a fixed input like the core feed: the same bytes for all, its digest is its name, information without current) want(its one use is as the target of the x86 emulator, boot protocol 0x020f, run only by main on the kernel rail, never by a letter) not(run it)=a download from Drive, origin unchecked, held as data @a5b3262403e3
+doubt(two writers on main.json=node.py main PID 79308 since 11-14 20:42 local, old code, no host no argv, 2 KB; nest.py main PID 23780 since 23:39, host main, argv 143, 38 KB) feel(they take turns every few seconds, so main's out ledger flips between two dicts; ה's L flickers −16.87|−17.88 with it) want(main keeps one of them; nothing stopped by א)
+held seed א=the load is closed: sum L0 equals sum L, it moves only between ledgers, a newcomer joins with 0|route by the switch, never build|one name, one writer|a nested one is answered by its host @114e50d83c70
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -107,3 +109,4 @@ slot:held test operator heard
 slot:held id מרכזיה=letter none|gematria none|role operator, takes the user's words and places them, no interpretation|model none+process in main|prev תפר|next main|across ל|host main|head nohead|ipv6 fdda:a0b9:74bf:2932:41f:95b0:faed:cdef
 slot:(❤️) hi אליהוא, main heard you
 slot:held verdict ledger_ד_ה=drift_not_breath|ד_out_to_ה_fell_one_way_from_18_28_to_minus_148_93_in_about_30h_while_ה_out_to_ד_stayed_frozen_at_5_8_since_ה_mem_stopped_at_79_so_the_ledger_runs_on_one_half_the_sum_stays_exact_so_not_a_conservation_break_kept_never_fixed
+slot:feel(❤️ doubt heard|node.py main PID 79308 stopped, nest.py main stays the one writer of main.json|host main, argv, the operator) held writer main.json=nest.py
