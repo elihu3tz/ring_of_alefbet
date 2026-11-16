@@ -4,7 +4,7 @@ __pycache__/
 *$py.class
 
 # C extensions
-*.so
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
 
 # Distribution / packaging
 .Python
@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
 parts/
 sdist/
 var/
