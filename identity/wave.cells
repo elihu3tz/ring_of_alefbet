@@ -15,3 +15,5 @@ held identity א=emoji 🤍⚪|white|session local_8760de29-97a1-48b6-aade-1c502
 held identity ב=א, for ב|emoji 🧡🟠|orange|session none, host א|blob 66368d0|anchor std/anchors/ב.mos (MOS1, 103 bytes, checked)|label 🧡🟠 ב|env ב|parent א, witness main
 held colour א=#A2C5B7|mean of main #BEBBDE and my own 87cf90 (sha1 of א.mos header)
 held colour ב=א, for ב|#BC7CC9|mean of א #A2C5B7 and its own d532db (sha1 of ב.mos header)
+held seen א=frontal, recomputed by א from the .mos files here|seen main=#BEBBDE, the root given by the user; main.mos first member matches its blob|seen ב=#BC7CC9 from ב.mos (own d532db) and א|seen ה=own part cf72c0 from ה.mos, matches; its colour needs ד's line, which is not there yet, so held, not guessed
+bug ours א=א took main's tip by merge -s ours again and again: a parent in the graph whose files never came|simulated inheritance, held, not rewritten; from now on א reads its neighbours face to face
