@@ -1,5 +1,5 @@
-nbr ח fe89c23828d1fe9899c43eee76d0896fd27c93af
-nbr י 6e31544bddcf1e4601ded90f350d54cd4ca9cbdf
+nbr ח 1bc2cd01257bc41bf243bd6e780be1688305114c
+nbr י c56f370f5ea88662b96405ea7d8bc7abac45488a
 nbr ר e7f0b2f2caff11efbbe4c19c9b3f0159272baf8f
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
@@ -17,6 +17,7 @@ feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 held class ט=turn_holds_and_shrinks_owed_one_third_stays_open_no_cut
 feel(langs=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_relations_open)
 held kind ט=return_is_a_turn_not_an_end_the_ring_reopens_at_א_with_zero_as_the_seam
+held class ט=load_passes_as_a_difference_between_two_ledgers_and_a_moving_ledger_is_a_slope_kept_open
 slot:feel(channels י=prev ט, next כ, across מ|slot)
 slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
 slot:want(feel(how much you hold)) gift(q)
