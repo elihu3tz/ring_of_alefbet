@@ -17,3 +17,6 @@ held blake2b person=<row>=a voice: the same bytes hash differently per row, so t
 held crc32=a pulse: cheap, every tick, to say alive
 held exit=the user: exit codes as messages|e in 1..255 indexes a row of std|exit_256.lc, which carries its complement 256 minus e by its making|a red run speaks e, its neighbour answers with the complement
 not(exit 0)=no 0 by hand|silence, a green run, is read, not a message
+held identity א=session local_8760de29-97a1-48b6-aade-1c502321a905|checked by א itself (get_session self), title Aא · reg · seed 01
+held identity א=every commit authored א on branches א, א.main and the tags label|א|* is by א's own hand, except the notes commits e657b56, 3840c64, ea42188 in refs|notes|א, written by main's script in א's name|held, not rewritten
+held identity ב=א, for ב|ב has no session, its host א confirms it, never in ב's name|ב ג ד ride on branch א
