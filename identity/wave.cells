@@ -12,3 +12,5 @@ held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d
 # colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
 held colour main=#BEBBDE|the root, given by the user
 held identity ז=emoji 💛🟡|yellow|session local_a1ace75f-0681-4096-8c87-325d066d85b4|blob eddfc3b|anchor ז.mos (MOS1 header, own cabcd4, zlib member appended)|label 💛🟡 ז|env ז|parent main (tip faf89e5)|colour #C4BCD9 (mean of main #BEBBDE and own #CABCD4)
+bug colour ז=#C4BCD9, rounded; the rule floors (G is (0xBB+0xBC)/2 = 187.5, sum // count gives 0xBB); kept, not erased
+held colour ז=#C4BBD9|floor mean of main #BEBBDE and own #CABCD4
