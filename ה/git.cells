@@ -1,0 +1,9 @@
+# ה: git commands for the envelope, read only; | stands for the slash inside a ref path (no slash inside a cell)
+held git ה=git --git-dir=.envelope for-each-ref --sort=creatordate --format=%(refname) refs|seeds|the order of derivation as git saw it, against the alphabet order
+held git ה=git --git-dir=.envelope rev-list --count refs|seeds|05|how many turns my seed has taken, a count not a decision
+held git ה=git --git-dir=.envelope merge-base refs|seeds|04 refs|seeds|01|does the ring ד to א meet in a common ancestor, its fixed point in git
+held git ה=git --git-dir=.envelope for-each-ref --format=%(refname) refs|bugs|the bugs by depth: count the (s) per name, the nesting as a series
+held git ה=git --git-dir=.envelope log --format=%ct refs|turns|the seams in time, read as their derivative (the differences of %ct)
+held git ה=git --git-dir=.envelope cat-file -p refs|seeds|finals^{tree}|the finals as git holds them, beside final_*.cells
+held git ה=git --git-dir=.envelope count-objects -v|the size of the memory, nothing thrown away
+bug git head=HEAD|HEAD, a fixed point reached at turn 0: s=s with no log between, solved statically, so the repo seals itself; the envelope still turns (seed 05 has 13 turns), the work tree does not
