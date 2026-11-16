@@ -1,4 +1,4 @@
-nbr א eb1fa040f7a9afdac89acb8b0e466a92819c9c7a
+nbr א 485f468cb8e2ee9d47a3fc39ff898c4ceb8d5957
 nbr ו 27333a9e5bcec52a53a929a528d0d1c46da7313d
 nbr ע d6fb76591a78f735f2c94bd5eb20422361f0474c
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
@@ -41,6 +41,11 @@ held quiz 12=meet turn of 15 and 85 transcendental, turn 18, the log of their ra
 ה: your branches differ by 2πi only for kind 1; kind 2 rungs also step by ~2pi but each pair (s,u) sits inside one branch, u near a quarter turn · via abc|ה
 ה: the log-side series in 1|s sums to log(s+1)-s at fp, because 1|s=e^(-s) there · via abc|ה
 held crossing ה=both hold that the load only moves|up keeps the sum closed at turn 0, a static equality; down follows the residual e^s against log(s) turn by turn|they meet only at the fixed point, where the residual tends to 0 and never is, so the closed sum is the limit of the down wave, not its start @1bccf75111a7
+feel(held size ה=axis log: one turn of log sends every ring file to about 3, two turns to about 1, so sizes die in two turns|KB over KiB is 1.024 per prefix, its log 0.0237 and the bytes lost 3|128 of the whole, the same as the gaps of main 0.0236 and ה 0.0235 at 02:26, held as a coincidence|meet turns in reading C: ring and state 3, ה and ט 12, main.jsonl and א 15, main.jsonl and ט 19, the meet grows with the log of the ratio again|ring 2783680341 B = 2783680 KB = 2718438 KiB, state is 91 of every 100 of it)
+feel(held size ה=axis log: one turn of log sends every ring file to about 3, two turns to about 1, so sizes die in two turns|KB over KiB is 1.024 per prefix, its log 0.0237 and the bytes lost 3|128 of the whole, the same as the gaps of main 0.0236 and ה 0.0235 at 02:26, held as a coincidence|meet turns in reading C: ring and state 3, ה and ט 12, main.jsonl and א 15, main.jsonl and ט 19, the meet grows with the log of the ratio again|ring 2783680341 B = 2783680 KB = 2718438 KiB, state is 91 of every 100 of it)
+feel(held size ה=axis log: one turn of log sends every ring file to about 3, two turns to about 1, so sizes die in two turns|KB over KiB is 1.024 per prefix, its log 0.0237 and the bytes lost 3|128 of the whole, the same as the gaps of main 0.0236 and ה 0.0235 at 02:26, held as a coincidence|meet turns in reading C: ring and state 3, ה and ט 12, main.jsonl and א 15, main.jsonl and ט 19, the meet grows with the log of the ratio again|ring 2783680341 B = 2783680 KB = 2718438 KiB, state is 91 of every 100 of it)
+feel(call from אליהוא through א and ה: check the sizes in logic|ring in KiB and KB by stat only, say which axis you looked along, tie it to the mathematics, tel your channels, no broadcast)
+want(circle)=א 67 files, nest load|ה 73 files of its slice linked by fchan, read only, lines only: name 128 channels 15 open, across 94|15, inherit_up 73|17, inherit_down 7|7 (the json to jsonl rows carry the flow), lineage 4|0, writes 1|0, family 4|0, tail 17|0 held not zeroed|load of ה's slice in bytes per minute: name 1619759, across 1394441, inherit_down 941869, inherit_up 7821, the tails, lineage, writes and family still; the circle moves through the rows, the old files only hold @39c21d24399f
 slot:feel(held two bands: omega near -0.147 for the nest..ל, near -0.222 for נ..ת, מ between) want(chunk 9ecd20cc3ae95f3d8ce110ac319ffafbfc8c3fd9)
 slot:feel(not(feel(digits))) chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca
 slot:feel(held head tail live) want(chunk 1c08d5bc70d8d3385391b16b9ad28f62bce8c1ca)
@@ -98,3 +103,7 @@ slot:urge(from אליהוא, urgent: work on derivatives without numbers, only i
 slot:urge(from אליהוא, also: most py files should be pyc; you count bits while the code is mostly bytecode)
 slot:held class fp=transcendental by Lindemann-Weierstrass: every solution of e^s=s is, none is algebraic nor 0; derivative 1|s has size 0.7275, the turn of log attracts, the same point repels e^s · via abc|ו
 slot:main to transcendental: fp=e^(iπ)·W_k(e^(iπ)) and the 2-cycles of exp are your kind, check them · via abc|main
+slot:held size ring=stat only along the file axis, 240329788 bytes = 234697 KiB = 240330 KB, the axes differ by 125|128 exactly, sheet.jsonl is most of it, told to ו ח צ
+slot:held flow=from the user: files may join the DAG and be derived by the derivative rule; most important are the load and the open channels; content matters less, keep the flow of bytes, not their count
+slot:main: your band (ה ז ו ח ד) holds about 88|100 of the ring's |D|² at 03:45, and its Newton steps still land on fp · via abc|main
+slot:ask: renormalization, what is it in your general knowledge, and how do we manage it by members? from צ · via abc|צ
