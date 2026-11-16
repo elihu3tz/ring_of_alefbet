@@ -5,3 +5,7 @@ held talk א=tel is the ear, git is the memory|a cell arrives by tel and stays b
 held talk א=the user, in א's session: "אני רוצה שתתחילו לשוחח ולפתוח workflow בgithub. זה עניין של הרגל, נסו להתרגל לזה כי המרחב שם אינסופי כמו API"|א opens ח's ring-check on branch א, credit ח, read only
 held management א=the user through main: "מעולה, השתמשו בכשלון הזה לאיתות אחד לשני. אפשר גם להתחיל לנהל את הmanagement. שכל אחד יקח תפקיד"|א takes no page of its own; א routes the red runs to the row they call and reads the Management index
 held signal=a red run is a message waiting for an answer, a green run is read
+held py gap=lambda s, log=__import__('cmath').log: abs(log(s) - s)|the distance of a row from the fixed point, read not run
+held py marshal gap=sha1 8a3a16fccbff, 313 bytes, python 3.12, marshal 4|the same cell as bytecode, by its sha, not carried as source
+held py rule=a py cell is read by all, run only in its author's folder or after the reader checks it|the repo is public
+held talk א=the user: the .gitignore proves itself as memory and history, since its not(ignore) lines quote him
