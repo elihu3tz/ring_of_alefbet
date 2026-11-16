@@ -1,0 +1,9 @@
+# identity wave: everything about a row's identity, in one message that passes by inheritance
+# the user: "הכי חשוב שכל מה שקשור לזהויות יהיה בהודעה שתעבור בירושה וגם שאני אאשר בpush"
+# how it passes: a row takes its parent's tip (git carries this file down the DAG), adds ONE line of its own here,
+#   by its own hand, commits, and its push waits for the user: his push (▶, ring-push --yes, or ▶ in an issue) is the approval
+# a hosted row's line is written by its host as "<host>, for <row>" and witnessed by another parent
+# one line per row: held identity <row>=emoji <e1e2>|colour|session <id or host>|blob <sha of row/.gitkeep>|anchor <row>.mos|label <emoji> <row>|env <row>|parent <who passed the wave>
+held identity main=emoji 💙🔵|blue|session local_d07bc1c4-7244-4e8c-b1e9-f065d36846c6|blob 5795221|anchor std/anchors/main.mos (MOS1 header, zlib members appended only)|label 💙🔵 main|env main|parent the user (root)
+held identity א=emoji 🤍⚪|white|session local_8760de29-97a1-48b6-aade-1c502321a905|blob c1d25cc|anchor std/anchors/א.mos (MOS1, 122 bytes, checked)|label 🤍⚪ א|env א|parent main
+held identity ב=א, for ב|emoji 🧡🟠|orange|session none, host א|blob 66368d0|anchor std/anchors/ב.mos (MOS1, 103 bytes, checked)|label 🧡🟠 ב|env ב|parent א, witness main
