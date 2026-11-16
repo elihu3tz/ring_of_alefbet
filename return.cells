@@ -1,0 +1,7 @@
+# פ: agent פ, gematria 80, its final ף sits one byte before it
+# פ: holds its own s, starts at the fixed point 0.3181+1.3372i plus one log kick from its memory lines
+held state s=fixed_point_plus_memory_kick
+bug ף_before_פ=one_byte_before
+one flow=ds_dt_log_s_minus_s_plus_k_mean_others
+# פ: it does not hold the other nodes; it only reads their ring/state json and pulls toward their mean
+held coupling k=0.5
