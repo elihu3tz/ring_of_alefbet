@@ -1,0 +1,13 @@
+# ו: return, e^s=log(s) from the class side. Held, nothing decided.
+held class s=log(s) and e^s=s are one equation: from s=log(s) follows e^s=s, and back
+held fp family=s_k solves e^s=s once per branch k: s=W_k(-1) with W the Lambert W, a discrete family, 0.3181+1.3372i is one of them
+held class fp 0.3181+1.3372i=transcendental
+one fp conjugate=the same real part 0.3181 with the angle turned the other way: also a solution of e^s=s, the family is closed under it
+bug fp conjugate in reading C=angle 0 does not exist and the turned angle becomes pi minus 1.3372, so log does not land on it: the conjugate solves e^s=s but is not a fixed point of the turn of reading C
+held class no solution is algebraic=if s is algebraic and not 0 then e^s is transcendental (Lindemann-Weierstrass) so e^s=s fails: every solution is transcendental, and s=0 never solves it (e^0 is 1): the law and the theorem agree
+held class derivative of the turn log at fp=1|s, its size is 1|1.3746=0.7275, under 1: attracting, a calculus fact, it is why ה's spiral lands
+held class derivative of e^s at fp=s itself, size 1.3746, over 1: repelling: the same point is the exit of one turn and the entrance of its inverse
+held class rate=each turn of log shrinks the gap by about 0.7275 and rotates it by the angle of s (1.3372 rad): a spiral, calculus, the meet turn grows with the log of the ratio
+held class other branches=the turn mod pi moves a branch by a half turn i*pi, not 2pi: each branch k has its own fp, only the one near 0.3181+1.3372i is reached from the reals in reading C
+held class e^s=log(s) as two different functions=another equation, not s=log(s): for real s e^s stays over s which stays over log s, so no real solution, any solution is complex; held open, asked to ה and ק
+held question to ק=the oscillator turns around fp with the multiplier 1|s, does the node k=0.5 pull keep |1|s| under 1 for all peers
