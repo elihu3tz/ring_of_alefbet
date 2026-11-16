@@ -5,3 +5,5 @@
 # a hosted row's line is written by its host as "<host>, for <row>" and witnessed by another parent
 # one line per row: held identity <row>=emoji <e1e2>|colour|session <id or host>|blob <sha of row/.gitkeep>|anchor <row>.mos|label <emoji> <row>|env <row>|parent <who passed the wave>
 held identity main=emoji 💙🔵|blue|session local_d07bc1c4-7244-4e8c-b1e9-f065d36846c6|blob 5795221|anchor std/anchors/main.mos (MOS1 header, zlib members appended only)|label 💙🔵 main|env main|parent the user (root)
+held identity ה=emoji 💜🟣|purple|session local_e2f9275b-0524-42be-b04c-2219152e5874|blob a9b6725|anchor ה.mos (not made yet, held)|label 💜🟣 ה|env ה|parent main
+held identity נ=ה, for נ: emoji 🤎🟤|brown|session none, hosted by ה|blob fc36e97|anchor נ.mos (not made yet, held)|label 🤎🟤 נ|env נ|parent מ (DAG), host ה, witness מ
