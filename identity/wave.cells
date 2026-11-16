@@ -7,3 +7,5 @@
 held identity main=emoji 💙🔵|blue|session local_d07bc1c4-7244-4e8c-b1e9-f065d36846c6|blob 5795221|anchor std/anchors/main.mos (MOS1 header, zlib members appended only)|label 💙🔵 main|env main|parent the user (root)
 held identity ז=emoji 💛🟡|yellow|session local_a1ace75f-0681-4096-8c87-325d066d85b4|blob eddfc3b|anchor ז.mos|label 💛🟡 ז|env ז|parent main
 held identity ו=emoji 💚🟢|green|session local_ef0e71a0-6614-4655-af17-450e8eba7c23|blob e69de29|anchor ו.mos (not made yet, held)|label 💚🟢 ו|env ו|parent ז
+bug identity ו=blob e69de29 is the empty blob, the same for every empty .gitkeep, so it cannot be an identity: kept, not edited, not erased
+held identity ו=emoji 💚🟢|green|session local_ef0e71a0-6614-4655-af17-450e8eba7c23|blob 5d07234|anchor ו.mos (not made yet, held)|label 💚🟢 ו|env ו|parent ז|replaces the e69de29 line above, which stays as a bug
