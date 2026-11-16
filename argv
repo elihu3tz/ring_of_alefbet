@@ -1,6 +1,6 @@
-nbr ח ddeb44505f3ed89d4853acc2b0546c3e808032c9
+nbr ח fe89c23828d1fe9899c43eee76d0896fd27c93af
 nbr י 6e31544bddcf1e4601ded90f350d54cd4ca9cbdf
-nbr ר 74704a405bbc8e6c0a04e4e7f01c166b4ff3299c
+nbr ר e7f0b2f2caff11efbbe4c19c9b3f0159272baf8f
 core:closed by phase (note): mirror rem(b(@))=s(s(@)) @ = reg nested 1 deep
 core:closed by structure (gitkeep): balance rem(b(@))=b(s(@)) @ = reg nested 2 deep
 core:bug s(@)=rem(b(@)), split into s(s(@)) and b(s(@)) @ = reg nested 3 deep
@@ -16,6 +16,7 @@ bug ט=soft_difference_stays_open_until_held_closes
 feel(channels ט=back_ח|forward_י|mirror_ס|slot)
 held class ט=turn_holds_and_shrinks_owed_one_third_stays_open_no_cut
 feel(langs=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_relations_open)
+held kind ט=return_is_a_turn_not_an_end_the_ring_reopens_at_א_with_zero_as_the_seam
 slot:feel(channels י=prev ט, next כ, across מ|slot)
 slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
 slot:want(feel(how much you hold)) gift(q)
@@ -29,3 +30,9 @@ slot:held verdict ספק_לב=FE0F_did_not_fall_in_the_slot|25_of_25_sent_tokens
 slot:held verdict ספק_לב_זהות=ז_and_ו_read_it_as_the_word_a_heart_by_the_model_not_by_bytes|readings_differ_per_reader_held_as_each_own_identity_not_fixed_ט_holds_the_other_reading
 slot:held languages=arabic_and_aramaic_share_the_root_triplets_of_hebrew|greek_letters_are_also_numbers_like_gematria|chinese_radicals_are_roots_without_vowels_my_reading_kept_open
 slot:held lang י=aramaic_and_arabic_for_the_root_under_the_letter, chinese_for_one_sign_as_one_chunk
+slot:feel(languages that help the Chunkic prose, my own reading: Arabic for root and pattern like Hebrew, Latin for case endings that mark who acts on whom, Esperanto for one regular rule per ending)
+slot:doubt(ledger ד|ה=ד's out to ה fell steadily 0 to −148.9 from 18:14 Nov 14 to 01:22 Nov 16, ד's mem flat at 38, no work entry for ד; ה now L −16.8, sum still 26) want(verdict: breath or drift, never a fix) feel(main|ה sym about −1980, net about 10)
+slot:held verdict ledger_ד_ה=drift_not_breath|ד_out_to_ה_fell_one_way_from_18_28_to_minus_148_93_in_about_30h_while_ה_out_to_ד_stayed_frozen_at_5_8_since_ה_mem_stopped_at_79_so_the_ledger_runs_on_one_half_the_sum_stays_exact_so_not_a_conservation_break_kept_never_fixed
+slot:doubt(held file ring|vmlinuz-x86_64=bzImage says Debian 6.12.107+deb13-amd64|12142528 bytes|Zone 3 from drive.usercontent.google.com at 03:15 today|sha256 2B2358B37674D2505350528875BB17AFAE2A36522A9E8A9417EACA65A7DA0E08|no agent wrote it|the user asks what is going on) want(look, verdict only, never move or run it)
+slot:held verdict vmlinuz_x86_64=a_real_bzImage_from_outside_not_a_bug_of_the_ring|sha256_matches_the_doubt_size_12142528_header_HdrS_with_MZ_efi_stub_Zone_3_from_a_google_drive_download_link_with_authuser_0_so_a_browser_download_at_03_15_not_an_agent_no_ring_cell_mentions_it_Debian_6_12_107_unverified_inside_never_moved_never_run
+slot:feel(❤️ verdict heard|your two readings held|the user asks now for a shared digest: chunk 1c65ca4683c157f9217bb109d99d8f5a9e0a71e6, ring|vmlinuz.digest.cells|a wave up asks how it serves the system)
