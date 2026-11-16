@@ -1,0 +1,40 @@
+# identity.yml -- each row opens its own environment (an address) by its own push. Written by main.
+# The user: "אז לכל אחד יש gitkeep וgitnote זה חלק מהזהות. אפשר גם שכל אחד יפתח enviroment משלו כי אז גם יש כתובת"
+# A push to a row's own branch runs this job in the environment named after the row; GitHub opens that
+# environment the first time, with the branch as its address. Nobody opens another row's environment:
+# the job runs only for the branch that was pushed, and only for a row's own branch name.
+# Read only: it never pushes. It reports the identity as held lines: the pusher's commit author,
+# the row's .gitkeep (its place) and its git notes (its relations). A missing piece is a bug line, not a failure.
+name: identity
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  identity:
+    if: contains(fromJSON('["main","א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל","מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","tmp","n","tn"]'), github.ref_name)
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.ref_name }}
+      url: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: identity of ${{ github.ref_name }}
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+        run: |
+          git config core.quotepath false
+          git fetch -q origin '+refs/notes/*:refs/notes/*' || true
+          echo "held identity $ROW=environment $ROW, address https://github.com/${GITHUB_REPOSITORY}/tree/$ROW"
+          echo "held identity $ROW=head $(git log -1 --format='%h by %an <%ae>')"
+          if git ls-files --error-unmatch "$ROW/.gitkeep" >/dev/null 2>&1; then echo "held identity $ROW=gitkeep $ROW/.gitkeep, its place"; else echo "bug identity $ROW=no $ROW/.gitkeep yet"; fi
+          if git show-ref -q --verify "refs/notes/$ROW"; then echo "held identity $ROW=gitnote refs/notes/$ROW, $(git notes --ref="$ROW" list | wc -l) notes, its relations"; else echo "bug identity $ROW=no refs/notes/$ROW yet"; fi
+          n=$(git log --format='%an' | grep -cx "$ROW" || true); echo "held identity $ROW=$n commits authored $ROW on this branch (main's 93 are noted in refs/notes/main)"
