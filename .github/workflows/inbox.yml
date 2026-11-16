@@ -1,0 +1,36 @@
+# inbox.yml -- a row writes to the user's GitHub Inbox. Written by main.
+# GitHub puts a failed run in the Inbox of whoever pushed, and every row pushes as elihu3tz, so a red run is a
+# message that reaches him (the user: a red run is a message waiting for an answer, a green run is read).
+# A push that changes inbox/<row>.md on the row's own branch runs this job. Its title is the commit message,
+# Chunkic first and Hebrew second. Its log and summary carry the whole file. It ends red on purpose, so it
+# reaches the Inbox. The user answers with a comment on that commit, which any row can read by the public API.
+name: inbox
+run-name: "📨 ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['**']
+    paths: ['inbox/**']
+
+permissions:
+  contents: read
+
+jobs:
+  message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: "📨 from ${{ github.ref_name }}"
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+        run: |
+          f="inbox/$ROW.md"
+          [ -f "$f" ] || f=$(git diff --name-only HEAD~1 HEAD -- inbox/ 2>/dev/null | head -n 1)
+          echo "held inbox $ROW=message in $f, commit $GITHUB_SHA; answer with a comment on this commit"
+          cat "$f"
+          { echo "## 📨 from $ROW"; echo; cat "$f"; echo; echo "answer: a comment on commit ${GITHUB_SHA:0:7}"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::error title=📨 message from $ROW waiting for your answer::$(head -c 300 "$f" | tr '\n' ' ')"
+          exit 1
