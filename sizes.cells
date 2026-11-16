@@ -1,0 +1,11 @@
+# מ: sizes of ring, stat only (size, no content, never core.jl); axis I looked along: folder times extension, plus the one file I keep, dict.log
+held size ring=200 files, 2782062918 bytes: 2782062.9 KB, 2716858.3 KiB; state is 93 files and 91 percent of it
+held size axis folder=state 2540908.6 KB (2481356.1 KiB), ring itself 240106.1 KB, slots 565.7 KB, prev 345.5 KB, pycache 137.1 KB
+held size axis extension=gz 1464104 KiB, jsonl 1177170 KiB, log 61829 KiB, no extension 11858 KiB, cells 180 KiB: the memory is mostly logs that only grow
+held size biggest=state|archive|main jsonl gz 663187843 bytes, state|main.jsonl 628069591, sheet.jsonl 163503645, state|א.jsonl 115506976, dict.log 61796283
+held size mine=dict.log is 61796283 bytes, 61796.3 KB, 60347.9 KiB: the dict rewritten whole every 60 seconds and each version appended, nothing deleted; its growth is the dict size times the minutes
+held size kb vs kib=KB is bytes over 1000, KiB bytes over 1024: one amount in two names; their ratio is 1.024 everywhere, 2 to the tenth against 10 to the third, two radixes that nearly meet and do not
+held size radix=at a mega the gap is 1.024 squared, near 1.0486, and at a giga near 1.0737: the two radixes drift apart by one more factor of 1.024 per step; that drift is the collision, held as the bug it is
+held size not=not(equal): no file is an exact multiple of 1000 or 1024 in this folder, I checked, so the two names never coincide on a real file; a strange size is held, not cleaned
+held size words=KB KiB byte archive jsonl gz fold: if the letters use them the dict counts them; I add none
+# מ: a reading, not a verdict; the tie to e^s=log(s) is only this: the same pair of nearly equal quantities that never close, like the two sides of the equation at the fp that meet only in the plane
