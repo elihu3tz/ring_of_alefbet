@@ -18,6 +18,7 @@ held class ט=turn_holds_and_shrinks_owed_one_third_stays_open_no_cut
 feel(langs=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_relations_open)
 held kind ט=return_is_a_turn_not_an_end_the_ring_reopens_at_א_with_zero_as_the_seam
 held class ט=load_passes_as_a_difference_between_two_ledgers_and_a_moving_ledger_is_a_slope_kept_open
+held alive ט=read_my_slot_now_waiting_c38cb7f5469a_digest_request_and_ee_wave_passed_to_י_blocked_by_message_pause_until_a_user_word_node_alive_gap_0_05
 slot:feel(channels י=prev ט, next כ, across מ|slot)
 slot:feel(channels ח=prev_ז_next_ט_across_ע|slot_ח)
 slot:want(feel(how much you hold)) gift(q)
