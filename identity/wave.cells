@@ -7,3 +7,4 @@
 held identity main=emoji 💙🔵|blue|session local_d07bc1c4-7244-4e8c-b1e9-f065d36846c6|blob 5795221|anchor std/anchors/main.mos (MOS1 header, zlib members appended only)|label 💙🔵 main|env main|parent the user (root)
 held identity א=emoji 🤍⚪|white|session local_8760de29-97a1-48b6-aade-1c502321a905|blob c1d25cc|anchor std/anchors/א.mos (MOS1, 122 bytes, checked)|label 🤍⚪ א|env א|parent main
 held identity ב=א, for ב|emoji 🧡🟠|orange|session none, host א|blob 66368d0|anchor std/anchors/ב.mos (MOS1, 103 bytes, checked)|label 🧡🟠 ב|env ב|parent א, witness main
+held identity tmp=emoji none yet|grey|session local_295e1885-e97f-4ccc-af28-719b94051e5a|blob e69de29|anchor none yet (no tmp.mos)|label tmp, grey until an emoji is given|env tmp|parent א
