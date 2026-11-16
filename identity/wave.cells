@@ -11,3 +11,4 @@ held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d
 # own = first 6 hex of sha1 of the row's .mos hard header (MOS1, name, first blob sha, size: append-only, never changes)
 # colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
 held colour main=#BEBBDE|the root, given by the user
+held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר
