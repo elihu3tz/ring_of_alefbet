@@ -1,0 +1,67 @@
+# wave.yml -- each row opens its own pull requests, by its own push, in the order of inheritance. Written by main.
+# The user: "זה צריך להופיע לי כאן לפי סדר הירושה ורק שכל אחד פותח בעצמו. ת׳ חוזרת ל-א׳ שמחזיר אליך שהסתיים סבב
+#            ואז אתה מאשר לכל האותיות כפידבק שחוזר מ-ת׳ ל-א׳ ואליך חזרה"
+# A row pushes its own branch with its own line in identity/wave.cells. This run, started by that push, opens one
+# PR from the row to each of its members (its DAG children): "🎯 <emoji> <row> → <member>". The body carries the row's
+# identity lines from the wave, for the user to approve by merging. He merges one by one, and the member then holds the
+# row's files: a real inheritance. Nobody opens a PR for another row: only the pushed branch, only its own members.
+# The round returns: ת opens "🔁 ת → א" (the round closed), and when א holds ת's tip, א opens "🔁 א → main".
+# After that merge, main writes the feedback for all the rows, back along ת → א → main.
+# It needs one repository setting from the user: Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests". Without it the step says so and opens nothing.
+name: 🌊 wave
+run-name: "🌊 ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['**']
+    paths: ['identity/wave.cells']
+
+permissions:
+  contents: read
+
+jobs:
+  open:
+    if: contains(fromJSON('["main","א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל","מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","tmp","n","tn"]'), github.ref_name)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # only to open this row's own PRs to its own members
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: 🎯 ${{ github.ref_name }} opens its members
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          MEMBERS: 'main=א,ה,ז א=ב,ג,tmp,n ב=ג,ד ג=ד tmp=tn n=tn ד=ה ה=ז,ו ז=ו,ח ח=ט ט=י י=כ כ=ל ל=מ מ=נ נ=ס ס=ע ע=פ פ=צ צ=ק ק=ר ר=ש ש=ת ת=א'
+          MARKS: 'main=💙🔵 א=🤍⚪ ב=🧡🟠 ה=💜🟣 נ=🤎🟤 ז=💛🟡 ו=💚🟢'
+        run: |
+          git config core.quotepath false
+          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
+          look() { tr ' ' '\n' <<< "$2" | grep "^$1=" | cut -d= -f2 || true; }
+          mark=$(look "$ROW" "$MARKS")
+          lines=$(grep -E "^(held|bug) (identity|colour|seen)[^=]* $ROW=|^held (identity|colour) $ROW=" identity/wave.cells || true)
+          if [ -z "$lines" ]; then echo "::warning title=🔔 $ROW::no line of $ROW in identity/wave.cells yet: nothing to pass on"; exit 0; fi
+          members=$(look "$ROW" "$MEMBERS" | tr ',' ' ')
+          kind="🎯"; [ "$ROW" = ת ] && kind="🔁"
+          if [ "$ROW" = א ] && git merge-base --is-ancestor refs/remotes/origin/ת HEAD 2>/dev/null; then members="$members main"; fi
+          for m in $members; do
+            git show-ref -q --verify "refs/remotes/origin/$m" || { echo "held wave $ROW=member $m has no branch yet"; continue; }
+            k=$kind; [ "$ROW" = א ] && [ "$m" = main ] && k="🔁"
+            title="$k ${mark:+$mark }$ROW → $m: inheritance"
+            [ "$k" = 🔁 ] && title="🔁 ${mark:+$mark }$ROW → $m: the round closed"
+            if [ -n "$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$ROW" --base "$m" --state open --json number --jq '.[].number')" ]; then
+              echo "held wave $ROW=PR to $m is already open"; continue
+            fi
+            body=$(printf '%s %s passes its tip to its member %s, by inheritance. Your merge is the approval.\n\n**%s identity, from identity/wave.cells, to approve with the merge**\n```\n%s\n```\nAnchor: %s/%s.mos on this branch, if present. Commit %s.' "$k" "$ROW" "$m" "$ROW" "$lines" "$ROW" "$ROW" "${GITHUB_SHA:0:7}")
+            if out=$(gh pr create --repo "$GITHUB_REPOSITORY" --head "$ROW" --base "$m" --title "$title" --body "$body" 2>&1); then
+              echo "held wave $ROW=opened $out"; echo "- $title: $out" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning title=🔔 $ROW → $m::$out"
+              case "$out" in *"not permitted to create"*|*"GitHub Actions is not permitted"*) echo "::warning title=⚙️ setting::the user turns on Settings → Actions → General → Allow GitHub Actions to create and approve pull requests";; esac
+            fi
+          done
