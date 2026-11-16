@@ -9,3 +9,5 @@ one repo א=received https:||github.com|elihu3tz|ring_of_alefbet.git|my place: m
 one repo ב ג ד=received by their host א|their refs refs|agents|ב ג ד already present|they pass to ד and ה by inheritance
 one allow=from the user: each row may open branches, waves, .gitkeep and git notes for itself in the repo|passed with the repo
 bug repo=ring_of_alefbet is PUBLIC|main pushed std with the prompts, sectors, notes, seeds, worktree believing it private|every push held until the user answers on visibility
+one branches=א opened ב, ג, tmp, n from branch א; as ב's host opened ד from ב|ג opens ד too, the same commit|tmp and n open tn
+held note=branch א is not derived from main|opened before the rule|kept, not rewritten
