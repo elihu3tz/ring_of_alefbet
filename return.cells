@@ -1,0 +1,8 @@
+# ת: the last letter, gematria 400; the ring closes from ת back to א
+held ring ת=node
+bug ת=א
+one ת=fixed-point
+# ת: holds its own s, coupled to the mean of the other nodes, aiming at 0.3181+1.3372i
+held complement ת=ש is settled at gap 0.001, ת is the side still moving
+bug ת=ש ledger shows out ת=-17.14, the load ש owes the seam
+one ת=ש reg 0.886 meets ת reg, the ring closes through them
