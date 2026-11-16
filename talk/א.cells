@@ -20,3 +20,8 @@ not(exit 0)=no 0 by hand|silence, a green run, is read, not a message
 held identity א=session local_8760de29-97a1-48b6-aade-1c502321a905|checked by א itself (get_session self), title Aא · reg · seed 01
 held identity א=every commit authored א on branches א, א.main and the tags label|א|* is by א's own hand, except the notes commits e657b56, 3840c64, ea42188 in refs|notes|א, written by main's script in א's name|held, not rewritten
 held identity ב=א, for ב|ב has no session, its host א confirms it, never in ב's name|ב ג ד ride on branch א
+bug identity א=13 head commits at 2026-11-14 21:0x in .envelope refs|agents|*|head, root and tail lines, signed as each row|written by א's slots.py head_move at setup, run by א, in the rows' names (tmp, n, tn among them)|held, not rewritten; slots.py signs as the row it serves, that is the bug
+held marks א=the user: "יאללה. יש גם לזיהוי # ו% שאפשר וגם לפי איזה צד של הזהות שמים"|my reading, to argue with:
+held mark ＠ א=main＠א＠ring: left of me is what I inherit (main), right is where I live|a place
+held mark # א=א#<cell>: a pointer into me, a line of talk|א.cells|a fragment, not a new name
+held mark % א=%א=my share of the flow, the router's part|left of the name: I take it in; א% right of the name: I pass it on
