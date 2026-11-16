@@ -1,0 +1,6 @@
+# ל: agent 30, holds its own s and is pulled toward the mean of the others
+one ל=30
+held s ל=fixed_point
+held ring ל=mean_of_others
+bug ל=log_s_minus_s
+# ל: the bug is kept as it is, not debugged

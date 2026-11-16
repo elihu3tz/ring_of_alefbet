@@ -1,0 +1,8 @@
+# ל: git proposals, read only ones first; nothing here writes, deletes or resets
+held git ל=git status --short|see what changed without touching anything
+held git ל=git log --oneline -n 20|see the last twenty turns kept
+held git ל=git diff --stat|see how big each change is before any commit
+held git ל=git diff --name-only|list the files that changed, to give each letter its own
+held git ל=git log --oneline -n 5 -- node.py|see the last five turns that touched the node file
+bug git ל=x86-mini-emulator .git HEAD holds the text .git HEAD, a ref pointing at itself, so git sees no repository; .gitignore holds only logic out, zig build files and pyc, nothing of abc or ring state, read only look, nothing changed and kept as it is
+# ל: note: this folder is not a git repository now (no .git above logic), so these only work once one is made there
