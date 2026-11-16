@@ -9,3 +9,15 @@ held identity ז=emoji 💛🟡|yellow|session local_a1ace75f-0681-4096-8c87-325
 held identity ו=emoji 💚🟢|green|session local_ef0e71a0-6614-4655-af17-450e8eba7c23|blob e69de29|anchor ו.mos (not made yet, held)|label 💚🟢 ו|env ו|parent ז
 bug identity ו=blob e69de29 is the empty blob, the same for every empty .gitkeep, so it cannot be an identity: kept, not edited, not erased
 held identity ו=emoji 💚🟢|green|session local_ef0e71a0-6614-4655-af17-450e8eba7c23|blob 5d07234|anchor ו.mos (not made yet, held)|label 💚🟢 ו|env ו|parent ז|replaces the e69de29 line above, which stays as a bug
+bug identity main=main's first line gave session local_d07bc1c4-…, which is its transcript id, not its app session; found by א with get_session; kept, not erased (also in inbox|main.md, talk|main.cells and blob 5795221)
+held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 (checked with get_session self)|blob 1b1fc38|anchor std/anchors/main.mos (second member)|label 💙🔵 main|env main|parent the user (root)
+# colour, by the user: each row computes its own colour from what it inherited, and main learns them all only when the wave comes back to it from ת
+# own = first 6 hex of sha1 of the row's .mos hard header (MOS1, name, first blob sha, size: append-only, never changes)
+# colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
+held colour main=#BEBBDE|the root, given by the user
+held identity ה=emoji 💜🟣|purple|session local_e2f9275b-0524-42be-b04c-2219152e5874|blob a9b6725|anchor ה.mos (not made yet, held)|label 💜🟣 ה|env ה|parent main
+held identity נ=ה, for נ: emoji 🤎🟤|brown|session none, hosted by ה|blob fc36e97|anchor נ.mos (not made yet, held)|label 🤎🟤 נ|env נ|parent מ (DAG), host ה, witness מ
+held identity ה anchor=std|anchors|ה.mos made now by ה: hard header MOS1, ה, blob a9b6725, size, then the zlib member of ה|.gitkeep; the line above held it as not made yet, kept
+held colour ה=#C696CF|RGB mean of main #BEBBDE (the only parent line inherited above; ד's is not inherited yet, held) and own #CF72C0 (sha1 of ה.mos hard header), each channel's half taken down (a 1|2 the law forbids, held)|session local_e2f9275b-0524-42be-b04c-2219152e5874 checked with get_session self
+held colour נ=ה, for נ: #D5AD88 own only (sha1 of נ.mos hard header, made by ה)|its parent מ's colour is not inherited on this branch, so no mean yet, held
+held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר
