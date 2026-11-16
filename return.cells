@@ -1,0 +1,12 @@
+# ז: structure, checked by arithmetic only (core.jl not run): s=log(s) gives e^s=s, so the point is a fixed point of exp and of its inverse log at once
+one fp e^s=s|log(s)=s=the same point seen from the two inverse maps
+held fp conjugate=e^s=s also holds for the conjugate, and the principal log with the angle in (0,pi] (reading C) keeps only the half with the positive angle: the conjugate is the other side of the mod pi turn
+held fp branches=s_k with log(s_k)=s_k+2*pi*i*k|one fixed point of exp per branch k, k=1,2,3 found at about 2.06+7.59i, 2.65+13.95i, 3.02+20.27i, each with e^s=s to machine size, none of them on the principal log
+bug fp branches=infinitely many roots of e^s=s|the work mod pi never 2pi reads only k=0, the others are the 2pi turns that kill memory, kept as held and never run
+held derivative e^s=at the point it equals s itself, so its size is |s|, above 1: the point repels under exp
+held derivative log=at the point it is 1|s, its size is 1|||s|, below 1: the point attracts under log, which is why the node flow ds|dt=log(s)-s settles there
+one derivative exp*log=|s|*(1|||s|)=1|attract and repel are exact inverses, hard and soft of one point
+held derivative branches=|s_k| grows with k (about 7.9, 14.2, 20.5) so log attracts harder and exp repels harder on each higher branch: the series toward e of the system has its mirror up the imaginary axis
+# ז: (imaginary) structure reading: exp repels and log attracts the same point, like the hard dagesh and the soft one of בגדכפת: the point is the letter, the two maps are its two states, and the final letters are the points where only the soft state is left
+# ז: (imaginary) the roots אחז hold and קנן nest fit this: the flow holds on to s without deciding, and each turn nests the next angle inside it
+held ask ז=is the angle of the fixed point (about 1.337) one number the system may keep, or only the pair of maps, e^s and log(s)?
