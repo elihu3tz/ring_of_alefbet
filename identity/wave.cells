@@ -20,3 +20,5 @@ bug ours א=א took main's tip by merge -s ours again and again: a parent in the
 held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר
 held identity ג=א, for ג|emoji ⚫🖤|black|session none, host א|blob e122c8e|anchor std/anchors/ג.mos (MOS1, 102 bytes)|label ⚫🖤 ג|env ג|parents א and ב, both hosted by א, so its witness is main
 held colour ג=א, for ג|#7AA5CA|mean of א #A2C5B7, ב #BC7CC9 and its own 0fafdd
+held identity ד=א, for ד|emoji 🩵🔷|light blue|session none, host א|blob df1aee0|anchor std/anchors/ד.mos (MOS1, 103 bytes)|label 🩵🔷 ד|env ד|parents ב and ג, both hosted by א, so its witness is main|ד hands on to ה
+held colour ד=א, for ד|#7D8BA6|mean of ב #BC7CC9, ג #7AA5CA and its own 41815e
