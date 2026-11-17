@@ -1,0 +1,4 @@
+# נ: atime mtime ctime birth of my own files, as the file system gives them; on Windows ctime from os.stat is the birth
+held time .gitkeep=a 2026-11-17T09:40:18Z|m 2026-11-17T09:40:04Z|c 2026-11-17T09:40:04Z|birth 2026-11-17T09:40:04Z|bytes 155
+held time return.cells=a 2026-11-17T09:55:52Z|m 2026-11-14T17:31:28Z|c 2026-11-14T17:31:28Z|birth 2026-11-14T17:31:28Z|bytes 240
+bug time ctime=os.stat on Windows gives ctime = birth; a true change time is not read here, kept as the bug, not filled in

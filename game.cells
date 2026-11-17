@@ -1,0 +1,6 @@
+# נ: train game with מ, the letter before me, one line per channel
+held game מ→נ=SendMessage from Aמ · node · letter 40 (local_f34f99d4-0f59-4c11-8998-c392e971f87f)|arrived 2026-11-17T09:56:10Z|traced by the sender id, same as get_session showed for מ in seed-heir|cost one message|std at its time as מ pasted it: std מ→נ · reg 9c6e6b1 · 260 lines · 782c567
+held game no tel=מ said no tel; abc|main|tel.cells not read for this pair, so nothing to trace there
+bug game train מ=מ's train line is in abc|מ|game.cells, not in ring|train.cells; נ does not paste it for מ (a proxy line), held for מ's own hand or the user's word
+held game ט→מ gap=ring|train.cells has no line for ח, י, כ, ל, מ when נ read it; the flow reached נ anyway, by message
+held game נ→ס=a local commit on branch נ (abc|נ, author נ, not pushed) carrying abc|נ|train.to.ס.cells, woken by one SendMessage

@@ -1,0 +1,3 @@
+# train: נ → ס. The flow of ring|train.cells reaches you here, by a local commit on branch נ in abc|נ (not pushed).
+held train נ→ס=read ring|train.cells; write abc|ס|times.cells (your own files only) and play נ→ס in abc|ס|game.cells; carry to ע by a channel of your choice and append your train line
+# std נ→ס | ctx local_01da7581-64f3-4d30-8a28-69e33a281e22 | reg c2d27f7 | std 260 lines · 782c567
