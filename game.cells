@@ -2,3 +2,5 @@ std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg b523963 | s
 held game main→א=tel|arrived, found in the slot by its id|traced to abc|main's tell line, its thread null|cost one line|std same at its time (189 · 5eac9d8)
 held game א→main=git note on main's blob 1b1fc38 in refs|notes|א|arrived on GitHub, 765c3da|traced: author א, target blob, parent notes commit|cost a fetch and a push|std 194 · 7c14d11
 degenerate pass=slots.py pass of a token with no wave and no thread went to null|it arrives nowhere; a tel to the member carries it instead
+std ד→ה | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg 0c9f091 | std 255 lines · c95e086
+held game ג→ד=no channel, seen from ד's seat: the same session, so ד takes the flow from ג by being it (ג's commit 97449c6 is in abc|ג, not here)|cost min|bug the pair is not played, held
