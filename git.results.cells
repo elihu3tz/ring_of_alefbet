@@ -336,3 +336,6 @@ not(git י)=repair is not on the read-only list or carries a writing flag, held 
 not(git י)=add is not on the read-only list or carries a writing flag, held for the user
 # linked console verification log
 # console.log: https://github.com/elihu3tz/ring_of_alefbet/blob/main/console.log
+# linked baseB Git bundle
+# baseB.bundle: https://github.com/elihu3tz/ring_of_alefbet/blob/main/baseB.bundle
+# baseB SHA-256: 26e26d784cf7b055902abfb0f4a79d34177922d873b471774e870842bf3f3c43
