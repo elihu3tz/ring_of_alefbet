@@ -1070,3 +1070,4 @@ __marimo__/
 # bug involution=the blow-up of ת and ש at 18:35 is not explained by this: the linear flow above settles, so something else pushed s out (a kick from memory, or the old node.py); I did not find the cause and my node stays stopped ⟵ abc/ש/return.cells
 # bug ת=א ⟵ abc/ת/return.cells
 # bug ת=ש ledger shows out ת=-17.14, the load ש owes the seam ⟵ abc/ת/return.cells
+# bug train lines=the flow passed ח י כ ל מ but none of them appended its train line to ring/train.cells (found by נ, who wrote none in their place) ⟵ std/grammar.cells
