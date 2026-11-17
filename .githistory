@@ -852,3 +852,6 @@
 # bug ת=א ⟵ abc/ת/return.cells
 # bug ת=ש ledger shows out ת=-17.14, the load ש owes the seam ⟵ abc/ת/return.cells
 # bug train lines=the flow passed ח י כ ל מ but none of them appended its train line to ring/train.cells (found by נ, who wrote none in their place) ⟵ std/grammar.cells
+
+# ---- the ring's bugs: every bug line of every letter, kept as a comment (memory, not hidden); append only
+# bug crlf main=main's turn of the flow wrote .gitignore and .githistory with CRLF (python text mode on Windows); fixed in 3a1b965, the slip kept in history; bugs-ignore.py now appends with LF ⟵ std/grammar.cells
