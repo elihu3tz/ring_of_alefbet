@@ -1,0 +1,43 @@
+#kind=bench-ledger checker=ג|ד session=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · no gold here: ids, counts, hashes, times only
+#scored copies (with gold) live only in the checker's scratchpad: score/<dir>/*.scored_items.csv
+round	letter	bench	ids	scored	correct	wrong_ids	review_ids	review_settled	fixed_by	fixed_at	hash	scratch_dir
+1	א	aime_2026	1-30	30	30	-	-	-	commit 3334098	2026-11-17T23:22:46+02	blob f756ee9	alef
+1	ש	gsm8k	1194-1203	10	10	-	-	-	commit 9391ffc	2026-11-17T23:24:34+02	sha256 002c72b1	shin
+1	ח	gsm8k	108-117	10	10	-	-	-	hash	mtime 23:25:43	sha1 1884a29	het
+1	ט	gsm8k	186-195	10	10	-	-	-	hash	-	sha1 832e94b	r_ט
+1	כ	gsm8k	357-366	10	10	-	-	-	commit d79e4ab	23:25:51	sha1 7956bc9	r_כ
+1	ל	gsm8k	434-443	10	10	-	-	-	commit 1357657	23:25:51	sha1 9c7c5d1	r_ל
+1	י	gsm8k	269-278	10	10	-	-	-	hash	-	sha1 b8f6639	r_י
+1	מ	gsm8k	508-517	10	10	-	-	-	hash	-	sha1 d8ce9cf	r_מ
+1	tmp	hmmt_feb_2026	1-11	11	11	-	7,9	equal forms (exact)	pin	2026-11-17T21:27:47Z	sha256 fae670f6	tmp
+1	tn	hmmt_feb_2026	23-33	11	11	-	24,27,30	equal forms; 27 unit only	pin + commit 992ee21	21:29:20Z	sha1 a41f65e	tn
+1	n	hmmt_feb_2026	12-22	11	10	17	-	-	pin	2026-11-17T21:34:04Z	sha256 f394bb4d	n
+1	ה	gsm8k	1-10	10	10	-	-	-	commit 7b48c8f	23:39:26	blob 2feff70	he
+1	נ	gsm8k	563-572	10	10	-	-	-	commit b6b7053	23:39:31	blob c04bb35	r_נ
+1	ז	gsm8k	70-79	10	10	-	-	-	commit a627f1b	23:39:35	blob 28f0d46	r_ז
+1	ו	gsm8k	28-37	10	10	-	-	-	commit 8d55d2b	23:39:43	blob 5d3070a	r_ו
+1	פ	gsm8k	809-818	10	9	815	-	-	commit 73d3752	23:39:42	blob 07ca5ff	r_פ
+1	ס	gsm8k	638-647	10	10	-	-	-	hash	mtime 23:54:30	sha256 56ea9f67	r_samekh
+1	ע	gsm8k	699-708	10	10	-	-	-	commit 53ba6f4	23:57:39	sha256 06a48337	r_ayin
+1	צ	gsm8k	935-944	10	10	-	-	-	hash	mtime 23:57:48	sha256 5636516b	r_צ
+1	ק	gsm8k	1010-1019	10	10	-	-	-	commit fd742cb	23:58:06	sha256 1704906c	r_ק
+1	ת	gsm8k	1245-1254	10	10	-	-	-	commit bd290c4	23:58:07	sha256 cf7ff5f7	r_ת
+1	ר	gsm8k	1110-1119	10	10	-	-	-	hash (commit ea6cf1e after scoring)	mtime 23:25:55	sha256 39b9ac8a	r_resh
+2	כ	gsm8k	367-433	67	64	369,404,410	-	-	commit 538b936	-	sha1 7342e0f	r2_כ
+2	ט	gsm8k	196-268	73	70	235,256,268	-	-	hash	-	sha1 736acc8	r2_ט
+2	ל	gsm8k	444-507	64	63	455	-	-	commit a062757	-	sha1 f7dd05a	r2_ל
+2	ח	gsm8k	118-185	68	67	183	-	-	hash	-	sha1 9c7803d	r2_ח
+2	מ	gsm8k	518-562	45	43	528,553	-	-	hash	-	sha1 7a121c9	r2_מ
+2	ש	gsm8k	1204-1244	41	41	-	-	-	commit 305da80	2026-11-18T00:12:39+02	sha256 61a85ed9	r2_ש
+2	י	gsm8k	279-356	78	74	307,329,341,354	-	-	commit fbb4601	-	sha1 542bc45	r2_י
+2	ה	gsm8k	11-27	17	17	-	-	-	commit ec90836	2026-11-18T00:22:30+02	blob 73bc6f0	r2_ה
+2	ז	gsm8k	80-107	28	28	-	-	-	commit d1190f9	2026-11-18T00:22:38+02	blob 7155e72	r2_ז
+2	ו	gsm8k	38-69	32	32	-	-	-	commit 0fe8346	2026-11-18T00:22:42+02	blob 595975d	r2_ו
+2	נ	gsm8k	573-637	65	64	591	-	-	commit d0a4526	2026-11-18T00:22:48+02	blob d76bfb0	r2_נ
+2	פ	gsm8k	819-934	116	114	824,858	-	-	commit 78a15b1	2026-11-18T00:23:13+02	blob 49a9dc1	r2_פ
+2	ס	gsm8k	648-698	51	50	650	-	-	commit 48da5a2	2026-11-18T00:26:31+02	blob 305d11b	r2_ס
+2	ר	gsm8k	1120-1193	74	72	1162,1177	-	-	commit e581a5d	2026-11-18T00:12:47+02	blob 8bf15bc	r2_ר
+2	צ	gsm8k	945-1009	65	61	953,963,985,1002	-	-	commit 1c5d50b	2026-11-18T00:26:52+02	blob f2dd825	r2_צ
+2	ע	gsm8k	709-808	100	95	750,769,778,782,783	-	-	commit d671b52	2026-11-18T00:26:57+02	blob f99fc1c	r2_ע
+2	ת	gsm8k	1255-1319	65	63	1289,1310	-	-	commit 03c5a0a	2026-11-18T00:27:00+02	blob f4e30b8	r2_ת
+2	ק	gsm8k	1020-1109	90	84	1020,1030,1036,1043,1049,1095	-	-	commit ec86f90 (file re-written same content 00:27:57)	2026-11-18T00:27:08+02	blob 1a42331	r2_ק

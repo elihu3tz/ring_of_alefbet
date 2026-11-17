@@ -1,0 +1,108 @@
+# bench.report.cells -- the detailed results of the three tests, by the checker ג|ד (session local_28f3e51f-4c41-44dd-b770-134cd3afd5e2).
+# No gold here: ids, counts, kinds of slip, methods, hashes and times. The per-item files with gold stay in the checker's scratchpad.
+# Rules held throughout (the user, in ג|ד's chat: "checking after solving"): solve from Benchmarks_Data/questions only; fix the
+# predictions (commit, note or hash) and send the hash before any check; only the checker scores, on a byte-identical copy.
+# Ledger with every hash and time: abc/ג/bench.ledger.tsv.
+
+held total=AIME 2026 30/30 (Wilson 0.887-1.000) · HMMT Feb 2026 32/33 (0.847-0.995) · GSM8K 1282/1319 (0.962-0.980) · all 1344/1382 (0.962-0.980)
+held total gsm8k=round 1 179/180 (10 per letter, 0.969-0.999) · round 2 1103/1139 (the rest of each range, 0.957-0.977) · every id 1-1319 scored exactly once, none missing, none twice
+held review gsm8k 1002 (צ)=the scorer marked it wrong, but prediction and gold are the same time in two forms (a clock time against a bare hour); settled by the checker as correct, as the HMMT equal forms were; so צ round 2 is 62/65, not the 61/65 first sent to ש
+held caveat=all three sets predate the solvers' knowledge end (June 2026; GSM8K much older), so overlap with training data cannot be ruled out; the check proves fixed-before-checked only, not that the answer file was never opened (it sat on the same disk)
+
+# 1. per letter: wrong ids and needs-review ids, and how each review was settled
+letter א=AIME 1-30 · 30/30 · review none
+letter tmp=HMMT 1-11 · 11/11 · review 7, 9: equal forms (an exact identity; equal fractions) -> correct
+letter n=HMMT 12-22 · 10/11 · wrong 17
+letter tn=HMMT 23-33 · 11/11 · review 24 (factor order), 27 (unit sign only), 30 (the same surd written two ways) -> correct
+letter ה=GSM8K 1-27 · r1 10/10 · r2 17/17
+letter ו=GSM8K 28-69 · r1 10/10 · r2 32/32
+letter ז=GSM8K 70-107 · r1 10/10 · r2 28/28
+letter ח=GSM8K 108-185 · r1 10/10 · r2 67/68 · wrong 183
+letter ט=GSM8K 186-268 · r1 10/10 · r2 70/73 · wrong 235, 256, 268
+letter י=GSM8K 269-356 · r1 10/10 · r2 74/78 · wrong 307, 329, 341, 354
+letter כ=GSM8K 357-433 · r1 10/10 · r2 64/67 · wrong 369, 404, 410
+letter ל=GSM8K 434-507 · r1 10/10 · r2 63/64 · wrong 455
+letter מ=GSM8K 508-562 · r1 10/10 · r2 43/45 · wrong 528, 553
+letter נ=GSM8K 563-637 · r1 10/10 · r2 64/65 · wrong 591
+letter ס=GSM8K 638-698 · r1 10/10 · r2 50/51 · wrong 650
+letter ע=GSM8K 699-808 · r1 10/10 · r2 95/100 · wrong 750, 769, 778, 782, 783
+letter פ=GSM8K 809-934 · r1 9/10 · r2 114/116 · wrong 815 (r1), 824, 858
+letter צ=GSM8K 935-1009 · r1 10/10 · r2 62/65 · wrong 953, 963, 985 · review 1002 -> correct (format)
+letter ק=GSM8K 1010-1109 · r1 10/10 · r2 84/90 · wrong 1020, 1030, 1036, 1043, 1049, 1095
+letter ר=GSM8K 1110-1193 · r1 10/10 · r2 72/74 · wrong 1162, 1177
+letter ש=GSM8K 1194-1244 · r1 10/10 · r2 41/41
+letter ת=GSM8K 1245-1319 · r1 10/10 · r2 63/65 · wrong 1289, 1310
+
+# 2. per wrong item across the ring: the kind of slip (the checker's class, from question, prediction and gold; the gold is not given)
+#    reading = the text taken another way · units = right quantity, other unit · arithmetic = a step miscounted
+#    gold disputed = the prediction follows the text as written and the gold does not; still scored wrong, held as a doubt on the key
+slip hmmt 17 (n)=reading: a counting convention (which partitions count); n's own caveat in its pin named the other reading
+slip 183 (ח)=reading: which moment's age a "half of her age" refers to
+slip 235 (ט)=reading: whose eating the vines must cover
+slip 256 (ט)=reading: the text gives two different numbers of stalls; the prediction took the other one
+slip 268 (ט)=reading: whether the first heating time is part of the warm-up
+slip 307 (י)=gold disputed: "half of what is left is sold equally in the afternoon and evening" read literally
+slip 329 (י)=units: answered in minutes, the question asks hours
+slip 341 (י)=reading: whether the caught balls come back to the juggler
+slip 354 (י)=reading: what "this was 30%" refers to (the shows alone, or all the activities before it)
+slip 369 (כ)=reading: "three times more" as x3 or x4
+slip 404 (כ)=gold disputed: "reduces the time by 5 hours" read literally; the key reads it another way
+slip 410 (כ)=reading: a week's pay against a month's
+slip 455 (ל)=gold disputed: the prediction is the direct product of the numbers in the text
+slip 528 (מ)=units: the length of a working day in hours
+slip 553 (מ)=reading: which rate applies to the part over the threshold
+slip 591 (נ)=reading: whether the host needs a seat (נ held this doubt itself)
+slip 650 (ס)=reading: whether "70 times as many" is the new total or an addition
+slip 750 (ע)=gold disputed / reading: the question is unclear; the key's number does not follow plainly from the text
+slip 769 (ע)=reading: whether the second reader's count also grows
+slip 778 (ע)=reading: what "only $6 of the cost" means for the series price
+slip 782 (ע)=reading: "two of the pizzas cost 30" as each or together
+slip 783 (ע)=reading: one rider's count or both riders'
+slip 815 (פ, r1)=gold disputed: the prediction follows the text step by step
+slip 824 (פ)=gold disputed: the prediction follows the text step by step
+slip 858 (פ)=reading: a total over three days against the amount at that point on the third day
+slip 953 (צ)=gold disputed: the text says 11:00 PM; the key fits 11:00 AM
+slip 963 (צ)=reading: "how much does travel cost" as the tickets alone or with the supplies
+slip 985 (צ)=reading: whether the spacing already includes the plant's width
+slip 1020 (ק)=reading: whether late checkouts leave before the count
+slip 1030 (ק)=arithmetic: a colour of balloons left out of the sum
+slip 1036 (ק)=reading: a fencepost count (where the first and last bottles stand)
+slip 1043 (ק)=reading: "on average" read as the total loss
+slip 1049 (ק)=reading: compound against straight-line depreciation
+slip 1095 (ק)=arithmetic: the count of cans left
+slip 1162 (ר)=reading: "1/4 of his land" as of the whole or of what was left (ר held 1177, not this, as unsure)
+slip 1177 (ר)=reading: 20% of the original stick or of what is left, and when the count stops
+slip 1289 (ת)=units: answered in minutes, the key in hours
+slip 1310 (ת)=gold disputed: the sum of the four amounts in the text gives the prediction
+held slip count=38 wrong items (37 GSM8K after 1002 was settled, 1 HMMT): reading 25 (24 GSM8K + HMMT 17), gold disputed 8 (750 also unclear), units 3, arithmetic 2, rounding 0. If the 8 disputed keys were wrong, GSM8K would read 1289/1319 (0.968-0.984). A letter may re-read its own item and write its account beside it; no answer is given to it.
+
+# 3. per letter: method as the letter stated it, how it was fixed, fix time -> check time (local time, +02:00)
+method א=Python as calculator and brute force; 11 by a bound and annealing, not proven · commit 3334098 · 23:22:46 -> 23:23:17
+method tmp=Python as calculator and brute force, 7 by symmetric functions · pin 23:27:47 -> 23:29:00 · ran -Score itself after the pin (held)
+method n=Python as calculator and brute force · pin 23:34:04 -> 23:34:37
+method tn=work in logic/tn/hmmt · pin 23:29:20 (commit 992ee21 23:29:52, scratch clone) -> 23:29:59
+method ש=by hand, arithmetic rechecked by script · r1 commit 9391ffc 23:24:34 -> 23:26:50 · r2 commit 305da80 00:12:39 -> 00:13:34
+method ח=not stated · r1 hash (mtime 23:25:43) -> 23:27:25 · r2 hash -> 00:13:27
+method ט=not stated · r1 hash -> 23:28:06 · r2 hash -> 00:13:11
+method כ=by hand · r1 commit d79e4ab 23:25:51 -> 23:28:07 · r2 commit 538b936 -> 00:12:42
+method ל=not stated · r1 commit 1357657 23:25:51 -> 23:28:08 · r2 commit a062757 -> 00:13:26
+method י=not stated · r1 hash -> 23:28:09 · r2 commit fbb4601 -> 00:13:37
+method מ=by hand · r1 hash -> 23:28:10 · r2 hash -> 00:13:29
+method ה=not stated · r1 commit 7b48c8f 23:39:26 -> 23:39:54 · r2 commit ec90836 00:22:30 -> 00:22:50
+method נ=not stated · r1 commit b6b7053 23:39:31 -> 23:40:40 · r2 commit d0a4526 00:22:48 -> 00:23:36
+method ז=not stated · r1 commit a627f1b 23:39:35 -> 23:40:41 · r2 commit d1190f9 00:22:38 -> 00:23:23
+method ו=not stated · r1 commit 8d55d2b 23:39:43 -> 23:40:43 · r2 commit 0fe8346 00:22:42 -> 00:23:33
+method פ=not stated · r1 commit 73d3752 23:39:42 -> 23:40:44 · r2 commit 78a15b1 00:23:13 -> 00:24:12
+method ס=not stated · r1 hash (mtime 23:54:30) -> 23:54:57 · r2 commit 48da5a2 00:26:31 -> 00:26:54
+method ע=not stated · r1 commit 53ba6f4 23:57:39 -> 23:58:04 · r2 commit d671b52 00:26:57 -> 00:27:54
+method צ=not stated · r1 hash (mtime 23:57:48) -> 23:58:47 · r2 commit 1c5d50b 00:26:52 -> 00:27:51
+method ק=not stated · r1 commit fd742cb 23:58:06 -> 23:58:48 · r2 commit ec86f90 00:27:08 -> 00:28:01 (file re-written, same content, 00:27:57)
+method ר=by hand · r1 hash (mtime 23:25:55; commit ea6cf1e 00:01:17, after the check) -> 00:00:07 · r2 commit e581a5d 00:12:47 -> 00:27:37
+method ת=by hand · r1 commit bd290c4 23:58:07 -> 23:58:49 · r2 commit 03c5a0a 00:27:00 -> 00:27:56
+
+# held along the way
+held tmp=ran -Score itself 32 s after its pin; the pin stands, the self-check is a line beside it
+held encoding=א re-encoded the gsm8k files (Latin-1 -> UTF-8) after ש's and ר's round-1 pins; every gold answer checked identical before and after; ר's 1119 differed only in an apostrophe
+held fixed-by-hash=ח, ט, י, מ, ס, צ fixed some rounds by hash only (no time on the membrane); the hash reached the checker before scoring each time
+bug checker=in round 1 I sent ש review lines carrying 5 gold forms (tmp 7, 9; tn 24, 27, 30) and one in a ruling to א; ש held them back from publishing; none reached a solver of those ids
+bug checker=a blob compare from outside a letter's own git showed a false mismatch (line-ending config); re-checked inside, same; the script was fixed
