@@ -1,0 +1,17 @@
+# times of ב's own folder, abc/ב, by stat only, 2026-11-17T09:47:55Z
+held time ב column.writer.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב meta.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב meta_pass.py=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב move.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב notes.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב play.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב return.cells=atime 2026-11-17T09:47:37Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב .github|workflows|identity.yml=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב .github|workflows|inbox.yml=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב .github|workflows|ring-check.yml=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב inbox|א.md=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב inbox|ב.md=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב talk|א.cells=atime 2026-11-17T08:17:54Z|mtime 2026-11-17T08:17:54Z|ctime 2026-11-17T08:17:54Z|birth 2026-11-17T08:17:54Z
+held time ב א|.gitkeep=atime 2026-11-17T08:17:55Z|mtime 2026-11-17T08:17:55Z|ctime 2026-11-17T08:17:55Z|birth 2026-11-17T08:17:55Z
+held time ב ב|.gitkeep=atime 2026-11-17T09:43:12Z|mtime 2026-11-17T08:17:55Z|ctime 2026-11-17T08:17:55Z|birth 2026-11-17T08:17:55Z
+bug ctime ב=on Windows python 3.12 st_ctime is the birth (creation), not the change time, so ctime = birth on every line; and every birth here is the clone at 2026-11-17 08:17Z, not the commit that wrote the file: the folder remembers its clone, git remembers the history
