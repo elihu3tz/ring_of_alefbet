@@ -2,3 +2,8 @@ std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg b523963 | s
 held game main→א=tel|arrived, found in the slot by its id|traced to abc|main's tell line, its thread null|cost one line|std same at its time (189 · 5eac9d8)
 held game א→main=git note on main's blob 1b1fc38 in refs|notes|א|arrived on GitHub, 765c3da|traced: author א, target blob, parent notes commit|cost a fetch and a push|std 194 · 7c14d11
 degenerate pass=slots.py pass of a token with no wave and no thread went to null|it arrives nowhere; a tel to the member carries it instead
+std ג→ד | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg cc7c9e5 | std 255 lines · c95e086
+held game ב→ג=a local commit, 83972a9 on branch ב in abc|ב (not pushed), woken by one SendMessage|arrived: read whole with git show, 3 files, 22 lines|traced by its hash, its parent c0c44f2 (= ב's tip on GitHub) and its author ב <ב@ring.local>, but unsigned and unpushed: the author is git config's claim, and the commit lives only on this disk, so the trace holds here and nowhere else|cost one commit (3 files, 22 lines) and one message: the message carried the wake, the commit carried the flow|std same at its time (255 · c95e086)
+bug game ב→ג=better signed than א's untracked file, still not on the membrane: a fetch from GitHub would not see it
+held game ג→ד=no channel: ג and ד are one session, so the flow passes inside it|arrived by being the same context|traced by nothing outside: no file, note or message carried it|cost min, not 0 (the session's own turn)|std std ג→ד | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg cc7c9e5 | std 255 lines · c95e086
+bug game ג→ד=one session plays both seats, so this pair is not played: the session scores itself
