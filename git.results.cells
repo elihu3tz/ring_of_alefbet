@@ -334,3 +334,5 @@ not(git י)=repair is not on the read-only list or carries a writing flag, held 
 # run י add to .gitignore: logic/ring/state, logic|.envelope, logic/ring/sheet.jsonl, logic/ring/dict.log
 # why: today an add of logic would swallow the 1.5 GB of histories, the nested git and two large logs; nothing is deleted, they are only left out of the next commit
 not(git י)=add is not on the read-only list or carries a writing flag, held for the user
+# linked console verification log
+# console.log: https://github.com/elihu3tz/ring_of_alefbet/blob/main/console.log
