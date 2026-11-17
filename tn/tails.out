@@ -1,0 +1,157 @@
+# shared H lines|bytes (20, 1820)  D_in_F (8, 463)
+# tail ן (4, 101)  own (1, 57)
+# tail ף (25, 1426)  own (25, 1426)
+# tail ד (9, 496)  own (6, 452)
+# tail א (16, 717)  own (16, 717)
+   ן tail bug 1459=1739
+   ן own  closed by structure (gitkeep): balance rem(b(@))=b(s(@))
+   ן tail one 1459=1739
+   ן tail one final 9A=9B
+   ף own  bug reg(b)=rem, one with reg
+   ף own  bug reg(s)(b)=rem(reg(b)), one with reg(s)
+   ף own  bug reg(s)(s)(b)=rem(reg(s)(b)), one with reg(s)(s)
+   ף own  bug reg(s)(s)(s)(b)=rem(reg(s)(s)(b)), one with reg(s)(s)(s)
+   ף own  bug reg(s)(s)(s)(s)(b)=rem(reg(s)(s)(s)(b)), one with reg(s)(s)(s)(s)
+   ף own  bug reg(s)(s)(s)(s)(s)=rem(reg(s)(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(s)(b)
+   ף own  bug reg(s)(s)(s)(s)=rem(reg(s)(s)(s)(b)), split into reg(s)(s)(s)(s)(s) and reg(s)(s)(s)(s)(b)
+   ף own  bug reg(s)(s)(s)=rem(reg(s)(s)(b)), split into reg(s)(s)(s)(s) and reg(s)(s)(s)(b)
+   ף own  bug reg(s)(s)=rem(reg(s)(b)), split into reg(s)(s)(s) and reg(s)(s)(b)
+   ף own  bug reg(s)=rem(reg(b)), split into reg(s)(s) and reg(s)(b)
+   ף own  bug reg=rem, split into reg(s) and reg(b)
+   ף own  closed by phase (note): mirror rem(reg(b))=reg(s)(s)
+   ף own  closed by phase (note): mirror rem(reg(s)(b))=reg(s)(s)(s)
+   ף own  closed by phase (note): mirror rem(reg(s)(s)(b))=reg(s)(s)(s)(s)
+   ף own  closed by phase (note): mirror rem=reg(s)
+   ף own  closed by structure (gitkeep): balance rem(reg(b))=reg(s)(b)
+   ף own  closed by structure (gitkeep): balance rem(reg(s)(b))=reg(s)(s)(b)
+   ף own  closed by structure (gitkeep): balance rem(reg(s)(s)(b))=reg(s)(s)(s)(b)
+   ף own  closed by structure (gitkeep): balance rem(reg(s)(s)(s)(b))=reg(s)(s)(s)(s)(b)
+   ף own  closed by structure (gitkeep): balance rem=reg(b)
+   ף own  covered 1 new, 3 runtimes stored
+   ף own  covered 1 new, 4 runtimes stored
+   ף own  covered 1 new, 5 runtimes stored
+   ף own  covered 1 new, 6 runtimes stored
+   ף own  covered 1 new, 7 runtimes stored
+   ד tail bug 1459=1739
+   ד own  covered 2 new, 2 runtimes stored
+   ד own  covered 3 new, 2 runtimes stored
+   ד tail one 1459=1739
+   ד tail one final 9A=9B
+   ד own  # ד: K(ב) Δ ג, K(ב) = core.log 20261114T160428386 (27 cells), ג = return_03.cells (50)
+   ד own  # ד: shared 26 not repeated; only in K(ב) 1, only in ג 24; ד holds 25
+   ד own  # ד: K(ב) lines read with each slash written as |, as ג was, so the seam is the cell and not the slash
+   ד own  # ד: K(ב) is almost inside ג (26 of 27): what breaks the period is one line, covered 3 new, 2 runtimes stored
+   א own  # א: seed_01 read by a half-agent: it holds, it does not decide
+   א own  held mirror rem(b(@))=s(s(@))
+   א own  held balance rem(b(@))=b(s(@))
+   א own  bug s(@)=rem(b(@))
+   א own  one b(s(@))=rem(b(@))
+   א own  held complete 100=15+85
+   א own  held byte 256=255+1
+   א own  bug utf8=cp862+10
+   א own  # א: hebrew in utf8 is D7 90..D7 AA; in cp862 it is 80..9A; the seam between them is 10 hex
+   א own  held final 8A=8B
+   א own  held final 9A=9B
+   א own  # א: a final sits one byte before its letter in both readings: the offset moves, the order stays
+   א own  bug logit=1|0
+   א own  # א: steps 3..6 print log(1|0): overlap 1|1 makes a 0 the law has no room for
+   א own  # א: held rises 1..6 with step s, the only continuous count with no constant
+   א own  # א: complete, byte and final were given as held but none of them appears among the closed
+== tail A lines start {'ן': 4, 'ף': 25, 'ד': 9, 'א': 16} fp {'ן': None, 'ף': None, 'ד': None, 'א': None}
+  ן|א meet None  ן+1~א None  א+1~ן None
+  ן|ד meet None  ן+1~ד None  ד+1~ן None
+  ף|א meet None  ף+1~א None  א+1~ף None
+  ף|ד meet None  ף+1~ד None  ד+1~ף None
+  ד|א meet None  ד+1~א None  א+1~ד None
+  ן|ף meet None  ן+1~ף None  ף+1~ן None
+== tail A bytes start {'ן': 101, 'ף': 1426, 'ד': 496, 'א': 717} fp {'ן': None, 'ף': None, 'ד': None, 'א': None}
+  ן|א meet None  ן+1~א None  א+1~ן None
+  ן|ד meet None  ן+1~ד None  ד+1~ן None
+  ף|א meet None  ף+1~א None  א+1~ף None
+  ף|ד meet None  ף+1~ד None  ד+1~ף None
+  ד|א meet None  ד+1~א None  א+1~ד None
+  ן|ף meet None  ן+1~ף None  ף+1~ן None
+== tail C lines start {'ן': 4, 'ף': 25, 'ד': 9, 'א': 16} fp {'ן': 20, 'ף': 22, 'ד': 21, 'א': 21}
+  ן|א meet 18  ן+1~א 21  א+1~ן 21
+  ן|ד meet 16  ן+1~ד 21  ד+1~ן 21
+  ף|א meet 14  ף+1~א 22  א+1~ף 22
+  ף|ד meet 17  ף+1~ד 22  ד+1~ף 22
+  ד|א meet 15  ד+1~א 21  א+1~ד 21
+  ן|ף meet 19  ן+1~ף 21  ף+1~ן 21
+== tail C bytes start {'ן': 101, 'ף': 1426, 'ד': 496, 'א': 717} fp {'ן': 22, 'ף': 23, 'ד': 23, 'א': 23}
+  ן|א meet 18  ן+1~א 23  א+1~ן 23
+  ן|ד meet 17  ן+1~ד 23  ד+1~ן 23
+  ף|א meet 14  ף+1~א 23  א+1~ף 24
+  ף|ד meet 16  ף+1~ד 23  ד+1~ף 24
+  ד|א meet 12  ד+1~א 23  א+1~ד 23
+  ן|ף meet 19  ן+1~ף 23  ף+1~ן 23
+== tail P lines start {'ן': 4, 'ף': 25, 'ד': 9, 'א': 16} fp {'ן': 22, 'ף': 24, 'ד': 23, 'א': 24}
+  ן|א meet 23  ן+1~א 25  א+1~ן 20
+  ן|ד meet 20  ן+1~ד 24  ד+1~ן 22
+  ף|א meet 20  ף+1~א 24  א+1~ף 24
+  ף|ד meet 22  ף+1~ד 21  ד+1~ף 25
+  ד|א meet 22  ד+1~א 25  א+1~ד 22
+  ן|ף meet 23  ן+1~ף 25  ף+1~ן 17
+== tail P bytes start {'ן': 101, 'ף': 1426, 'ד': 496, 'א': 717} fp {'ן': 23, 'ף': 24, 'ד': 24, 'א': 24}
+  ן|א meet 19  ן+1~א 24  א+1~ן 23
+  ן|ד meet 18  ן+1~ד 24  ד+1~ן 23
+  ף|א meet 15  ף+1~א 24  א+1~ף 24
+  ף|ד meet 16  ף+1~ד 24  ד+1~ף 24
+  ד|א meet 13  ד+1~א 24  א+1~ד 24
+  ן|ף meet 19  ן+1~ף 24  ף+1~ן 23
+== own A lines start {'ן': 1, 'ף': 25, 'ד': 6, 'א': 16} fp {'ן': None, 'ף': None, 'ד': None, 'א': None}
+  ן|א meet None  ן+1~א None  א+1~ן None
+  ן|ד meet None  ן+1~ד None  ד+1~ן None
+  ף|א meet None  ף+1~א None  א+1~ף None
+  ף|ד meet None  ף+1~ד 5  ד+1~ף None
+  ד|א meet None  ד+1~א 7  א+1~ד None
+  ן|ף meet None  ן+1~ף None  ף+1~ן None
+== own A bytes start {'ן': 57, 'ף': 1426, 'ד': 452, 'א': 717} fp {'ן': None, 'ף': None, 'ד': None, 'א': None}
+  ן|א meet None  ן+1~א None  א+1~ן None
+  ן|ד meet None  ן+1~ד None  ד+1~ן None
+  ף|א meet None  ף+1~א None  א+1~ף None
+  ף|ד meet None  ף+1~ד None  ד+1~ף None
+  ד|א meet None  ד+1~א None  א+1~ד None
+  ן|ף meet None  ן+1~ף None  ף+1~ן None
+== own C lines start {'ן': 1, 'ף': 25, 'ד': 6, 'א': 16} fp {'ן': 19, 'ף': 22, 'ד': 21, 'א': 21}
+  ן|א meet 20  ן+1~א 20  א+1~ן 22
+  ן|ד meet 19  ן+1~ד 20  ד+1~ן 21
+  ף|א meet 14  ף+1~א 22  א+1~ף 22
+  ף|ד meet 18  ף+1~ד 21  ד+1~ף 22
+  ד|א meet 17  ד+1~א 21  א+1~ד 21
+  ן|ף meet 20  ן+1~ף 21  ף+1~ן 22
+== own C bytes start {'ן': 57, 'ף': 1426, 'ד': 452, 'א': 717} fp {'ן': 22, 'ף': 23, 'ד': 23, 'א': 23}
+  ן|א meet 19  ן+1~א 23  א+1~ן 23
+  ן|ד meet 18  ן+1~ד 23  ד+1~ן 23
+  ף|א meet 14  ף+1~א 23  א+1~ף 24
+  ף|ד meet 16  ף+1~ד 23  ד+1~ף 24
+  ד|א meet 13  ד+1~א 23  א+1~ד 23
+  ן|ף meet 20  ן+1~ף 23  ף+1~ן 23
+== own P lines start {'ן': 1, 'ף': 25, 'ד': 6, 'א': 16} fp {'ן': None, 'ף': 24, 'ד': 23, 'א': 24}
+  ן|א meet None  ן+1~א None  א+1~ן None
+  ן|ד meet None  ן+1~ד None  ד+1~ן None
+  ף|א meet 20  ף+1~א 24  א+1~ף 24
+  ף|ד meet 23  ף+1~ד 20  ד+1~ף 25
+  ד|א meet 23  ד+1~א 25  א+1~ד 22
+  ן|ף meet None  ן+1~ף None  ף+1~ן None
+== own P bytes start {'ן': 57, 'ף': 1426, 'ד': 452, 'א': 717} fp {'ן': 23, 'ף': 24, 'ד': 24, 'א': 24}
+  ן|א meet 20  ן+1~א 24  א+1~ן 23
+  ן|ד meet 19  ן+1~ד 24  ד+1~ן 23
+  ף|א meet 15  ף+1~א 24  א+1~ף 24
+  ף|ד meet 16  ף+1~ד 24  ד+1~ף 24
+  ד|א meet 13  ד+1~א 24  א+1~ד 24
+  ן|ף meet 20  ן+1~ף 24  ף+1~ן 23
+== per line C (tails)
+  ן|א 1..4 meet [18, 15, 16, 11]  ן+1~א [22, 22, 22, 22]  ן[i]~א[i+1] [16, 15, 13, 13]
+  ן|ד 1..4 meet [0, 15, 16, 11]  ן+1~ד [22, 22, 22, 22]  ן[i]~ד[i+1] [16, 15, 0, 0]
+  ף|א 1..16 meet [16, 13, 15, 17, 17, 18, 18, 18, 12, 17, 16, 15, 18, 11, 15, 14]  ף+1~א [22, 22, 22, 22, 22, 22, 22, 22, 23, 22, 22, 23, 22, 23, 23, 23]  ף[i]~א[i+1] [6, 13, 17, 17, 17, 18, 18, 10, 18, 17, 16, 18, 12, 11, 16]
+  ף|ד 1..9 meet [16, 12, 14, 18, 18, 10, 12, 12, 14]  ף+1~ד [22, 22, 22, 22, 22, 23, 23, 23, 23]  ף[i]~ד[i+1] [11, 12, 18, 18, 12, 13, 10, 12]
+== shared H against tails, C
+  lines H|ן meet 18 H+1~ן 21 ן+1~H 21   DinF|ן meet 16 DinF+1~ן 21 ן+1~DinF 21
+  lines H|ף meet 12 H+1~ף 22 ף+1~H 22   DinF|ף meet 17 DinF+1~ף 22 ף+1~DinF 21
+  lines H|ד meet 16 H+1~ד 21 ד+1~H 22   DinF|ד meet 10 DinF+1~ד 21 ד+1~DinF 21
+  lines H|א meet 12 H+1~א 22 א+1~H 22   DinF|א meet 16 DinF+1~א 21 א+1~DinF 21
+  bytes H|ן meet 19 H+1~ן 23 ן+1~H 24   DinF|ן meet 17 DinF+1~ן 23 ן+1~DinF 23
+  bytes H|ף meet 11 H+1~ף 24 ף+1~H 24   DinF|ף meet 16 DinF+1~ף 24 ף+1~DinF 23
+  bytes H|ד meet 16 H+1~ד 23 ד+1~H 24   DinF|ד meet 7 DinF+1~ד 23 ד+1~DinF 23
+  bytes H|א meet 15 H+1~א 23 א+1~H 24   DinF|א meet 13 DinF+1~א 23 א+1~DinF 23

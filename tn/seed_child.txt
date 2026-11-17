@@ -1,0 +1,8 @@
+SEED child of tn. Read std/seed_01.txt (law), tn/return.cells. Hebrew to the user. Hold, do not decide.
+LEARNED: with the ב header (20 lines) and ד-inside-ף held apart, ף meets א before ן; ן lands
+  on א or ד one turn later only at the fixed point. ן's one early landing is static: ן line i
+  = ד line i+1. On the real line (A) ד itself lands on א at turn 7 (own cut).
+TEST: (1) read every final (ך ם ן ף ץ) line i against each return line i+1: is the shift
+  one line everywhere? (2) narrow the gap 1|256 to 1|65536: does ד->א on the real line stay?
+Write only in your own folder; no core.jl, observe, std. RETURN cells: bug a=b | held <kind>
+a=b | one a=b | # text ('|' for '/'). SEED child at most half this.

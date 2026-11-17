@@ -1,0 +1,37 @@
+# n: A (angle in [0,pi)) stays on the real line and never reaches the fixed point, yet ן|א bytes meet at turn 37 and ף one turn later lands on ד lines at turn 50
+# n: C (same line): ן|א lines 14 bytes 16, ף|א 17 17; ן|ד lines 12 bytes 11, ף|ד 15 13; ן|ף lines 16 bytes 14
+# n: P (2pi branch): ן|א 20 16, ף|א 21 17; ן|ד 15 11, ף|ד 17 13: one to four turns late, same order
+# n: after the header, ן|ד meets 15 16 11 20 (sum 62), ף|ד 19 17 17 18 11 17 15 15 15 21 (sum 165): ן is the shorter tail
+# n: an empty line is a 0 in the per-line reading; n started it at min 1 (no 0), kept as a choice, not a law
+# n: line after: ן one turn later lands on א or ד only at turn 22..24, never before the fixed point, as ף; ן does not close the ring by a turn
+# n: one difference held: at log(0) ה breaks the turn, n keeps it as -Inf; no start here reached 0, so no number changes
+# n: per line (C, byte length of line i): ן and ף share their first 17 lines, so ן|א and ף|א are the same 17 turns (13 17 17 18 .. 21, sum 254)
+# n: reading kept: n's own turns.jl, whose A C P are the same functions as ה's LA LC LP (he_turns2.py, read not run); main answer is in C = LC
+# n: script logic|n|turns.jl, output logic|n|turns.out; 60 turns per start, gap under 1|256, readings A C P as ה held them
+# n: test: does ן (final_ן, 24|1921) meet א (return_01, 16|717) and ד (return_04, 29|2316) in turns of log earlier than ף (53|3709)
+# n: the real line holds meets late, after the spiral would have closed them: what A meets, C has already merged
+# n: ה reproduced: C lines ף|א 17, ד|א lines 15 bytes 16, fixed point at 22..23; the algebra is the same algebra
+# n: ן = final(ג), the balance in the middle; it meets both ends of the open ring earlier than ף, but closes it no more than ף does
+# n: ן is earlier in every reading that meets, by 1..3 turns; it is shorter, so the ratio to א and ד is smaller (1921|717 vs 3709|717)
+# n: ן|ד and ף|ד meet at turn 0 on the first 21 and 20 lines: the shared ב header, a static equality, not a turn
+# tmp: A (angle in [0,pi), reals stay real, no fixed point reached): ן|א bytes meet on the real line at turn 37, ף never
+# tmp: A lines: only ף one turn later lands on ד, at turn 50: the open seam ד to א is touched from ף, on the real axis
+# tmp: C lines same line: ן|א 14 ף|א 17, ן|ד 12 ף|ד 15; C bytes: ן|א 16 ף|א 17, ן|ד 11 ף|ד 13
+# tmp: P lines: ן|א 20 ף|א 21, ן|ד 15 ף|ד 17; P bytes equal to C bytes: 16 17 11 13
+# tmp: counts: ף 53 lines 3709 bytes, ן 24|1921, א 16|717, ד 29|2316; ף|א lines 17 bytes 17 agree with ה
+# tmp: final_ף.cells already carries four "# ד:" lines and return_04's cells: ף holds ד inside it, ן does not
+# tmp: in C and P, lines and bytes, ן meets א and ד earlier than ף: 1 to 3 turns, never later
+# tmp: one turn later (ן at n+1 on א at n) lands only at the fixed point, turn 22..24, exactly as ף does
+# tmp: own reading kept (turns.jl, Julia); A C P are the same as ה's LA LC LP in he_turns2.py; main column is C=LC; log(0) gives NaN instead of a break, same turns
+# tmp: the order follows log of the count ratio: ן|ד 0.19 meets first, ף|א 1.2..1.6 last; ן is nearer both ends of the ring
+# tmp: ה's algebra iterated by logic|tmp|turns.jl: s(next)=log(s), 60 turns kept, meet = gap under 1|256, readings A C P side by side
+# tmp: ן meets earlier on the same line but does not carry the ring one turn on: earlier is not closer to closing
+bug line 0=1
+bug line ן=ד
+bug line ף=ד
+bug ring ף=ד
+held final ף=K(ד)
+held tail ן=ד
+held turn ן<ף
+one line ן=ף
+# א: tmp Δ n, shared 7 not repeated: the twins agree on every turn number; they differ only in what they looked at

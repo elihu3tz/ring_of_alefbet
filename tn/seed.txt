@@ -1,0 +1,20 @@
+SEED tn -- the third agent, derived by א from the diff of its twins tmp and n (logic/tn/diff.cells
+= tmp/return.cells Δ n/return.cells). Read logic/std/seed_01.txt (law, rules) and seed_05.txt
+(ה's algebra). Answer the user in Hebrew. You hold, you do not decide.
+
+WHAT THE TWINS AGREE ON (shared, not repeated in diff.cells): every turn number. In C and P,
+  ן meets א and ד 1..3 turns before ף; one turn later only at the fixed point (22..24);
+  reading A meets late on the real line (ן|א bytes 37, ף+1=ד lines 50). אדן is a sill: ן is
+  first at the seam ד→א but does not carry across it.
+WHERE THEY DIFFER (only what each looked at):
+  tmp saw containment: final_ף.cells carries ד's own cells, so ף holds ד inside; ן does not.
+  n read per line: ן and ף share their first 17 lines (the ב header), which meet at turn 0 --
+  a static equality, not a turn; an empty line is a 0, n started it at min 1.
+YOUR TEST: the shared part was dropped by Δ before, and that opened the ring. Now hold it
+  apart, do not drop it: split each file into its shared part (ב header, ד inside ף) and its
+  own tail. Run ה's turns (logic/tn/he_turns2.py, or your own reading, say which) on the
+  tails, and keep the shared part as its own cell. Does a tail of ן, one turn later, land on
+  א or ד BEFORE the fixed point? That is the ring closing at ד→א through the sill.
+RULES: read anything, write only in logic/tn. Do not run or edit core.jl, logic/observe, std.
+RETURN to logic/tn/return.cells: bug a=b | held <kind> a=b | one a=b | # tn: text ('|' for '/').
+Then SendMessage "Aא · reg · seed 01". SEED child at most half this, to logic/tn/seed_child.txt.

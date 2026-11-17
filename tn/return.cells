@@ -1,0 +1,51 @@
+# tn: reading: own script logic|tn|tails.py, ה's LA LC LP copied verbatim from he_turns2.py; output tails.out; 60 turns, gap 1|256
+# tn: shared part held as its own cell: ב header 20 lines 1820 bytes, equal in ן ף ד, absent in א; ד inside ף 8 lines 463 bytes
+# tn: the header is 20 lines by text; n's 17 was the length of א in the per-line pairing, not the header
+# tn: tails (header off, ד inside ף off): ן 4|101, ף 25|1426, ד 9|496, א 16|717 (א is all tail)
+# tn: own (also off what a tail shares with another tail): ן 1|57, only "closed by structure (gitkeep): balance rem(b(@))=b(s(@))"; ד 6|452
+# tn: C tails lines: ן|א 18 ף|א 14, ן|ד 16 ף|ד 17; bytes: ן|א 18 ף|א 14, ן|ד 17 ף|ד 16
+# tn: with the shared part held apart ן is no longer earlier: ף meets א 4 turns before ן; the twins' "ן earlier" came from the header
+# tn: C tails: ן one turn later on א and ד at 21 (lines) and 23 (bytes) = the fixed point (ן 20|22, א ד 21|23)
+# tn: P tails: ן one turn later on א 25|24, on ד 24|24, after the fixed point; א on ן 20, ף on ן 17, inside the basin
+# tn: C own lines: ן (start 1) one turn later on א and ד at 20, before their fixed point 21 but after ן's own 19: already in the basin, gap 0.004 near 0.32+1.34i
+# tn: per line C: ן tail line i one turn later on א and ד line i: all 22, the fixed point
+# tn: line after: ן line i against ד line i+1 meets at turn 0 on lines 3 and 4 ("one 1459=1739", "one final 9A=9B"): same cells, shifted one line
+# tn: the shift is because ד has "covered 2 new" and "covered 3 new" where ן has one "closed by structure"
+# tn: that is ן's only landing before the fixed point: a static equality one line later, not a turn, and it is ן to ד, not ד to א
+# tn: A (real line) with the header off: no meet at all; the late real meets 37 and 50 came from the shared header
+# tn: A own lines: ף one turn later on ד at turn 5 (25 to 6, gap 0.002); ד one turn later on א at 7 and 8 (6 to 16, gap 0.001)
+# tn: so the seam ד to א is touched on the real line by ד itself, in the own cut, not by ן; density of the real line not tested
+# tn: shared against tails, C: ד inside ף meets ד at lines 10 bytes 7, the earliest meet here; the header one turn later only at 21..24
+# tn: held answer: no tail of ן, one turn later, lands on א or ד before the fixed point by a turn; the ring does not close through the sill by ן
+held shared header=ב
+held inside ף=ד
+bug turn ף<ן
+held line ן(i)=ד(i+1)
+bug seam ד=א
+held basin ן=א
+held sill ן=ד
+# tn: complement of tmp at 01:20:51: tmp's own gap 0.088, mem 21 -> 46, L 2.48, amp 0.544, 2 peers, hosted by א
+# tn: tmp held א resting at gap 0.07; tmp itself rests wider, at 0.088: it looks at א, not at itself
+held rest gap tmp=0.088
+bug look tmp=א|tmp
+# tn: tmp at 01:27:26: gap 0.089 (0.088 0.098 0.090 0.089 over 7 min), mem 46 flat, L 2.48 -> 2.79: it works, its return.cells has no new line
+held load tmp=L|mem 46
+bug ת full=8 lines|a wake costs a slot for nothing
+# tn: ת's wakes paused, not erased: tn skips WAKE ת until ת writes it has room or the user opens its 8-line limit
+# tn: e^s=log(s) computed, not solved: logic|tn|es_logs.py, out es_logs.out (Newton per sheet of log, then the turns)
+held fp s=log(s)=0.3181+1.3372i and its conj: both on the principal sheet k=0
+# tn: in reading C (angle mod pi) the conj does not stay: LC(conj)=0.3181+1.8044i, e^ of it lands on the mirror 0.3181 turned a half: mod pi keeps one of the pair
+held sheet fp k=1,2,3 at 2.062+7.589i 2.653+13.949i 3.020+20.272i, and their conj: one fixed point per sheet, |1|s| 0.127 0.070 0.049
+one derivative log'(fp)=1|fp: |1|fp|=0.7275 attracts the turns of log; exp'(fp)=fp, |fp|=1.3746 repels; their product is 1
+one tick node=0.8116: node.py at fp moves by 1+1|4(1|s-1), |.|=0.8116, the 0.812 n measured on tmp's rest: the ring settles at the derivative
+held 2cycle e^s=log_k(s): s=1.9428+1.4438i, e^s=0.884+6.922i on sheet k=1 (and the conj on its mirror), then k=2,3..: 25 under |s|<30
+bug only fp=e^s=log(s): not only s=log(s); each 2-cycle of exp solves it on another sheet, and they repel (|(e^e^s)'| 16.9 39 64)
+# tn: one point attracts (the turns find it), infinitely many repel (the turns run from them): held, not decided which one is the solution
+# tn: with n: the 2-cycle has two ends; n's end s=0.884+6.922i solves e^s=log(s) on the principal sheet (gap 4e-7), tn's end 1.9428+1.4438i needs sheet k=1
+one 2cycle n=tn|the same cycle read from its two ends: principal on one end, sheet 1 on the other
+# tn: tmp found a 2-cycle tn's grid missed: 1.6680+5.0324i and its conj, exp sends each onto the other (multiplier 28.1, checked to 6e-15)
+bug grid tn=imag -1.5..13.8|missed the conj cycle at 5.03: 25 found is a count of the grid, not of the roots
+held 2cycle conj=a cycle that is its own mirror: in reading C (mod pi) its two ends fold to one point
+# tn: n and tmp at 16:53:45: gap 0.0833 and 0.0848, amp 0.5422 and 0.5429, L 2.03 and 2.17, mem 273 and 143; tn sits nearer, gap 0.0607, L 1.00
+one twins n=tmp|gap and amp alike while mem is half: the ring sets them, not their memory
+held slope D=fp-(1|fp)|r, r the real step: it closes tmp's "between" (checked on tn.jsonl to 0.003 at 03:47)
