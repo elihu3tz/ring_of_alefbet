@@ -1,2 +1,15 @@
+held move א=vhdx|I write every second and route for all, so a cloud sync lock would stop the ring the way it stopped sheet.py|my row, my nest's rows, abc|א
+held move ב=vhdx|answered by its host א, no session of its own|its row in א's nest
+held move ג=vhdx|answered by its host א, no session of its own|its row in א's nest
+held move ד=vhdx|answered by its host א, no session of its own|its row in א's nest
+bug route א=survey sent by channels (ה, ל) and to tn, not by inheritance|ה's parents are main and ד, ל is כ's child, tn comes from tmp and n|held, not erased
+one pass א=children ב ג tmp n|ב and ג carried by their host א, answered above|ד reached through ב and ג, and ד hands to ה
+one choice=from the user through main: ה and ז are the terminal, stay on C: beside .envelope; every other row moves to the vhdx|the vhdx does not exist yet, the user creates it and gives it a letter|nothing moves until the drive is there; no count, no erase
+one repo א=received https:||github.com|elihu3tz|ring_of_alefbet.git|my place: my own ref there, refs|agents|א, already present|PUBLIC: anyone can read it
+one repo ב ג ד=received by their host א|their refs refs|agents|ב ג ד already present|they pass to ד and ה by inheritance
+one allow=from the user: each row may open branches, waves, .gitkeep and git notes for itself in the repo|passed with the repo
+bug repo=ring_of_alefbet is PUBLIC|main pushed std with the prompts, sectors, notes, seeds, worktree believing it private|every push held until the user answers on visibility
+one branches=א opened ב, ג, tmp, n from branch א; as ב's host opened ד from ב|ג opens ד too, the same commit|tmp and n open tn
+held note=branch א is not derived from main|opened before the rule|kept, not rewritten
 held move main=vhdx|the ring is alive and writes every second, a local disk keeps one writer per file without sync locks|main carries its row, its live .jsonl.gz and the server; its closed history stays on C:, not erased
 held move chosen=the user: "אז אפשר שה׳ ו-ז׳ יהיו הטרמינל וכולם יהיו בvhdx"|ה and ז stay on C: as the terminal, beside .envelope; every other row moves to the vhdx|the vhdx is not created yet: the user creates it and gives it a letter

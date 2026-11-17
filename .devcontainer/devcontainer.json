@@ -1,7 +1,0 @@
-{
-  "name": "ring_of_alefbet",
-  "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "git config --global core.quotepath false && git fetch -q origin '+refs/heads/*:refs/remotes/origin/*' '+refs/notes/*:refs/notes/*' && chmod +x bin/ring && sudo ln -sf \"$PWD/bin/ring\" /usr/local/bin/ring && ring",
-  "postAttachCommand": "echo 'ring · ring log · ring talk · ring runs · ring watch · ring <row>   (read only)'",
-  "customizations": { "vscode": { "settings": { "terminal.integrated.defaultProfile.linux": "bash" } } }
-}

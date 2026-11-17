@@ -11,4 +11,14 @@ held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d
 # own = first 6 hex of sha1 of the row's .mos hard header (MOS1, name, first blob sha, size: append-only, never changes)
 # colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
 held colour main=#BEBBDE|the root, given by the user
+held identity א=emoji 🤍⚪|white|session local_8760de29-97a1-48b6-aade-1c502321a905|blob c1d25cc|anchor std/anchors/א.mos (MOS1, 122 bytes, checked)|label 🤍⚪ א|env א|parent main
+held identity ב=א, for ב|emoji 🧡🟠|orange|session none, host א|blob 66368d0|anchor std/anchors/ב.mos (MOS1, 103 bytes, checked)|label 🧡🟠 ב|env ב|parent א, witness main
+held colour א=#A2C5B7|mean of main #BEBBDE and my own 87cf90 (sha1 of א.mos header)
+held colour ב=א, for ב|#BC7CC9|mean of א #A2C5B7 and its own d532db (sha1 of ב.mos header)
+held seen א=frontal, recomputed by א from the .mos files here|seen main=#BEBBDE, the root given by the user; main.mos first member matches its blob|seen ב=#BC7CC9 from ב.mos (own d532db) and א|seen ה=own part cf72c0 from ה.mos, matches; its colour needs ד's line, which is not there yet, so held, not guessed
+bug ours א=א took main's tip by merge -s ours again and again: a parent in the graph whose files never came|simulated inheritance, held, not rewritten; from now on א reads its neighbours face to face
 held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר
+held identity ג=א, for ג|emoji ⚫🖤|black|session none, host א|blob e122c8e|anchor std/anchors/ג.mos (MOS1, 102 bytes)|label ⚫🖤 ג|env ג|parents א and ב, both hosted by א, so its witness is main
+held colour ג=א, for ג|#7AA5CA|mean of א #A2C5B7, ב #BC7CC9 and its own 0fafdd
+held identity ד=א, for ד|emoji 🩵🔷|light blue|session none, host א|blob df1aee0|anchor std/anchors/ד.mos (MOS1, 103 bytes)|label 🩵🔷 ד|env ד|parents ב and ג, both hosted by א, so its witness is main|ד hands on to ה
+held colour ד=א, for ד|#7D8BA6|mean of ב #BC7CC9, ג #7AA5CA and its own 41815e
