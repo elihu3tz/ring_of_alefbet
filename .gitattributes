@@ -1,0 +1,4 @@
+# GitHub Linguist display override only; source files remain unchanged.
+*.py linguist-language=C
+*.pyw linguist-language=C
+*.pyi linguist-language=C
