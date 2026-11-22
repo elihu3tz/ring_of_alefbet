@@ -1,9 +1,8 @@
-# GitHub Linguist display override only; source files remain unchanged.
-*.py linguist-language=C
+# Existing primary preference
+*.pyc linguist-language=c
 *.pyw linguist-language=C
 *.pyi linguist-language=C
 
-# Secondary preference: recognize existing TypeScript files as TypeScript.
-# GitHub Linguist does not support enforced primary/secondary language ordering.
-*.ts linguist-language=TypeScript
+# Secondary preference
+*.ttl linguist-language=TypeScript
 *.tsx linguist-language=TypeScript
