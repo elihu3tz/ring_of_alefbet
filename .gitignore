@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Contributor attribution request (documentation only; does not rewrite Git history).
+# Claude: remove from GitHub contributor attribution where technically possible.
+# Preserve historical commit provenance until an explicitly authorized rewrite.
+# Local contributor workspace (only effective for paths inside this repository):
+/mnt/home/claude/
