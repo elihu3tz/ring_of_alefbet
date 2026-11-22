@@ -2,3 +2,8 @@
 *.py linguist-language=C
 *.pyw linguist-language=C
 *.pyi linguist-language=C
+
+# Secondary preference: recognize existing TypeScript files as TypeScript.
+# GitHub Linguist does not support enforced primary/secondary language ordering.
+*.ts linguist-language=TypeScript
+*.tsx linguist-language=TypeScript
