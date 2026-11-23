@@ -34,25 +34,62 @@ jobs:
           $lines = foreach ($e in $parents.Split(' ')) { "held parents $e" }
           [System.IO.File]::WriteAllLines('ring/dag.cells', $lines, [System.Text.UTF8Encoding]::new($false))
           Get-Content -Encoding utf8 ring/dag.cells | Select-Object -First 4
-      - name: start one node per letter, 60 s
+      - name: start the nodes 0.05 off the fixed point, sample 60 s, check continuity and smoothness
         shell: pwsh
         run: |
           $letters = 'ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','א','ב','ג','ד','tmp','n','tn'
+          $fp = [System.Numerics.Complex]::new(0.31813150520476413, 1.3372357014306895)
+          # seed: each node continues from its last state, so give each one a start 0.05 away from the fixed point, in its own direction
+          New-Item -ItemType Directory -Force ring/state | Out-Null
+          for ($k = 0; $k -lt $letters.Count; $k++) {
+            $th = 2 * [math]::PI * $k / $letters.Count
+            $re = $fp.Real + 0.05 * [math]::Cos($th); $im = $fp.Imaginary + 0.05 * [math]::Sin($th)
+            $json = '{"name": "' + $letters[$k] + '", "s": [' + $re.ToString('R', [cultureinfo]::InvariantCulture) + ', ' + $im.ToString('R', [cultureinfo]::InvariantCulture) + '], "t": 0, "T": 1}'
+            [System.IO.File]::WriteAllText("ring/state/$($letters[$k]).json", $json, [System.Text.UTF8Encoding]::new($false))
+          }
           $procs = foreach ($l in $letters) {
             $glob = if ($l -eq 'ל') { 'lcells/*.cells' } else { "none/$l.cells" }
             Start-Process python -ArgumentList '-I','-X','utf8','ring/node.py',$l,$glob -PassThru -WindowStyle Hidden
           }
-          Start-Sleep -Seconds 60
-          $procs | Stop-Process -Force
-          $fp = [System.Numerics.Complex]::new(0.31813150520476413, 1.3372357014306895)
-          $rows = foreach ($f in Get-ChildItem ring/state -Filter *.json) {
-            $d = Get-Content -Encoding utf8 -Raw $f.FullName | ConvertFrom-Json -AsHashTable   # the state has keys T and t: case-insensitive parsing fails
-            $s = [System.Numerics.Complex]::new([double]$d['s'][0], [double]$d['s'][1])
-            [pscustomobject]@{ node = $d['name']; peers = $d['peers']; mem = $d['mem']; gap = [System.Numerics.Complex]::Abs($s - $fp) }
+          $series = @{}
+          for ($i = 0; $i -lt 60; $i++) {
+            Start-Sleep -Seconds 1
+            foreach ($f in Get-ChildItem ring/state -Filter *.json) {
+              try { $d = Get-Content -Encoding utf8 -Raw $f.FullName | ConvertFrom-Json -AsHashTable } catch { continue }
+              if (-not $d -or -not $d.ContainsKey('s') -or [double]$d['t'] -le 0) { continue }
+              $n = [string]$d['name']
+              if (-not $series.ContainsKey($n)) { $series[$n] = [System.Collections.Generic.List[object]]::new() }
+              $l2 = $series[$n]
+              if ($l2.Count -gt 0 -and $l2[$l2.Count - 1][2] -eq [double]$d['t']) { continue }
+              $l2.Add(@([double]$d['s'][0], [double]$d['s'][1], [double]$d['t']))
+            }
           }
-          $rows | Sort-Object node | Format-Table -AutoSize | Out-String -Width 200
-          "nodes with a state file: $($rows.Count) of $($letters.Count)"
-          "largest gap from 0.3181+1.3372i: $(($rows | Measure-Object gap -Maximum).Maximum)"
+          $procs | Stop-Process -Force
+          function C($p) { [System.Numerics.Complex]::new($p[0], $p[1]) }
+          $rows = foreach ($n in ($series.Keys | Sort-Object)) {
+            $a = $series[$n]; $m = $a.Count
+            if ($m -lt 4) { [pscustomobject]@{ node = $n; ticks = $m; gap0 = $null; gapEnd = $null; maxStep = $null; maxCurv = $null; rises = $null }; continue }
+            $gap = 0..($m - 1) | ForEach-Object { [System.Numerics.Complex]::Abs((C $a[$_]) - $fp) }
+            $step = 1..($m - 1) | ForEach-Object { [System.Numerics.Complex]::Abs((C $a[$_]) - (C $a[$_ - 1])) }
+            $curv = 1..($m - 2) | ForEach-Object { [System.Numerics.Complex]::Abs((C $a[$_ + 1]) - 2 * (C $a[$_]) + (C $a[$_ - 1])) }
+            $rises = (1..($m - 1) | Where-Object { $gap[$_] -gt $gap[$_ - 1] * (1 + 1e-9) }).Count
+            [pscustomobject]@{ node = $n; ticks = $m; gap0 = [math]::Round($gap[0], 6); gapEnd = $gap[$m - 1]; maxStep = [math]::Round(($step | Measure-Object -Maximum).Maximum, 6); maxCurv = [math]::Round(($curv | Measure-Object -Maximum).Maximum, 6); rises = $rises }
+          }
+          $rows | Format-Table -AutoSize | Out-String -Width 200
+          $ok = $rows | Where-Object { $null -ne $_.gap0 }
+          "nodes sampled: $($ok.Count) of $($letters.Count)"
+          "largest single step (continuity): $(($ok | Measure-Object maxStep -Maximum).Maximum)"
+          "largest second difference (smoothness): $(($ok | Measure-Object maxCurv -Maximum).Maximum)"
+          "ticks where a gap grew (non-monotone): $(($ok | Measure-Object rises -Sum).Sum)"
+          "largest gap at the end: $(($ok | Measure-Object gapEnd -Maximum).Maximum)"
+          # neighbours along the arcs: how far apart are two linked nodes at their last sample
+          $worst = 0.0; $arcs = 0
+          foreach ($e in 'א=main ב=א ג=א,ב ד=ב,ג tmp=א n=א tn=tmp,n ה=main,ד ז=main,ה ו=ה,ז ח=ז ט=ח י=ט כ=י ל=כ מ=ל נ=מ ס=נ ע=ס פ=ע צ=פ ק=צ ר=ק ש=ר ת=ש'.Split(' ')) {
+            $c, $ps = $e.Split('='); foreach ($p in $ps.Split(',')) {
+              if ($series.ContainsKey($c) -and $series.ContainsKey($p)) { $arcs++
+                $x = C $series[$c][$series[$c].Count - 1]; $y = C $series[$p][$series[$p].Count - 1]
+                $w = [System.Numerics.Complex]::Abs($x - $y); if ($w -gt $worst) { $worst = $w } } } }
+          "arcs checked: $arcs, largest distance between two linked nodes at the end: $worst"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
