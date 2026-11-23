@@ -1,0 +1,31 @@
+# terminals: one per letter, between the letter and the core (main); every one must be an .eps file
+# terminals at 2026-11-23T00:44:03Z UTC
+# rendered by ghostscript: no, gs is not installed; structure checked only
+terminal א→main=א.eps|eps|behind|א 8ebcd208ed25|main 1c4372d604db
+terminal ב→main=ב.eps|eps|none|ב 83972a972126|main 1c4372d604db
+terminal ג→main=ג.eps|eps|none|ג 97449c6c1a35|main 1c4372d604db
+terminal ד→main=ד.eps|eps|none|ד 23f1f2e93246|main 1c4372d604db
+terminal ה→main=ה.eps|eps|behind|ה 0571fdf54fa3|main 1c4372d604db
+terminal ו→main=ו.eps|eps|none|ו 742cc9f32681|main 1c4372d604db
+terminal ז→main=ז.eps|eps|behind|ז a627f1bdc2ac|main 1c4372d604db
+terminal ח→main=ח.eps|eps|none|ח c312e0f0169a|main 1c4372d604db
+terminal ט→main=ט.eps|eps|none|ט 67a55e25ff90|main 1c4372d604db
+terminal י→main=י.eps|eps|none|י 57df3712e418|main 1c4372d604db
+terminal כ→main=כ.eps|eps|none|כ f7e723877962|main 1c4372d604db
+terminal ל→main=ל.eps|eps|none|ל e46646f60080|main 1c4372d604db
+terminal מ→main=מ.eps|eps|none|מ 9c6e6b1fe112|main 1c4372d604db
+terminal נ→main=נ.eps|eps|none|נ c2d27f70fb21|main 1c4372d604db
+terminal ס→main=ס.eps|eps|none|ס 274766d0d9f9|main 1c4372d604db
+terminal ע→main=ע.eps|eps|none|ע a77da68917b6|main 1c4372d604db
+terminal פ→main=פ.eps|eps|none|פ 2049d679553d|main 1c4372d604db
+terminal צ→main=צ.eps|eps|none|צ 12d13e99970d|main 1c4372d604db
+terminal ק→main=ק.eps|eps|none|ק 10fc35b5cba1|main 1c4372d604db
+terminal ר→main=ר.eps|eps|none|ר 02b348dfd788|main 1c4372d604db
+terminal ש→main=ש.eps|eps|none|ש 472002bf77e6|main 1c4372d604db
+terminal ת→main=ת.eps|eps|behind|ת 39e4d7fceeca|main 1c4372d604db
+terminal ך→main=ך.eps|eps|none|ך no branch|main 1c4372d604db
+terminal ם→main=ם.eps|eps|none|ם no branch|main 1c4372d604db
+terminal ן→main=ן.eps|eps|none|ן no branch|main 1c4372d604db
+terminal ף→main=ף.eps|eps|none|ף no branch|main 1c4372d604db
+terminal ץ→main=ץ.eps|eps|none|ץ no branch|main 1c4372d604db
+held terminals=27 letters|27 eps|not eps 0|files that are not a letter terminal: none
