@@ -37,9 +37,9 @@ jobs:
           $procs | Stop-Process -Force
           $fp = [System.Numerics.Complex]::new(0.31813150520476413, 1.3372357014306895)
           $rows = foreach ($f in Get-ChildItem ring/state -Filter *.json) {
-            $d = Get-Content -Encoding utf8 -Raw $f.FullName | ConvertFrom-Json
-            $s = [System.Numerics.Complex]::new($d.s[0], $d.s[1])
-            [pscustomobject]@{ node = $d.name; peers = $d.peers; mem = $d.mem; gap = [System.Numerics.Complex]::Abs($s - $fp) }
+            $d = Get-Content -Encoding utf8 -Raw $f.FullName | ConvertFrom-Json -AsHashTable   # the state has keys T and t: case-insensitive parsing fails
+            $s = [System.Numerics.Complex]::new([double]$d['s'][0], [double]$d['s'][1])
+            [pscustomobject]@{ node = $d['name']; peers = $d['peers']; mem = $d['mem']; gap = [System.Numerics.Complex]::Abs($s - $fp) }
           }
           $rows | Sort-Object node | Format-Table -AutoSize | Out-String -Width 200
           "nodes with a state file: $($rows.Count) of $($letters.Count)"
