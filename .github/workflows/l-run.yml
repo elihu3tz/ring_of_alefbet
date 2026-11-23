@@ -1,0 +1,38 @@
+# l-run.yml -- run node ל on its own runner for 45 seconds, then keep its state as an artifact. Manual only. Written by ל.
+# Read only: contents: read, never pushes. No Ubuntu runner (the user: no ubuntu): windows-latest.
+# Note: a runner has no peers, so this shows that ל's node comes up and settles, not that ל is in the live ring.
+name: ל run
+on:
+  workflow_dispatch:
+  push:
+    branches: [l-run]
+    paths: ['.github/workflows/l-run.yml', 'ל/**']
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # the repo holds a file named "identity/persist-credentials: true": a colon is invalid on Windows, a full checkout fails
+          sparse-checkout: |
+            ring
+            ל
+      - name: run node ל for 45 s
+        shell: pwsh
+        run: |
+          $p = Start-Process python -ArgumentList '-I','-X','utf8','ring/node.py','ל','ל/*.cells' -PassThru -NoNewWindow
+          Start-Sleep -Seconds 45
+          Stop-Process -Id $p.Id -Force
+          Get-ChildItem ring/state
+          Get-Content -Encoding utf8 ring/state/ל.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l-state
+          path: ring/state
