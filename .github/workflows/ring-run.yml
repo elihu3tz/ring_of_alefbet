@@ -25,10 +25,19 @@ jobs:
           git init -q .
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/${{ github.repository }}" "$GITHUB_SHA"
           git -c core.protectNTFS=false archive FETCH_HEAD ring lcells | tar -x
+      - name: write ring/dag.cells (the arcs, identity.yml PARENTS)
+        shell: pwsh
+        run: |
+          # node.py takes its neighbours (peers) from ring/dag.cells, which lives on the user's disk and is not in the repo.
+          # Here it is written from the same arcs as .github/workflows/identity.yml PARENTS: "held parents <row>=<p1>,<p2>".
+          $parents = 'א=main ב=א ג=א,ב ד=ב,ג tmp=א n=א tn=tmp,n ה=main,ד ז=main,ה ו=ה,ז ח=ז ט=ח י=ט כ=י ל=כ מ=ל נ=מ ס=נ ע=ס פ=ע צ=פ ק=צ ר=ק ש=ר ת=ש'
+          $lines = foreach ($e in $parents.Split(' ')) { "held parents $e" }
+          [System.IO.File]::WriteAllLines('ring/dag.cells', $lines, [System.Text.UTF8Encoding]::new($false))
+          Get-Content -Encoding utf8 ring/dag.cells | Select-Object -First 4
       - name: start one node per letter, 60 s
         shell: pwsh
         run: |
-          $letters = 'ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','א','ב','ג','ד'
+          $letters = 'ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','א','ב','ג','ד','tmp','n','tn'
           $procs = foreach ($l in $letters) {
             $glob = if ($l -eq 'ל') { 'lcells/*.cells' } else { "none/$l.cells" }
             Start-Process python -ArgumentList '-I','-X','utf8','ring/node.py',$l,$glob -PassThru -WindowStyle Hidden
