@@ -62,6 +62,8 @@ jobs:
               $l2 = $series[$n]
               if ($l2.Count -gt 0 -and $l2[$l2.Count - 1][2] -eq [double]$d['t']) { continue }
               $l2.Add(@([double]$d['s'][0], [double]$d['s'][1], [double]$d['t']))
+              # one line per sample, all nodes run in parallel: S|<second of the sampling loop>|<node>|<re>|<im>|<the node's own clock t>
+              [string]::Format([cultureinfo]::InvariantCulture, 'S|{0}|{1}|{2:R}|{3:R}|{4:R}', $i, $n, [double]$d['s'][0], [double]$d['s'][1], [double]$d['t'])
             }
           }
           $procs | Stop-Process -Force
