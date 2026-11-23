@@ -2,7 +2,7 @@
 # Read only: contents: read, never pushes. No Ubuntu runner (the user: no ubuntu): windows-latest.
 # A runner has no peers: this shows that ל's node comes up and settles, not that ל is in the live ring.
 # A normal checkout fails on Windows here: the repo holds a path "identity/persist-credentials: true" (':' is invalid on NTFS).
-# So the files are taken with git archive, which does not build an index.
+# So the files are taken with git archive (no index, no working tree); protectNTFS is off only for that one command, which writes nothing but ring/ and lcells/.
 name: ל run
 on:
   workflow_dispatch:
@@ -24,7 +24,7 @@ jobs:
         run: |
           git init -q .
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/${{ github.repository }}" "$GITHUB_SHA"
-          git archive FETCH_HEAD ring lcells | tar -x
+          git -c core.protectNTFS=false archive FETCH_HEAD ring lcells | tar -x
           ls ring lcells
       - name: run node ל for 45 s
         shell: pwsh
