@@ -1,5 +1,5 @@
 %!PS-Adobe-3.0 EPSF-3.0
-%%BoundingBox: 0 0 420 150
+%%BoundingBox: 0 0 420 220
 %%Title: terminal alef (U+05D0) - core (main)
 %%Creator: dag/make_terminals.py
 %%LanguageLevel: 2
@@ -9,8 +9,11 @@
 %%+ letter alef U+05D0 value 1 tip 8ebcd208ed252013e706b85d9b21f38a5eea564d
 %%+ core main tip 1c4372d604db1b6462b27b6b4e2854ff9546ca6d
 %%+ alef.main behind | main.alef met
+%%+ link alef.eps U+05D0 -> bet.eps U+05D1
+%%+ link alef.eps U+05D0 -> final-tsadi.eps U+05E5
 %%Page: 1 1
 gsave
+0 70 translate
 /box { 4 dict begin /h exch def /w exch def /y exch def /x exch def
   newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath stroke end } bind def
 /txt { moveto show } bind def
@@ -29,6 +32,16 @@ gsave [4 3] 0 setdash newpath 130 90 moveto 290 90 lineto stroke grestore
 (terminal: behind) 170 96 txt
 (alef.main behind  |  main.alef met) 20 36 txt
 (pair branches on the remote: yes) 20 24 txt
+grestore
+gsave 1 setlinewidth 0 setgray /Helvetica findfont 8 scalefont setfont
+20 20 130 40 box
+newpath 75 130 moveto 85 60 lineto stroke
+(bet.eps  U+05D1) 28 44 txt
+(neighbour 1 of 2, through its terminal) 28 30 txt
+170 20 130 40 box
+newpath 75 130 moveto 235 60 lineto stroke
+(final-tsadi.eps  U+05E5) 178 44 txt
+(neighbour 2 of 2, through its terminal) 178 30 txt
 grestore
 showpage
 %%EOF

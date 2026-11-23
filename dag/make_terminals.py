@@ -5,6 +5,11 @@ Encapsulated PostScript (EPSF-3.0), pure ASCII, one page, no fonts beyond Helvet
 It draws the letter, the core, and the one line between them, and carries the facts as text:
 the letter's tip, main's tip, and the pair branches <letter>.main / main.<letter> (met, behind, none).
 
+The letters connect to each other THROUGH the eps: every terminal also names the terminals of its letter's
+2 neighbours (%%+ link lines, and two boxes in the drawing). An edge X→Y of the DAG is the pair of links
+X.eps → Y.eps and Y.eps → X.eps. The check reads the links back out of the 27 files alone and requires that
+they give exactly the 27 edges of the DAG, each named on both sides, each end a valid eps.
+
 Like make_dag.py it reads only the remote ref list (git ls-remote); no git is opened, no letter is written.
 After writing, every terminal is checked to BE eps: name ends in .eps, header %!PS-Adobe-3.0 EPSF-3.0,
 a %%BoundingBox, %%EOF, ASCII only, none of the operators EPS forbids; with Ghostscript present (gs),
@@ -20,7 +25,9 @@ NAMES = dict(zip(D.LETTERS, 'alef bet gimel dalet he vav zayin het tet yod kaf l
                             'shin tav final-kaf final-mem final-nun final-pe final-tsadi'.split()))
 FORBIDDEN = ('banddevice clear cleardictstack copypage erasepage exitserver framedevice grestoreall initclip initgraphics '
              'initmatrix quit renderbands setglobal setpagedevice setshared startjob letter note legal a4').split()
-W, H = 420, 150
+W, H = 420, 220
+EDGES = list(zip(D.LETTERS, D.LETTERS[1:])) + [(D.LETTERS[0], D.LETTERS[-1])]      # the same 27 edges as make_dag.py
+NB = {l: [b if a == l else a for a, b in EDGES if l in (a, b)] for l in D.LETTERS}
 
 
 def esc(s):
@@ -46,8 +53,10 @@ def eps(letter, r):
         f'%%+ letter {name} U+{ord(letter):04X} value {D.VALUE[letter]} tip {tip}',
         f'%%+ core main tip {r["main"]}',
         f'%%+ {name}.main {fwd[1]} | main.{name} {back[1]}',
+        *[f'%%+ link {name}.eps U+{ord(letter):04X} -> {NAMES[n]}.eps U+{ord(n):04X}' for n in NB[letter]],
         '%%Page: 1 1',
         'gsave',
+        '0 70 translate',
         '/box { 4 dict begin /h exch def /w exch def /y exch def /x exch def',
         '  newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath stroke end } bind def',
         '/txt { moveto show } bind def',
@@ -66,6 +75,13 @@ def eps(letter, r):
         f'(terminal: {esc(state)}) 170 96 txt',
         f'({esc(name)}.main {fwd[1]}  |  main.{esc(name)} {back[1]}) 20 36 txt',
         f'(pair branches on the remote: {esc("yes" if fwd[0] != "-" or back[0] != "-" else "none")}) 20 24 txt',
+        'grestore',
+        'gsave 1 setlinewidth 0 setgray /Helvetica findfont 8 scalefont setfont',
+        *[x for i, n in enumerate(NB[letter]) for x in (
+            f'{20 + 150 * i} 20 130 40 box',
+            f'newpath 75 130 moveto {85 + 150 * i} 60 lineto stroke',
+            f'({esc(NAMES[n])}.eps  U+{ord(n):04X}) {28 + 150 * i} 44 txt',
+            f'(neighbour {i + 1} of 2, through its terminal) {28 + 150 * i} 30 txt')],
         'grestore',
         'showpage',
         '%%EOF',
@@ -117,9 +133,24 @@ def main():
         bad += bool(why)
         cells.append(f'terminal {l}→main={l}.eps|{"eps" if not why else "not(eps): " + why}|{states[l]}'
                      f'|{l} {r[l][:12] if l in r else "no branch"}|main {r["main"][:12]}')
+    links = set()                                                 # read back from the eps files only
+    for l in D.LETTERS:
+        t = open(os.path.join(OUT, l + '.eps'), encoding='ascii').read()
+        for a, b in re.findall(r'^%%\+ link \S+ U\+(\w{4}) -> \S+ U\+(\w{4})$', t, re.M):
+            links.add((chr(int(a, 16)), chr(int(b, 16))))
+    for a, b in EDGES:
+        ok = (a, b) in links and (b, a) in links
+        bad += not ok
+        cells.append(f'link {a}→{b}={a}.eps → {b}.eps|{"named on both sides" if ok else "not(link): missing on a side"}')
+    extra = sorted(x for x in links if x not in EDGES and x[::-1] not in EDGES)
+    bad += len(extra)
+    per = {l: sum(1 for x in links if x[0] == l) for l in D.LETTERS}
+    bad += sum(1 for v in per.values() if v != 2)
+    cells.append(f'held links={len(EDGES)} edges, all through eps|every terminal names {sorted(set(per.values()))} neighbours'
+                 f'|links outside the DAG: {len(extra)}')
     stray = [n for n in found if not n.endswith('.eps') or n[:-4] not in D.LETTERS]
     bad += len(stray)
-    cells.append(f'held terminals={len(D.LETTERS)} letters|{len(D.LETTERS) - bad if not stray else "?"} eps|not eps {bad}'
+    cells.append(f'held terminals={len(D.LETTERS)} letters|{sum(1 for l in D.LETTERS if not is_eps(os.path.join(OUT, l + ".eps")))} eps|faults {bad}'
                  f'|files that are not a letter terminal: {" ".join(stray) or "none"}')
     with open(os.path.join(D.HERE, 'terminals.cells'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(cells) + '\n')
