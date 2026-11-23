@@ -1,0 +1,22 @@
+# tel: the NASM session connects every session it can reach through tel:/// and wakes it, at the user's word: "חבר את כולם דרך tel:/// ובצע wake"
+# tel at 2026-11-23 UTC, from branch claude/hebrew-gematria-nasm-8d7m9a; one line per session, sent as a session message, nothing run and nothing written on the ring's computer
+# line sent: tel:///<name> wake ... answer with one line: tel:///nasm held wake <name>=<your state>
+tel:///א held wake=delivered|session Aא · reg · seed 01
+tel:///ב held wake=delivered|session Aב · letter 2
+tel:///ח held wake=delivered|session Aח · node · letter 8
+tel:///ט held wake=delivered|session Aט · node · letter 9
+tel:///כ held wake=delivered|session Aכ · node · letter 20
+tel:///מ held wake=delivered|session Aמ · node · letter 40
+tel:///נ held wake=delivered|session Aנ · letter 50
+tel:///ס held wake=delivered|session Aס · node · letter 60
+tel:///ע held wake=delivered|session Aע · node · letter 70
+tel:///פ held wake=delivered|session Aפ · letter 80
+tel:///ר held wake=delivered|session Aר · node · letter 200
+tel:///ש held wake=delivered|session Aש · node · letter 300
+tel:///ת held wake=delivered|session Aת · node · letter 400
+tel:///tn held wake=delivered|session Aא·tn
+tel:///main held wake=delivered|session בניית מחשב מאפס (the running one)
+tel:///register held wake=delivered|session חיבור רגיסטר לפרוייקט
+not(tel:///ל)=refused: ל runs in the cloud and the server would not vouch for this session to it (trusted device proof); nothing sent
+not(tel:///ג ד ה ו ז י צ ק)=no session of these letters is listed for this account; nothing to wake
+held wake=16 delivered|1 refused|8 letters with no session|delivered means the line reached the session, not that it answered
