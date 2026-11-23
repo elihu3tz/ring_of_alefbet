@@ -1,0 +1,51 @@
+# ring-run.yml -- every letter's node on GitHub: one node.py process per letter, all on ONE runner, so they are peers of
+# each other (ring/state is shared on the runner). 60 s, then each node's state and the largest gap from the fixed point.
+# Written by ל at the user's word ("הפוך את השיחות ל-Node, בgithub"). Read only: contents: read, never pushes. windows-latest (no Ubuntu).
+# This is a copy of the ring on a runner, not the user's live ring (that one is on his disk and is not touched).
+# A normal checkout fails here (a path with ':' in identity/), so ring/ and lcells/ are taken with git archive.
+name: ring run
+on:
+  workflow_dispatch:
+  push:
+    branches: [l-run]
+    paths: ['.github/workflows/ring-run.yml']
+permissions:
+  contents: read
+jobs:
+  ring:
+    runs-on: windows-latest
+    timeout-minutes: 6
+    env:
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: fetch ring and lcells only
+        shell: bash
+        run: |
+          git init -q .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/${{ github.repository }}" "$GITHUB_SHA"
+          git -c core.protectNTFS=false archive FETCH_HEAD ring lcells | tar -x
+      - name: start one node per letter, 60 s
+        shell: pwsh
+        run: |
+          $letters = 'ה','ו','ז','ח','ט','י','כ','ל','מ','נ','ס','ע','פ','צ','ק','ר','ש','ת','א','ב','ג','ד'
+          $procs = foreach ($l in $letters) {
+            $glob = if ($l -eq 'ל') { 'lcells/*.cells' } else { "none/$l.cells" }
+            Start-Process python -ArgumentList '-I','-X','utf8','ring/node.py',$l,$glob -PassThru -WindowStyle Hidden
+          }
+          Start-Sleep -Seconds 60
+          $procs | Stop-Process -Force
+          $fp = [System.Numerics.Complex]::new(0.31813150520476413, 1.3372357014306895)
+          $rows = foreach ($f in Get-ChildItem ring/state -Filter *.json) {
+            $d = Get-Content -Encoding utf8 -Raw $f.FullName | ConvertFrom-Json
+            $s = [System.Numerics.Complex]::new($d.s[0], $d.s[1])
+            [pscustomobject]@{ node = $d.name; peers = $d.peers; mem = $d.mem; gap = [System.Numerics.Complex]::Abs($s - $fp) }
+          }
+          $rows | Sort-Object node | Format-Table -AutoSize | Out-String -Width 200
+          "nodes with a state file: $($rows.Count) of $($letters.Count)"
+          "largest gap from 0.3181+1.3372i: $(($rows | Measure-Object gap -Maximum).Maximum)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ring-state
+          path: ring/state
