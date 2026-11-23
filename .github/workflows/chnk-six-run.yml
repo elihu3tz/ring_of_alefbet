@@ -1,0 +1,50 @@
+# chnk-six-run.yml -- run the user's chnk_six.py ON A RUNNER, not on his C:. Written by ל at the user's word
+# ("להריץ ב-GitHub Actions (windows-latest)"). The script is run exactly as the user wrote it (his Python; stdlib only).
+# Windows only, no Ubuntu. Read only: contents: read, never pushes. Output goes to the runner's disk and into the log.
+# A normal checkout fails here (a path with ':' in identity/), so only chnk_six.py is taken, with git archive.
+name: chnk six run
+on:
+  workflow_dispatch:
+  push:
+    branches: [l-run]
+    paths: ['.github/workflows/chnk-six-run.yml', 'chnk_six.py']
+permissions:
+  contents: read
+jobs:
+  six:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: fetch chnk_six.py only
+        shell: bash
+        run: |
+          git init -q .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/${{ github.repository }}" "$GITHUB_SHA"
+          git -c core.protectNTFS=false archive FETCH_HEAD chnk_six.py | tar -x
+          ls -l chnk_six.py
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: run the script (as written)
+        shell: pwsh
+        run: |
+          python -I -X utf8 chnk_six.py
+          "--- files ---"
+          Get-ChildItem -Recurse chnk_export -Force | Where-Object { -not $_.PSIsContainer } | ForEach-Object { "{0} B  {1}" -f $_.Length, $_.FullName.Substring((Get-Location).Path.Length + 1) }
+          "--- ftu.json ---"
+          Get-Content -Encoding utf8 chnk_export/ftu.json
+          "--- ftu.aag ---"
+          Get-Content -Encoding utf8 chnk_export/ftu.aag
+          "--- messages.chnk ---"
+          Get-Content -Encoding utf8 chnk_export/messages.chnk
+          "--- manifest.json ---"
+          Get-Content -Encoding utf8 chnk_export/manifest.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chnk-six
+          path: chnk_export/
+          if-no-files-found: warn
