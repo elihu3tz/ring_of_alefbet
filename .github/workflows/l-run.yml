@@ -19,6 +19,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # the repo holds a file named "identity/persist-credentials: true": a colon is invalid on Windows, a full checkout fails
+          sparse-checkout: |
+            ring
+            ל
       - name: run node ל for 45 s
         shell: pwsh
         run: |
