@@ -4,8 +4,9 @@ Reads only the ref list of the remote (git ls-remote --heads: names and tips). N
 no object is read, nothing is pushed to a letter. Writes letters.dag.cells and letters.dot beside itself.
 
 node  = a letter branch and its tip
-edge  = letter -> next letter (א→ב … ש→ת), 21 edges; ת→א is the ring's closing step and is left out,
-        because with it the graph is a cycle, not a DAG
+edge  = every two adjacent letters, 22 edges: א→ב … ש→ת and the closing pair א,ת. Every letter has exactly
+        2 edges, to its 2 neighbours. The closing edge is directed א→ת (not ת→א), so every edge still goes
+        forward in the order א..ת: the ring is closed as a shape and the structure stays a DAG
 proof = the pair branches already on the remote: X.Y / X.Y.2 (X's copy of Y) and Y.X / Y.X.2 (Y's copy of X);
         an edge is 'met' on a side when one of that side's pair branches sits on the neighbour's present tip
 
@@ -33,16 +34,21 @@ def main():
     missing = [l for l in LETTERS if l not in r]
     if missing:
         raise SystemExit('no branch for: ' + ' '.join(missing))
-    edges = list(zip(LETTERS, LETTERS[1:]))
+    edges = list(zip(LETTERS, LETTERS[1:])) + [(LETTERS[0], LETTERS[-1])]
     order = {l: i for i, l in enumerate(LETTERS)}
     assert all(order[a] < order[b] for a, b in edges)            # every edge goes forward: acyclic
+    nb = {l: [] for l in LETTERS}
+    for a, b in edges:
+        nb[a].append(b); nb[b].append(a)
+    assert all(len(set(v)) == 2 for v in nb.values())            # each letter: 2 edges, 2 neighbours
 
     cells = ['# dag: the letters א..ת by neighbours, from the remote ref list only (git ls-remote); no git opened, no letter written',
              '# dag at ' + time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()) + ' UTC',
-             f'one dag=nodes {len(LETTERS)}|edges {len(edges)}|source א|sink ת|topological order ' + ' '.join(LETTERS)]
+             f'one dag=nodes {len(LETTERS)}|edges {len(edges)}|every letter 2 edges to its 2 neighbours|source א|sink ת|topological order ' + ' '.join(LETTERS)]
     for l in LETTERS:
-        i = order[l]
-        cells.append(f'node {l}={r[l][:12]}|in {LETTERS[i-1] if i else "-"}|out {LETTERS[i+1] if i < 21 else "-"}')
+        ins = [a for a, b in edges if b == l]
+        outs = [b for a, b in edges if a == l]
+        cells.append(f'node {l}={r[l][:12]}|edges 2|in {" ".join(ins) or "-"}|out {" ".join(outs) or "-"}')
     dot = ['digraph letters {', '  rankdir=RL;', '  node [shape=box];']
     dot += [f'  "{l}" [label="{l}\\n{r[l][:7]}"];' for l in LETTERS]
     both = 0
@@ -54,9 +60,9 @@ def main():
                      f'|{b} holds {a}: {" ".join(bn) or "-"} {"met" if bm else "behind"}')
         dot.append(f'  "{a}" -> "{b}"' + ('' if fm and bm else ' [style=dashed]') + ';')
     dot.append('}')
-    cells.append(f'held dag met={both} of {len(edges)} edges met on both sides|behind = the pair branch sits on an older tip of the neighbour')
-    cells.append('not(edge ת→א)=the closing step of the ring; kept out so the structure stays a DAG|' +
-                 ('ת.א ' + r['ת.א'][:12] if 'ת.א' in r else 'no ת.א on the remote'))
+    cells.append(f'held dag met={both} of {len(edges)} edges met on both sides|behind = the pair branch sits on an older tip of the neighbour, or there is none (-)')
+    cells.append('held edge א→ת=the closing pair of the ring, directed forward like every other edge, so there is no cycle|'
+                 'not(edge ת→א): that direction would turn the DAG into a loop')
     hosts = [f'{l}.main' for l in LETTERS if f'{l}.main' in r]
     cells.append('held main=' + ' '.join(hosts) + f'|main {r["main"][:12]}|outside the letter DAG')
     for name, lines in (('letters.dag.cells', cells), ('letters.dot', dot)):

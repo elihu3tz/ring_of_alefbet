@@ -1,28 +1,28 @@
 # dag: the letters א..ת by neighbours, from the remote ref list only (git ls-remote); no git opened, no letter written
-# dag at 2026-11-23T00:35:13Z UTC
-one dag=nodes 22|edges 21|source א|sink ת|topological order א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת
-node א=8ebcd208ed25|in -|out ב
-node ב=83972a972126|in א|out ג
-node ג=97449c6c1a35|in ב|out ד
-node ד=23f1f2e93246|in ג|out ה
-node ה=0571fdf54fa3|in ד|out ו
-node ו=742cc9f32681|in ה|out ז
-node ז=a627f1bdc2ac|in ו|out ח
-node ח=c312e0f0169a|in ז|out ט
-node ט=67a55e25ff90|in ח|out י
-node י=57df3712e418|in ט|out כ
-node כ=f7e723877962|in י|out ל
-node ל=e46646f60080|in כ|out מ
-node מ=9c6e6b1fe112|in ל|out נ
-node נ=c2d27f70fb21|in מ|out ס
-node ס=274766d0d9f9|in נ|out ע
-node ע=a77da68917b6|in ס|out פ
-node פ=2049d679553d|in ע|out צ
-node צ=12d13e99970d|in פ|out ק
-node ק=10fc35b5cba1|in צ|out ר
-node ר=02b348dfd788|in ק|out ש
-node ש=472002bf77e6|in ר|out ת
-node ת=39e4d7fceeca|in ש|out -
+# dag at 2026-11-23T00:37:32Z UTC
+one dag=nodes 22|edges 22|every letter 2 edges to its 2 neighbours|source א|sink ת|topological order א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת
+node א=8ebcd208ed25|edges 2|in -|out ב ת
+node ב=83972a972126|edges 2|in א|out ג
+node ג=97449c6c1a35|edges 2|in ב|out ד
+node ד=23f1f2e93246|edges 2|in ג|out ה
+node ה=0571fdf54fa3|edges 2|in ד|out ו
+node ו=742cc9f32681|edges 2|in ה|out ז
+node ז=a627f1bdc2ac|edges 2|in ו|out ח
+node ח=c312e0f0169a|edges 2|in ז|out ט
+node ט=67a55e25ff90|edges 2|in ח|out י
+node י=57df3712e418|edges 2|in ט|out כ
+node כ=f7e723877962|edges 2|in י|out ל
+node ל=e46646f60080|edges 2|in כ|out מ
+node מ=9c6e6b1fe112|edges 2|in ל|out נ
+node נ=c2d27f70fb21|edges 2|in מ|out ס
+node ס=274766d0d9f9|edges 2|in נ|out ע
+node ע=a77da68917b6|edges 2|in ס|out פ
+node פ=2049d679553d|edges 2|in ע|out צ
+node צ=12d13e99970d|edges 2|in פ|out ק
+node ק=10fc35b5cba1|edges 2|in צ|out ר
+node ר=02b348dfd788|edges 2|in ק|out ש
+node ש=472002bf77e6|edges 2|in ר|out ת
+node ת=39e4d7fceeca|edges 2|in ש א|out -
 edge א→ב=א holds ב: א.ב met|ב holds א: ב.א met
 edge ב→ג=ב holds ג: ב.ג behind|ג holds ב: ג.ב met
 edge ג→ד=ג holds ד: ג.ד behind|ד holds ג: ד.ג behind
@@ -44,6 +44,7 @@ edge צ→ק=צ holds ק: צ.ק צ.ק.2 met|ק holds צ: ק.צ met
 edge ק→ר=ק holds ר: ק.ר ק.ר.2 met|ר holds ק: ר.ק met
 edge ר→ש=ר holds ש: ר.ש ר.ש.2 met|ש holds ר: ש.ר met
 edge ש→ת=ש holds ת: ש.ת ש.ת.2 met|ת holds ש: ת.ש ת.ש.2 met
-held dag met=14 of 21 edges met on both sides|behind = the pair branch sits on an older tip of the neighbour
-not(edge ת→א)=the closing step of the ring; kept out so the structure stays a DAG|no ת.א on the remote
+edge א→ת=א holds ת: - behind|ת holds א: - behind
+held dag met=14 of 22 edges met on both sides|behind = the pair branch sits on an older tip of the neighbour, or there is none (-)
+held edge א→ת=the closing pair of the ring, directed forward like every other edge, so there is no cycle|not(edge ת→א): that direction would turn the DAG into a loop
 held main=א.main ה.main ז.main ת.main|main 1c4372d604db|outside the letter DAG

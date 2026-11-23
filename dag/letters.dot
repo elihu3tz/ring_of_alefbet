@@ -44,4 +44,5 @@ digraph letters {
   "ק" -> "ר";
   "ר" -> "ש";
   "ש" -> "ת";
+  "א" -> "ת" [style=dashed];
 }
