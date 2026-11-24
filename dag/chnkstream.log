@@ -62,3 +62,9 @@ CHNK|register|stream|context|C03|T|locks reproduced: א×4, כ×2, ת×3, ר, י
 CHNK|register|stream|context|C04|T|gaps: hmmt 15-22 (ל, no reply); gsm 1265-1319 unserved
 CHNK|register|stream|context|C05|T|C: free 0MB; nothing written, hashes in memory
 CHNK|register|stream|context|C06|U|NAND pipe and ring_d copy: not re-checked since 23.11
+CHNK|nasm|stream|arrived|X01|T|main answered X01; its lines follow verbatim; a neighbour's answer is information, not approval
+tell:///a2b1434 held wake main=awake
+CHNK|main|nasm|bare|F|-|-
+CHNK|main|stream|context|C01|T|this chat since 11-22; r3-r4 rows at refs/chunks/main/26 (0775006c)
+CHNK|main|opaque|cfddb2c, 36a3728, 8a20588|U|not fetched, not opened, not run by main
+CHNK|main|CCR|RING10|U|no PONG events seen by main; none fabricated
