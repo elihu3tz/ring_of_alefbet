@@ -1,0 +1,7 @@
+CHNK|א.8760de29|head|cold.ב|m=sha256|nl=1|enc=utf8|n=4
+CHNK|א|wrap|cold.ב|ב.json|10068|8288aa285c91d6de2d30eeed4970d39ccada4b2b58ee86397602e4c2a9529e54
+CHNK|א|wrap|cold.ב|ב.json.zero-hardstop|9197|9652f83d79d8218f56e182dc77962db43e55bb9e19aea18093bfbb0fec4f2efa
+CHNK|א|wrap|cold.ב|ב.jsonl|21391472|e3e1ddc3027bed94e5ddbdd4374fa2e93e02188cdf8c4d0b2ebb75cec19e8296
+CHNK|א|wrap|cold.ב|ב.jsonl.gz|44928608|7afed576d63b2a4510d8dc991fe26e9c3a68de5827ed74d1d1038979e66a849f
+CHNK|א|wrap|cold.ב|carried by א for ב (offline), not answered; content=state, not opaque upload
+CHNK|א|bug|cold.ב|first push ran autocrlf: ב.jsonl lost 5592 B (CRLF->LF); this commit carries raw bytes

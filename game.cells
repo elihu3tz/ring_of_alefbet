@@ -2,3 +2,6 @@ std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg b523963 | s
 held game main→א=tel|arrived, found in the slot by its id|traced to abc|main's tell line, its thread null|cost one line|std same at its time (189 · 5eac9d8)
 held game א→main=git note on main's blob 1b1fc38 in refs|notes|א|arrived on GitHub, 765c3da|traced: author א, target blob, parent notes commit|cost a fetch and a push|std 194 · 7c14d11
 degenerate pass=slots.py pass of a token with no wave and no thread went to null|it arrives nowhere; a tel to the member carries it instead
+std ב→ג | ctx local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 | reg c0c44f2 | std 255 lines · c95e086
+held game א→ב=a file, abc|א|train.to.ב.cells, woken by one SendMessage|arrived: 285 bytes, mtime 2026-11-17T09:47:24Z, the same second as train א in ring|train.cells|traced by its blob a11363b and the std line inside it (255 · c95e086, ctx and reg are א's), but untracked in א's git (status ??): no commit, no author, so the trace rests on the file's own words and its mtime, not on the membrane|cost one file of 2 lines and one message; the message carried the wake, the file carried the flow|std same at its time (255 · c95e086)
+bug game א→ב=the file is not in א's git, so its author is the file's claim only; a note or a commit would sign it
