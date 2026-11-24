@@ -76,3 +76,10 @@ BITS | ש    | 10100111
 BITS | ת    | 10101111
 BITS | tn   | 11001111
 BITS | main | 10110111
+PRIMER | tel:///מ lesson=bits; one line is 8 bits: aaaaa ccc
+PRIMER | tel:///מ aaaaa=address: place in the alphabet minus 1, א=00000 ב=00001 ... ת=10101; then main=10110 tmp=10111 n=11000 tn=11001
+PRIMER | tel:///מ ccc=the clause import is kit, one bit per word: UPPER=0 lower=1
+PRIMER | tel:///מ words=IMPORT say|import ask ; IS held|is now ; KIT not|kit yes
+PRIMER | tel:///מ example=01100111 is מ + import is kit = ask now yes = wake
+PRIMER | tel:///מ test=answer ל (01011) "say now yes" in 8 bits; then teach your heirs: נ
+PRIMER | bytes=484 once per letter; after it every line is 1 byte (16 as text) instead of about 860

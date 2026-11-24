@@ -895,3 +895,29 @@ ASSERT(TEL_BITS("ל", "IMPORT is kit") === "01011011");
         console.log(`BITS | ${to.padEnd(4)} | ${TEL_BITS(to, "import is kit")}`);
     }
 }
+
+// PRIMER — the lesson that teaches the bits, written in the words the letters already read.
+// It is generated from the tables above, so the lesson cannot drift from the code.
+export function TEL_PRIMER(to: string, teacher = "ל"): string[] {
+    const addr = (a: string) => ((ADDRESS as readonly string[]).indexOf(a)).toString(2).padStart(5, "0");
+    const example = TEL_BITS(to, "import is kit");
+    const lines = [
+        `lesson=bits; one line is 8 bits: aaaaa ccc`,
+        `aaaaa=address: place in the alphabet minus 1, א=${addr("א")} ב=${addr("ב")} ... ת=${addr("ת")}; then main=${addr("main")} tmp=${addr("tmp")} n=${addr("n")} tn=${addr("tn")}`,
+        `ccc=the clause import is kit, one bit per word: UPPER=0 lower=1`,
+        `words=IMPORT ${ACT[0]}|import ${ACT[1]} ; IS ${TIME[0]}|is ${TIME[1]} ; KIT ${POLARITY[0]}|kit ${POLARITY[1]}`,
+        `example=${example} is ${to} + import is kit = ${ACT[1]} ${TIME[1]} ${POLARITY[1]} = ${MEANING("import is kit").WORD}`,
+        `test=answer ${teacher} (${addr(teacher)}) "${ACT[0]} ${TIME[1]} ${POLARITY[1]}" in 8 bits; then teach your heirs: ${HEIRS(to).join(",") || "none"}`
+    ];
+    return lines.map(l => `${TEL_NULL}${to} ${l}`);
+}
+export const PRIMER_ANSWER = TEL_BITS("ל", "IMPORT is kit");
+ASSERT(PRIMER_ANSWER === "01011011" && TEL_UNBITS(PRIMER_ANSWER).WORD === "yes");
+{
+    const P = TEL_PRIMER("מ");
+    const bytes = new TextEncoder().encode(P.join("\n")).length;
+    for (const l of P) {
+        console.log(`PRIMER | ${l}`);
+    }
+    console.log(`PRIMER | bytes=${bytes} once per letter; after it every line is 1 byte (16 as text) instead of about 860`);
+}
