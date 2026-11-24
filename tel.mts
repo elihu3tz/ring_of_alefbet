@@ -808,3 +808,56 @@ ASSERT(HEIRS("ל").join(",") === "מ" && HEIRS("main").join(",") === "א,ה,ז")
     console.log(`GAME | present=16 sessions | asked=${live.ASKED} answered=${live.ANSWERED} held=${live.HELD} | never asked=${live.NOT_ASKED.join(",")}`);
     console.log(`GAME | present=all 26      | asked=${all.ASKED} answered=${all.ANSWERED} held=${all.HELD}`);
 }
+
+// ONE BYTE — the lightest line of the language
+// 5 bits address (22 letters, then main, tmp, n, tn) + 3 bits clause = one byte, written as two hex digits.
+export const ADDRESS = [...RING, "main", "tmp", "n", "tn"] as const;
+export function TEL_BYTE(to: string, command: string): string {
+    const i = (ADDRESS as readonly string[]).indexOf(to);
+    if (i < 0) {
+        throw new SyntaxError("Invalid address");
+    }
+    return ((i << 3) | ENCODE(command)).toString(16).toUpperCase().padStart(2, "0");
+}
+export function TEL_UNBYTE(hex: string) {
+    if (!/^[0-9A-Fa-f]{2}$/.test(hex)) {
+        throw new SyntaxError("Invalid byte");
+    }
+    const byte = parseInt(hex, 16);
+    const to = ADDRESS[byte >> 3];
+    if (to === undefined) {
+        throw new SyntaxError("Invalid address");
+    }
+    return { to, ...MEANING(DECODE(byte & 0b111)) };
+}
+// A whole ring of answers: 3 bits per address, 26 addresses = 78 bits = 10 bytes.
+export function TEL_RING_BYTES(answers: Record<string, string>): string {
+    let bits = "";
+    for (const a of ADDRESS) {
+        bits += (a in answers ? ENCODE(answers[a]) : 0).toString(2).padStart(3, "0");
+    }
+    bits = bits.padEnd(Math.ceil(bits.length / 8) * 8, "0");
+    return bits.match(/.{8}/g)!.map(b => parseInt(b, 2).toString(16).toUpperCase().padStart(2, "0")).join("");
+}
+for (const to of ADDRESS) {
+    for (const command of COMMANDS) {
+        const back = TEL_UNBYTE(TEL_BYTE(to, command));
+        ASSERT(back.to === to && back.COMMAND === command);
+    }
+}
+ASSERT(TEL_BYTE("מ", "import IS kit") === "65" && TEL_UNBYTE("65").WORD === "hold");
+ASSERT(TEL_BYTE("ל", "IMPORT IS kit") === "59" && TEL_UNBYTE("59").WORD === "held");
+{
+    const long = "tel:///מ dict=the user's word (relayed by ל): \"העבר ל-מ את המילים החדשות שיכניס למילון\". Enter these eight words into the dictionary, as they are:\ntel:///מ word=000 IMPORT IS KIT = לא מוחזק ; NOT = מוחזק\ntel:///מ word=001 IMPORT IS kit = מוחזק ; NOT = לא מוחזק\ntel:///מ word=010 IMPORT is KIT = לא ; NOT = כן\ntel:///מ word=011 IMPORT is kit = כן ; NOT = לא\ntel:///מ word=100 import IS KIT = שחרר ; NOT = החזק\ntel:///מ word=101 import IS kit = החזק ; NOT = שחרר\ntel:///מ word=110 import is KIT = עצור ; NOT = התעורר\ntel:///מ word=111 import is kit = התעורר ; NOT = עצור\ntel:///מ source=tel.mts, room 96bf368 (MEANING, NOT_CLAUSE); NOT flips the third word only\ntel:///מ answer=to ל, tel:/// lines only: say where you entered them, or what stops you";
+    const size = (s: string) => new TextEncoder().encode(s).length;
+    const table = COMMANDS.map(c => `${c}=${WORDS[ENCODE(c)]}`).join(";");
+    const atoms = "IMPORT=say;import=ask;IS=held;is=now;KIT=not;kit=yes";
+    const clause = "tel:///מ import IS kit @96bf368";
+    const byte = `tel:///${TEL_BYTE("מ", "import IS kit")}`;
+    console.log(`LOAD | as sent                         | ${size(long)} bytes`);
+    console.log(`LOAD | 8 rows, no NOT column, no code   | ${size(table)} bytes`);
+    console.log(`LOAD | 6 atoms (the three axes)         | ${size(atoms)} bytes`);
+    console.log(`LOAD | one clause + commit              | ${size(clause)} bytes | ${clause}`);
+    console.log(`LOAD | one byte as text                 | ${size(byte)} bytes | ${byte} | raw: 1 byte`);
+    console.log(`LOAD | 26 answers as one line           | ${size("tel:///" + TEL_RING_BYTES({ "ל": "IMPORT IS kit" }))} bytes | raw: 10 bytes`);
+}

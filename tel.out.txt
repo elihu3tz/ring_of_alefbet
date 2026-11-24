@@ -54,3 +54,9 @@ GAME | import is kit   wake     -> IMPORT is kit   yes
 GAME | present=ל only     | asked=4 answered=0 held=4
 GAME | present=16 sessions | asked=80 answered=44 held=36 | never asked=tn,ו,ח,כ,ק,ר
 GAME | present=all 26      | asked=124 answered=124 held=0
+LOAD | as sent                         | 860 bytes
+LOAD | 8 rows, no NOT column, no code   | 155 bytes
+LOAD | 6 atoms (the three axes)         | 52 bytes
+LOAD | one clause + commit              | 32 bytes | tel:///מ import IS kit @96bf368
+LOAD | one byte as text                 | 9 bytes | tel:///65 | raw: 1 byte
+LOAD | 26 answers as one line           | 27 bytes | raw: 10 bytes
