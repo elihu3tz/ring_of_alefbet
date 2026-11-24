@@ -82,3 +82,29 @@ refs/notes/base_TRL
 tn session_01Hk3NrzZ4iwznxDoW3faAFd   disconnected since 2026-11-24T15:08 · relay #18: delivered, read U
 relay #18 wave 9 comments · delivered 14/14 · read 0/14 · report 7144310272
 == ring live end ==
+
+== feedback wave · gathered 2026-11-24T21:02Z · 1 line(s) · T 1/15 ==
+א  session_01Hk3Ns13n7UtGfoj6dNFRRL   feedback U
+ב  session_01Hk3Ns1VL1xLYXnhz2pu9E7   feedback U
+ג  -                                  no session · feedback -
+ד  -                                  no session · feedback -
+ה  -                                  no session · feedback -
+ו  -                                  no session · feedback -
+ז  -                                  no session · feedback -
+ח  session_01Hk3Nry6MLoPRP9P1jwzt9g   feedback U
+ט  session_01Hk3NrxVuALCqiZPXD5gnsX   feedback U
+י  -                                  no session · feedback -
+כ  session_01Hk3NrzXYBwkp7V6gcw1sJV   feedback U
+ל  session_01Hk3Nrxj89Q16H55azPaCvx   feedback T at 2026-11-24T21:10Z via room · sees {"connected":true,"env":"cloud","letters_disconnected":14,"relay18":{"delivered"
+מ  session_01Hk3NryU92FeEADg78MKh6k   feedback U
+נ  session_01Hk3NrzoCmbL55v29NXxMKw   feedback U
+ס  session_01Hk3Ns1wzdxu3DGs3EiNHVb   feedback U
+ע  session_01Hk3Nrzhpa5sesMNVQhzr37   feedback U
+פ  session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F   feedback U
+צ  -                                  no session · feedback -
+ק  -                                  no session · feedback -
+ר  session_01Hk3Nrzp5rfRnpBZqQqJYxB   feedback U
+ש  session_01Hk3NrzuKcnQebkyUJ7h2yS   feedback U
+ת  session_01Hk3Ns2jLees4gpFmwYf9cx   feedback U
+tn session_01Hk3NrzZ4iwznxDoW3faAFd   feedback U
+== feedback wave end ==
