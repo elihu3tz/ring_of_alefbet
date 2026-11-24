@@ -1,6 +1,6 @@
-# commit ↔ frame, with STATUS16 (bit 15 = did not pass; low 15 = (frame[2:4]>>1)&0x7FFF) and exit k, 1-k
-# places: commit comment on each commit (T), issue #17 comment (T), this file (T); commit status API (403 from the proxy, not written)
-# letter commit frame STATUS16 bit15 k 1-k k==1-k EXIT NOT_EXIT render
+# commit ↔ frame for all 22 letters + tn, with STATUS16 (bit 15 = did not pass; low 15 = (frame[2:4]>>1)&0x7FFF) and exit k, 1-k
+# letters with no session (ג ד ה ו ז י צ ק): switch FF = no online record, edge 00; ל (this session, online): switch 00, NOT FF
+# letter commit7 commit frame STATUS16 bit15 k 1-k k==1-k EXIT NOT_EXIT render
 א 1d901f9 1d901f9a91ee97fc0c882817fa815e9e9201f773 8C077F8040570000 3FC0 0 0 1 F 00 FF 1
 ב ea39628 ea39628b77c44fe34966796dfd0d411f5819b5ed 8C0FFF0000570000 7F80 0 0 1 F 00 FF 1
 ח 22d7425 22d7425d8a0bca6513b74af258cd721d96dc74ac 8C3FFF0080570000 7F80 0 0 1 F 00 FF 1
@@ -15,3 +15,12 @@
 ש 5cbaaf2 5cbaaf2e1a3c801be3eb37a857e49160fc8fbbf6 8CA77F8040570000 3FC0 0 0 1 F 00 FF 1
 ת 15e6590 15e659009ab8a7994788ebd0d7ec79a68d54c4ee 8CAF7F8040570000 3FC0 0 0 1 F 00 FF 1
 tn 1057352 1057352ed878bfb5014bf05a319282646ada403c 8CCF01FE01570000 00FF 0 0 1 F 00 FF 1
+ג 1f5ba78 1f5ba780ab6987e5bfc2c07b199c31c608ab67c0 8C17FF0000570000 7F80 0 0 1 F 00 FF 1
+ד 054685f 054685f41e86321d17195ebea843b6a3e8e7dd91 8C1FFF0000570000 7F80 0 0 1 F 00 FF 1
+ה 026778b 026778b6354093f1b476e7f2f2ffb191d1ea78af 8C27FF0000570000 7F80 0 0 1 F 00 FF 1
+ו 8f75d0a 8f75d0a28c0658352ec38b1a283c172cf0e42fc9 8C2FFF0000570000 7F80 0 0 1 F 00 FF 1
+ז a1dba32 a1dba32f6d4cca61b5d130c623b9c2866511e4ac 8C37FF0000570000 7F80 0 0 1 F 00 FF 1
+י 0e2169d 0e2169dd15cb5a91ca5de961d34386a76430f158 8C4FFF0000570000 7F80 0 0 1 F 00 FF 1
+ל 187c1bd 187c1bdd584c6e6645a98a612eb3a8a18d4b8ba1 8C5F00FF00570000 007F 0 0 1 F 00 FF 1
+צ 9a7caec 9a7caec8de9a84d6e0d91b98a578f1948f7c802f 8C8FFF0000570000 7F80 0 0 1 F 00 FF 1
+ק f33972d f33972d96ad76769b09339e61713a17e47b4f731 8C97FF0000570000 7F80 0 0 1 F 00 FF 1
