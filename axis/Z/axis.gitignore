@@ -1,0 +1,17 @@
+# axis.Z — gitignore axis of every deleted path (all branches of elihu3tz/ring_of_alefbet)
+# role = TEXT · carrier = .txt · canonical = UTF-8, no BOM, line ends as given · decode_from = UTF-8 | UTF-16LE+BOM
+# identity = SHA3-256 of ("blob <len>\0" + canonical bytes), git's Y rule with SHA-1 → SHA3-256
+# raw_mutation = false: Y = the original git blob (SHA-1), still in history; Z only adds a canonical copy beside it
+# each entry: comment with Y and Z, then the path as an anchored gitignore pattern
+
+# Y blob 2bbad4600b0632fd366cb1d88be226eedc839b5f (100644) · deleted in b0bb567 elihu3tz 2026-11-23T04:31:24+02:00 · 1358 B · decode UTF-8 · Z c7030a37b614973d757c11f2d76c1f8dd720ff0fc4aa12cbdaf27a9f23e9dc50.txt
+/.github/workflows/l-run.yml
+
+# Y blob 3c6ff28d0e39044dc6576e36cc24fce4fbf070f5 (100644) · deleted in b0bb567 elihu3tz 2026-11-23T04:31:24+02:00 · 540 B · decode UTF-8 · Z e57ab6f9f0171527e5d524c453f95fe30225d7ce05e1d816e4b8677136f4482a.txt
+/ל/return.cells
+
+# Y blob f5e8cd8e28bc190c9ed02e8b939cbb59dcf6f2a5 (100644) · deleted in 4599fb9 main 2026-11-16T16:40:43+02:00 · 2771 B · decode UTF-8 · Z b0202be4b02223c610a808a011cefa65f3c0c6a5d6fae68cfa3f32ea431f2750.txt
+/.github/workflows/ibm.yml
+
+# Y commit 398550376a729c41914f20d8e8b3e7f073eb2c12 (160000) · deleted in 6f0514f ו 2026-11-16T15:25:06+02:00 · 0 B · decode gitlink · Z none (no text carrier)
+/ו/abc
