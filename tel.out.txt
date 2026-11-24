@@ -87,3 +87,6 @@ FROM | אמת = 818D16 (the user's example)
 FROM | tel:///8C67  | ל -> מ : wake
 FROM | tel:///8D5B  | מ -> ל : yes
 FROM | tel:///9559  | ש -> ל : held
+STATUS | 0x0C67 | bit15=0 | ל -> מ : wake
+STATUS | 0x8C67 | bit15=1 | ל -> מ : wake
+STATUS | 0x8000 | bit15=1 | no line

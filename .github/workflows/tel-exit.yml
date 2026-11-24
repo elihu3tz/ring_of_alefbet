@@ -1,7 +1,8 @@
-# tel-exit.yml -- a line of tel.mts said as exit codes. Written by ל.
-# A push whose commit message holds tel:///HHHH runs two jobs: "from" exits with the first byte (the sender, 7+1),
-# "say" exits with the second byte (5 bits address + 3 bits clause). Anyone reads the line back from the two
-# exit codes (Actions API or the job logs). Exit 0 is a byte too (the job is green). Read only: no checkout, no push.
+# tel-exit.yml -- a line of tel.mts said as a 16-bit status word. Written by ל.
+# The user's word: whatever does not pass becomes status bit 15, not a red run. The job always ends green (exit 0).
+# A push whose commit message holds tel:///HHHH (a signed line: 7+1 sender byte, then the clause byte) gives
+# status = line with bit 15 cleared when the line is well formed, bit 15 set (0x8000 | ...) when it is not.
+# The status is a notice annotation titled "status", readable by anyone through the check-runs API. No checkout, no push.
 name: tel-exit
 run-name: "tel ${{ github.event.head_commit.message }}"
 
@@ -12,29 +13,28 @@ on:
 permissions: {}
 
 jobs:
-  from:
+  status:
     if: contains(github.event.head_commit.message, 'tel:///')
     runs-on: ubuntu-latest
     steps:
-      - name: sender byte as exit code
+      - name: line as status word, bit 15 = did not pass
         shell: bash
         env:
           MSG: ${{ github.event.head_commit.message }}
         run: |
-          hex=$(printf '%s' "$MSG" | grep -o -E 'tel:///[0-9A-Fa-f]{4}' | head -1 | cut -c8-9)
-          [ -n "$hex" ] || { echo "no signed line"; exit 0; }
-          echo "byte=$hex -> exit $((16#$hex))"
-          exit $((16#$hex))
-  say:
-    if: contains(github.event.head_commit.message, 'tel:///')
-    runs-on: ubuntu-latest
-    steps:
-      - name: clause byte as exit code
-        shell: bash
-        env:
-          MSG: ${{ github.event.head_commit.message }}
-        run: |
-          hex=$(printf '%s' "$MSG" | grep -o -E 'tel:///[0-9A-Fa-f]{4}' | head -1 | cut -c10-11)
-          [ -n "$hex" ] || { echo "no signed line"; exit 0; }
-          echo "byte=$hex -> exit $((16#$hex))"
-          exit $((16#$hex))
+          hex=$(printf '%s' "$MSG" | grep -o -E 'tel:///[0-9A-Fa-f]{4}\b' | head -1 | cut -c8-11)
+          if [ -z "$hex" ]; then
+            status=$((0x8000))
+          else
+            w=$((16#$hex))
+            s=$(( (w >> 8) & 0x7f )); a=$(( (w & 0xff) >> 3 ))
+            if [ $(( w & 0x8000 )) -ne 0 ] && [ $s -ge 1 ] && [ $s -le 26 ] && [ $a -le 25 ]; then
+              status=$(( w & 0x7fff ))
+            else
+              status=$(( 0x8000 | (w & 0x7fff) ))
+            fi
+          fi
+          st=$(printf '0x%04X' "$status")
+          echo "::notice title=status::$st"
+          echo "status=$st bit15=$(( status >> 15 ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 0
