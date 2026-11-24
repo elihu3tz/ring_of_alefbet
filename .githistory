@@ -868,3 +868,5 @@
 # history gitignore 07=7c62f4b|2026-11-22|elihu3tz|blob 42a60f8adab3|5546 bytes|held now by no row|Document requested Claude contributor removal in gitignore ⟵ .gitignore@7c62f4b
 # history gitignore 08=5519034|2026-11-22|elihu3tz|blob 308723af0557|5853 bytes|held now by main room|Document two pointers to Claude contributor attribution in gitignore ⟵ .gitignore@5519034
 # held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows on a blob that is no turn of main: origin/ב:.gi ב; origin/ט:.gi ט; origin/מ:.gi מ; origin/n:.gi n; origin/tn:.g tn ⟵ git ls-tree of every row
+# bug githistory nasm=the line "held gitignore rows" above names five rows by a failed lookup ("origin/ב:.gi ב; ..."): the script printed the name it could not resolve as if it were a blob; kept, not erased ⟵ .githistory@e962e84
+# held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows with no .gitignore at all: ב ט מ n tn|rows on a blob that is no turn of main: none ⟵ git cat-file -e of every row
