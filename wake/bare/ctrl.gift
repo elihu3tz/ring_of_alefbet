@@ -1,0 +1,340 @@
+$CATEGORY: CTX/REG/CTRL
+// [ONLY]
+// [CTRL
+//     [A
+//         #ACTION = SELECT_ALL
+//         #HIGHLIGHT = BEBBDE
+//     ]
+//     [C
+//         #ACTION = COPY
+//         #DESTINATION = CLIPBOARD
+//         #SOURCE_MUTATION = F
+//     ]
+//     [X
+//         #ACTION = CUT
+//         #DESTINATION = CLIPBOARD
+//         #SOURCE_MUTATION = T
+//     ]
+//     [Z
+//         #ACTION = UNDO
+//         #DIRECTION = BACKWARD
+//     ]
+//     [V
+//         #ACTION = PASTE
+//         #SOURCE = CLIPBOARD
+//         #DIRECTION = FORWARD
+//     ]
+// ]
+::CTRL::Control modifier{=CONTROL}
+::A::Select all operation{=SELECT_ALL}
+::C::Copy operation{=COPY}
+::X::Cut operation{=CUT}
+::Z::Undo operation{=BACKWARD}
+::V::Paste operation{=INSERT}
+::HIGHLIGHT::Defined true highlight{=BEBBDE}
+::CLIPBOARD::Copy destination{=CLIPBOARD}
+::COPY_MUTATION::Copy mutates original source{F}
+::CUT_MUTATION::Cut mutates editable source{T}
+$CATEGORY: CTX/REG/CTRL/FREEZE
+// [FREEZE]
+// CTRL+A
+// CTRL+C
+// @String.raw
+//
+// [INVARIANT]
+// COPY != CUT
+// UNDO != FOLD
+// FOLD != DELETE
+::SELECT::Selection command{=CTRL+A}
+::COPY::Copy command{=CTRL+C}
+::FREEZE::Raw source container{=String.raw}
+::COPY_CUT::Copy equals cut{F}
+::UNDO_FOLD::Undo equals fold{F}
+::FOLD_DELETE::Folding equals deletion{F}
+::SIMULATION::Operations are restricted to the interactive frame{T}
+::CLIPBOARD_SCOPE::Simulated paste source{=INTERNAL_CLIPBOARD}
+$CATEGORY: CTX/REG/CTRL/BITMAP
+// [REGISTER]
+// A C X Z V
+//
+// [LOGIC]
+// 1 = POSSIBLE
+// 0 = NOT_POSSIBLE
+// x = UNKNOWN
+//
+// [WIDTH]
+// 5 BIT
+::TRUE::Available capability{=1}
+::FALSE::Unavailable capability{=0}
+::UNKNOWN::Unestablished capability{=x}
+::WIDTH::Register width{#5}
+::CAPACITY::Binary register capacity{#32}
+::TERNARY_CAPACITY::Three-state register capacity{#243}
+::ORDER::Register order{=ACXZV}
+$CATEGORY: CTX/REG/WINDOWS
+// [WINDOWS_EDITABLE]
+// A C X Z V
+// 1 1 1 1 1
+//
+// [WINDOWS_READ_ONLY]
+// A C X Z V
+// 1 1 0 0 0
+::EDITABLE::Proposed editable bitmap{=11111}
+::READ_ONLY::Proposed read-only bitmap{=11000}
+::READ_ONLY_HEX::Read-only hexadecimal bitmap{=18}
+::NOT_READ_ONLY::Complementary bitmap{=00111}
+::NOT_HEX::Complementary hexadecimal bitmap{=07}
+::XOR::Combined complementary bitmap{=11111}
+::AND::Common active bits{=00000}
+::OR::Union of complementary bits{=11111}
+::FULL_CHAT_CAPTURE::Verified complete conversation capture{=U}
+$CATEGORY: CTX/REG/iOS
+// [iOS_EDITABLE]
+// A C X Z V
+// 1 1 1 1 1
+//
+// [iOS_CHAT_READ_ONLY]
+// A C X Z V
+// x 1 0 0 0
+::EDITABLE::Proposed editable bitmap{=11111}
+::READ_ONLY::Proposed conversation bitmap{=x1000}
+::NOT_READ_ONLY::Three-state complement{=x0111}
+::VALUE::Binary value register{=01000}
+::VALUE_HEX::Hexadecimal value register{=08}
+::VALIDITY::Validity register{=01111}
+::VALIDITY_HEX::Hexadecimal validity register{=0F}
+::UNKNOWN_MASK::Unknown capability mask{=10000}
+::UNKNOWN_HEX::Hexadecimal unknown mask{=10}
+::SELECT_ALL_CHAT::Complete conversation selection{=U}
+::COPY_RESPONSE::Individual response copying when supported{T}
+::UNKNOWN_FALSE::Unknown equals false{F}
+::NOT_UNKNOWN::Complement of unknown{=x}
+$CATEGORY: CTX/REG/STATUS15
+// [STATUS15]
+// 00 = SELECT_ALL
+// 01 = COPY
+// 02 = CUT
+// 03 = UNDO
+// 04 = PASTE
+// 05 = REDO
+// 06 = SAVE_RAW
+// 07 = OPEN
+// 08 = SEARCH
+// 09 = DELETE_TEXT
+// 10 = EXPORT_DATA
+// 11 = IMPORT_FILE
+// 12 = FOLD_ALL_CHAT
+// 13 = UNFOLD_ALL_CHAT
+// 14 = FREEZE_RAW
+::BIT00::First capability{=SELECT_ALL}
+::BIT01::Second capability{=COPY}
+::BIT02::Third capability{=CUT}
+::BIT03::Fourth capability{=UNDO}
+::BIT04::Fifth capability{=PASTE}
+::BIT05::Sixth capability{=REDO}
+::BIT06::Seventh capability{=SAVE_RAW}
+::BIT07::Eighth capability{=OPEN}
+::BIT08::Ninth capability{=SEARCH}
+::BIT09::Tenth capability{=DELETE_TEXT}
+::BIT10::Eleventh capability{=EXPORT_DATA}
+::BIT11::Twelfth capability{=IMPORT_FILE}
+::BIT12::Thirteenth capability{=FOLD_ALL_CHAT}
+::BIT13::Fourteenth capability{=UNFOLD_ALL_CHAT}
+::BIT14::Fifteenth capability{=FREEZE_RAW}
+::WIDTH::Status register width{#15}
+::CAPACITY::Binary status capacity{#32768}
+::MASK::Complete status mask{=7FFF}
+::IS::Fully active status register{=111111111111111}
+::NOT::Fully inactive status register{=000000000000000}
+$CATEGORY: CTX/REG/STATUS15/COMPARISON
+// BIT  ACTION           WINDOWS  iOS
+// 00   SELECT_ALL       1        x
+// 01   COPY             1        1
+// 02   CUT              0        0
+// 03   UNDO             0        0
+// 04   PASTE            0        0
+// 05   REDO             0        0
+// 06   SAVE_RAW         x        x
+// 07   OPEN             1        1
+// 08   SEARCH           1        1
+// 09   DELETE_TEXT      0        0
+// 10   EXPORT_DATA      1        1
+// 11   IMPORT_FILE      1        1
+// 12   FOLD_ALL_CHAT    0        0
+// 13   UNFOLD_ALL_CHAT  0        0
+// 14   FREEZE_RAW       x        x
+::WINDOWS::Proposed Windows status{=110000x1101100x}
+::IOS::Proposed iOS status{=x10000x1101100x}
+::WINDOWS_TRUE_COUNT::Available Windows capabilities{#6}
+::WINDOWS_FALSE_COUNT::Unavailable Windows capabilities{#7}
+::WINDOWS_UNKNOWN_COUNT::Unknown Windows capabilities{#2}
+::IOS_TRUE_COUNT::Available iOS capabilities{#5}
+::IOS_FALSE_COUNT::Unavailable iOS capabilities{#7}
+::IOS_UNKNOWN_COUNT::Unknown iOS capabilities{#3}
+::DIFFERENCE::Differing register positions{#1}
+::COMMON::Identical register positions{#14}
+::SELECT_ALL_DIFFERENCE::Differing capability{=SELECT_ALL}
+$CATEGORY: CTX/REG/STATUS15/HALF_DERIVATIVE
+// [WINDOWS]
+// T = 6/15
+// F = 7/15
+// U = 2/15
+//
+// [iOS]
+// T = 5/15
+// F = 7/15
+// U = 3/15
+//
+// [DELTA]
+// T = -1
+// F =  0
+// U = +1
+::WINDOWS_KNOWN::Known-state positions in Windows model{#13}
+::IOS_KNOWN::Known-state positions in iOS model{#12}
+::DELTA_TRUE::Change in available positions{#-1}
+::DELTA_FALSE::Change in unavailable positions{#0}
+::DELTA_UNKNOWN::Change in unknown positions{#1}
+::DELTA_SUM::Conservation of register positions{#0}
+::WINDOWS_K::Known-state fraction{#0.8666667:0.000001}
+::WINDOWS_NOT_K::Unknown-state fraction{#0.1333333:0.000001}
+::IOS_K::Known-state fraction{#0.8}
+::IOS_NOT_K::Unknown-state fraction{#0.2}
+::EMPIRICAL_CONFIDENCE::Register coverage equals measured confidence{F}
+$CATEGORY: CTX/REG/HIGHLIGHT
+::TRUE_COLOR::Defined true color{=BEBBDE}
+::FALSE_COLOR::Proposed false representation{=414421}
+::UNKNOWN_COLOR::Unknown color assignment{=U}
+::RGB_WIDTH::RGB width{#24}
+::RGBA_WIDTH::RGBA width{#32}
+::UNKNOWN_FALSE::Unknown and false are equivalent{F}
+$CATEGORY: CTX/REG/WRITING/INVARIANT
+::SELECT_ALL::Selecting text establishes complete conversation capture{F}
+::COPY_RESPONSE::Copying a response equals copying a conversation{F}
+::FOLD::Folding deletes the registered source{F}
+::BACKWARD::Reverse traversal reverses original source bytes{F}
+::FREEZE::Source preservation representation{=String.raw}
+::ENCODE::Reversible encoding representation{=BASE85}
+::VERIFY::Roundtrip verification method{=SHA256+ROUNDTRIP}
+::INFORMATION_FEEDBACK::Information completion equals feedback{F}
+::RETURN::Context representation{=CTX(REG,WRITING)}
+$CATEGORY: CTX/REG/WRITING/DISCLOSURE
+::BITMAP::Capability bitmap classification{=PROPOSED}
+::DEVICE_UI_TESTED::Actual device interface tested{F}
+::DOCUMENTATION_CHECKED::Independent documentation check in this export{F}
+::FULL_CHAT_CAPTURE::Complete conversation capture established{=U}
+::INTERACTIVE_SOURCE_PRESERVED::Interactive source preserved verbatim{=U}
+::FULL_SOURCE_EMBEDDED::Entire supplied prose embedded verbatim{F}
+::SEMANTIC_EXPORT::Supplied capability model represented semantically{T}
+::GIFT_IMPORT_TESTED::Actual GIFT import tested{F}
+::EOF::End of capability registry{T}
+[ONLY]
+[FRAME
+    [REG
+        #ORDER = ACXZV
+        #WIDTH = 5
+        [WINDOWS
+            #IS = 11000
+            #NOT = 00111
+            #VALUE = 18
+            #VALIDITY = 1F
+        ]
+        [iOS
+            #IS = x1000
+            #NOT = x0111
+            #VALUE = 08
+            #VALIDITY = 0F
+            #UNKNOWN = 10
+        ]
+    ]
+    [LEN
+        #s = ACXZV
+        #len(s) = 5
+        #len(s) % 8 = 5
+        #PAD = 3
+    ]
+]
+[REFRAME
+    [REG
+        #WIDTH = 15
+        #ORDER = MSB_FIRST
+        [WINDOWS
+            #s = 110000x1101100x
+            #len(s) = 15
+            #VALUE = 110000011011000
+            #VALIDITY = 111111011111110
+            #UNKNOWN = 000000100000001
+            #VALUE_HEX = 60D8
+            #VALIDITY_HEX = 7EFE
+            #UNKNOWN_HEX = 0101
+            #T = 6
+            #F = 7
+            #U = 2
+            #REMAINDER = 2
+        ]
+        [iOS
+            #s = x10000x1101100x
+            #len(s) = 15
+            #VALUE = 010000011011000
+            #VALIDITY = 011111011111110
+            #UNKNOWN = 100000100000001
+            #VALUE_HEX = 20D8
+            #VALIDITY_HEX = 3EFE
+            #UNKNOWN_HEX = 4101
+            #T = 5
+            #F = 7
+            #U = 3
+            #REMAINDER = 3
+        ]
+    ]
+    [LEN
+        #len(s) = 15
+        #len(s) % 8 = 7
+        #PAD = 1
+        #STATUS16 = 0 + STATUS15
+    ]
+    [HALF_DERIVATIVE
+        [WINDOWS
+            #k = 13/15
+            #1-k = 2/15
+        ]
+        [iOS
+            #k = 12/15
+            #1-k = 3/15
+        ]
+        [DELTA
+            #T = -1
+            #F = 0
+            #U = +1
+            #SUM = 0
+        ]
+    ]
+    [REMAINDER
+        #FUNCTION = len(s)-COUNT(T)-COUNT(F)
+        #WINDOWS = 15-6-7 = 2
+        #iOS = 15-5-7 = 3
+        [CONSTRAINT
+            REMAINDER != FALSE
+            REMAINDER != PADDING
+            REMAINDER = UNKNOWN_COUNT
+        ]
+    ]
+    [WRITING
+        -@WINDOWS
+        -@iOS
+        -@STATUS15
+        -@HALF_DERIVATIVE
+        -@REMAINDER
+        -@GIFT
+    ]
+    [DISCLOSURE
+        #LEN_SCOPE = BITMAP_STRINGS
+        #REMAINDER_DEFINITION = SELECTED
+        #DEVICE_UI_TESTED = F
+        #FULL_RAW_EMBEDDED = F
+        #CONFIDENCE_CHANGED = F
+    ]
+    [RETURN
+        CTX(REG,WRITING)
+    ]
+]
+[EOF]
