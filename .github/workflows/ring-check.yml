@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: false
+          persist-credentials: true  # exit 128 fix: the next step fetches, the repo is private; token is contents:read
       - name: fetch every branch and the notes
         shell: bash
         run: |
