@@ -1,0 +1,48 @@
+# bugwire.yml -- GitHub answers only through bugs and conflicts. Written by ל.
+# A push that changes msg/** runs one job. It reads msg/<row>.ini and answers in two bits, nothing else:
+#   bug bit      = 1 if a claim in the msg does not hold here (its CRC32, or its HEAD commit not in this repo)
+#   conflict bit = 1 if merging the branch named in the commit message into this one conflicts
+# exit code = bug*2 + conflict: 0 green (no bug, no conflict), 1 conflict only, 2 bug only, 3 both.
+# Read only: it merges in its own workspace and never pushes.
+name: bugwire
+run-name: "bugwire ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+on:
+  push:
+    paths: ['msg/**']
+permissions:
+  contents: read
+jobs:
+  answer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true   # the merge step fetches; false gives exit 128 on this private repo
+      - name: bug and conflict
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          f="msg/$ROW.ini"
+          v() { sed -n "/^\[$1\]/,/^\[/p" "$f" | grep -m1 "^$2 = " | cut -d' ' -f3- | tr -d '\r'; }
+          bug=0
+          payload=$(v MSG_SERIALIZATION PAYLOAD_HEX); want=$(v MSG_SERIALIZATION CRC32_HEX)
+          got=$(printf '%s' "$payload" | xxd -r -p | python3 -c 'import sys,zlib;print("%08X"%zlib.crc32(sys.stdin.buffer.read()))')
+          echo "claim CRC32($payload) = $want; here $got"
+          [ "$got" = "$want" ] || bug=1
+          head=$(v HEAD COMMIT)
+          if git cat-file -e "$head^{commit}" 2>/dev/null; then echo "claim HEAD $head: in this repo"; else echo "claim HEAD $head: not in this repo"; bug=1; fi
+          other=$(printf '%s' "$MSG" | grep -o -E 'merge=[^ ]+' | head -1 | cut -d= -f2)
+          conflict=0
+          if [ -n "$other" ]; then
+            git fetch -q origin "+refs/heads/$other:refs/remotes/origin/$other"
+            git -c user.name=bugwire -c user.email=bugwire@localhost merge --no-commit --no-ff "origin/$other" >/dev/null 2>&1 || conflict=1
+            git diff --name-only --diff-filter=U | sed 's/^/conflict in /'
+            git merge --abort 2>/dev/null || true
+          fi
+          code=$(( bug * 2 + conflict ))
+          echo "answer: bug=$bug conflict=$conflict exit=$code"
+          echo "bug=$bug conflict=$conflict exit=$code" >> "$GITHUB_STEP_SUMMARY"
+          exit $code
