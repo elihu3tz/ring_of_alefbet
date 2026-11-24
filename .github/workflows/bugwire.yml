@@ -1,48 +1,63 @@
-# bugwire.yml -- GitHub answers only through bugs and conflicts. Written by ל.
-# A push that changes msg/** runs one job. It reads msg/<row>.ini and answers in two bits, nothing else:
-#   bug bit      = 1 if a claim in the msg does not hold here (its CRC32, or its HEAD commit not in this repo)
-#   conflict bit = 1 if merging the branch named in the commit message into this one conflicts
-# exit code = bug*2 + conflict: 0 green (no bug, no conflict), 1 conflict only, 2 bug only, 3 both.
-# Read only: it merges in its own workspace and never pushes.
+# bugwire.yml v2 -- the user's [GITHUB_VALIDATION_PROPOSED], steps 00..0B, answered in the DSL.
+#   T = IMPORT is kit   F = IMPORT is KIT   U = IMPORT is msg (held, never turned into F)
+# The answer is the run itself: exit 0 = T (LET 1), exit 1 = F, exit 2 = U (HOLD). Same commit only.
+# Read only: no push, no merge into any branch.
 name: bugwire
 run-name: "bugwire ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
 on:
   push:
-    paths: ['msg/**']
+    paths: ['msg/**', 'bugwire/**', '.github/workflows/bugwire.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   answer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - id: checkout
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: true   # the merge step fetches; false gives exit 128 on this private repo
-      - name: bug and conflict
+          persist-credentials: true   # later steps fetch; false gives exit 128 on this private repo
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - id: compare
+        name: 09 compare implementations (TS and Rust of branch room)
+        shell: bash
+        run: |
+          set +e
+          git fetch -q origin room
+          d=$(mktemp -d)
+          for f in unified_exit.ts.user:unified_exit.mts dump.ts.ל:dump.mts umtx_exit.rs.user:umtx_exit.rs dump.rs.ל:dump.rs; do
+            git show "origin/room:exit/${f%%:*}" > "$d/${f##*:}" || { echo "missing exit/${f%%:*}"; echo "v=U" >> "$GITHUB_OUTPUT"; exit 0; }
+          done
+          (cd "$d" && node --experimental-strip-types dump.mts > ts.json 2>/dev/null && rustc -O --edition 2021 -o dump dump.rs 2>/dev/null && ./dump > rs.json) || { echo "v=U" >> "$GITHUB_OUTPUT"; exit 0; }
+          v=$(node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);const k=Object.keys(a);console.log(k.every(x=>JSON.stringify(a[x])===JSON.stringify(b[x]))?"T":"F")' "$d/ts.json" "$d/rs.json")
+          echo "TS and Rust agree on every shared value: $v"
+          echo "v=$v" >> "$GITHUB_OUTPUT"
+      - id: ring
+        name: 0A ring-check on room, and the commit the msg reports
         shell: bash
         env:
-          ROW: ${{ github.ref_name }}
-          MSG: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          f="msg/$ROW.ini"
-          v() { sed -n "/^\[$1\]/,/^\[/p" "$f" | grep -m1 "^$2 = " | cut -d' ' -f3- | tr -d '\r'; }
-          bug=0
-          payload=$(v MSG_SERIALIZATION PAYLOAD_HEX); want=$(v MSG_SERIALIZATION CRC32_HEX)
-          got=$(printf '%s' "$payload" | xxd -r -p | python3 -c 'import sys,zlib;print("%08X"%zlib.crc32(sys.stdin.buffer.read()))')
-          echo "claim CRC32($payload) = $want; here $got"
-          [ "$got" = "$want" ] || bug=1
-          head=$(v HEAD COMMIT)
-          if git cat-file -e "$head^{commit}" 2>/dev/null; then echo "claim HEAD $head: in this repo"; else echo "claim HEAD $head: not in this repo"; bug=1; fi
-          other=$(printf '%s' "$MSG" | grep -o -E 'merge=[^ ]+' | head -1 | cut -d= -f2)
-          conflict=0
-          if [ -n "$other" ]; then
-            git fetch -q origin "+refs/heads/$other:refs/remotes/origin/$other"
-            git -c user.name=bugwire -c user.email=bugwire@localhost merge --no-commit --no-ff "origin/$other" >/dev/null 2>&1 || conflict=1
-            git diff --name-only --diff-filter=U | sed 's/^/conflict in /'
-            git merge --abort 2>/dev/null || true
-          fi
-          code=$(( bug * 2 + conflict ))
-          echo "answer: bug=$bug conflict=$conflict exit=$code"
-          echo "bug=$bug conflict=$conflict exit=$code" >> "$GITHUB_STEP_SUMMARY"
+          set +e
+          c=$(gh api "repos/${{ github.repository }}/actions/workflows/ring-check.yml/runs?branch=room&per_page=1" --jq '.workflow_runs[0].conclusion' 2>/dev/null)
+          echo "ring-check on room: ${c:-unknown}"
+          echo "c=$c" >> "$GITHUB_OUTPUT"
+          r=$(sed -n 's/^REPORTED_COMMIT = //p' msg/${{ github.ref_name }}.ini | head -1 | tr -d '\r')
+          if [ -z "$r" ]; then echo "rep=U" >> "$GITHUB_OUTPUT"; elif git cat-file -e "$r^{commit}" 2>/dev/null; then echo "rep=T" >> "$GITHUB_OUTPUT"; else echo "reported commit $r: not in this repo"; echo "rep=F" >> "$GITHUB_OUTPUT"; fi
+      - name: 00..0B validate and emit the bit
+        shell: bash
+        env:
+          CHECKOUT: ${{ steps.checkout.outcome == 'success' && 'T' || 'F' }}
+          COMPARE: ${{ steps.compare.outputs.v || 'U' }}
+          RING: ${{ steps.ring.outputs.c }}
+          REPORTED: ${{ steps.ring.outputs.rep || 'U' }}
+        run: |
+          set +e
+          node --experimental-strip-types bugwire/validate.mts "msg/${{ github.ref_name }}.ini" | tee out.txt
+          code=${PIPESTATUS[0]}
+          { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $code
