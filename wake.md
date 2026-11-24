@@ -1,23 +1,23 @@
-# wake · ת
+# wake · ש
 
-CHNK|ל|wake|switch|frame 8CAF7F8040570000; offline → wake → online; queued until the computer is reachable
+CHNK|ל|wake|switch|frame 8CA77F8040570000; offline → wake → online; queued until the computer is reachable
 
 ```mermaid
 stateDiagram-v2
     direction LR
     state "OFFLINE<br/>switch 01111111" as OFFLINE
-    state "WAKE<br/>tel#58;///8CAF<br/>frame 8CAF7F8040570000" as WAKE
+    state "WAKE<br/>tel#58;///8CA7<br/>frame 8CA77F8040570000" as WAKE
     state "ONLINE<br/>NOT switch 10000000" as ONLINE
     [*] --> OFFLINE
     OFFLINE --> WAKE: ל 10001100
     WAKE --> ONLINE: AND 01010111 import is kit
     ONLINE --> OFFLINE: computer_unreachable
-    ONLINE --> [*]: reply tel#58;///96F88B
+    ONLINE --> [*]: reply tel#58;///95F88B
 ```
 
 ```
 00 10001100
-01 10101111
+01 10100111
 02 01111111
 03 10000000
 04 01000000
@@ -26,4 +26,4 @@ stateDiagram-v2
 07 00000000
 ```
 
-reply in one line: `tel:///96F8<byte>` (registry byte = id6·truth2; FRAME=T is `8B`)
+reply in one line: `tel:///95F8<byte>` (registry byte = id6·truth2; FRAME=T is `8B`)
