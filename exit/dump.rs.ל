@@ -1,0 +1,15 @@
+#![allow(dead_code)]
+include!("umtx_exit.rs");
+fn s(t: Truth) -> &'static str { match t { Some(true) => "T", Some(false) => "F", None => "U" } }
+fn m(f: fn(Truth, Truth) -> Truth) -> String {
+    let k = [F, U, T];
+    format!("[{}]", k.iter().map(|a| format!("[{}]", k.iter().map(|b| format!("\"{}\"", s(f(*a, *b)))).collect::<Vec<_>>().join(","))).collect::<Vec<_>>().join(","))
+}
+fn main() {
+    validate();
+    let exit: Vec<String> = (0..256).map(|k| exit_code(k as i64).to_string()).collect();
+    let twos: Vec<String> = (0..256u32).map(|k| ((!(k as u8)).wrapping_add(1)).to_string()).collect();
+    print!("{{\"exit\":[{}],\"twos\":[{}],\"and\":{},\"or\":{},\"xor\":{},\"nand\":{},\"not\":[\"{}\",\"{}\",\"{}\"],\"is\":{},\"not_is\":{},\"exit256\":{},\"exit_neg1\":{}}}",
+        exit.join(","), twos.join(","), m(k_and), m(k_or), m(k_xor), m(k_nand), s(k_not(F)), s(k_not(U)), s(k_not(T)), IS, NOT,
+        exit_code(256), exit_code(-1));
+}

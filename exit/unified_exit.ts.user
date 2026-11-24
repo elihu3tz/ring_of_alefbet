@@ -1,0 +1,336 @@
+// UNIFIED EXIT / IS / NOT / KLEENE
+// ES2020+
+// Reported execution and calculated exit remain independent.
+// Compilation and runtime not independently verified.
+
+export type Truth = "T" | "F" | "U";
+export type Bit = "1" | "0" | "x";
+
+export const IS = 0b00010000;
+export const NOT_IS = 0b11101111;
+export const FULL_MASK = 0b11111111;
+export const MODULUS = 256;
+
+export const BIT: Record<Truth, Bit> = {
+    T: "1",
+    F: "0",
+    U: "x"
+};
+
+export const NAND = (...values: Truth[]): Truth =>
+    values.includes("F") ? "T" :
+    values.includes("U") ? "U" :
+    "F";
+
+export const NOT = (value: Truth): Truth =>
+    NAND(value, value);
+
+export const AND = (...values: Truth[]): Truth =>
+    NOT(NAND(...values));
+
+export const OR = (A: Truth, B: Truth): Truth =>
+    NAND(NOT(A), NOT(B));
+
+export const XOR = (A: Truth, B: Truth): Truth =>
+    NAND(
+        NAND(A, NAND(A, B)),
+        NAND(B, NAND(A, B))
+    );
+
+// 8-BIT MODULAR ARITHMETIC
+
+export function MOD256(value: number): number {
+    if (!Number.isSafeInteger(value)) {
+        throw new RangeError("Invalid integer");
+    }
+
+    return ((value % MODULUS) + MODULUS) % MODULUS;
+}
+
+export function EXIT_CODE(k: number): number {
+    return MOD256(-k);
+}
+
+export function NOT_WORD(value: number): number {
+    return MOD256(value) ^ FULL_MASK;
+}
+
+export function BIN(value: number): string {
+    return MOD256(value)
+        .toString(2)
+        .padStart(8, "0");
+}
+
+export function HEX(value: number): string {
+    return MOD256(value)
+        .toString(16)
+        .toUpperCase()
+        .padStart(2, "0");
+}
+
+// EXIT STATE
+
+export function EXIT_STATE(
+    k: number | null = null,
+    observedExit: number | null = null
+) {
+    if (
+        observedExit !== null &&
+        (
+            !Number.isInteger(observedExit) ||
+            observedExit < 0 ||
+            observedExit > 255
+        )
+    ) {
+        throw new RangeError("Invalid observed exit");
+    }
+
+    const CALCULATED_EXIT =
+        k === null ? null : EXIT_CODE(k);
+
+    const SUCCESS: Truth =
+        observedExit === null ? "U" :
+        observedExit === 0 ? "T" :
+        "F";
+
+    const EXIT_MATCH: Truth =
+        CALCULATED_EXIT === null ||
+        observedExit === null ? "U" :
+        CALCULATED_EXIT === observedExit ? "T" :
+        "F";
+
+    return {
+        LINES_REPORTED: 283,
+
+        K: k,
+        MODULUS,
+
+        EXIT_FORMULA: "(256-k) mod 256",
+
+        CALCULATED_EXIT,
+        OBSERVED_EXIT: observedExit,
+
+        CALCULATED_BINARY:
+            CALCULATED_EXIT === null
+                ? "xxxxxxxx"
+                : BIN(CALCULATED_EXIT),
+
+        CALCULATED_HEX:
+            CALCULATED_EXIT === null
+                ? "xx"
+                : HEX(CALCULATED_EXIT),
+
+        OBSERVED_BINARY:
+            observedExit === null
+                ? "xxxxxxxx"
+                : BIN(observedExit),
+
+        OBSERVED_HEX:
+            observedExit === null
+                ? "xx"
+                : HEX(observedExit),
+
+        EXIT_MATCH,
+
+        EXECUTION_SUCCESS: SUCCESS,
+        EXECUTION_FAILURE: NOT(SUCCESS),
+
+        EXECUTION_STATUS:
+            SUCCESS === "T" ? "PASS" :
+            SUCCESS === "F" ? "FAIL" :
+            "U",
+
+        KLEENE_MISMATCHES_REPORTED: 0,
+        KLEENE_PASS_REPORTED: "T",
+
+        RUNTIME_VERIFIED: "U",
+        COMPILATION_VERIFIED: "U",
+        SEMANTIC_VERIFIED: "U",
+        CRC32_VERIFIED: "U",
+
+        SIGNED: "U",
+        NOT_SIGNED: NOT("U"),
+
+        ORIGINAL_FILES_VERIFIED: "F",
+
+        IS: BIN(IS),
+        NOT: BIN(NOT_IS),
+
+        IS_AND_NOT: BIN(IS & NOT_IS),
+        IS_OR_NOT: BIN(IS | NOT_IS),
+        IS_XOR_NOT: BIN(IS ^ NOT_IS),
+
+        VALIDATION: "0xx1",
+        PACKED: BIN(0x29),
+        HEX: HEX(0x29),
+
+        FAILURE_CAUSE: "U",
+        VERIFIED_PASS: "U"
+    } as const;
+}
+
+// 256-STATE EXIT MATRIX
+
+export const EXIT_MATRIX = Array.from(
+    { length: MODULUS },
+    (_, k) => ({
+        K: k,
+
+        EXIT: EXIT_CODE(k),
+        BIN: BIN(EXIT_CODE(k)),
+        HEX: HEX(EXIT_CODE(k)),
+
+        NOT_K: NOT_WORD(k),
+
+        TWOS_COMPLEMENT:
+            MOD256(NOT_WORD(k) + 1),
+
+        ZERO: EXIT_CODE(k) === 0 ? 1 : 0
+    })
+);
+
+// REPORTED EXIT STATES
+
+export const REPORTED_STATES = [
+    EXIT_STATE(null, 0),
+    EXIT_STATE(null, 1),
+    EXIT_STATE(null, 2),
+    EXIT_STATE(null, 3),
+    EXIT_STATE(null, null)
+];
+
+// SYMBOLIC EXIT
+
+export const SYMBOLIC_EXIT = {
+    RAW: "256-k",
+    K: null,
+
+    CALCULATED_EXIT: null,
+    OBSERVED_EXIT: null,
+
+    BINARY: "xxxxxxxx",
+    HEX: "xx",
+
+    EXECUTION_SUCCESS: "U",
+    EXECUTION_FAILURE: "U"
+} as const;
+
+// ASCII k — NOT A PROCESS EXIT CODE
+
+export const ASCII_K = {
+    CHAR: "k",
+    DEC: "k".charCodeAt(0),
+    BIN: BIN("k".charCodeAt(0)),
+    HEX: HEX("k".charCodeAt(0))
+} as const;
+
+// KLEENE MATRICES
+
+export const AXIS: readonly Truth[] = [
+    "T", "F", "U"
+];
+
+export const KLEENE_MATRIX = {
+    NAND: AXIS.map(A =>
+        AXIS.map(B => NAND(A, B))
+    ),
+
+    AND: AXIS.map(A =>
+        AXIS.map(B => AND(A, B))
+    ),
+
+    OR: AXIS.map(A =>
+        AXIS.map(B => OR(A, B))
+    ),
+
+    XOR: AXIS.map(A =>
+        AXIS.map(B => XOR(A, B))
+    )
+};
+
+// VALIDATION
+
+export function ASSERT(condition: boolean): void {
+    if (!condition) {
+        throw new Error("Validation failed");
+    }
+}
+
+ASSERT(IS === 0x10);
+ASSERT(NOT_IS === 0xEF);
+
+ASSERT(NOT_WORD(IS) === NOT_IS);
+ASSERT(NOT_WORD(NOT_IS) === IS);
+
+ASSERT((IS & NOT_IS) === 0x00);
+ASSERT((IS | NOT_IS) === 0xFF);
+ASSERT((IS ^ NOT_IS) === 0xFF);
+
+ASSERT(EXIT_CODE(0) === 0);
+ASSERT(EXIT_CODE(1) === 255);
+ASSERT(EXIT_CODE(2) === 254);
+ASSERT(EXIT_CODE(3) === 253);
+
+ASSERT(EXIT_CODE(128) === 128);
+ASSERT(EXIT_CODE(255) === 1);
+ASSERT(EXIT_CODE(256) === 0);
+
+ASSERT(EXIT_CODE(-1) === 1);
+ASSERT(EXIT_CODE(-256) === 0);
+
+ASSERT(NOT("U") === "U");
+ASSERT(NAND("F", "U") === "T");
+ASSERT(NAND("T", "U") === "U");
+ASSERT(XOR("U", "U") === "U");
+
+for (const row of EXIT_MATRIX) {
+    ASSERT(row.EXIT === row.TWOS_COMPLEMENT);
+    ASSERT(MOD256(row.K + row.EXIT) === 0);
+}
+
+ASSERT(
+    new Set(EXIT_MATRIX.map(row => row.EXIT)).size
+        === MODULUS
+);
+
+// FINAL STATE
+
+export const FINAL_STATE = EXIT_STATE();
+
+console.table(EXIT_MATRIX);
+console.table(REPORTED_STATES);
+console.table(SYMBOLIC_EXIT);
+console.table(ASCII_K);
+console.table(FINAL_STATE);
+
+console.log(`IS  = ${BIN(IS)}`);
+console.log(`NOT = ${BIN(NOT_IS)}`);
+
+/*
+ * MODULUS       = 256
+ * STATES        = 256
+ * REGISTER      = 8 BIT
+ *
+ * EXIT(k)       = (-k) mod 256
+ * EXIT(k)       = (NOT(k) + 1) mod 256
+ *
+ * IS            = 00010000
+ * NOT           = 11101111
+ *
+ * IS AND NOT    = 00000000
+ * IS OR NOT     = 11111111
+ * IS XOR NOT    = 11111111
+ *
+ * VALIDATION    = 0xx1
+ * PACKED        = 00101001
+ * HEX           = 29
+ *
+ * SIGNED        = x
+ * NOT_SIGNED    = x
+ * ACTUAL_EXIT   = x
+ *
+ * Arithmetic normalization supports negative integers.
+ * Calculated exit does not establish execution success.
+ * Reported Kleene results are not independent verification.
+ * CRC32 and cryptographic verification not performed.
+ */
