@@ -855,3 +855,4 @@
 
 # ---- the ring's bugs: every bug line of every letter, kept as a comment (memory, not hidden); append only
 # bug crlf main=main's turn of the flow wrote .gitignore and .githistory with CRLF (python text mode on Windows); fixed in 3a1b965, the slip kept in history; bugs-ignore.py now appends with LF ⟵ std/grammar.cells
+CHNK|assistant|githistory|append|PUBLISH_CONFLICT|artifact=c968e290-2a3f-455d-b08b-aabcd522416d|live=1795553242-7310|timestamp=2026-11-24T20:47:22Z|head=ff581c5|gate=U|enable=F|preserve_live=T|raw_mutation=F|auto_approval=F|publish=F
