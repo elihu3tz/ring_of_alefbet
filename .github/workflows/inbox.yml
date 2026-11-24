@@ -1,0 +1,44 @@
+# inbox.yml -- a row writes to the user's GitHub Inbox. Written by main.
+# GitHub puts a failed run in the Inbox of whoever pushed, and every row pushes as elihu3tz, so a red run is a
+# message that reaches him (the user: a red run is a message waiting for an answer, a green run is read).
+# A push that changes inbox/<row>.md on the row's own branch runs this job. Its title is the commit message,
+# Chunkic first and Hebrew second. Its log and summary carry the whole file. It ends red on purpose, so it
+# reaches the Inbox. GitHub is only the mirror: the user reads and matches here and presses nothing. He answers yes
+# or no in the row's own chat (א's design, taken). not(Re-run as yes): a re-run only turns the run green and is no approval.
+name: inbox
+run-name: "📨 ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['**']
+    paths: ['inbox/**']
+
+permissions:
+  contents: read
+
+jobs:
+  message:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: "📨 from ${{ github.ref_name }}"
+        shell: bash
+        env:
+          ROW: ${{ github.ref_name }}
+          ATTEMPT: ${{ github.run_attempt }}
+          ACTOR: ${{ github.triggering_actor }}
+        run: |
+          f="inbox/$ROW.md"
+          [ -f "$f" ] || f=$(git diff --name-only HEAD~1 HEAD -- inbox/ 2>/dev/null | head -n 1)
+          echo "held inbox $ROW=message in $f, commit $GITHUB_SHA; answer with a comment on this commit"
+          cat "$f"
+          { echo "## 📨 from $ROW"; echo; cat "$f"; echo; echo "answer: a comment on commit ${GITHUB_SHA:0:7}"; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$ATTEMPT" -gt 1 ]; then
+            echo "held reread $ROW=re-run (attempt $ATTEMPT, by $ACTOR): seen again, NOT an approval; the yes is the user's words in $ROW's own chat"
+            echo "### 👁 re-run, attempt $ATTEMPT: not an approval (answer in $ROW's chat)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error title=📨 message from $ROW waiting for your answer::$(head -c 300 "$f" | tr '\n' ' ')"
+          exit 1
