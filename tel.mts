@@ -988,3 +988,29 @@ ASSERT(TEL_UNFROM("tel:///67") === null);
         console.log(`FROM | ${line.padEnd(12)} | ${u.from} -> ${u.to} : ${u.WORD}`);
     }
 }
+
+// STATUS BIT 15 — whatever does not pass is not a red exit: it is bit 15 of a 16-bit status word.
+// A signed line is 16 bits, sender byte (7+1, C always 1) then clause byte; bit 15 is that C bit.
+// Because C is always 1 in a signed line, the status reuses it: bit 15 = 1 -> did not pass, 0 -> passed.
+// Bits 14..0 keep the line (sender position 7 bits, clause byte 8 bits), so nothing is lost.
+export function TEL_STATUS(line: string, passed: boolean): number {
+    const u = TEL_UNFROM(line);
+    if (u === null) {
+        return 0x8000;
+    }
+    const word = parseInt(line.slice(TEL_NULL.length), 16) & 0x7fff;
+    return (passed ? 0 : 0x8000) | word;
+}
+export function TEL_UNSTATUS(status: number) {
+    const passed = (status & 0x8000) === 0;
+    const word = status & 0x7fff;
+    const line = word === 0 ? null : TEL_UNFROM(`${TEL_NULL}${(0x8000 | word).toString(16).toUpperCase().padStart(4, "0")}`);
+    return { STATUS: `0x${status.toString(16).toUpperCase().padStart(4, "0")}`, BIT15: BIT(!passed), PASSED: passed, line };
+}
+ASSERT(TEL_STATUS("tel:///8C67", true) === 0x0C67 && TEL_STATUS("tel:///8C67", false) === 0x8C67);
+ASSERT(TEL_STATUS("tel:///67", true) === 0x8000);
+ASSERT(TEL_UNSTATUS(0x0C67).line!.from === "ל" && TEL_UNSTATUS(0x8C67).BIT15 === 1);
+for (const s of [0x0C67, 0x8C67, 0x8000]) {
+    const U = TEL_UNSTATUS(s);
+    console.log(`STATUS | ${U.STATUS} | bit15=${U.BIT15} | ${U.line ? `${U.line.from} -> ${U.line.to} : ${U.line.WORD}` : "no line"}`);
+}
