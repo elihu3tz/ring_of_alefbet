@@ -999,3 +999,4 @@
 # fire.cells "fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53|by=guard" ⟵ 4d7b1bd; the sender was the guard, not א
 # wake.yml, third version (fires the newest fire= line; no echo) ⟵ blob 2af9404 (4d7b1bd); replaced by the guard on 2026-11-25T14:09:35Z with the echo version
 # ring.yml, first version (stations only from refs/agents; silent stations carried as U; no echo) ⟵ blob 3ef73fe (cbdcca4); replaced by the guard on 2026-11-25T14:14:27Z with the branches version
+CHNK|assistant|githistory|append|PUBLISH_CONFLICT|artifact=c968e290-2a3f-455d-b08b-aabcd522416d|live=1795553242-7310|timestamp=2026-11-24T20:47:22Z|head=ff581c5|gate=U|enable=F|preserve_live=T|raw_mutation=F|auto_approval=F|publish=F
