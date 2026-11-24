@@ -1,0 +1,13 @@
+const log = console.log, table = console.table; console.log = () => {}; console.table = () => {};
+const m = await import("./unified_exit.mts");
+console.log = log; console.table = table;
+const K = ["F", "U", "T"] as const;   // the Rust order
+const k3 = (f: (a: any, b: any) => string) => K.map(a => K.map(b => f(a, b)));
+process.stdout.write(JSON.stringify({
+  exit: m.EXIT_MATRIX.map((r: any) => r.EXIT),
+  twos: m.EXIT_MATRIX.map((r: any) => r.TWOS_COMPLEMENT),
+  and: k3(m.AND), or: k3(m.OR), xor: k3(m.XOR), nand: k3(m.NAND),
+  not: K.map(a => m.NOT(a)),
+  is: m.IS, not_is: m.NOT_IS,
+  exit256: m.EXIT_CODE(256), exit_neg1: m.EXIT_CODE(-1),
+}));
