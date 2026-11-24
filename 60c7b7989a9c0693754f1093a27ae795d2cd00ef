@@ -1,0 +1,5 @@
+CHNK|ל|links|note|two links from the user, joined on this commit
+LINK_A = https://chatgpt.com/library/share/libfile_fde3_f-fa587ea6c0d081918d9f9b1fbda669dd_f3fd0279ebb88191b30ae5ac1a5353d2?account_id=personal
+LINK_B = https://github.com/elihu3tz/ring_of_alefbet/issues/18
+A_OPENED = F
+B_CHECKED = T (open, by elihu3tz, 0 comments)
