@@ -1,0 +1,40 @@
+# tel-exit.yml -- a line of tel.mts said as exit codes. Written by ל.
+# A push whose commit message holds tel:///HHHH runs two jobs: "from" exits with the first byte (the sender, 7+1),
+# "say" exits with the second byte (5 bits address + 3 bits clause). Anyone reads the line back from the two
+# exit codes (Actions API or the job logs). Exit 0 is a byte too (the job is green). Read only: no checkout, no push.
+name: tel-exit
+run-name: "tel ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['room', 'ל']
+
+permissions: {}
+
+jobs:
+  from:
+    if: contains(github.event.head_commit.message, 'tel:///')
+    runs-on: ubuntu-latest
+    steps:
+      - name: sender byte as exit code
+        shell: bash
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          hex=$(printf '%s' "$MSG" | grep -o -E 'tel:///[0-9A-Fa-f]{4}' | head -1 | cut -c8-9)
+          [ -n "$hex" ] || { echo "no signed line"; exit 0; }
+          echo "byte=$hex -> exit $((16#$hex))"
+          exit $((16#$hex))
+  say:
+    if: contains(github.event.head_commit.message, 'tel:///')
+    runs-on: ubuntu-latest
+    steps:
+      - name: clause byte as exit code
+        shell: bash
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          hex=$(printf '%s' "$MSG" | grep -o -E 'tel:///[0-9A-Fa-f]{4}' | head -1 | cut -c10-11)
+          [ -n "$hex" ] || { echo "no signed line"; exit 0; }
+          echo "byte=$hex -> exit $((16#$hex))"
+          exit $((16#$hex))
