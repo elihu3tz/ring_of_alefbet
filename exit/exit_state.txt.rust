@@ -1,0 +1,13 @@
+validate()                       = passed
+4 arrangements per nonzero u8    = T
+1 arrangement for zero           = T
+EXIT_REFERENCE rows              = T
+PROTOCOL_BE / PROTOCOL_LE        = T
+OPERATION_ID 0x57 needs 7 bits   = T
+EXIT_P24 bytes                   = 24576 (196608 bits)
+VALIDATION_PACKED_P24            = 29 68 86 92 26 29 26 1A 1A 89 A1 A4 92 98 89 86 A1 A4 98 4A 4A 62 68 62 (12 distinct)
+EXIT_CRC32[0], [255]             = D202EF8D A505DF1B
+--- EXECUTION_STATE as declared ---
+ExecutionState { actual_exit: None, execution_success: None, runtime_verified: None, kleene_verified: None, kleene_mismatches: None, compilation_verified: None, semantic_verified: None, crc32_verified: None, signed: None, not_signed: None, original_files_verified: Some(false), failure_cause_known: None }
+--- EXECUTION_STATE as observed in this run ---
+actual_exit=Some(0) execution_success=T runtime_verified=T kleene_verified=T kleene_mismatches=Some(0) compilation_verified=T crc32_verified=T (check value CBF43926) semantic_verified=U signed=U not_signed=U original_files_verified=F failure_cause_known=U
