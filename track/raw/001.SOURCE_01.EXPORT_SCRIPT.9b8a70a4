@@ -1,0 +1,68 @@
+מכאן אני עדיין לא יכול לייצא ריפו, אז זה סקריפט שבונה אותו אצלך לפי שלוש השכבות: ספירת בתים, אימות מקריאה (t=0) ואימות מהרצה (t=1). השכבות נרשמות כ-git note על ה-commit, כך שהן נוסעות עם הריפו בלי לגעת בקבצים. לא הורץ.
+#!/usr/bin/env bash
+set -euo pipefail
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+BARE=".git"
+BRANCH="room"
+REF="refs/heads/$BRANCH"
+FILES=("$@")
+test "${#FILES[@]}" -gt 0
+test ! -e "$BARE"
+git init --quiet --bare -b "$BRANCH" "$BARE"
+GIT() { git --git-dir="$BARE" "$@"; }
+GIT config user.name "ring-roundtrip"
+GIT config user.email "ring-roundtrip@localhost"
+# layer 1: wc -c
+# forward: file -> blob -> tree
+ENTRIES=""
+WC="[FRAME_CHAIN]"$'\n'
+TOTAL=0
+for f in "${FILES[@]}"; do
+    test -f "$f"
+    name=$(basename "$f")
+    n=$(wc -c < "$f" | tr -d ' ')
+    blob=$(GIT hash-object -w --stdin < "$f")
+    ENTRIES+="100644 blob $blob"$'\t'"$name"$'\n'
+    WC+="$name = $n"$'\n'
+    TOTAL=$((TOTAL + n))
+done
+TOP=$(printf '%s' "$ENTRIES" | GIT mktree)
+COMMIT=$(GIT commit-tree "$TOP" -m "ring: frame chain")
+GIT update-ref "$REF" "$COMMIT"
+GIT symbolic-ref HEAD "$REF"
+# layer 2: t=0, verified by reading back
+READ=T
+for f in "${FILES[@]}"; do
+    GIT cat-file blob "$REF:$(basename "$f")" \
+        | cmp -s - "$f" || READ=F
+done
+GIT fsck --strict > /dev/null
+GIT notes add -m "${WC}TOTAL = $TOTAL
+[VERIFIED]
+VERIFIED_READ = $READ
+VERIFIED_EXECUTED = U
+EXECUTED = U" "$COMMIT"
+# layer 3: t=1, verified by execution (optional)
+if [ -n "${EXEC:-}" ]; then
+    if bash -c "$EXEC"; then RUN=T; else RUN=F; fi
+    GIT notes append -m "[EXECUTED]
+VERIFIED_EXECUTED = $RUN
+EXECUTED = T" "$COMMIT"
+fi
+# envelope: one file, HEAD at .git/HEAD
+tar -cf ring.tar "$BARE"
+tar -tf ring.tar | grep -qx '.git/HEAD'
+GIT notes show "$COMMIT"
+echo "EXPORT = ring.tar"
+הרצה:
+./export.sh link.ts frame-logic.ts frame-source.ts link.gift
+ועם שכבת ההרצה:
+EXEC='npx tsx link.ts' ./export.sh link.ts frame-logic.ts frame-source.ts link.gift
+איך זה ממפה למודל ששלחת:
+- wc -c מחושב מחדש על כל קובץ ולא מועתק. את המספרים 411, ‏1168 ו-399 אני לא יכול לאמת כי אין לי את הקבצים שנמדדו, אז הסקריפט לא סומך עליהם.
+- t=0 הוא קריאה חוזרת של כל blob והשוואה בית-בית למקור.
+- t=1 נשאר U כל עוד לא מעבירים EXEC. כשמריצים, התוצאה מתווספת ל-note ולא מחליפה את ה-U הקודם, כך שרואים את שני המצבים.
+- t=k ו-t=1-k לא מיושמים. הם הוגדרו אצלך כמודל מוצע בלי פעולה מוגדרת, אז אין מה להריץ עבורם.
+שתי הערות:
+- link.ts לא ירוץ ישירות ב-node. הייבוא "./frame-source" חסר סיומת, ו-node דורש "./frame-source.ts". לכן בדוגמה השתמשתי ב-tsx. לחלופין אפשר להוסיף את הסיומות.
+- בדיקת ה-#F (בית נוסף לכל סימון) לא נכללה. היא תקפה רק בין קובץ מקור לגרסה המסומנת שלו כשזה השינוי היחיד, ואין כרגע זוג קבצים כזה: link.gift ו-link.ts שונים בכל המבנה, לא רק בסימונים.

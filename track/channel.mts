@@ -43,10 +43,22 @@ let seq = 0;
 for (const c of comments) {
   const m = HEAD.exec(c.body);
   if (!m) { continue; }                                   // not a source message: talk, left as it is
+  // GitHub drops some invisible characters (seen: U+200F) from comment text. An optional ~~~b64 block after the raw
+  // block carries the exact bytes; then the readable block must equal them with invisible format characters removed.
+  // (anything after the closing fence, such as a footer the posting tool adds, is not part of the message)
+  const b64 = /\r?\n~~~b64\r?\n([A-Za-z0-9+/=\r\n]+?)\r?\n~~~(?:\r?\n[\s\S]*)?$/.exec(c.body);
+  const body = b64 ? c.body.slice(0, b64.index) : c.body;
   // the browser stores CRLF; the line break that belongs to the closing fence is not part of the bytes
-  const start = m[0].length, nl = c.body.lastIndexOf("\n~~~"), end = nl > 0 && c.body[nl - 1] === "\r" && nl - 1 >= start ? nl - 1 : nl;
+  const start = m[0].length, nl = body.lastIndexOf("\n~~~"), end = nl > 0 && body[nl - 1] === "\r" && nl - 1 >= start ? nl - 1 : nl;
   if (end < start - 1) { log.push(`CHNK|${m[1]}|track|${m[2]}|F no closing ~~~ (comment ${c.id})`); continue; }
-  const raw = Buffer.from(c.body.slice(start, end), "utf8");
+  const shown = body.slice(start, end);
+  let raw = Buffer.from(shown, "utf8"), note = "";
+  if (b64) {
+    raw = Buffer.from(b64[1].replace(/\s/g, ""), "base64");
+    const visible = raw.toString("utf8").replace(/\p{Cf}/gu, "");
+    if (visible !== shown.replace(/\p{Cf}/gu, "")) { log.push(`CHNK|${m[1]}|track|${m[2]}|F b64 and readable block disagree (comment ${c.id})`); continue; }
+    note = ` b64=T github_dropped_bytes=${raw.length - Buffer.byteLength(shown, "utf8")}`;
+  }
   const sha = createHash("sha256").update(raw).digest("hex");
   const [, from, slot, origin] = m;
   seq++;
@@ -56,7 +68,7 @@ for (const c of comments) {
   const file = `${outDir}/raw/${String(seq).padStart(3, "0")}.${slot.replace("/", ".")}.${sha.slice(0, 8)}`;
   writeFileSync(file, raw);
   state.set(slot, "T");
-  log.push(`CHNK|${from}|track|${slot}|T bytes=${raw.length} sha256=${sha} by=${c.user.login} at=${c.created_at} file=${file} BYTE_FOR_BYTE_IDENTITY=U`);
+  log.push(`CHNK|${from}|track|${slot}|T bytes=${raw.length} sha256=${sha} by=${c.user.login} at=${c.created_at} file=${file}${note} BYTE_FOR_BYTE_IDENTITY=U`);
 }
 
 const ledger = [...state].map(([s, t]) => `${t} ${s}`);
