@@ -861,3 +861,37 @@ ASSERT(TEL_BYTE("ל", "IMPORT IS kit") === "59" && TEL_UNBYTE("59").WORD === "he
     console.log(`LOAD | one byte as text                 | ${size(byte)} bytes | ${byte} | raw: 1 byte`);
     console.log(`LOAD | 26 answers as one line           | ${size("tel:///" + TEL_RING_BYTES({ "ל": "IMPORT IS kit" }))} bytes | raw: 10 bytes`);
 }
+
+// BITS — the same byte, said as eight bits: aaaaa ccc (address, clause)
+export function TEL_BITS(to: string, command: string): string {
+    return parseInt(TEL_BYTE(to, command), 16).toString(2).padStart(8, "0");
+}
+export function TEL_UNBITS(bits: string) {
+    if (!/^[01]{8}$/.test(bits)) {
+        throw new SyntaxError("Invalid bits");
+    }
+    return TEL_UNBYTE(parseInt(bits, 2).toString(16).padStart(2, "0"));
+}
+// A talk is a string of bytes with no separator: every 8 bits is one line.
+export function TEL_TALK(bits: string) {
+    if (!/^([01]{8})+$/.test(bits)) {
+        throw new SyntaxError("Invalid talk");
+    }
+    return bits.match(/.{8}/g)!.map(TEL_UNBITS);
+}
+for (const to of ADDRESS) {
+    for (const command of COMMANDS) {
+        ASSERT(TEL_UNBITS(TEL_BITS(to, command)).COMMAND === command);
+    }
+}
+ASSERT(TEL_BITS("ש", "import is kit") === "10100111");
+ASSERT(TEL_BITS("ל", "IMPORT is kit") === "01011011");
+{
+    const talk = TEL_BITS("מ", "import is kit") + TEL_BITS("ל", "IMPORT is kit");
+    const T = TEL_TALK(talk);
+    ASSERT(T[0].to === "מ" && T[0].WORD === "wake" && T[1].to === "ל" && T[1].WORD === "yes");
+    console.log(`BITS | ${talk} | ${T.map(t => `${t.to}:${t.WORD}`).join(" ")}`);
+    for (const to of ["א", "ב", "ח", "ט", "כ", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "tn", "main"]) {
+        console.log(`BITS | ${to.padEnd(4)} | ${TEL_BITS(to, "import is kit")}`);
+    }
+}

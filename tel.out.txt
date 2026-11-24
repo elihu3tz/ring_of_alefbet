@@ -60,3 +60,19 @@ LOAD | 6 atoms (the three axes)         | 52 bytes
 LOAD | one clause + commit              | 32 bytes | tel:///מ import IS kit @96bf368
 LOAD | one byte as text                 | 9 bytes | tel:///65 | raw: 1 byte
 LOAD | 26 answers as one line           | 27 bytes | raw: 10 bytes
+BITS | 0110011101011011 | מ:wake ל:yes
+BITS | א    | 00000111
+BITS | ב    | 00001111
+BITS | ח    | 00111111
+BITS | ט    | 01000111
+BITS | כ    | 01010111
+BITS | מ    | 01100111
+BITS | נ    | 01101111
+BITS | ס    | 01110111
+BITS | ע    | 01111111
+BITS | פ    | 10000111
+BITS | ר    | 10011111
+BITS | ש    | 10100111
+BITS | ת    | 10101111
+BITS | tn   | 11001111
+BITS | main | 10110111
