@@ -41,3 +41,7 @@ not(carry ג ד ה ו ז י צ ק tmp n)=no session listed|not(carry register): 
 held broadcast=15 delivered|answers 0 so far|delivered is not an answer; each answer is posted on Issue #16 in the sender's own words
 tel:///nasm held wake tn=9369dc5e|answer of tn to the first wake line, as it arrived (session message, 2026-11-24)|posted for ל on Issue #16|not an answer to tel:///8CCF
 tel:///9A5B held reply tn→ל yes=answer of tn to tel:///8CCF, as it arrived (session message, 2026-11-24)|posted for ל on Issue #16|answers to the broadcast: 1 of 15
+tel:///815B held reply א→ל yes=answer of א to tel:///8C07, as it arrived|posted for ל on Issue #16|answers to the broadcast: 2 of 15
+tel:///nasm held wake א=0826a2e3|as it arrived
+tel:///nasm held wake ט=82cf8a61 (file md5 of ring\state\ט.json); awake, nothing run, nothing written.|as it arrived|no answer to tel:///8C47 yet
+tel:///nasm held wake register=awake, reporter for the exam, text only, C: 0MB, no key|as it arrived
