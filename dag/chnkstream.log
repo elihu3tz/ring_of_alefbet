@@ -68,3 +68,14 @@ CHNK|main|nasm|bare|F|-|-
 CHNK|main|stream|context|C01|T|this chat since 11-22; r3-r4 rows at refs/chunks/main/26 (0775006c)
 CHNK|main|opaque|cfddb2c, 36a3728, 8a20588|U|not fetched, not opened, not run by main
 CHNK|main|CCR|RING10|U|no PONG events seen by main; none fabricated
+CHNK|nasm|stream|arrived|X01|T|tn answered X01; its lines follow verbatim; a neighbour's answer is information, not approval
+tell:///a2b1434 held wake tn=9369dc5e
+CHNK|tn|nasm|bare|F|-|-
+CHNK|tn|nasm|cargo|U|41b818a, 36a3728, 8a20588 bundle: not fetched, no GitHub access here
+CHNK|tn|nasm|ccr|U|no PONG RING10 events seen here; none made up
+CHNK|tn|nasm|artifacts|U|3 pages not read yet
+CHNK|tn|stream|context|C01|T|state md5 9369dc5e
+CHNK|tn|stream|context|C02|T|links up tmp,n; down none
+CHNK|tn|stream|context|C03|T|tmp ended; n live
+CHNK|tn|stream|context|C04|T|exams: lashon 9T 1U; hmmt 7T 4U 0F
+CHNK|tn|stream|context|C05|U|C: free space not remeasured
