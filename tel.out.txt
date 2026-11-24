@@ -37,3 +37,5 @@ TEL NULL BUS = 11101111 | HEX=0xEF | number=+1 555 0100
 TEL RING | present=ל | delivered=1 | held=21 | held by ל=כ,מ | held by nobody=19
 TEL RING BUS = 0000000000010000000000
 TEL RING | present=all | delivered=22 | held=0
+TEL DECIDE | asked=16 | answered=1 | IS=1 | FALSE=0 | invalid=0 | decision=OPEN | NOT=1
+TEL DECIDE IS BUS = 0000010000000000 | ANSWERED BUS = 0000010000000000

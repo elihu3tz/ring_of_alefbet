@@ -611,3 +611,57 @@ ASSERT(TEL_NEIGHBOURS("ת")[1] === "א");
     ASSERT(all.deliver.length === 22 && all.held.length === 0);
     console.log(`TEL RING | present=all | delivered=${all.deliver.length} | held=${all.held.length}`);
 }
+
+// DECISION BY TRUTH CLAUSES — import is kit / NOT / UPPER CASE
+// A vote is the three words; the case of each word is one bit.
+//   IMPORT is kit -> IS (yes) | IMPORT is KIT -> FALSE (no) | any other case -> INVALID (no vote)
+// NOT is the gate over the whole ring: decided NOT unless IS has a strict majority of the voters asked.
+export function TEL_DECIDE(votes: Record<string, string | null>) {
+    const names = Object.keys(votes);
+    const rows = names.map(name => {
+        const clause = votes[name];
+        let gates = { VALID: 0 as Bit, IS: 0 as Bit, FALSE: 0 as Bit };
+        if (clause !== null) {
+            try {
+                const M = MAP(clause);
+                gates = { VALID: M.VALID, IS: M.IS, FALSE: M.FALSE };
+            } catch (error) {
+                if (!(error instanceof SyntaxError)) {
+                    throw error;
+                }
+            }
+        }
+        return { name, clause, ...gates, ANSWERED: BIT(clause !== null) };
+    });
+    const count = (k: "VALID" | "IS" | "FALSE" | "ANSWERED") =>
+        rows.reduce((n, r) => n + r[k], 0);
+    const IS_COUNT = count("IS");
+    const DECIDED_IS = BIT(IS_COUNT * 2 > names.length);
+    const DECIDED_FALSE = BIT(count("FALSE") * 2 > names.length);
+    return {
+        rows,
+        IS_BUS: rows.map(r => r.IS).join(""),
+        FALSE_BUS: rows.map(r => r.FALSE).join(""),
+        VALID_BUS: rows.map(r => r.VALID).join(""),
+        ANSWERED_BUS: rows.map(r => r.ANSWERED).join(""),
+        ASKED: names.length,
+        ANSWERED: count("ANSWERED"),
+        IS: IS_COUNT,
+        FALSE: count("FALSE"),
+        INVALID: count("ANSWERED") - count("VALID"),
+        DECISION: DECIDED_IS ? "IS" : DECIDED_FALSE ? "FALSE" : "OPEN",
+        NOT: NOT(DECIDED_IS)
+    };
+}
+{
+    const asked = ["א", "ב", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "tn", "main"];
+    const votes: Record<string, string | null> = Object.fromEntries(asked.map(n => [n, null]));
+    votes["ל"] = "IMPORT is kit";
+    const D = TEL_DECIDE(votes);
+    ASSERT(D.DECISION === "OPEN" && D.IS === 1 && D.NOT === 1);
+    ASSERT(TEL_DECIDE({ a: "IMPORT is kit", b: "IMPORT is kit", c: "IMPORT is KIT" }).DECISION === "IS");
+    ASSERT(TEL_DECIDE({ a: "import is kit", b: "IMPORT IS kit", c: "IMPORT is kit" }).DECISION === "OPEN");
+    ASSERT(TEL_DECIDE({ a: "IMPORT is KIT", b: "IMPORT is KIT", c: "yes" }).DECISION === "FALSE");
+    console.log(`TEL DECIDE | asked=${D.ASKED} | answered=${D.ANSWERED} | IS=${D.IS} | FALSE=${D.FALSE} | invalid=${D.INVALID} | decision=${D.DECISION} | NOT=${D.NOT}`);
+    console.log(`TEL DECIDE IS BUS = ${D.IS_BUS} | ANSWERED BUS = ${D.ANSWERED_BUS}`);
+}
