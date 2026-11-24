@@ -229,3 +229,7 @@ __marimo__/
 # POINTER_1_CLAUDE_ACCOUNT: https://github.com/claude
 # POINTER_2_REPOSITORY_CONTRIBUTORS: https://github.com/elihu3tz/ring_of_alefbet/graphs/contributors
 # Intent: review/remove @claude attribution where supported; no claim of removal.
+
+# not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
+!plan/
+!plan/.gitkeep
