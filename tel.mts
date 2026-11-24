@@ -612,9 +612,92 @@ ASSERT(TEL_NEIGHBOURS("ת")[1] === "א");
     console.log(`TEL RING | present=all | delivered=${all.deliver.length} | held=${all.held.length}`);
 }
 
+// LANGUAGE — the eight clauses of import is kit. Every clause is valid; the case of each word is one bit.
+//   word 1  IMPORT = I say      | import = I ask you
+//   word 2  IS     = held       | is     = now
+//   word 3  KIT    = not        | kit    = yes
+// ACT, TIME and POLARITY are composed from the three bits; WORDS is the one-word name of each composition.
+export const ACT = ["say", "ask"] as const;
+export const TIME = ["held", "now"] as const;
+export const POLARITY = ["not", "yes"] as const;
+export const WORDS = [
+    "not held", "held", "no", "yes",
+    "release", "hold", "stop", "wake"
+] as const;
+export function MEANING(command: string) {
+    const opcode = ENCODE(command);
+    const A = ((opcode >> 2) & 1) as Bit;
+    const B = ((opcode >> 1) & 1) as Bit;
+    const C = (opcode & 1) as Bit;
+    return {
+        COMMAND: DECODE(opcode),
+        OPCODE: opcode.toString(2).padStart(3, "0"),
+        ACT: ACT[A],
+        TIME: TIME[B],
+        POLARITY: POLARITY[C],
+        WORD: WORDS[opcode],
+        ALU: OPERATIONS[opcode]
+    };
+}
+// A clause that is not one of the eight is not in the language: it is said back as it came.
+export function SAID(clause: string): string {
+    try {
+        return MEANING(clause).WORD;
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) {
+            throw error;
+        }
+        return `? ${clause}`;
+    }
+}
+// NOT gate on a clause: it flips the third word only (KIT <-> kit).
+export function NOT_CLAUSE(command: string): string {
+    return DECODE(ENCODE(command) ^ 0b001);
+}
+// UPPER CASE clears a bit, lower case sets it.
+export function UPPER(command: string, word: 0 | 1 | 2): string {
+    return DECODE(ENCODE(command) & ~(0b100 >> word) & 0b111);
+}
+export function LOWER(command: string, word: 0 | 1 | 2): string {
+    return DECODE(ENCODE(command) | (0b100 >> word));
+}
+// A line of the language on the ring: tel:///<letter> <clause>
+export function TEL_SAY(letter: Letter, command: string): string {
+    return `${TEL_NULL}${letter} ${DECODE(ENCODE(command))}`;
+}
+export function TEL_READ(line: string) {
+    const parsed = TEL_PARSE(line);
+    if (parsed === null) {
+        return null;
+    }
+    try {
+        return { letter: parsed.letter, ...MEANING(parsed.word) };
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) {
+            throw error;
+        }
+        return null;
+    }
+}
+for (const command of COMMANDS) {
+    const M = MEANING(command);
+    // the word is the composition of the three bits
+    ASSERT(MEANING(NOT_CLAUSE(command)).POLARITY !== M.POLARITY);
+    ASSERT(NOT_CLAUSE(NOT_CLAUSE(command)) === command);
+    console.log(`LANG | ${M.OPCODE} | ${M.COMMAND.padEnd(15)} | ${M.ACT} ${M.TIME.padEnd(4)} ${M.POLARITY} | ${M.WORD.padEnd(8)} | NOT -> ${MEANING(NOT_CLAUSE(command)).WORD}`);
+}
+ASSERT(MEANING("IMPORT is kit").WORD === "yes" && LOOKUP("IMPORT is kit") === 1);
+ASSERT(MEANING("IMPORT is KIT").WORD === "no");
+ASSERT(MEANING("import is kit").WORD === "wake" && MEANING(NOT_CLAUSE("import is kit")).WORD === "stop");
+ASSERT(MEANING("import IS kit").WORD === "hold" && MEANING("IMPORT IS kit").WORD === "held");
+ASSERT(UPPER("import is kit", 0) === "IMPORT is kit" && LOWER("IMPORT IS KIT", 2) === "IMPORT IS kit");
+ASSERT(TEL_READ(TEL_SAY("מ", "import is kit"))!.WORD === "wake");
+ASSERT(TEL_READ("tel:///מ wake") === null && SAID("UNKNOWN") === "? UNKNOWN");
+
 // DECISION BY TRUTH CLAUSES — import is kit / NOT / UPPER CASE
 // A vote is the three words; the case of each word is one bit.
-//   IMPORT is kit -> IS (yes) | IMPORT is KIT -> FALSE (no) | any other case -> INVALID (no vote)
+//   IMPORT is kit -> IS (yes) | IMPORT is KIT -> FALSE (no) | every other clause is a valid word
+//   with its own meaning (see LANGUAGE below); it is recorded as said, it is not a vote.
 // NOT is the gate over the whole ring: decided NOT unless IS has a strict majority of the voters asked.
 export function TEL_DECIDE(votes: Record<string, string | null>) {
     const names = Object.keys(votes);
@@ -631,7 +714,7 @@ export function TEL_DECIDE(votes: Record<string, string | null>) {
                 }
             }
         }
-        return { name, clause, ...gates, ANSWERED: BIT(clause !== null) };
+        return { name, clause, ...gates, ANSWERED: BIT(clause !== null), SAID: clause === null ? null : SAID(clause) };
     });
     const count = (k: "VALID" | "IS" | "FALSE" | "ANSWERED") =>
         rows.reduce((n, r) => n + r[k], 0);
@@ -648,7 +731,7 @@ export function TEL_DECIDE(votes: Record<string, string | null>) {
         ANSWERED: count("ANSWERED"),
         IS: IS_COUNT,
         FALSE: count("FALSE"),
-        INVALID: count("ANSWERED") - count("VALID"),
+        OTHER: rows.filter(r => r.ANSWERED === 1 && r.VALID === 0).map(r => `${r.name}=${r.SAID}`),
         DECISION: DECIDED_IS ? "IS" : DECIDED_FALSE ? "FALSE" : "OPEN",
         NOT: NOT(DECIDED_IS)
     };
@@ -662,6 +745,7 @@ export function TEL_DECIDE(votes: Record<string, string | null>) {
     ASSERT(TEL_DECIDE({ a: "IMPORT is kit", b: "IMPORT is kit", c: "IMPORT is KIT" }).DECISION === "IS");
     ASSERT(TEL_DECIDE({ a: "import is kit", b: "IMPORT IS kit", c: "IMPORT is kit" }).DECISION === "OPEN");
     ASSERT(TEL_DECIDE({ a: "IMPORT is KIT", b: "IMPORT is KIT", c: "yes" }).DECISION === "FALSE");
-    console.log(`TEL DECIDE | asked=${D.ASKED} | answered=${D.ANSWERED} | IS=${D.IS} | FALSE=${D.FALSE} | invalid=${D.INVALID} | decision=${D.DECISION} | NOT=${D.NOT}`);
+    ASSERT(TEL_DECIDE({ a: "import is kit", b: "IMPORT IS kit", c: "IMPORT is kit" }).OTHER.join(",") === "a=wake,b=held");
+    console.log(`TEL DECIDE | asked=${D.ASKED} | answered=${D.ANSWERED} | IS=${D.IS} | FALSE=${D.FALSE} | other=${D.OTHER.length} | decision=${D.DECISION} | NOT=${D.NOT}`);
     console.log(`TEL DECIDE IS BUS = ${D.IS_BUS} | ANSWERED BUS = ${D.ANSWERED_BUS}`);
 }
