@@ -855,3 +855,16 @@
 
 # ---- the ring's bugs: every bug line of every letter, kept as a comment (memory, not hidden); append only
 # bug crlf main=main's turn of the flow wrote .gitignore and .githistory with CRLF (python text mode on Windows); fixed in 3a1b965, the slip kept in history; bugs-ignore.py now appends with LF ⟵ std/grammar.cells
+
+# ---- the gitignore itself as history: a pointer to it, then every turn of .gitignore on main, oldest first; append only
+# pointer gitignore=.gitignore on main|blob 308723af0557|231 lines, 5853 bytes|the same bytes came back from the user as git_config_core.excludesFile_axisZaxis.gitignore, compared byte for byte, nothing to write|core.excludesFile is a setting of one machine and is not kept in a repository ⟵ .gitignore@5519034
+# history gitignore 00=a2b1434|2026-11-16|elihu3tz|blob 6f596e179174|4664 bytes|held now by no row|Initial commit ⟵ .gitignore@a2b1434
+# history gitignore 01=737094d|2026-11-16|main|blob 7725111e54cd|4961 bytes|held now by ז ח י כ ל נ ס ע פ צ ק ר ש ת|gitignore: keep binaries and static (*.so, lib/, lib64/), held as not(ignore), not erased ⟵ .gitignore@737094d
+# history gitignore 02=7dd4384|2026-11-16|main|blob 0a8afe4d986d|5199 bytes|held now by א ג ד ה ו tmp|gitignore: keep marshal (__pycache__/, *.py[codz]), held as not(ignore), not erased ⟵ .gitignore@7dd4384
+# history gitignore 03=2cb1e3e|2026-11-17|main|blob b1d2fe9fa8a4|78287 bytes|held now by no row|gitignore: every bug of the ring kept as a comment line, shared by every branch; append only, ignores no file ⟵ .gitignore@2cb1e3e
+# history gitignore 04=6bfb466|2026-11-17|main|blob 99f3f953d945|78465 bytes|held now by no row|gitignore: the bugs since 08216a5, the missing train lines of ח י כ ל מ among them ⟵ .gitignore@6bfb466
+# history gitignore 05=92892f5|2026-11-17|main|blob c4ed03a5d3ca|5419 bytes|held now by no row|the flow turns: the bugs leave .gitignore and become .githistory, inherited by every branch; the ignore commits stay in history ⟵ .gitignore@92892f5
+# history gitignore 06=3a1b965|2026-11-17|main|blob 0a8afe4d986d|5199 bytes|back to the bytes of 7dd4384|held now by א ג ד ה ו tmp|bug crlf=main's turn wrote .gitignore and .githistory with CRLF (python text mode on Windows); .gitignore back to the bytes of 17b339b, .githistory to ⟵ .gitignore@3a1b965
+# history gitignore 07=7c62f4b|2026-11-22|elihu3tz|blob 42a60f8adab3|5546 bytes|held now by no row|Document requested Claude contributor removal in gitignore ⟵ .gitignore@7c62f4b
+# history gitignore 08=5519034|2026-11-22|elihu3tz|blob 308723af0557|5853 bytes|held now by main room|Document two pointers to Claude contributor attribution in gitignore ⟵ .gitignore@5519034
+# held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows on a blob that is no turn of main: origin/ב:.gi ב; origin/ט:.gi ט; origin/מ:.gi מ; origin/n:.gi n; origin/tn:.g tn ⟵ git ls-tree of every row
