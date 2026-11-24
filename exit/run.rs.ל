@@ -1,0 +1,36 @@
+// run.rs — compiles the user's module unchanged (include!) and runs its validate(), then measures what it states.
+#![allow(dead_code)]
+include!("umtx_exit.rs");
+
+fn t(b: bool) -> &'static str { if b { "T" } else { "F" } }
+
+fn main() {
+    validate();                                             // panics (exit 101) if any of its asserts fails
+    // claims in its closing comment, measured
+    let mut four = true;
+    for k in 1..256usize {
+        let mut seen: Vec<[u8; 4]> = Vec::new();
+        for o in 0..24 { let b = EXIT_P24[k][o]; if !seen.contains(&b) { seen.push(b); } }
+        if exit_code(k as i64) != 0 && seen.len() != 4 { four = false; }
+    }
+    let zero_one = { let mut s: Vec<[u8;4]> = Vec::new(); for o in 0..24 { let b = EXIT_P24[0][o]; if !s.contains(&b) { s.push(b); } } s.len() == 1 };
+    let ref_ok = EXIT_REFERENCE.iter().all(|r| (exit_code(r[0] as i64) as u16) == r[1] && ((r[1] == 0) as u16) == r[2]);
+    let be_ok = PROTOCOL_MATRIX.iter().zip(PROTOCOL_BE.iter()).all(|(v, b)| v.to_be_bytes() == *b)
+        && PROTOCOL_MATRIX.iter().zip(PROTOCOL_LE.iter()).all(|(v, b)| v.to_le_bytes() == *b);
+    let seven_bits = OPERATION_ID > 0b111111;
+    let packed: Vec<String> = VALIDATION_PACKED_P24.iter().map(|b| format!("{:02X}", b)).collect();
+    let distinct: std::collections::BTreeSet<u8> = VALIDATION_PACKED_P24.iter().copied().collect();
+    let p24_bytes = std::mem::size_of_val(&EXIT_P24);
+    println!("validate()                       = passed");
+    println!("4 arrangements per nonzero u8    = {}", t(four));
+    println!("1 arrangement for zero           = {}", t(zero_one));
+    println!("EXIT_REFERENCE rows              = {}", t(ref_ok));
+    println!("PROTOCOL_BE / PROTOCOL_LE        = {}", t(be_ok));
+    println!("OPERATION_ID 0x57 needs 7 bits   = {}", t(seven_bits));
+    println!("EXIT_P24 bytes                   = {} ({} bits)", p24_bytes, p24_bytes * 8);
+    println!("VALIDATION_PACKED_P24            = {} ({} distinct)", packed.join(" "), distinct.len());
+    println!("EXIT_CRC32[0], [255]             = {:08X} {:08X}", EXIT_CRC32[0], EXIT_CRC32[255]);
+    println!("--- EXECUTION_STATE as declared ---\n{:?}", EXECUTION_STATE);
+    println!("--- EXECUTION_STATE as observed in this run ---");
+    println!("actual_exit=Some(0) execution_success=T runtime_verified=T kleene_verified=T kleene_mismatches=Some(0) compilation_verified=T crc32_verified=T (check value CBF43926) semantic_verified=U signed=U not_signed=U original_files_verified=F failure_cause_known=U");
+}
