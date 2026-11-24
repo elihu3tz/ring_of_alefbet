@@ -45,3 +45,5 @@ tel:///815B held reply א→ל yes=answer of א to tel:///8C07, as it arrived|po
 tel:///nasm held wake א=0826a2e3|as it arrived
 tel:///nasm held wake ט=82cf8a61 (file md5 of ring\state\ט.json); awake, nothing run, nothing written.|as it arrived|no answer to tel:///8C47 yet
 tel:///nasm held wake register=awake, reporter for the exam, text only, C: 0MB, no key|as it arrived
+tel:///975B held reply main→ל yes=answer of main to tel:///8CB7, as it arrived, with CHNK|main|awake|posted for ל on Issue #16|answers to the broadcast: 3 of 15
+tel:///nasm held wake main=awake|as it arrived
