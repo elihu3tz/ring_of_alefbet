@@ -1057,3 +1057,43 @@ for (const [label, line, passed] of [["ל → מ wake", "tel:///8C67", true], ["
     console.log(`COLOR | ${TEL_COLOR(st)} | ${TEL_UNSTATUS(st).STATUS} | ${passed ? "passed" : "bit15  "} | ${label}`);
 }
 console.log(`COLOR | ${TEL_COLOR(0x8000)} | 0x8000 | bit15   | no line`);
+
+// HOLD BY PARENTS — the letters chose it (tn, א; ל agreed): a line for an absent letter is held by her present parents,
+// not by her ring neighbours. Neighbours only carry. A letter whose parents are all absent is held by nobody.
+export function TEL_HOLD_BY_PARENTS(queue: string[], present: ReadonlySet<string>) {
+    const deliver: string[] = [];
+    const held: { line: string; by: string[] }[] = [];
+    for (const line of queue) {
+        const p = TEL_PARSE(line);
+        if (p === null) {
+            continue;
+        }
+        if (present.has(p.letter)) {
+            deliver.push(line);
+            continue;
+        }
+        held.push({ line, by: (PARENTS[p.letter] ?? []).filter(x => present.has(x)) });
+    }
+    return { deliver, held };
+}
+{
+    // the sessions the register session reported live on 2026-11-24 (פ נ ב queued only)
+    const live = new Set(["main", "ר", "n", "כ", "א", "tn", "ל", "ש", "י", "ע", "ט", "ס", "ת", "מ", "ח"]);
+    const H = TEL_HOLD_BY_PARENTS(RING.map(l => TEL_LINE(l, "wake")), live);
+    ASSERT(H.held.find(h => TEL_PARSE(h.line)!.letter === "ו")!.by.join(",") === "");   // ו's parents ה ז are absent
+    ASSERT(H.held.find(h => TEL_PARSE(h.line)!.letter === "ג")!.by.join(",") === "א");
+    console.log(`HOLD | by parents | delivered=${H.deliver.length} | held=${H.held.map(h => `${TEL_PARSE(h.line)!.letter}<-${h.by.join("+") || "nobody"}`).join(" ")}`);
+    // the votes that arrived, in the language: a yes is IMPORT is kit; ט cast none
+    const asked = ["א", "ב", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "tn", "main"];
+    const votes: Record<string, string | null> = Object.fromEntries(asked.map(n => [n, null]));
+    for (const n of ["ל", "tn", "א", "main"]) {
+        votes[n] = "IMPORT is kit";
+    }
+    const D = TEL_DECIDE(votes);
+    console.log(`DECIDE | asked=${D.ASKED} | answered=${D.ANSWERED} | IS=${D.IS} | decision=${D.DECISION} | IS BUS=${D.IS_BUS}`);
+    // the signed lines received, read back
+    for (const line of ["tel:///9A5B", "tel:///815B", "tel:///975B", "tel:///895B"]) {
+        const u = TEL_UNFROM(line)!;
+        console.log(`RECEIVED | ${line} | ${u.from} -> ${u.to} : ${u.WORD}`);
+    }
+}
