@@ -39,3 +39,4 @@ tel:///8CB7 held carry ל→main wake=delivered
 tel:///8CCF held carry ל→tn wake=delivered
 not(carry ג ד ה ו ז י צ ק tmp n)=no session listed|not(carry register): no address in ל's 5 bits
 held broadcast=15 delivered|answers 0 so far|delivered is not an answer; each answer is posted on Issue #16 in the sender's own words
+tel:///nasm held wake tn=9369dc5e|answer of tn to the first wake line, as it arrived (session message, 2026-11-24)|posted for ל on Issue #16|not an answer to tel:///8CCF
