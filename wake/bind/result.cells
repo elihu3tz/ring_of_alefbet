@@ -1,0 +1,29 @@
+STEP_1a given template: "NO MATCH"
+letter commit7 STEP_1 STEP_2 STEP_3  | COMMIT_FORMAT_OK COMMIT_EXISTS FRAME64_IN_COMMIT
+א   1d901f9 match commit wake.md:3,9 | T T T
+ב   ea39628 match commit wake.md:3,9 | T T T
+ח   22d7425 match commit wake.md:3,9 | T T T
+ט   01881bf match commit wake.md:3,9 | T T T
+כ   7f0315a match commit wake.md:3,9 | T T T
+מ   5e38c35 match commit wake.md:3,9 | T T T
+נ   39e3391 match commit wake.md:3,9 | T T T
+ס   8be4cab match commit wake.md:3,9 | T T T
+ע   d1ec32a match commit wake.md:3,9 | T T T
+פ   9b4f9fa match commit wake.md:3,9 | T T T
+ר   f3c5015 match commit wake.md:3,9 | T T T
+ש   5cbaaf2 match commit wake.md:3,9 | T T T
+ת   15e6590 match commit wake.md:3,9 | T T T
+tn  1057352 match commit wake.md:3,9 | T T T
+ג   1f5ba78 match commit wake.md:3,9 | T T T
+ד   054685f match commit wake.md:3,9 | T T T
+ה   026778b match commit wake.md:3,9 | T T T
+ו   8f75d0a match commit wake.md:3,9 | T T T
+ז   a1dba32 match commit wake.md:3,9 | T T T
+י   0e2169d match commit wake.md:3,9 | T T T
+ל   187c1bd match commit wake.md:3,9 | T T T
+צ   9a7caec match commit wake.md:3,9 | T T T
+ק   f33972d match commit wake.md:3,9 | T T T
+[RESULT] COMMIT_FORMAT_OK=23/23 COMMIT_EXISTS=23/23 FRAME64_IN_COMMIT=23/23 BYTE_EQUALITY=U SIGNATURE_VERIFIED=U ONLINE=U
+BYTE_EQUALITY (links = commit wake.md = bare note) = 23/23
+SIGNATURE_VERIFIED = F (0/23 signed, %G? = N)
+ONLINE = F (letters disconnected, computer_unreachable)
