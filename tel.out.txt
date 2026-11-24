@@ -1,0 +1,89 @@
+000 | IMPORT IS KIT   | AND  | IS=0 | NOT=1 | RESULT=00000010 | NOT_RESULT=11111101 | IS_OUTPUT=0 | NOT_OUTPUT=2
+001 | IMPORT IS kit   | OR   | IS=0 | NOT=1 | RESULT=00001011 | NOT_RESULT=11110100 | IS_OUTPUT=0 | NOT_OUTPUT=11
+010 | IMPORT is KIT   | XOR  | IS=0 | NOT=1 | RESULT=00001001 | NOT_RESULT=11110110 | IS_OUTPUT=0 | NOT_OUTPUT=9
+011 | IMPORT is kit   | XNOR | IS=1 | NOT=0 | RESULT=11110110 | NOT_RESULT=00001001 | IS_OUTPUT=246 | NOT_OUTPUT=0
+100 | import IS KIT   | NAND | IS=0 | NOT=1 | RESULT=11111101 | NOT_RESULT=00000010 | IS_OUTPUT=0 | NOT_OUTPUT=253
+101 | import IS kit   | NOR  | IS=0 | NOT=1 | RESULT=11110100 | NOT_RESULT=00001011 | IS_OUTPUT=0 | NOT_OUTPUT=244
+110 | import is KIT   | ADD  | IS=0 | NOT=1 | RESULT=00001101 | NOT_RESULT=11110010 | IS_OUTPUT=0 | NOT_OUTPUT=13
+111 | import is kit   | SUB  | IS=0 | NOT=1 | RESULT=00000111 | NOT_RESULT=11111000 | IS_OUTPUT=0 | NOT_OUTPUT=7
+IMPORT IS KIT   | IS=10000000 | NOT=01111111
+IMPORT IS kit   | IS=01000000 | NOT=10111111
+IMPORT is KIT   | IS=00100000 | NOT=11011111
+IMPORT is kit   | IS=00010000 | NOT=11101111
+import IS KIT   | IS=00001000 | NOT=11110111
+import IS kit   | IS=00000100 | NOT=11111011
+import is KIT   | IS=00000010 | NOT=11111101
+import is kit   | IS=00000001 | NOT=11111110
+IS  = 00010000
+NOT = 11101111
+TEL | IMPORT IS KIT   | tel:///
+TEL | IMPORT IS kit   | tel:///
+TEL | IMPORT is KIT   | tel:///
+TEL | IMPORT is kit   | tel:///
+TEL | import IS KIT   | tel:///
+TEL | import IS kit   | tel:///
+TEL | import is KIT   | tel:///
+TEL | import is kit   | tel:///
+TEL NULL BUS = 11111111 | HEX=0xFF | number=null
+TEL | IMPORT IS KIT   | tel:///
+TEL | IMPORT IS kit   | tel:///
+TEL | IMPORT is KIT   | tel:///
+TEL | IMPORT is kit   | tel:+15550100
+TEL | import IS KIT   | tel:///
+TEL | import IS kit   | tel:///
+TEL | import is KIT   | tel:///
+TEL | import is kit   | tel:///
+TEL NULL BUS = 11101111 | HEX=0xEF | number=+1 555 0100
+TEL RING | present=ל | delivered=1 | held=21 | held by ל=כ,מ | held by nobody=19
+TEL RING BUS = 0000000000010000000000
+TEL RING | present=all | delivered=22 | held=0
+LANG | 000 | IMPORT IS KIT   | say held not | not held | NOT -> held
+LANG | 001 | IMPORT IS kit   | say held yes | held     | NOT -> not held
+LANG | 010 | IMPORT is KIT   | say now  not | no       | NOT -> yes
+LANG | 011 | IMPORT is kit   | say now  yes | yes      | NOT -> no
+LANG | 100 | import IS KIT   | ask held not | release  | NOT -> hold
+LANG | 101 | import IS kit   | ask held yes | hold     | NOT -> release
+LANG | 110 | import is KIT   | ask now  not | stop     | NOT -> wake
+LANG | 111 | import is kit   | ask now  yes | wake     | NOT -> stop
+TEL DECIDE | asked=16 | answered=1 | IS=1 | FALSE=0 | other=0 | decision=OPEN | NOT=1
+TEL DECIDE IS BUS = 0000010000000000 | ANSWERED BUS = 0000010000000000
+GAME | import IS KIT   release  -> IMPORT IS KIT   not held
+GAME | import IS kit   hold     -> IMPORT IS kit   held
+GAME | import is KIT   stop     -> IMPORT is KIT   no
+GAME | import is kit   wake     -> IMPORT is kit   yes
+GAME | present=ל only     | asked=4 answered=0 held=4
+GAME | present=16 sessions | asked=80 answered=44 held=36 | never asked=tn,ו,ח,כ,ק,ר
+GAME | present=all 26      | asked=124 answered=124 held=0
+LOAD | as sent                         | 860 bytes
+LOAD | 8 rows, no NOT column, no code   | 155 bytes
+LOAD | 6 atoms (the three axes)         | 52 bytes
+LOAD | one clause + commit              | 32 bytes | tel:///מ import IS kit @96bf368
+LOAD | one byte as text                 | 9 bytes | tel:///65 | raw: 1 byte
+LOAD | 26 answers as one line           | 27 bytes | raw: 10 bytes
+BITS | 0110011101011011 | מ:wake ל:yes
+BITS | א    | 00000111
+BITS | ב    | 00001111
+BITS | ח    | 00111111
+BITS | ט    | 01000111
+BITS | כ    | 01010111
+BITS | מ    | 01100111
+BITS | נ    | 01101111
+BITS | ס    | 01110111
+BITS | ע    | 01111111
+BITS | פ    | 10000111
+BITS | ר    | 10011111
+BITS | ש    | 10100111
+BITS | ת    | 10101111
+BITS | tn   | 11001111
+BITS | main | 10110111
+PRIMER | tel:///מ lesson=bits; one line is 8 bits: aaaaa ccc
+PRIMER | tel:///מ aaaaa=address: place in the alphabet minus 1, א=00000 ב=00001 ... ת=10101; then main=10110 tmp=10111 n=11000 tn=11001
+PRIMER | tel:///מ ccc=the clause import is kit, one bit per word: UPPER=0 lower=1
+PRIMER | tel:///מ words=IMPORT say|import ask ; IS held|is now ; KIT not|kit yes
+PRIMER | tel:///מ example=01100111 is מ + import is kit = ask now yes = wake
+PRIMER | tel:///מ test=answer ל (01011) "say now yes" in 8 bits; then teach your heirs: נ
+PRIMER | bytes=484 once per letter; after it every line is 1 byte (16 as text) instead of about 860
+FROM | אמת = 818D16 (the user's example)
+FROM | tel:///8C67  | ל -> מ : wake
+FROM | tel:///8D5B  | מ -> ל : yes
+FROM | tel:///9559  | ש -> ל : held
