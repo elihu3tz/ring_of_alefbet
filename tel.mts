@@ -1,0 +1,613 @@
+// ES2020+
+export type Bit = 0 | 1;
+export const TOKENS = [
+    ["IMPORT", "import"],
+    ["IS", "is"],
+    ["KIT", "kit"]
+] as const;
+export const COMMANDS = TOKENS[0].flatMap(A =>
+    TOKENS[1].flatMap(B =>
+        TOKENS[2].map(C => `${A} ${B} ${C}`)
+    )
+);
+export const OPERATIONS = [
+    "AND", "OR", "XOR", "XNOR",
+    "NAND", "NOR", "ADD", "SUB"
+] as const;
+export const IS = 0b00010000;
+export const NOT_IS = 0b11101111;
+export const VALID = 0b00110000;
+export const INVALID = 0b11001111;
+export const TRUE = IS;
+export const FALSE = 0b00100000;
+export const FULL_MASK = 0b11111111;
+// BOOLEAN GATES
+export const BIT = (x: boolean): Bit => x ? 1 : 0;
+export const AND = (...bits: Bit[]): Bit =>
+    BIT(bits.every(x => x === 1));
+export const OR = (...bits: Bit[]): Bit =>
+    BIT(bits.some(x => x === 1));
+export const NOT = (x: Bit): Bit =>
+    (1 - x) as Bit;
+export const XOR = (A: Bit, B: Bit): Bit =>
+    BIT(A !== B);
+export const NAND = (...bits: Bit[]): Bit =>
+    NOT(AND(...bits));
+export const NOR = (...bits: Bit[]): Bit =>
+    NOT(OR(...bits));
+export const XNOR = (A: Bit, B: Bit): Bit =>
+    NOT(XOR(A, B));
+// ASSERT
+export function ASSERT(condition: boolean): void {
+    if (!condition) {
+        throw new Error("Circuit validation failed");
+    }
+}
+// ENCODER
+export function ENCODE(command: string): number {
+    const tokens = command.trim().split(/\s+/);
+    if (tokens.length !== 3) {
+        throw new SyntaxError("Invalid token sequence");
+    }
+    const bits = tokens.map((token, index) =>
+        (TOKENS[index] as readonly string[]).indexOf(token)
+    );
+    if (bits.some(bit => bit < 0)) {
+        throw new SyntaxError("Invalid token");
+    }
+    const [A, B, C] = bits;
+    return (A << 2) | (B << 1) | C;
+}
+// DECODER
+export function DECODE(opcode: number): string {
+    if (!Number.isInteger(opcode) || opcode < 0 || opcode > 7) {
+        throw new RangeError("Invalid OPCODE");
+    }
+    return COMMANDS[opcode];
+}
+// BOOLEAN CIRCUIT
+export function BOOLEAN(A: Bit, B: Bit, C: Bit) {
+    const IS = AND(NOT(A), B, C);
+    return {
+        IS,
+        NOT: NOT(IS)
+    };
+}
+// ARITHMETIC CIRCUIT
+export function ARITHMETIC(A: Bit, B: Bit, C: Bit) {
+    const IS = ((1 - A) * B * C) as Bit;
+    return {
+        IS,
+        NOT: NOT(IS)
+    };
+}
+// BINARY CIRCUIT
+export function BINARY(A: Bit, B: Bit, C: Bit) {
+    const IS = ((A ^ 1) & B & C) as Bit;
+    return {
+        IS,
+        NOT: (IS ^ 1) as Bit
+    };
+}
+// 3-TO-8 DECODER
+export function CIRCUIT(A: Bit, B: Bit, C: Bit) {
+    return {
+        "IMPORT IS KIT": AND(NOT(A), NOT(B), NOT(C)),
+        "IMPORT IS kit": AND(NOT(A), NOT(B), C),
+        "IMPORT is KIT": AND(NOT(A), B, NOT(C)),
+        "IMPORT is kit": AND(NOT(A), B, C),
+        "import IS KIT": AND(A, NOT(B), NOT(C)),
+        "import IS kit": AND(A, NOT(B), C),
+        "import is KIT": AND(A, B, NOT(C)),
+        "import is kit": AND(A, B, C)
+    };
+}
+// GATE CLASSIFICATION
+export function GATES(A: Bit, B: Bit, C: Bit) {
+    const VALID = AND(NOT(A), B);
+    const INVALID = NOT(VALID);
+    const IS = AND(VALID, C);
+    const FALSE = AND(VALID, NOT(C));
+    const NOT_IS = NOT(IS);
+    ASSERT(NOT_IS === OR(FALSE, INVALID));
+    ASSERT(NOT_IS === NAND(NOT(A), B, C));
+    ASSERT(NOT_IS === OR(A, NOT(B), NOT(C)));
+    return {
+        VALID,
+        INVALID,
+        IS,
+        NOT: NOT_IS,
+        TRUE: IS,
+        FALSE,
+        RAW: VALID ? Boolean(IS) : null
+    };
+}
+// DYNAMIC MAPPING
+export function MAP(command: string) {
+    const opcode = ENCODE(command);
+    const A = ((opcode >> 2) & 1) as Bit;
+    const B = ((opcode >> 1) & 1) as Bit;
+    const C = (opcode & 1) as Bit;
+    const gates = GATES(A, B, C);
+    const boolean = BOOLEAN(A, B, C);
+    const arithmetic = ARITHMETIC(A, B, C);
+    const binary = BINARY(A, B, C);
+    ASSERT(boolean.IS === arithmetic.IS);
+    ASSERT(arithmetic.IS === binary.IS);
+    const ASCII = gates.IS ? "T" : "F";
+    return {
+        COMMAND: DECODE(opcode),
+        A,
+        B,
+        C,
+        OPCODE: opcode.toString(2).padStart(3, "0"),
+        DEC: opcode,
+        HEX: opcode.toString(16).toUpperCase().padStart(2, "0"),
+        ...gates,
+        BOOLEAN: boolean,
+        ARITHMETIC: arithmetic,
+        BINARY: binary,
+        CIRCUIT: CIRCUIT(A, B, C),
+        ASCII,
+        ASCII_HEX: ASCII.charCodeAt(0).toString(16).toUpperCase(),
+        ASCII_BIN: ASCII.charCodeAt(0).toString(2).padStart(8, "0"),
+        STATUS: gates.VALID ? "VALID" : "SyntaxError"
+    };
+}
+// DYNAMIC LOOKUP
+export function LOOKUP(
+    command: string,
+    gate: "IS" | "NOT" = "IS"
+): Bit {
+    try {
+        return MAP(command)[gate];
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) {
+            throw error;
+        }
+        return gate === "NOT" ? 1 : 0;
+    }
+}
+// MASK GENERATOR
+export function MASK(command: string) {
+    const opcode = ENCODE(command);
+    const IS = 1 << (7 - opcode);
+    const NOT_IS = IS ^ FULL_MASK;
+    return {
+        COMMAND: DECODE(opcode),
+        IS,
+        NOT: NOT_IS,
+        IS_BIN: IS.toString(2).padStart(8, "0"),
+        NOT_BIN: NOT_IS.toString(2).padStart(8, "0"),
+        IS_HEX: IS.toString(16).toUpperCase().padStart(2, "0"),
+        NOT_HEX: NOT_IS.toString(16).toUpperCase().padStart(2, "0")
+    };
+}
+// WORD MASK
+export function WORD_MASK(width = 8): bigint {
+    if (!Number.isSafeInteger(width) || width < 1) {
+        throw new RangeError("Invalid register width");
+    }
+    return (1n << BigInt(width)) - 1n;
+}
+// WORD-LEVEL NOT
+export function NOT_WORD(x: bigint, width = 8): bigint {
+    return (~x) & WORD_MASK(width);
+}
+// AL — ARITHMETIC LOGIC
+export function AL(A: bigint, B: bigint, width = 8) {
+    const mask = WORD_MASK(width);
+    A &= mask;
+    B &= mask;
+    return [
+        A & B,
+        A | B,
+        A ^ B,
+        NOT_WORD(A ^ B, width),
+        NOT_WORD(A & B, width),
+        NOT_WORD(A | B, width),
+        A + B,
+        A - B
+    ];
+}
+// A — ARITHMETIC UNIT
+export function A_UNIT(A: bigint, B: bigint) {
+    return {
+        ADD: A + B,
+        SUB: A - B,
+        MUL: A * B,
+        DIV: B !== 0n ? A / B : null,
+        MOD: B !== 0n ? A % B : null
+    };
+}
+// ALU — ARITHMETIC LOGIC UNIT
+export function ALU(
+    command: string,
+    A: bigint,
+    B: bigint,
+    width = 8
+) {
+    const mask = WORD_MASK(width);
+    const sign = 1n << BigInt(width - 1);
+    A &= mask;
+    B &= mask;
+    const opcode = ENCODE(command);
+    const RAW = AL(A, B, width)[opcode];
+    const RESULT = RAW & mask;
+    const NOT_RESULT = NOT_WORD(RESULT, width);
+    const mapping = MAP(command);
+    const selection = MASK(command);
+    let OVERFLOW: Bit = 0;
+    if (opcode === 6) {
+        OVERFLOW = BIT(
+            (~(A ^ B) & (A ^ RESULT) & sign) !== 0n
+        );
+    }
+    if (opcode === 7) {
+        OVERFLOW = BIT(
+            ((A ^ B) & (A ^ RESULT) & sign) !== 0n
+        );
+    }
+    ASSERT((RESULT & NOT_RESULT) === 0n);
+    ASSERT((RESULT | NOT_RESULT) === mask);
+    ASSERT((RESULT ^ NOT_RESULT) === mask);
+    return {
+        ...mapping,
+        ALU: OPERATIONS[opcode],
+        REGISTER_A: A,
+        REGISTER_B: B,
+        ALU_RAW: RAW,
+        RESULT,
+        NOT_RESULT,
+        BIN: RESULT.toString(2).padStart(width, "0"),
+        NOT_BIN: NOT_RESULT.toString(2).padStart(width, "0"),
+        RESULT_HEX: RESULT
+            .toString(16)
+            .toUpperCase()
+            .padStart(Math.ceil(width / 4), "0"),
+        SELECT_MASK: selection.IS,
+        NOT_SELECT_MASK: selection.NOT,
+        IS_MASK: IS,
+        NOT_MASK: NOT_IS,
+        ZERO: BIT(RESULT === 0n),
+        CARRY: BIT(opcode === 6 && RAW > mask),
+        BORROW: BIT(opcode === 7 && A < B),
+        NEGATIVE: BIT((RESULT & sign) !== 0n),
+        OVERFLOW
+    };
+}
+// CONTROL UNIT
+export const CONTROL_UNIT = {
+    IS,
+    NOT: NOT_IS,
+    VALID,
+    INVALID,
+    TRUE,
+    FALSE,
+    FULL: FULL_MASK
+} as const;
+export function CU(command: string) {
+    const opcode = ENCODE(command);
+    const SELECT = 0b10000000 >> opcode;
+    const IS_BIT = BIT((IS & SELECT) !== 0);
+    const NOT_BIT = NOT(IS_BIT);
+    return {
+        COMMAND: DECODE(opcode),
+        OPCODE: opcode,
+        SELECT,
+        IS: IS_BIT,
+        NOT: NOT_BIT,
+        VALID: BIT((VALID & SELECT) !== 0),
+        INVALID: BIT((INVALID & SELECT) !== 0),
+        TRUE: BIT((TRUE & SELECT) !== 0),
+        FALSE: BIT((FALSE & SELECT) !== 0),
+        ENABLE: IS_BIT,
+        DISABLE: NOT_BIT
+    };
+}
+// CONTROL ALU
+export function CONTROL_ALU(
+    command: string,
+    A: bigint,
+    B: bigint,
+    width = 8
+) {
+    const control = CU(command);
+    const alu = ALU(command, A, B, width);
+    const IS_OUTPUT = alu.RESULT * BigInt(control.IS);
+    const NOT_OUTPUT = alu.RESULT * BigInt(control.NOT);
+    ASSERT((IS_OUTPUT & NOT_OUTPUT) === 0n);
+    ASSERT((IS_OUTPUT | NOT_OUTPUT) === alu.RESULT);
+    return {
+        ...alu,
+        CONTROL: control,
+        ENABLE: control.IS,
+        DISABLE: control.NOT,
+        IS_OUTPUT,
+        NOT_OUTPUT
+    };
+}
+// CPU MODEL
+export function CPU(
+    command: string,
+    A: bigint,
+    B: bigint,
+    width = 8
+) {
+    const mask = WORD_MASK(width);
+    A &= mask;
+    B &= mask;
+    const unit = CONTROL_ALU(command, A, B, width);
+    return {
+        CU: unit.CONTROL,
+        ALU: unit,
+        AL: AL(A, B, width),
+        A: A_UNIT(A, B),
+        IS: unit.IS,
+        NOT: unit.NOT,
+        IS_OUTPUT: unit.IS_OUTPUT,
+        NOT_OUTPUT: unit.NOT_OUTPUT,
+        IS_MASK: IS,
+        NOT_MASK: NOT_IS
+    };
+}
+// GENERATE ALL OPCODES
+export const RESULTS = COMMANDS.map(MAP);
+const GATE_NAMES = [
+    "VALID",
+    "INVALID",
+    "IS",
+    "NOT",
+    "TRUE",
+    "FALSE"
+] as const;
+export const MASKS = Object.fromEntries(
+    GATE_NAMES.map(gate => [
+        gate,
+        parseInt(
+            RESULTS.map(row => row[gate]).join(""),
+            2
+        )
+    ])
+) as Record<typeof GATE_NAMES[number], number>;
+// MASK VALIDATION
+ASSERT(MASKS.IS === IS);
+ASSERT(MASKS.NOT === NOT_IS);
+ASSERT(MASKS.VALID === VALID);
+ASSERT(MASKS.INVALID === INVALID);
+ASSERT(MASKS.TRUE === TRUE);
+ASSERT(MASKS.FALSE === FALSE);
+ASSERT((IS & NOT_IS) === 0x00);
+ASSERT((IS | NOT_IS) === FULL_MASK);
+ASSERT((IS ^ NOT_IS) === FULL_MASK);
+ASSERT(((~IS) & FULL_MASK) === NOT_IS);
+ASSERT(((~NOT_IS) & FULL_MASK) === IS);
+ASSERT((VALID ^ INVALID) === FULL_MASK);
+ASSERT((TRUE | FALSE) === VALID);
+ASSERT((FALSE | INVALID) === NOT_IS);
+ASSERT(LOOKUP("IMPORT is kit") === 1);
+ASSERT(LOOKUP("IMPORT is KIT") === 0);
+ASSERT(LOOKUP("import is kit", "NOT") === 1);
+ASSERT(LOOKUP("UNKNOWN", "NOT") === 1);
+// EXECUTION
+export const CPU_RESULTS = COMMANDS.map(command =>
+    CPU(command, 10n, 3n, 8)
+);
+for (const R of CPU_RESULTS) {
+    ASSERT(DECODE(ENCODE(R.CU.COMMAND)) === R.CU.COMMAND);
+    console.log(
+        `${R.ALU.OPCODE} | ` +
+        `${R.CU.COMMAND.padEnd(15)} | ` +
+        `${R.ALU.ALU.padEnd(4)} | ` +
+        `IS=${R.IS} | ` +
+        `NOT=${R.NOT} | ` +
+        `RESULT=${R.ALU.BIN} | ` +
+        `NOT_RESULT=${R.ALU.NOT_BIN} | ` +
+        `IS_OUTPUT=${R.IS_OUTPUT} | ` +
+        `NOT_OUTPUT=${R.NOT_OUTPUT}`
+    );
+}
+// ALL DIRECT / COMPLEMENTARY MASKS
+for (const command of COMMANDS) {
+    const M = MASK(command);
+    ASSERT((M.IS & M.NOT) === 0);
+    ASSERT((M.IS | M.NOT) === FULL_MASK);
+    console.log(
+        `${command.padEnd(15)} | ` +
+        `IS=${M.IS_BIN} | ` +
+        `NOT=${M.NOT_BIN}`
+    );
+}
+// FINAL CONTROL BUS
+export const IS_BUS = CPU_RESULTS
+    .map(R => R.IS)
+    .join("");
+export const NOT_BUS = CPU_RESULTS
+    .map(R => R.NOT)
+    .join("");
+ASSERT(IS_BUS === "00010000");
+ASSERT(NOT_BUS === "11101111");
+console.log(`IS  = ${IS_BUS}`);
+console.log(`NOT = ${NOT_BUS}`);
+
+// tel: URI — RFC 3966
+// tel:/// is not the standard telephone URI format.
+export function TEL_URI(number: string): string {
+    const normalized = number.replace(/[\s().-]/g, "");
+    if (!/^\+[1-9]\d{1,14}$/.test(normalized)) {
+        throw new SyntaxError("Invalid telephone number");
+    }
+    return `tel:${normalized}`;
+}
+export function TEL_GATE(command: string, number: string) {
+    const IS = LOOKUP(command, "IS");
+    const NOT_IS = NOT(IS);
+    return {
+        COMMAND: command,
+        IS,
+        NOT: NOT_IS,
+        IS_MASK: 0b00010000,
+        NOT_MASK: 0b11101111,
+        URI: IS ? TEL_URI(number) : null
+    };
+}
+
+// TEL / IS / NOT — CONTROL INTERFACE
+export function TEL_CONTROL(command: string, number: string) {
+    const IS = LOOKUP(command, "IS");
+    const NOT_IS = NOT(IS);
+    return {
+        COMMAND: command,
+        IS,
+        NOT: NOT_IS,
+        IS_MASK: 0b00010000,
+        NOT_MASK: 0b11101111,
+        ENABLE: IS,
+        DISABLE: NOT_IS,
+        PROTOCOL: "tel:",
+        URI: IS === 1 ? TEL_URI(number) : null
+    };
+}
+export function TEL_ALU(
+    command: string,
+    number: string,
+    A: bigint,
+    B: bigint,
+    width = 8
+) {
+    const UNIT = CPU(command, A, B, width);
+    const TEL = TEL_CONTROL(command, number);
+    return {
+        ...UNIT,
+        TEL,
+        URI: TEL.URI,
+        IS_BUS: "00010000",
+        NOT_BUS: "11101111"
+    };
+}
+export function TEL_LINK(
+    command: string,
+    number: string
+): string | null {
+    return TEL_CONTROL(command, number).URI;
+}
+ASSERT(LOOKUP("IMPORT is kit", "IS") === 1);
+ASSERT(LOOKUP("import is kit", "IS") === 0);
+ASSERT(LOOKUP("IMPORT is kit", "NOT") === 0);
+ASSERT(LOOKUP("import is kit", "NOT") === 1);
+ASSERT((0b00010000 ^ 0b11101111) === 0b11111111);
+
+// tel:/// MECHANISM
+// tel:/// is the null form: a tel URI with no number in it.
+export const TEL_NULL = "tel:///";
+export function TEL(command: string, number: string | null = null): string {
+    const IS = LOOKUP(command, "IS");
+    if (IS === 1 && number !== null) {
+        return TEL_URI(number);
+    }
+    return TEL_NULL;
+}
+export function TEL_BUS(number: string | null = null) {
+    const rows = COMMANDS.map(command => {
+        const uri = TEL(command, number);
+        return { command, uri, isNull: BIT(uri === TEL_NULL) };
+    });
+    const bus = rows.map(r => r.isNull).join("");
+    return { rows, bus, hex: parseInt(bus, 2).toString(16).toUpperCase().padStart(2, "0") };
+}
+for (const number of [null, "+1 555 0100"]) {
+    const B = TEL_BUS(number);
+    for (const r of B.rows) {
+        console.log(`TEL | ${r.command.padEnd(15)} | ${r.uri}`);
+    }
+    console.log(`TEL NULL BUS = ${B.bus} | HEX=0x${B.hex} | number=${number}`);
+}
+ASSERT(TEL_BUS(null).bus === "11111111");
+ASSERT(parseInt(TEL_BUS("+1 555 0100").bus, 2) === NOT_IS);
+
+// tel:///<letter> — RING FORM (offline, store and forward)
+// A line is addressed to a letter and held by a neighbour until that letter appears.
+// Nothing here opens a network connection; a queue is an array of lines.
+export const RING = [
+    "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט", "י", "כ",
+    "ל", "מ", "נ", "ס", "ע", "פ", "צ", "ק", "ר", "ש", "ת"
+] as const;
+export type Letter = typeof RING[number];
+// The ring is closed: ת is next to א.
+export function TEL_NEIGHBOURS(letter: Letter): [Letter, Letter] {
+    const i = RING.indexOf(letter);
+    if (i < 0) {
+        throw new SyntaxError("Invalid letter");
+    }
+    const n = RING.length;
+    return [RING[(i + n - 1) % n], RING[(i + 1) % n]];
+}
+// IS -> an addressed line; NOT -> the null form tel:///
+// '/' is not allowed inside the word (cells rule): it becomes '|'.
+export function TEL_LINE(
+    letter: Letter,
+    word: string,
+    command = "IMPORT is kit"
+): string {
+    if (LOOKUP(command, "IS") !== 1 || !RING.includes(letter)) {
+        return TEL_NULL;
+    }
+    const clean = word.replace(/\//g, "|").replace(/\s+/g, " ").trim();
+    return clean === "" ? TEL_NULL : `${TEL_NULL}${letter} ${clean}`;
+}
+export function TEL_PARSE(
+    line: string
+): { letter: Letter; word: string } | null {
+    if (!line.startsWith(TEL_NULL) || line === TEL_NULL) {
+        return null;
+    }
+    const rest = line.slice(TEL_NULL.length);
+    const cut = rest.indexOf(" ");
+    if (cut < 1) {
+        return null;
+    }
+    const letter = rest.slice(0, cut) as Letter;
+    if (!RING.includes(letter)) {
+        return null;
+    }
+    return { letter, word: rest.slice(cut + 1) };
+}
+// One offline step: lines whose letter is present are delivered,
+// the rest stay held, each by the nearest present neighbour (or by nobody).
+export function TEL_HOLD(queue: string[], present: ReadonlySet<Letter>) {
+    const deliver: string[] = [];
+    const held: { line: string; by: Letter | null }[] = [];
+    for (const line of queue) {
+        const parsed = TEL_PARSE(line);
+        if (parsed === null) {
+            continue;
+        }
+        if (present.has(parsed.letter)) {
+            deliver.push(line);
+            continue;
+        }
+        const [before, after] = TEL_NEIGHBOURS(parsed.letter);
+        const by = present.has(before) ? before : present.has(after) ? after : null;
+        held.push({ line, by });
+    }
+    const bus = RING.map(l => BIT(deliver.some(d => TEL_PARSE(d)!.letter === l))).join("");
+    return { deliver, held, bus };
+}
+ASSERT(TEL_LINE("ל", "wake") === "tel:///ל wake");
+ASSERT(TEL_LINE("ל", "wake", "import is kit") === TEL_NULL);
+ASSERT(TEL_LINE("ל", "abc/ל/return.cells") === "tel:///ל abc|ל|return.cells");
+ASSERT(TEL_PARSE(TEL_NULL) === null);
+ASSERT(TEL_PARSE(TEL_LINE("מ", "held 907bda99"))!.word === "held 907bda99");
+ASSERT(TEL_NEIGHBOURS("ל")[0] === "כ" && TEL_NEIGHBOURS("ל")[1] === "מ");
+ASSERT(TEL_NEIGHBOURS("ת")[1] === "א");
+{
+    const queue = RING.map(l => TEL_LINE(l, "wake"));
+    const H = TEL_HOLD(queue, new Set<Letter>(["ל"]));
+    ASSERT(H.deliver.length === 1 && H.held.length === 21);
+    ASSERT(H.held.filter(h => h.by === "ל").length === 2);
+    console.log(`TEL RING | present=ל | delivered=${H.deliver.length} | held=${H.held.length} | held by ל=${H.held.filter(h => h.by === "ל").map(h => TEL_PARSE(h.line)!.letter).join(",")} | held by nobody=${H.held.filter(h => h.by === null).length}`);
+    console.log(`TEL RING BUS = ${H.bus}`);
+    const all = TEL_HOLD(queue, new Set<Letter>(RING));
+    ASSERT(all.deliver.length === 22 && all.held.length === 0);
+    console.log(`TEL RING | present=all | delivered=${all.deliver.length} | held=${all.held.length}`);
+}
