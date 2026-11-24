@@ -95,3 +95,9 @@ COLOR | #32DCDE | 0x8C67 | bit15   | ל → מ wake
 COLOR | #B3E0DE | 0x0D5B | passed | מ → ל yes
 COLOR | #ABE2DE | 0x1559 | passed | ש → ל held
 COLOR | #3EBBDE | 0x8000 | bit15   | no line
+HOLD | by parents | delivered=12 | held=ב<-א ג<-א ד<-nobody ה<-main ו<-nobody ז<-main נ<-מ פ<-ע צ<-nobody ק<-nobody
+DECIDE | asked=16 | answered=4 | IS=4 | decision=OPEN | IS BUS=1000010000000011
+RECEIVED | tel:///9A5B | tn -> ל : yes
+RECEIVED | tel:///815B | א -> ל : yes
+RECEIVED | tel:///975B | main -> ל : yes
+RECEIVED | tel:///895B | ט -> ל : yes
