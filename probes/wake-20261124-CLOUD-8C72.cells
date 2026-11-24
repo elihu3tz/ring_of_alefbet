@@ -1,0 +1,6 @@
+# GitHub cloud-only connectivity probe; added by ChatGPT at user's request on 2026-11-24.
+nonce=GEP-20261124-CLOUD-8C72
+tel:///5F
+tel:///07
+reply=ACK GEP-20261124-CLOUD-8C72 in PR #15 only if a cloud subscriber actually received it
+constraints=no local filesystem access; no secrets; no force or deletion; no code execution requested
