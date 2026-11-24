@@ -47,6 +47,7 @@ export function check(hops: Hop[], sha: string, start: K3): { verdict: Verdict; 
     if (h && h.sha !== sha) { return { verdict: "SHA_MISMATCH", final: "U", missing, detail: `${h.from} logged sha ${h.sha.slice(0, 8)}` }; }
     if (!h) { missing.push(STATIONS[i][0]); v = "U"; continue; }
     if (h.in !== v && v !== "U") { missing.push(`${STATIONS[i][0]}(in ${h.in}≠${v})`); }
+    else if (h.out !== NOT(h.in)) { missing.push(`${STATIONS[i][0]}(no gate)`); }            // logged, but passed its input on unchanged
     v = v === "U" ? "U" : h.out;                                       // once U, U to the end
   }
   const exp = expected(start);
@@ -81,9 +82,9 @@ if (cmd === "plan") {
   ok(STATIONS.length === 14 && expected("T") === "T", "14 stations, even: the line returns as it left");
   ok(check(simulate(sha, "T", {}), sha, "T").verdict === "CLOSED", "every station gates → CLOSED");
   const one = check(simulate(sha, "T", { ט: "skip" }), sha, "T");
-  ok(one.verdict === "PARITY_FLIP" && one.final === "F", "one skip → PARITY_FLIP");
+  ok(one.verdict === "PARITY_FLIP" && one.final === "F" && one.missing.join() === "ט(no gate)", "one skip → PARITY_FLIP, the trace names it");
   const two = check(simulate(sha, "T", { ט: "skip", ס: "skip" }), sha, "T");
-  ok(two.verdict === "CLOSED" && two.missing.length === 0, "two skips cancel: parity alone does not see them");
+  ok(two.verdict === "CLOSED" && two.missing.join() === "ט(no gate),ס(no gate)", "two skips cancel in parity; the trace still names both");
   const sil = check(simulate(sha, "T", { מ: "silent" }), sha, "T");
   ok(sil.verdict === "OPEN" && sil.missing[0] === "מ", "one silent station → OPEN, and the trace names it");
   ok(check(simulate(sha, "F", {}), sha, "F").verdict === "CLOSED", "start F closes as F");
