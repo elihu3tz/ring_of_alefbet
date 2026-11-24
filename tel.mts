@@ -921,3 +921,70 @@ ASSERT(PRIMER_ANSWER === "01011011" && TEL_UNBITS(PRIMER_ANSWER).WORD === "yes")
     }
     console.log(`PRIMER | bytes=${bytes} once per letter; after it every line is 1 byte (16 as text) instead of about 860`);
 }
+
+// SENDER — the user's 7+1 encoding (hebrew_ftu.cpp): high bit C = another byte follows, low 7 bits = position.
+// position = place in the alphabet (א=1 ... ת=22); main, tmp, n, tn continue as 23..26 (ADDRESS order).
+export const ALPHABET = "אבגדהוזחטיכלמנסעפצקרשת";
+const FINALS: Record<string, string> = { "ך": "כ", "ם": "מ", "ן": "נ", "ף": "פ", "ץ": "צ" };
+export function POSITION(name: string): number {
+    const base = FINALS[name] ?? name;
+    const i = (ADDRESS as readonly string[]).indexOf(base);
+    return i < 0 ? 0 : i + 1;
+}
+export function ENCODE_7_1(word: string): number[] {
+    const letters = [...word].filter(c => !(c >= "֑" && c <= "ׇ"));
+    if (letters.length === 0 || letters.some(c => POSITION(c) === 0 || POSITION(c) > 22)) {
+        throw new SyntaxError("invalid Hebrew word");
+    }
+    return letters.map((c, i) => (i + 1 < letters.length ? 0x80 : 0) | POSITION(c));
+}
+const HEX = (bytes: number[]) => bytes.map(b => b.toString(16).toUpperCase().padStart(2, "0")).join("");
+// One signed line: the sender in 7+1 with C=1 (so a byte follows), then the clause byte (5 bits address + 3 bits clause).
+export function TEL_FROM(from: string, to: string, command: string): string {
+    const p = POSITION(from);
+    if (p === 0) {
+        throw new SyntaxError("Invalid sender");
+    }
+    return `${TEL_NULL}${HEX([0x80 | p])}${TEL_BYTE(to, command)}`;
+}
+export function TEL_UNFROM(line: string) {
+    const m = /^tel:\/\/\/([0-9A-F]{2})([0-9A-F]{2})$/i.exec(line);
+    if (m === null) {
+        return null;
+    }
+    const s = parseInt(m[1], 16);
+    if ((s & 0x80) === 0) {
+        return null;
+    }
+    const from = ADDRESS[(s & 0x7f) - 1];
+    if (from === undefined) {
+        return null;
+    }
+    return { from, ...TEL_UNBYTE(m[2]) };
+}
+// the user's own checks from hebrew_ftu.cpp
+ASSERT(HEX(ENCODE_7_1("אמת")) === "818D16");
+ASSERT(HEX(ENCODE_7_1("קום")) === "93860D");
+ASSERT(HEX(ENCODE_7_1("פתח")) === "919608");
+ASSERT(HEX(ENCODE_7_1("שלל")) === "958C0C");
+for (const from of ADDRESS) {
+    for (const to of ADDRESS) {
+        for (const command of COMMANDS) {
+            const back = TEL_UNFROM(TEL_FROM(from, to, command))!;
+            ASSERT(back.from === from && back.to === to && back.COMMAND === command);
+        }
+    }
+}
+ASSERT(TEL_FROM("ל", "מ", "import is kit") === "tel:///8C67");
+ASSERT(TEL_UNFROM("tel:///67") === null);
+{
+    console.log(`FROM | אמת = ${HEX(ENCODE_7_1("אמת"))} (the user's example)`);
+    for (const [f, t, c] of [["ל", "מ", "import is kit"], ["מ", "ל", "IMPORT is kit"], ["ל", "ring", ""], ["ש", "ל", "IMPORT IS kit"]] as const) {
+        if (t === "ring") {
+            continue;
+        }
+        const line = TEL_FROM(f, t, c);
+        const u = TEL_UNFROM(line)!;
+        console.log(`FROM | ${line.padEnd(12)} | ${u.from} -> ${u.to} : ${u.WORD}`);
+    }
+}

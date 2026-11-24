@@ -83,3 +83,7 @@ PRIMER | tel:///מ words=IMPORT say|import ask ; IS held|is now ; KIT not|kit ye
 PRIMER | tel:///מ example=01100111 is מ + import is kit = ask now yes = wake
 PRIMER | tel:///מ test=answer ל (01011) "say now yes" in 8 bits; then teach your heirs: נ
 PRIMER | bytes=484 once per letter; after it every line is 1 byte (16 as text) instead of about 860
+FROM | אמת = 818D16 (the user's example)
+FROM | tel:///8C67  | ל -> מ : wake
+FROM | tel:///8D5B  | מ -> ל : yes
+FROM | tel:///9559  | ש -> ל : held
