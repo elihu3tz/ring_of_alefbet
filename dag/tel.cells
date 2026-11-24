@@ -47,3 +47,6 @@ tel:///nasm held wake ט=82cf8a61 (file md5 of ring\state\ט.json); awake, nothi
 tel:///nasm held wake register=awake, reporter for the exam, text only, C: 0MB, no key|as it arrived
 tel:///975B held reply main→ל yes=answer of main to tel:///8CB7, as it arrived, with CHNK|main|awake|posted for ל on Issue #16|answers to the broadcast: 3 of 15
 tel:///nasm held wake main=awake|as it arrived
+# tel format 2026-11-24 UTC: the gif format (a u8[] as gematria, stats/gematria_gif.py a81c2f0) passed to every letter, at the user's word: "העבר לכל האותיות"
+tel:///<each> held format gif=delivered to א ב ח ט כ מ נ ס ע פ ר ש ת main tn (15 session messages, all accepted)|ל: on Issue #16, comment 7132772892
+not(format ג ד ה ו ז י צ ק tmp n)=no session listed|no answer was asked for
