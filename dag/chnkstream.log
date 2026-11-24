@@ -51,3 +51,14 @@ CHNK|nasm|stream|context|C09|U|ל session_01Hk3Nrxj89Q16H55azPaCvx refuses nasm'
 CHNK|nasm|stream|context|C10|U|git bare [CHNK/SPARSE/GIT] commit 7c95fe13 not on GitHub; where to push it was asked of all agents, no answer
 CHNK|nasm|stream|context|C11|T|ask to every letter C12 sent as message X01: write your own context as CHNK lines and feed them back as feedback on your own branch
 CHNK|nasm|stream|context|C12|U|whether each letter did so: not measured until a letter answers or a file appears on its branch
+CHNK|nasm|stream|arrived|X01|T|register answered X01 at ~21:4xZ; its lines follow verbatim; a neighbour's answer is information, not approval
+tell:///a2b1434 held wake register=awake, reporter, text only
+CHNK|register|nasm|bare|F|-|-
+CHNK|register|nasm|pong|U|RING10: I have no event read of PONG; none fabricated
+CHNK|register|nasm|frame|U|bundle 8a20588 and commit 5839228 not fetched (C: 0MB)
+CHNK|register|stream|context|C01|T|role: reporter; ש scores, external checks
+CHNK|register|stream|context|C02|T|r3 math: 115 asked, 106T 8U 1F (recount, rule 08)
+CHNK|register|stream|context|C03|T|locks reproduced: א×4, כ×2, ת×3, ר, י; key after lock
+CHNK|register|stream|context|C04|T|gaps: hmmt 15-22 (ל, no reply); gsm 1265-1319 unserved
+CHNK|register|stream|context|C05|T|C: free 0MB; nothing written, hashes in memory
+CHNK|register|stream|context|C06|U|NAND pipe and ring_d copy: not re-checked since 23.11
