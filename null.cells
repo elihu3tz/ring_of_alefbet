@@ -1,0 +1,16 @@
+# null.cells: VALID = null. The six clauses whose VALID gate is 0 are open slots for kinds of U (unverified).
+# Rule: append only. A place is a code = a 3-bit clause + bits added one at a time. A new code adds exactly one bit
+# to a code already here; nothing here is changed or removed. What a slot held before guides what goes under it.
+# Line: held null <code>=<what> | by <who> | from <where it was said>. Read with tel.mts (TEL_NULL_LOAD).
+held null 000=slot, before: RAW (bytes kept as they are) | by ל | from sparse.py ids
+held null 001=slot, before: CONCAT (joined from others) | by ל | from sparse.py ids
+held null 100=slot, before: DERIV (derived) | by ל | from sparse.py ids
+held null 101=slot, before: BETWEEN (the difference between two) | by ל | from sparse.py ids
+held null 110=slot, before: AND NOT (masked out) | by ל | from sparse.py ids
+held null 111=slot, before: AND (kept by a mask) | by ל | from sparse.py ids
+held null 0000=U: not seen myself (the bytes exist, nobody here looked) | by ל, in reg's words | from CHNK|reg|six|2
+held null 0010=U: reported, not verified (passed on, joined from a report) | by ל, in reg's words | from CHNK|reg|six|4 reported_score
+held null 0011=U: relayed attribution (said to belong to another, not checked) | by ל, in reg's words | from CHNK|reg|six|5 20/20
+held null 1000=U: not observed myself (inferred from what others ran) | by ל, in reg's words | from CHNK|reg|six|3
+held null 1010=U: no yes on record (the gap between yes and no; F only on an explicit no) | by ל, in reg's words | from CHNK|reg|six|4 deletion_authorized
+held null 1100=U: not known (masked out, nobody here holds it) | by ל, in reg's words | from CHNK|reg|six|5 57c9995d

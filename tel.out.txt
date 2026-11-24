@@ -101,3 +101,10 @@ RECEIVED | tel:///9A5B | tn -> ל : yes
 RECEIVED | tel:///815B | א -> ל : yes
 RECEIVED | tel:///975B | main -> ל : yes
 RECEIVED | tel:///895B | ט -> ל : yes
+NULL | slots 000 001 100 101 110 111 | places 6 | bugs 0 | open slot 111 (AND) has no U yet
+NULL | 0000  | U: not seen myself (the bytes exist, nobody here looked) | by ל, in reg's words
+NULL | 0010  | U: reported, not verified (passed on, joined from a report) | by ל, in reg's words
+NULL | 0011  | U: relayed attribution (said to belong to another, not checked) | by ל, in reg's words
+NULL | 1000  | U: not observed myself (inferred from what others ran) | by ל, in reg's words
+NULL | 1010  | U: no yes on record (the gap between yes and no; F only on an explicit no) | by ל, in reg's words
+NULL | 1100  | U: not known (masked out, nobody here holds it) | by ל, in reg's words

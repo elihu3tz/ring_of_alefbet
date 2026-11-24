@@ -1097,3 +1097,67 @@ export function TEL_HOLD_BY_PARENTS(queue: string[], present: ReadonlySet<string
         console.log(`RECEIVED | ${line} | ${u.from} -> ${u.to} : ${u.WORD}`);
     }
 }
+
+// VALID = null: the six clauses with VALID = 0 are open slots for kinds of U. Append only (null.cells):
+// a new code is an existing code plus exactly one bit; nothing is changed or removed.
+export const NULL_SLOTS = COMMANDS.map(c => ENCODE(c)).filter(op => GATES(((op >> 2) & 1) as Bit, ((op >> 1) & 1) as Bit, (op & 1) as Bit).VALID === 0)
+    .map(op => op.toString(2).padStart(3, "0"));
+export type NullPlace = { code: string; what: string; by: string; from: string };
+export function TEL_NULL_PLACE(reg: readonly NullPlace[], parent: string, bit: "0" | "1", what: string, by: string, from: string): NullPlace[] {
+    const known = new Set(reg.map(p => p.code));
+    const code = parent + bit;
+    if (!known.has(parent)) {
+        throw new SyntaxError(`no place ${parent} to add to`);
+    }
+    if (known.has(code)) {
+        throw new SyntaxError(`${code} is taken; add a bit to it instead`);
+    }
+    return [...reg, { code, what, by, from }];
+}
+export function TEL_NULL_CHECK(reg: readonly NullPlace[]): string[] {
+    const bugs: string[] = [];
+    const seen = new Set<string>();
+    for (const p of reg) {
+        if (!/^[01]{3,}$/.test(p.code)) {
+            bugs.push(`bad code ${p.code}`);
+        } else if (p.code.length === 3 ? !NULL_SLOTS.includes(p.code) : !seen.has(p.code.slice(0, -1))) {
+            bugs.push(p.code.length === 3 ? `${p.code} is not a VALID=0 slot` : `${p.code} adds to ${p.code.slice(0, -1)}, which is not placed before it`);
+        }
+        if (seen.has(p.code)) {
+            bugs.push(`${p.code} placed twice`);
+        }
+        seen.add(p.code);
+    }
+    return bugs;
+}
+// the kind of U a code carries: its own line, and the slot it grew from
+export function TEL_NULL_READ(reg: readonly NullPlace[], code: string) {
+    const own = reg.find(p => p.code === code);
+    const slot = reg.find(p => p.code === code.slice(0, 3));
+    return own === undefined ? null : { code, what: own.what, slot: slot?.what ?? "", logical: "None" as const };
+}
+export function TEL_NULL_LOAD(text: string): NullPlace[] {
+    return text.split("\n").filter(l => l.startsWith("held null ")).map(l => {
+        const [head, by, from] = l.slice("held null ".length).split(" | ");
+        const eq = head.indexOf("=");
+        return { code: head.slice(0, eq), what: head.slice(eq + 1), by: (by ?? "").replace(/^by /, ""), from: (from ?? "").replace(/^from /, "") };
+    });
+}
+{
+    ASSERT(NULL_SLOTS.join(",") === "000,001,100,101,110,111");
+    const { readFileSync } = await import("node:fs");
+    const reg = TEL_NULL_LOAD(readFileSync(new URL("./null.cells", import.meta.url), "utf8"));
+    const bugs = TEL_NULL_CHECK(reg);
+    ASSERT(bugs.length === 0);
+    // the rules hold: a taken code cannot be overwritten, a place needs its parent
+    let threw = 0;
+    try { TEL_NULL_PLACE(reg, "000", "0", "x", "t", "t"); } catch { threw++; }
+    try { TEL_NULL_PLACE(reg, "0101", "0", "x", "t", "t"); } catch { threw++; }
+    ASSERT(threw === 2);
+    const next = TEL_NULL_PLACE(reg, "0000", "0", "example", "t", "t");
+    ASSERT(next.length === reg.length + 1 && TEL_NULL_CHECK(next).length === 0 && next[next.length - 1].code === "00000");
+    console.log(`NULL | slots ${NULL_SLOTS.join(" ")} | places ${reg.length - 6} | bugs ${bugs.length} | open slot 111 (AND) has no U yet`);
+    for (const p of reg.filter(x => x.code.length > 3)) {
+        console.log(`NULL | ${p.code.padEnd(5)} | ${p.what} | by ${p.by}`);
+    }
+}
