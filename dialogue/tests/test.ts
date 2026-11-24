@@ -3,6 +3,8 @@ import { IDS, OPERATIONS, FEEDBACK_OP, isID, OUTPUTS, RESERVED, renderID, arrang
 import { chnk, parseChnk, telFrom, readTel, outputFrame, inputFrame, split, idOf, framesToChannel, channelToFrames, KIND } from "../src/chnk.ts";
 import { holdByParents, ringFeedback, checkTruth } from "../src/ring.ts";
 import * as N from "../src/not.ts";
+import * as R from "../src/registry.ts";
+import { zctx } from "../src/zctx.ts";
 
 let n = 0;
 const ok = (c: boolean, what: string) => { n++; if (!c) { throw new Error("FAIL " + what); } };
@@ -51,6 +53,17 @@ ok(passed(withStatus(0x0c67, true)) && !passed(N.notStatus(withStatus(0x0c67, tr
 // hold by parents
 const live = new Set(["main", "א", "כ", "ל", "מ"]);
 ok(holdByParents("ג", live).toString() === "א" && holdByParents("ו", live).toString() === "" && holdByParents("ל", live) === "deliver", "hold by parents");
+
+// translated registry: 64 ids, 62 assigned, 2 reserved; registry byte = id(6) truth(2)
+ok(R.REGISTRY.length === 64 && R.REGISTRY.filter(([f]) => f === "RESERVED").length === R.CAPACITY.RESERVED, "registry capacity");
+ok(new Set(R.REGISTRY.filter(([f]) => f !== "RESERVED").map(([f]) => f)).size === R.CAPACITY.ASSIGNED, "registry names unique");
+ok(R.idOfFrame("IMPORT") === 0x3b && R.idOfFrame("CTX_REG") === 0x21 && R.idOfFrame("ZIP") === 0x37, "registry ids");
+for (let b = 0; b < 256; b++) { const r = R.readRegByte(b); if (r) { ok(R.regByte(r.frame as R.Frame, r.truth) === b, "registry byte " + b); } }
+ok(R.readRegByte(0xf8) === null && R.readRegByte(0xfd) === null && R.readRegByte(0b01) === null, "reserved ids and truth 01 refused");
+ok(R.telReg("ל", "IMPORT", "T") === "tel:///8CF8EF" && R.readTelReg("tel:///8CF8EF")!.hebrew === "ייבוא", "registry tel line");
+ok(readTel("tel:///8CF8") === null && R.readTelReg("tel:///8C67") === null, "registry and clause lines do not collide");
+const zr = zctx("א", "CHNK|א|map|got=yes via msg; held opaque".repeat(8));
+ok(zr.roundtrip && zr.z < zr.raw && R.readTelReg(zr.tel)!.frame === "PACK", "zlib context round trip");
 
 // the dialogue of the plan, as lines
 const inbox = "success", ring = "failure";
