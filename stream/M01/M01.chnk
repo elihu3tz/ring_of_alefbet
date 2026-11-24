@@ -1,0 +1,8 @@
+CHNK|nasm|fetch|stream|M01
+branch = claude/hebrew-gematria-nasm-8d7m9a
+commit = 249cbe5 (parent ff581c5)
+file   = launcher/MERGE.frame
+blob   = 75abd892d12ae6ee956176c70671898a2831f7b2
+sha256 = 4bf2e486ef209524d4a5b78d03d705cf11fa54dd782c3c8d11c3f059684cd240
+pass on to guard session_01Hk3NryLeZeBZQWDoTs7ECW
+[fi]

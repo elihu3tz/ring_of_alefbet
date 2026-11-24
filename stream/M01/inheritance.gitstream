@@ -1,0 +1,71 @@
+[ONLY]
+[GITSTREAM
+    #FORMAT = CUSTOM_MSG_UTF8
+    #REPOSITORY = elihu3tz/ring_of_alefbet
+    #SOURCE = SUPPLIED_CHAIN
+    #BRANCH = ו
+    #COMMIT = 8f75d0a28c0658352ec38b1a283c172cf0e42fc9
+    #RUN_ID = 45427819129
+    #JOB_ID = 138721260890
+    #ATTEMPT = 2
+    #DATE = 2026-11-24
+    #WORKFLOW = 🪪 identity
+    #RUNNER = ubuntu-latest
+    [CHAIN
+        [00|IDENTITY
+        [01|SET_UP_JOB|19:35:09Z|19:35:10Z|T
+        [02|actions/checkout@v4|19:35:10Z|19:35:12Z|T
+        [03|inheritance of ו|19:35:12Z|19:35:12Z|F
+        [04|MISSING|U
+        [05|MISSING|U
+        [06|POST_CHECKOUT|T
+        [07|COMPLETE_JOB|T
+        [08|CONCLUSION|FAILURE|F
+        [09|CELLS
+            [00:00|CLOUD[00:01|anthropic_cloud[00:02|EXAMPLES[01:00|COMPUTER[01:01|bridge[01:02|EXAMPLES[02:00|BRANCH[02:01|GIT_REF[02:02|EXAMPLES[03:00|FORK[03:01|RELATION[03:02|EXAMPLES]]]]]]]]]]]]
+        [0A|REG|ACXZV
+            [WINDOWS|11000|18|1F]
+            [iOS|x1000|08|0F]
+        [0B|STATUS16
+            [WINDOWS|60D8|7EFE|0101]
+            [iOS|20D8|3EFE|4101]
+        [0C|INHERITANCE|ו|8C2FFF0000570000|7F80|F
+        [0D|FREEZE|String.raw
+        [0E|BIDI|WAKE|RETURN
+        [0F|WAKE|HOLD
+        [10|RETURN|a2b14344676bb86fc44dc9d7634d6e4be0b7f010
+        ]]]]]]]]
+        ]]]]]]]]
+        ]
+    ]
+    [REGISTER
+        #IS = 110xx11
+        #NOT = 001xx00
+        #VALUE = 63
+        #VALIDITY = 73
+        #UNKNOWN = 0C
+        #WEAK_KLEENE_AND = U
+        #JOB_CONCLUSION = F
+        #FRAME_COUNT = 17
+        #FRAME_FOLDS = 16
+        #CELL_COUNT = 12
+        #CELL_FOLDS = 11
+    ]
+    [VERIFY
+        #EXPORT_MODE = STRUCTURAL_CUSTOM_FORMAT
+        #NATIVE_GITSTREAM_COMPATIBILITY = U
+        #FULL_SOURCE_EMBEDDED = F
+        #FAILURE_CAUSE = U
+        #REMOTE_VERIFIED = U
+        #NETWORK_ACCESS = F
+        #REMOTE_WRITE = F
+        #WAKE_EXECUTED = F
+        #AUTO_APPROVAL = F
+        #EXPORTED = T
+    ]
+    [RETURN
+        -@CTX(CHAIN[IDENTITY[INHERITANCE[CELLS[REG[BIDI[WAKE[RETURN]]]]]]])
+    ]
+]
+[EOF]
+[fi]
