@@ -2,7 +2,7 @@
 # The user's word: whatever does not pass becomes status bit 15, not a red run. The job always ends green (exit 0).
 # A push whose commit message holds tel:///HHHH (a signed line: 7+1 sender byte, then the clause byte) gives
 # status = line with bit 15 cleared when the line is well formed, bit 15 set (0x8000 | ...) when it is not.
-# The status is a notice annotation titled "status", readable by anyone through the check-runs API. No checkout, no push.
+# The status and its color (base #BEBBDE, see tel.mts TEL_COLOR) are a notice annotation titled "status", readable by anyone through the check-runs API. No checkout, no push.
 name: tel-exit
 run-name: "tel ${{ github.event.head_commit.message }}"
 
@@ -35,6 +35,8 @@ jobs:
             fi
           fi
           st=$(printf '0x%04X' "$status")
-          echo "::notice title=status::$st"
-          echo "status=$st bit15=$(( status >> 15 ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          # color calibrated on base #BEBBDE: R = BE xor high byte, G = BB xor low byte, B = DE (anchor)
+          color=$(printf '#%02X%02X%02X' $(( 0xBE ^ ((status >> 8) & 0xFF) )) $(( 0xBB ^ (status & 0xFF) )) $(( 0xDE )))
+          echo "::notice title=status::$st $color"
+          echo "status=$st bit15=$(( status >> 15 )) color=$color" | tee -a "$GITHUB_STEP_SUMMARY"
           exit 0
