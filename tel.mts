@@ -1004,7 +1004,14 @@ export function TEL_STATUS(line: string, passed: boolean): number {
 export function TEL_UNSTATUS(status: number) {
     const passed = (status & 0x8000) === 0;
     const word = status & 0x7fff;
-    const line = word === 0 ? null : TEL_UNFROM(`${TEL_NULL}${(0x8000 | word).toString(16).toUpperCase().padStart(4, "0")}`);
+    let line: ReturnType<typeof TEL_UNFROM> = null;
+    try {
+        line = word === 0 ? null : TEL_UNFROM(`${TEL_NULL}${(0x8000 | word).toString(16).toUpperCase().padStart(4, "0")}`);
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) {
+            throw error;
+        }
+    }
     return { STATUS: `0x${status.toString(16).toUpperCase().padStart(4, "0")}`, BIT15: BIT(!passed), PASSED: passed, line };
 }
 ASSERT(TEL_STATUS("tel:///8C67", true) === 0x0C67 && TEL_STATUS("tel:///8C67", false) === 0x8C67);
@@ -1014,3 +1021,39 @@ for (const s of [0x0C67, 0x8C67, 0x8000]) {
     const U = TEL_UNSTATUS(s);
     console.log(`STATUS | ${U.STATUS} | bit15=${U.BIT15} | ${U.line ? `${U.line.from} -> ${U.line.to} : ${U.line.WORD}` : "no line"}`);
 }
+
+// COLOR — every status word calibrated to a color, base #BEBBDE (the user's calibration).
+//   R = BE xor high byte (bit 15 + sender position)  -> a status that did not pass flips the top bit of red
+//   G = BB xor low byte  (the clause byte: address + clause)
+//   B = DE, never changed: the anchor. A color whose blue is not DE is not calibrated to this base.
+// The base itself (#BEBBDE) is status 0x0000: passed, nothing said.
+export const BASE_COLOR = 0xBEBBDE;
+export function TEL_COLOR(status: number): string {
+    const r = ((BASE_COLOR >> 16) & 0xff) ^ ((status >> 8) & 0xff);
+    const g = ((BASE_COLOR >> 8) & 0xff) ^ (status & 0xff);
+    const b = BASE_COLOR & 0xff;
+    return "#" + [r, g, b].map(x => x.toString(16).toUpperCase().padStart(2, "0")).join("");
+}
+export function TEL_UNCOLOR(color: string) {
+    const m = /^#?([0-9A-Fa-f]{6})$/.exec(color);
+    if (m === null) {
+        return null;
+    }
+    const c = parseInt(m[1], 16);
+    if ((c & 0xff) !== (BASE_COLOR & 0xff)) {
+        return null;
+    }
+    const status = ((((c >> 16) & 0xff) ^ ((BASE_COLOR >> 16) & 0xff)) << 8) | (((c >> 8) & 0xff) ^ ((BASE_COLOR >> 8) & 0xff));
+    return TEL_UNSTATUS(status);
+}
+ASSERT(TEL_COLOR(0x0000) === "#BEBBDE");
+ASSERT(TEL_COLOR(0x0C67) === "#B2DCDE" && TEL_COLOR(0x8C67) === "#32DCDE");
+ASSERT(TEL_UNCOLOR("#123456") === null);
+for (let s = 0; s <= 0xffff; s += 1) {
+    ASSERT(parseInt(TEL_UNCOLOR(TEL_COLOR(s))!.STATUS, 16) === s);
+}
+for (const [label, line, passed] of [["ל → מ wake", "tel:///8C67", true], ["ל → מ wake", "tel:///8C67", false], ["מ → ל yes", "tel:///8D5B", true], ["ש → ל held", "tel:///9559", true]] as const) {
+    const st = TEL_STATUS(line, passed);
+    console.log(`COLOR | ${TEL_COLOR(st)} | ${TEL_UNSTATUS(st).STATUS} | ${passed ? "passed" : "bit15  "} | ${label}`);
+}
+console.log(`COLOR | ${TEL_COLOR(0x8000)} | 0x8000 | bit15   | no line`);
