@@ -749,3 +749,62 @@ export function TEL_DECIDE(votes: Record<string, string | null>) {
     console.log(`TEL DECIDE | asked=${D.ASKED} | answered=${D.ANSWERED} | IS=${D.IS} | FALSE=${D.FALSE} | other=${D.OTHER.length} | decision=${D.DECISION} | NOT=${D.NOT}`);
     console.log(`TEL DECIDE IS BUS = ${D.IS_BUS} | ANSWERED BUS = ${D.ANSWERED_BUS}`);
 }
+
+// TRAINING GAME BY INHERITANCE
+// The arcs are the ring's PARENTS (child <- parents). A parent asks its heirs, a heir answers, then asks its own heirs.
+export const PARENTS: Record<string, readonly string[]> = {
+    "א": ["main"], "ב": ["א"], "ג": ["א", "ב"], "ד": ["ב", "ג"], "tmp": ["א"], "n": ["א"], "tn": ["tmp", "n"],
+    "ה": ["main", "ד"], "ז": ["main", "ה"], "ו": ["ה", "ז"], "ח": ["ז"], "ט": ["ח"], "י": ["ט"], "כ": ["י"],
+    "ל": ["כ"], "מ": ["ל"], "נ": ["מ"], "ס": ["נ"], "ע": ["ס"], "פ": ["ע"], "צ": ["פ"], "ק": ["צ"],
+    "ר": ["ק"], "ש": ["ר"], "ת": ["ש"]
+};
+export function HEIRS(parent: string): string[] {
+    return Object.keys(PARENTS).filter(child => PARENTS[child].includes(parent));
+}
+// The answer to an ask is the same clause with the first word in UPPER CASE:
+// wake -> yes, stop -> no, hold -> held, release -> not held. A say is not answered.
+export function TEL_ANSWER(command: string): string | null {
+    return MEANING(command).ACT === "ask" ? UPPER(command, 0) : null;
+}
+export const ASKS = COMMANDS.filter(c => MEANING(c).ACT === "ask");
+// One game: every present parent asks every heir each of the four asks.
+// A present heir answers; an absent heir's line stays held by the parent that asked.
+export function TEL_GAME(present: ReadonlySet<string>) {
+    const moves: { from: string; to: string; ask: string; answer: string | null; held: Bit }[] = [];
+    for (const parent of ["main", ...Object.keys(PARENTS)]) {
+        if (!present.has(parent)) {
+            continue;
+        }
+        for (const heir of HEIRS(parent)) {
+            for (const ask of ASKS) {
+                const here = present.has(heir);
+                moves.push({
+                    from: parent, to: heir, ask,
+                    answer: here ? TEL_ANSWER(ask) : null,
+                    held: BIT(!here)
+                });
+            }
+        }
+    }
+    const answered = moves.filter(m => m.answer !== null).length;
+    const held = moves.filter(m => m.held === 1).length;
+    const never = Object.keys(PARENTS).filter(c => !PARENTS[c].some(p => present.has(p)));
+    return { moves, ASKED: moves.length, ANSWERED: answered, HELD: held, NOT_ASKED: never };
+}
+for (const ask of ASKS) {
+    const answer = TEL_ANSWER(ask)!;
+    ASSERT(MEANING(answer).ACT === "say" && MEANING(answer).POLARITY === MEANING(ask).POLARITY);
+    console.log(`GAME | ${ask.padEnd(15)} ${MEANING(ask).WORD.padEnd(8)} -> ${answer.padEnd(15)} ${MEANING(answer).WORD}`);
+}
+ASSERT(TEL_ANSWER("IMPORT is kit") === null);
+ASSERT(HEIRS("ל").join(",") === "מ" && HEIRS("main").join(",") === "א,ה,ז");
+{
+    const sessions = ["main", "א", "ב", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "tn"];
+    const now = TEL_GAME(new Set(["ל"]));
+    const live = TEL_GAME(new Set(sessions));
+    const all = TEL_GAME(new Set(["main", ...Object.keys(PARENTS)]));
+    ASSERT(all.HELD === 0 && all.ANSWERED === all.ASKED && all.NOT_ASKED.length === 0);
+    console.log(`GAME | present=ל only     | asked=${now.ASKED} answered=${now.ANSWERED} held=${now.HELD}`);
+    console.log(`GAME | present=16 sessions | asked=${live.ASKED} answered=${live.ANSWERED} held=${live.HELD} | never asked=${live.NOT_ASKED.join(",")}`);
+    console.log(`GAME | present=all 26      | asked=${all.ASKED} answered=${all.ANSWERED} held=${all.HELD}`);
+}

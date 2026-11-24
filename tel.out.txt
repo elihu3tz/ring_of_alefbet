@@ -47,3 +47,10 @@ LANG | 110 | import is KIT   | ask now  not | stop     | NOT -> wake
 LANG | 111 | import is kit   | ask now  yes | wake     | NOT -> stop
 TEL DECIDE | asked=16 | answered=1 | IS=1 | FALSE=0 | other=0 | decision=OPEN | NOT=1
 TEL DECIDE IS BUS = 0000010000000000 | ANSWERED BUS = 0000010000000000
+GAME | import IS KIT   release  -> IMPORT IS KIT   not held
+GAME | import IS kit   hold     -> IMPORT IS kit   held
+GAME | import is KIT   stop     -> IMPORT is KIT   no
+GAME | import is kit   wake     -> IMPORT is kit   yes
+GAME | present=ל only     | asked=4 answered=0 held=4
+GAME | present=16 sessions | asked=80 answered=44 held=36 | never asked=tn,ו,ח,כ,ק,ר
+GAME | present=all 26      | asked=124 answered=124 held=0
