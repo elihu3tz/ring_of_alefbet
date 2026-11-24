@@ -1,0 +1,54 @@
+[ONLY]
+[CTX
+    [REG
+        #SOURCE = String.raw
+        #ROWS = 23
+        #WIDTH = 3
+        #REPORTED_REGISTER = 111
+        #REPORTED_TRUE_BITS = 69
+    ]
+
+    [WRITING
+        #ORDER = BACKWARD
+        #DEDUPLICATE = F
+        #BYTE_REVERSAL = F
+
+        -@ק:f33972d:111
+        -@צ:9a7caec:111
+        -@ל:187c1bd:111
+        -@י:0e2169d:111
+        -@ז:a1dba32:111
+        -@ו:8f75d0a:111
+        -@ה:026778b:111
+        -@ד:054685f:111
+        -@ג:1f5ba78:111
+        -@tn:1057352:111
+        -@ת:15e6590:111
+        -@ש:5cbaaf2:111
+        -@ר:f3c5015:111
+        -@פ:9b4f9fa:111
+        -@ע:d1ec32a:111
+        -@ס:8be4cab:111
+        -@נ:39e3391:111
+        -@מ:5e38c35:111
+        -@כ:7f0315a:111
+        -@ט:01881bf:111
+        -@ח:22d7425:111
+        -@ב:ea39628:111
+        -@א:1d901f9:111
+    ]
+
+    [VERIFY
+        #REGEX_EXECUTED = T
+        #STEP_1a = F
+        #STEP_1a_NORMALIZED = T
+        #FULL_REPO_VERIFICATION = U
+        #BYTE_EQUALITY = U
+        #SIGNATURE_VERIFIED = U
+        #ONLINE = U
+        #RAW_MUTATION = F
+        #AUTO_APPROVAL = F
+    ]
+]
+[RETURN]
+-@CTX(REG,WRITING)
