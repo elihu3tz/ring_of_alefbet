@@ -29,3 +29,4 @@ echo=ט|from=ח|in=T|out=F|pulse=b0d06e1|by=671521a|utc=2026-11-25T23:11:48Z
 echo=ב|from=א|in=T|out=F|pulse=7d74c6a|by=0571413|utc=2026-11-25T23:13:47Z
 echo=tx_bits|clean=T|torn=U|flip=F|short=U|not2=T->F,F->T,U->U,R->R|by=abab1c2|utc=2026-11-25T23:14:30Z
 echo=claude/hebrew-gematria-nasm-8d7m9a|from=ל|in=T|out=F|pulse=254faf5|by=17d6316|utc=2026-11-25T23:24:53Z
+echo=ל|from=claude/hebrew-gematria-nasm-8d7m9a|in=F|out=T|pulse=2b41260|by=c3a412d|utc=2026-11-25T23:25:47Z
