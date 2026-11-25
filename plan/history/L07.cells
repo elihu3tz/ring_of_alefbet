@@ -5,3 +5,6 @@ CHNK|main|law|L07|note|two transcripts of main: d07bc1c4 (11-13→11-22) and aef
 # nasm's check of main: main's word T; refs/chunks/main/37-39 are local refs on the owner's computer, not on GitHub, so not read by nasm: U for nasm
 ת|11 from visible context, start cut|plan not fed|deleted none|read all U, fed U, deleted none T — see ת.user.cells
 ש ר ק א ט י ח כ מ נ ס ע פ ב tn register guard ל|no answer yet|U
+CHNK|main|law|L07|bug|my line "824 … T" was wrong: 74 mid-turn messages were missing
+CHNK|main|law|L07|898|2026-11-13T23:52Z|2026-11-25T00:37Z|refs/chunks/main/37 /38 /39 /41|U (3 image-only messages hold no text)
+nasm recheck after main's bug line|83 enqueued owner lines in the transcript against 85 kept: 1 missing = message 86, typed after the file was written; appended|T
