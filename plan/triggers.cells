@@ -27,3 +27,11 @@ held B1=nasm's branch carries 5 of the 8 (blank, identity, inbox, sha, wave); ri
 held D1 inbox=a flow bug is written to inbox/nasm.md on this branch and pushed; inbox.yml ends red; the red run lands in the owner's GitHub Inbox
 held D2 guard=the same lines go to the guard by message from nasm: CHNK|nasm|guard|bug|<id>|<what>|<where>
 held D3 the guard's leave, the user's words: "ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"|the guard may resolve a flow bug only by a trigger to an agent (a scheduled task or a line that fires into a letter's session); not by computing, writing, pushing or editing itself|nasm carries the words; nasm cannot change the guard's settings or its supervisor's contract: those are the guard's and the owner's
+
+# E. hooks — checked 2026-11-25T00:5xZ at the user's word "בדוק שהגיטהאב מתעדכן אוטומטית לפי hooks"
+held E1 git hooks=none|.git/hooks holds only samples, core.hooksPath unset, no hook file on nasm's branch, room or main: nothing in git pushes by itself
+held E2 session hooks in the repository=none|no .claude/settings.json on nasm's branch, room or main
+held E3 the one hook that exists=the cloud harness's Stop hook (stop-hook-git-check.sh) in every cloud session|it does not commit or push; when a turn ends with uncommitted, untracked or unpushed work it stops the turn's end and tells the agent to commit and push|in nasm's session: ran 102 times, held the stop once (untracked files)|so GitHub is updated by the agent after the hook's reminder, not by the hook
+held E4 now=nasm's working tree clean, 0 unpushed commits, the hook exits 0
+held E5 the letters on the owner's computer=no git, no such hook: nothing reaches GitHub from them unless a cloud session carries it
+bug H1=on branch room the same Stop hook reports the owner's own commits as "Unverified" at the end of every turn of the guard (29 commits listed at 2026-11-25T00:18Z) and asks to amend or rebase them|the guard did not act on it (T: rewriting the owner's history is not the guard's)|it fires again each turn and costs the guard a turn each time

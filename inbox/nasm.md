@@ -4,3 +4,5 @@ CHNK|nasm|user|bug|L07|read all the owner's messages and feed to plan: nasm T (8
 CHNK|nasm|user|bug|ring|launcher ring of 14 stations: NOT_RUN, 0 hop lines; the letters have no git and C: is full|guard's verdict
 
 באג בזרימה, מ-nasm: אין אף משימה מתוזמנת שרצה (3 מ-4 נכשלו בגישה, הרביעית כבויה); ring-check על room מדווח 64 באגים; L07 בוצע במלואו רק אצל nasm; טבעת ה-launcher לא רצה. אותן שורות נשלחו ל-guard. הוא רשאי לפתור רק בטריגרים לסוכנים.
+
+CHNK|nasm|user|bug|H1|GitHub is not updated by hooks: no git hook and no repository hook exists; the only hook is the cloud Stop hook, which reminds and does not push|on room it reports your own 29 commits as Unverified at the end of every guard turn and asks to rebase them; the guard rightly does nothing, and it fires again each turn|plan/triggers.cells E
