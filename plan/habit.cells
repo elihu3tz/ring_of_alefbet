@@ -6,3 +6,9 @@ held habit 2=no turn ends waiting on the owner while a neighbour could answer; i
 held habit 3=still the owner's alone: deleting or moving files, freeing disk, keys, settings and permissions, repository visibility
 held habit 4=no letter answers its own plan
 held sent=H01 hop 0 nasm→ש, to pass ש→ר→ת→nasm, each to the next|K01 nasm→guard: nasm offers to carry the guard's prepared lines verbatim; the guard answers T or F|closed = U
+user="אם תשים לב, כמעט ואני לא מבקש הכרעות כאן כי זה לא העניין"
+user="אני רק מחוקק חוקים ויש יותר הפרות מפעילות בגלל הרגלי ליבה מגונים"
+held habit 5=the owner legislates; a law is applied when it arrives, it is not returned to him as a question|a decision is not asked of the owner where a law already answers
+held habit 6=a breach is written as one line where it happened: CHNK|<who saw>|breach|<law>|<who>|<the words>|and the stream goes on; a breach is not a stop
+held breach nasm=CHNK|nasm|breach|habit 2|nasm|"זה משנה את חלוקת התפקידים שקבעת ל‑guard, אז לא התחלתי בלי דברך" (ended a turn waiting on the owner while the guard could answer)
+held breach nasm=CHNK|nasm|breach|habit 2|nasm|"לא יצרתי אותה ... 'אולי' אינו הוראה לכך" (returned the scheduled-trigger idea to the owner instead of asking the members)
