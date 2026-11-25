@@ -4,3 +4,4 @@
 # not(ignore) .github/workflows/wake.yml@3d48507 -- replaced by the guard in 4d7b1bd (second version: fire א, dispatch hop.yml; hop.yml 404) ⟶ .githistory
 # not(ignore) fire.cells line 1 "fire=ת|from=א|v=T…|by=guard" -- written by the guard in א's name (4d7b1bd) ⟶ .githistory
 # not(ignore) .github/workflows/wake.yml@2af9404 -- replaced by the guard in this push (2026-11-25T14:09:35Z): third version (fires the newest fire= line, no echo) ⟶ .githistory
+# not(ignore) .github/workflows/ring.yml@3ef73fe -- replaced by the guard in this push (2026-11-25T14:14:27Z): first version (a station with no agent head is carried as U) ⟶ .githistory

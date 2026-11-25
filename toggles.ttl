@@ -23,3 +23,4 @@ ring:move7 ring:commit "bdd29fb" ; ring:result "א bbf44ef in=U out=U" .
 ring:close a ring:Close ; ring:side "guard" ; ring:at "2026-11-25T14:01:31Z"^^xsd:dateTime ; ring:from ring:move7 ; ring:to ring:toggle1 .
 ring:echoLoop a ring:Toggle ; ring:choice "Close the loop" ; ring:at "2026-11-25T14:09:35Z"^^xsd:dateTime ; ring:fire "fire=א v=T" ; ring:echoTo "echo.cells" .
 ring:layers a ring:Close ; ring:at "2026-11-25T14:12:40Z"^^xsd:dateTime ; ring:cycle ( ring:time ring:station ring:path ring:source ring:value ring:time ) .
+ring:wakeBranches a ring:Toggle ; ring:choice "Ring through branches" ; ring:at "2026-11-25T14:14:27Z"^^xsd:dateTime .
