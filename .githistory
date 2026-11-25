@@ -925,3 +925,4 @@ CHNK|assistant|githistory|append|PUBLISH_CONFLICT|artifact=c968e290-2a3f-455d-b0
 # not(stop) unchanged=in=F out=F is a broken gate, F|in=U or arrived other than T is U|a no that did not pass is not a no
 # not(stop) cases=1 the heir gates clean: T|2 its own mouth: U|3 not the heir: U|4 a stop then a clean line: T with the stop still seen, stops_seen=1|5 in=F out=F: F|6 in=U: U|7 all 17 clean: asked=T, all stays U|8 no gate line: asked=U
 # not(stop) form=these are rules in lines, not a program: the owner refused a new file plan/not(stop).fetch.py on 2026-11-25 and said "re write only"; plan/not(stop).py is nasm's and is not touched; whoever holds it may take the three fixes or leave them
+# commute gitignore=.github/workflows/fetch-launcher.yml|.gitignore line 254|one run of launcher/rust.go on a runner that has julia; fetch's container has none; read only, windows-latest; the user: "כל ה4 במקביל" and "המשך להריץ כל עוד אפשר" ⟵ .gitignore:254

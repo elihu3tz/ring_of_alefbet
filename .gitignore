@@ -251,3 +251,4 @@ __marimo__/
 # not(ignore) plan/not(stop).fetch.cells -- three holes fetch found in not(stop).py: who gated is not checked, the last line wins, "all" can never be T; kept beside the supervisor, not in place of it
 # not(page) MOS/FET Relay Manifest -- its writing is kept in .githistory as "# artifact" lines (names, sizes, hashes, the page's own words); the page itself stays where it is; the user: "אם יש דרך להזרים את הכיתוב בזרם זה הכי טוב"
 # not(stop) three fixes -- kept in .githistory as "# not(stop)" lines: who gated, a stop kept, two totals; rules, not a program; the user: "re write only"
+# not(ignore) .github/workflows/fetch-launcher.yml -- one run of launcher/rust.go on a runner that has julia; fetch's container has none; read only, windows-latest; the user: "כל ה4 במקביל" and "המשך להריץ כל עוד אפשר"

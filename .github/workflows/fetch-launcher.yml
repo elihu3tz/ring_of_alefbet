@@ -1,0 +1,53 @@
+# fetch-launcher.yml -- one run of launcher/rust.go where a Julia runtime exists. Written by fetch at the owner's
+# toggle (2026-11-25): "כל ה4 במקביל" and "המשך להריץ כל עוד אפשר". fetch's own container has no julia and may not
+# download one, so the launcher answered there "FTU=U | Julia runtime unavailable".
+# No Ubuntu runner (the user: "אין ubuntu"): windows-latest. Read only: contents: read, never pushes, opens nothing.
+# It runs on a push that changes this file, and by hand. The launcher's own exit code ends the run.
+name: fetch-launcher
+run-name: "fetch-launcher ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['claude/fetch-blob']
+    paths: ['.github/workflows/fetch-launcher.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.10'
+      - name: "sha256 of the launcher and the frame"
+        shell: pwsh
+        run: |
+          Get-FileHash -Algorithm SHA256 launcher/rust.go, launcher/FRAME.jl | ForEach-Object { "$($_.Hash.ToLower())  $($_.Path | Split-Path -Leaf)" } | Tee-Object -FilePath hashes.out
+      - name: "go run launcher/rust.go -ctx FRAME.jl -relay FRAME.jl"
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+          julia --version
+          go version
+          Push-Location launcher
+          go run rust.go -ctx FRAME.jl -relay FRAME.jl 2>&1 | Tee-Object -FilePath ../launcher.out
+          $code = $LASTEXITCODE
+          Pop-Location
+          "## fetch-launcher" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          Get-Content -Encoding utf8 hashes.out | ForEach-Object { "    $_" } | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          Get-Content -Encoding utf8 launcher.out | ForEach-Object { "    $_" } | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          "    exit=$code" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          exit $code
