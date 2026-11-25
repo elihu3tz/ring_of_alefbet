@@ -1,63 +1,258 @@
-# bugwire.yml v2 -- the user's [GITHUB_VALIDATION_PROPOSED], steps 00..0B, answered in the DSL.
-#   T = IMPORT is kit   F = IMPORT is KIT   U = IMPORT is msg (held, never turned into F)
-# The answer is the run itself: exit 0 = T (LET 1), exit 1 = F, exit 2 = U (HOLD). Same commit only.
-# Read only: no push, no merge into any branch.
+# bugwire.yml v3
+# [GITHUB_VALIDATION_PROPOSED] 00..0B
+#
+# T = IMPORT is kit
+# F = IMPORT is KIT
+# U = IMPORT is msg
+#
+# EXIT(k) -> EXIT(1-k)
+# STATUS[15] = k
+#
+# BASE15 / BASE85
+# No BASE64.
+# U remains HOLD.
+# Read only: no push, no merge.
+
 name: bugwire
+
 run-name: "bugwire ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
 on:
   push:
-    paths: ['msg/**', 'bugwire/**', '.github/workflows/bugwire.yml']
+    paths:
+      - 'msg/**'
+      - 'bugwire/**'
+      - '.github/workflows/bugwire.yml'
+
 permissions:
   contents: read
   actions: read
+
 jobs:
   answer:
     runs-on: ubuntu-latest
+
+    env:
+      BASE15: '15'
+      BASE85: '85'
+
     steps:
       - id: checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          persist-credentials: true   # later steps fetch; false gives exit 128 on this private repo
+          persist-credentials: true
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+
       - id: compare
-        name: 09 compare implementations (TS and Rust of branch room)
+        name: 09 compare implementations
         shell: bash
         run: |
           set +e
-          git fetch -q origin room
+
+          git fetch -q origin room || {
+            echo "v=U" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
           d=$(mktemp -d)
-          for f in unified_exit.ts.user:unified_exit.mts dump.ts.ל:dump.mts umtx_exit.rs.user:umtx_exit.rs dump.rs.ל:dump.rs; do
-            git show "origin/room:exit/${f%%:*}" > "$d/${f##*:}" || { echo "missing exit/${f%%:*}"; echo "v=U" >> "$GITHUB_OUTPUT"; exit 0; }
+
+          for f in \
+            unified_exit.ts.user:unified_exit.mts \
+            dump.ts.ל:dump.mts \
+            umtx_exit.rs.user:umtx_exit.rs \
+            dump.rs.ל:dump.rs
+          do
+            git show "origin/room:exit/${f%%:*}" \
+              > "$d/${f##*:}" || {
+                echo "v=U" >> "$GITHUB_OUTPUT"
+                exit 0
+              }
           done
-          (cd "$d" && node --experimental-strip-types dump.mts > ts.json 2>/dev/null && rustc -O --edition 2021 -o dump dump.rs 2>/dev/null && ./dump > rs.json) || { echo "v=U" >> "$GITHUB_OUTPUT"; exit 0; }
-          v=$(node -e 'const a=require(process.argv[1]),b=require(process.argv[2]);const k=Object.keys(a);console.log(k.every(x=>JSON.stringify(a[x])===JSON.stringify(b[x]))?"T":"F")' "$d/ts.json" "$d/rs.json")
-          echo "TS and Rust agree on every shared value: $v"
-          echo "v=$v" >> "$GITHUB_OUTPUT"
+
+          (
+            cd "$d" &&
+            node --experimental-strip-types dump.mts > ts.json &&
+            rustc -O --edition 2021 -o dump dump.rs &&
+            ./dump > rs.json
+          ) || {
+            echo "v=U" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+          v=$(node -e '
+            const a = require(process.argv[1]);
+            const b = require(process.argv[2]);
+            const k = Object.keys(a);
+
+            console.log(
+              k.every(x =>
+                JSON.stringify(a[x]) === JSON.stringify(b[x])
+              ) ? "T" : "F"
+            );
+          ' "$d/ts.json" "$d/rs.json")
+
+          echo "v=${v:-U}" >> "$GITHUB_OUTPUT"
+
       - id: ring
-        name: 0A ring-check on room, and the commit the msg reports
+        name: 0A ring-check
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set +e
-          c=$(gh api "repos/${{ github.repository }}/actions/workflows/ring-check.yml/runs?branch=room&per_page=1" --jq '.workflow_runs[0].conclusion' 2>/dev/null)
-          echo "ring-check on room: ${c:-unknown}"
-          echo "c=$c" >> "$GITHUB_OUTPUT"
-          r=$(sed -n 's/^REPORTED_COMMIT = //p' msg/${{ github.ref_name }}.ini | head -1 | tr -d '\r')
-          if [ -z "$r" ]; then echo "rep=U" >> "$GITHUB_OUTPUT"; elif git cat-file -e "$r^{commit}" 2>/dev/null; then echo "rep=T" >> "$GITHUB_OUTPUT"; else echo "reported commit $r: not in this repo"; echo "rep=F" >> "$GITHUB_OUTPUT"; fi
-      - name: 00..0B validate and emit the bit
+
+          c=$(gh api \
+            "repos/${{ github.repository }}/actions/workflows/ring-check.yml/runs?branch=room&per_page=1" \
+            --jq '.workflow_runs[0].conclusion' \
+            2>/dev/null)
+
+          echo "c=${c:-unknown}" >> "$GITHUB_OUTPUT"
+
+          src="msg/${REF_NAME}.ini"
+
+          if [ ! -f "$src" ]; then
+            echo "rep=U" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          r=$(sed -n 's/^REPORTED_COMMIT = //p' "$src" |
+              head -1 |
+              tr -d '\r')
+
+          if [ -z "$r" ]; then
+            echo "rep=U" >> "$GITHUB_OUTPUT"
+          elif git cat-file -e "$r^{commit}" 2>/dev/null; then
+            echo "rep=T" >> "$GITHUB_OUTPUT"
+          else
+            echo "rep=F" >> "$GITHUB_OUTPUT"
+          fi
+
+      - id: validate
+        name: 00..0B validate
         shell: bash
         env:
           CHECKOUT: ${{ steps.checkout.outcome == 'success' && 'T' || 'F' }}
           COMPARE: ${{ steps.compare.outputs.v || 'U' }}
           RING: ${{ steps.ring.outputs.c }}
           REPORTED: ${{ steps.ring.outputs.rep || 'U' }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
           set +e
-          node --experimental-strip-types bugwire/validate.mts "msg/${{ github.ref_name }}.ini" | tee out.txt
-          code=${PIPESTATUS[0]}
-          { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $code == (1 - exit $code ) is true
+
+          src="msg/${REF_NAME}.ini"
+
+          if [ ! -f "$src" ]; then
+            code=2
+            echo "U" > out.txt
+          else
+            node --experimental-strip-types \
+              bugwire/validate.mts "$src" | tee out.txt
+
+            code=${PIPESTATUS[0]}
+          fi
+
+          case "$code" in
+            0|1|2) ;;
+            *) code=2 ;;
+          esac
+
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
+          {
+            echo '```'
+            cat out.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - id: exit
+        name: EXIT / STATUS[15] / BASE15 / BASE85
+        shell: bash
+        env:
+          CODE: ${{ steps.validate.outputs.code }}
+        run: |
+          set -e
+
+          case "$CODE" in
+            0|1)
+              k=$CODE
+
+              EXIT=$((1 - k))
+              STATUS_BIT_15=$k
+              STATUS=$((STATUS_BIT_15 << 15))
+              ;;
+            *)
+              k=U
+              EXIT=U
+              STATUS_BIT_15=U
+              STATUS=U
+              ;;
+          esac
+
+          export EXIT STATUS STATUS_BIT_15
+
+          node --input-type=module <<'JS' | tee exit.json
+
+          const BASE15 = "0123456789ABCDE";
+
+          const BASE85 =
+            "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+            "abcdefghijklmnopqrstuvwxyz" +
+            "!#$%&()*+-;<=>?@^_`{|}~";
+
+          function encode(value, alphabet) {
+            if (value === "U") return "U";
+
+            let n = BigInt(value);
+            const base = BigInt(alphabet.length);
+            let result = "";
+
+            do {
+              result = alphabet[Number(n % base)] + result;
+              n /= base;
+            } while (n > 0n);
+
+            return result;
+          }
+
+          const EXIT = process.env.EXIT;
+          const STATUS = process.env.STATUS;
+          const BIT15 = process.env.STATUS_BIT_15;
+
+          const result = {
+            EXIT: EXIT === "U" ? "U" : Number(EXIT),
+
+            STATUS: {
+              value: STATUS === "U" ? "U" : Number(STATUS),
+              bit15: BIT15 === "U" ? "U" : Number(BIT15)
+            },
+
+            BASE15: {
+              EXIT: encode(EXIT, BASE15),
+              STATUS: encode(STATUS, BASE15)
+            },
+
+            BASE85: {
+              EXIT: encode(EXIT, BASE85),
+              STATUS: encode(STATUS, BASE85)
+            }
+          };
+
+          console.log(JSON.stringify(result, null, 2));
+
+          JS
+
+          echo "EXIT=$EXIT" >> "$GITHUB_OUTPUT"
+          echo "STATUS_BIT_15=$STATUS_BIT_15" >> "$GITHUB_OUTPUT"
+
+          {
+            echo '```json'
+            cat exit.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit "$CODE"
