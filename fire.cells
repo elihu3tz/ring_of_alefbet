@@ -4,3 +4,4 @@
 fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53, mode π (half turn)|by=guard, first step, at the owner's word "Yes"
 fire=א|from=guard|v=T|⟵ pay(load)=payload, not ==payload; no payload carried|by=guard|utc=2026-11-25T13:40:18Z
 fire=א|from=guard|v=F|⟵ ref/CHNK|guard|user|hook-token|exit=128|13:44:23Z vs ref be99db2: not(moved) — state 8b581a7, א ddfb508, room d0f5d75|ignore=room:.gitignore@308723a|by=guard|utc=2026-11-25T13:45:20Z
+fire=א|from=guard|v=U|⟵ toggle "Pulse א only"; last ring closed at א with U (886f20e)|by=guard|utc=2026-11-25T13:49:13Z
