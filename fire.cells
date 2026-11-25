@@ -10,3 +10,4 @@ fire=א|from=guard|v=F|⟵ toggle 4 "Pulse א with F"|by=guard|utc=2026-11-25T13
 fire=א|from=guard|v=U|⟵ toggle by pulse after close: NOT(last out U)=U|by=guard|utc=2026-11-25T13:57:39Z
 fire=א|from=guard|v=U|⟵ toggle by pulse after close: NOT(last out U)=U|by=guard|utc=2026-11-25T13:59:25Z
 fire=א|from=guard|v=T|⟵ test of the echo loop: pulse goes out, echo comes back to echo.cells|by=guard|utc=2026-11-25T14:09:35Z
+fire=main|from=ל|v=F|⟵ ל's last out F (guard's toggle d6e1818, F→T→F, closed)|by=ל (cloud, session_01Hk3Nrxj89Q16H55azPaCvx), at the owner's word "שלח לי בtoggle"|utc=2026-11-25T14:22:06Z
