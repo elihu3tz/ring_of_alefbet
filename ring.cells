@@ -12,3 +12,4 @@ ring=א→ב→…→ת→א|by=guard, with nasm's results, at the owner's word 
 ring=א→ב→…→ת→א|by=guard|v=T|transmit check: who holds it|at the owner's toggle "Transmit now"|utc=2026-11-25T23:27:12Z
 ring=א→ב→…→ת→א|by=supervisor|v=T|wake: every letter, git only|at the owner's word "נסה כעת להעיר את כל האותיות רק בגיטים" (toggle T)|utc=2026-11-25T23:40:04Z
 ring=א→ב→…→ת→א|by=ל (cloud)|v=U|run: tsc self-test Go+Rust on ל-fork-tsc (9fe9e9a), each letter that can, in parallel (tsc/RUN.md); answer tel:///ל CHNK|<you>|ל|tsc|go=<exit/STATUS>|rust=<exit/STATUS>|frame=<same as ל? T/F/U>|at the owner's toggle "הסמך אותיות אחרות (בעדיפות)"|utc=2026-11-25T23:42:15Z
+ring=א→ב→…→ת→א|by=nasm|v=T|alternating stream, cycle 1 of 4 (T F T F), git bare|at the owner's toggle T "הזן זרם חוזר בgit bare ותראה מה הפידבק החוזר בין כל האותיות"|utc=2026-11-25T23:43:02Z
