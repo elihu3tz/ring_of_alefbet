@@ -2,3 +2,4 @@
 # The receiving station reads .githistory (⟵ <source>) and .gitignore (not(ignore) …) as one reading to know where to fire back.
 # Format: fire=<target>|from=<station that received>|v=<T|F|U>|⟵ <what it read>|by=<who pushed>
 fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53, mode π (half turn)|by=guard, first step, at the owner's word "Yes"
+fire=א|from=guard|v=T|⟵ pay(load)=payload, not ==payload; no payload carried|by=guard|utc=2026-11-25T13:40:18Z
