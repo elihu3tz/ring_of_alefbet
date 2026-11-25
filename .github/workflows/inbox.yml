@@ -38,7 +38,7 @@ jobs:
           if [ "$ATTEMPT" -gt 1 ]; then
             echo "held reread $ROW=re-run (attempt $ATTEMPT, by $ACTOR): seen again, NOT an approval; the yes is the user's words in $ROW's own chat"
             echo "### 👁 re-run, attempt $ATTEMPT: not an approval (answer in $ROW's chat)" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit k
           fi
           echo "::error title=📨 message from $ROW waiting for your answer::$(head -c 300 "$f" | tr '\n' ' ')"
-          exit 1
+          exit 1-k
