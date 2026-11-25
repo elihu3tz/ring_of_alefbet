@@ -1,3 +1,4 @@
 # echo.cells — one line per pulse, written back by wake.yml (append only)
 echo=א|from=guard|in=T|out=F|pulse=1ab699f|by=f874397|utc=2026-11-25T14:09:48Z
 echo=ring|close=א|out=T|pulse=602feb3|by=6569555|utc=2026-11-25T14:15:42Z
+echo=main|from=ל|in=F|out=T|pulse=ee83193|by=d76cd8f|utc=2026-11-25T14:22:19Z
