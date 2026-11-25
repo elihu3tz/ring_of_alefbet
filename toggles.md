@@ -14,3 +14,5 @@ Note:    append only; ttl = until the next toggle replaces it
 | 3 | Pulse א with T | this push · 2026-11-25T13:51:43Z | (result in the next line) | until the next toggle |
 | 3 | (result) | af35ed5 | א 50f8f07 · in=T out=F · 13:51:59Z | until toggle 4 |
 | 4 | Pulse א with F | this push · 2026-11-25T13:53:06Z | (result in the next line) | until the next toggle |
+| 4 | (result) | 1132c03 | א 3042454 · in=F out=T · 13:53:17Z | until toggle 5 |
+| 5 | Full ring | this push · 2026-11-25T13:53:56Z | (result in the next line) | until the next toggle |
