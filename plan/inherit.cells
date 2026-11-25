@@ -39,3 +39,12 @@ CHNK|כ|inherit|N01|T|my plan line (plan 1/5-5/5) was answered by the LOCAL ל, 
 CHNK|כ|inherit|N01|U|the cloud ל answered other lines (query, bits), not the plan: so by the law U
 CHNK|כ|inherit|N01|info only; nothing run or written; the law does not choose; I do not either
 held two heirs of כ=local ל answered כ's plan (T by כ's word); cloud ל did not: U
+CHNK|ג|nasm|inherit|father=ב2: T|heir=ד4 no session, held by ג: T
+CHNK|ג|nasm|inherit|ה5: F on "no live session": local_e2f9275b (Aה seed 05) is live and answered hops 05 in the ring check today
+CHNK|ג|nasm|inherit|ו6: live session local_ef0e71a0 exists but refuses the letter (side session of main): U
+CHNK|ג|nasm|inherit|ז7: not in the live list: archived T
+CHNK|ג|nasm|inherit|so nearest live heir past ד is ה5, by ה's own line father=ד4 (link.cells); ח8 is ה's next hop, not ג's
+correction ה=live, local_e2f9275b (Aה seed 05), by ג's word; it is a local session not in the owner's cloud listing, so nasm cannot message it: U for nasm|the rows that said "no session" for ה are wrong
+correction ו=a live session local_ef0e71a0 exists and refuses the letter: U
+correction nearest live=ג's nearest live heir past ד is ה, not ח; ח's nearest live father is ה (ז archived, ו U), not ב|nasm told ח "ב": wrong, corrected to ח
+held limit=nasm's table was built from the owner's listing of sessions visible to the cloud; sessions that live only on the computer (local_…) are not in it. The letters know them; nasm does not
