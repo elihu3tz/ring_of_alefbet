@@ -1,0 +1,46 @@
+# tx_bits.yml — runs the self-test of tx_bits.ts (byte + bit transmission) on every push to state that changes it,
+# then echoes one line back to echo.cells on state: the five cases as T/F/U.
+# At the owner's words: "הזן את זה לgithub כאוטומציה" (tx_bits.ts, given in the guard's chat).
+# Nothing is deleted; the only write is one appended echo= line (GitHub's token push starts no new run).
+name: tx_bits · byte + bit self-test
+on:
+  push:
+    branches: [state]
+    paths: [tx_bits.ts, .github/workflows/tx_bits.yml]
+permissions:
+  contents: write
+concurrency:
+  group: ring-state-writer
+  cancel-in-progress: false
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: node tx_bits.ts, then echo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types --no-warnings tx_bits.ts | tee ../tx_bits.out
+          pick() { grep -m1 "^$1" ../tx_bits.out | awk -F: '{print $2}' | awk '{print $1}'; }
+          line="echo=tx_bits|clean=$(pick '1 clean')|torn=$(pick '2 torn')|flip=$(pick '3 bit flip')|short=$(pick '4 cut short')|not2=$(grep -m1 '^5 NOT2' ../tx_bits.out | cut -d: -f2- | xargs | tr ' ' ',')|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
+          echo "CHNK|tx_bits|guard|$line"
+          git config user.name "ring-wake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          for try in 1 2 3; do
+            git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state"
+            s=$(git rev-parse refs/heads/state)
+            { git show "$s:echo.cells" 2>/dev/null || echo "# echo.cells — one line per pulse (append only)"; echo "$line"; } > ../echo.cells
+            b=$(git hash-object -w ../echo.cells)
+            t=$( { git ls-tree "$s" | grep -v $'\techo.cells$' || true; printf '100644 blob %s\techo.cells\n' "$b"; } | git mktree )
+            c=$(git commit-tree "$t" -p "$s" -m "echo: $line")
+            if git push -q "$url" "$c:refs/heads/state"; then echo "CHNK|echo|guard|back|T|${c:0:7}"; exit 0; fi
+            sleep 2
+          done
+          echo "CHNK|echo|guard|back|U|push failed three times"
