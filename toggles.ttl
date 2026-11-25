@@ -25,3 +25,4 @@ ring:echoLoop a ring:Toggle ; ring:choice "Close the loop" ; ring:at "2026-11-25
 ring:layers a ring:Close ; ring:at "2026-11-25T14:12:40Z"^^xsd:dateTime ; ring:cycle ( ring:time ring:station ring:path ring:source ring:value ring:time ) .
 ring:wakeBranches a ring:Toggle ; ring:choice "Ring through branches" ; ring:at "2026-11-25T14:14:27Z"^^xsd:dateTime .
 ring:notLoops a ring:Drawing ; ring:at "2026-11-25T14:18:00Z"^^xsd:dateTime ; ring:color "red" ; ring:pulsed false .
+ring:heirsLoop a ring:Move ; ring:at "2026-11-25T14:19:07Z"^^xsd:dateTime ; ring:hops ( "d9411ba" "2de9e77" "dc7404f" ) ; ring:close "notes/heirs out=F" .
