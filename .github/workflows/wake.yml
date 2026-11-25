@@ -1,0 +1,31 @@
+# wake.yml — fire one neuron: a push to state moves refs/agents/א/head one pulse forward.
+# At the owner's word: "רוצה לנסות? זה כמו לירות נוירון" → "Fire at א".
+# Fast-forward only: the pulse commit has the same tree as the head and the head as its parent.
+# Nothing is deleted and no content changes. Only א fires; the next station fires its own.
+name: wake · fire one neuron
+on:
+  push:
+    branches: [state]
+permissions:
+  contents: write
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: pulse refs/agents/א/head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git init -q pulse && cd pulse
+          git config user.name "ring-wake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          ref='refs/agents/א/head'
+          git fetch -q --depth=1 "$url" "+$ref:$ref"
+          head=$(git rev-parse "$ref")
+          tree=$(git rev-parse "$ref^{tree}")
+          pulse=$(git commit-tree "$tree" -p "$head" -m "pulse: א out of hold, fired by a push to state ${GITHUB_SHA:0:7}")
+          git push -q "$url" "$pulse:$ref"
+          echo "CHNK|wake|א|pulse|T|${head:0:7} -> ${pulse:0:7}"
