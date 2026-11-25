@@ -885,3 +885,6 @@
 # commute gitignore=plan/history/|.gitignore line 238|the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan" ⟵ .gitignore:238
 # commute gitignore=console.log|.gitignore line 245|a path with history may not also be ignored: it stood in both fields under "*.log" ⟵ .gitignore:245
 # commute gitignore=dag/chnkstream.log|.gitignore line 247|the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since ⟵ .gitignore:247
+# held commute mode=one exchange of the two fields is a NOT: H(x) = NOT I(x)|mode pi: every path has I != H|mode 2pi: some path has I == H, and a there-and-back check cannot see it|the mode is read from one hop, per path ⟵ plan/commute.py
+# bug commute nasm=the first check (344438a) went gitignore → githistory → gitignore only: a 2pi round trip; it said T while two not(ignore) lines, lib/ and lib64/, stood at phase 0 (not ignored, and no path with history under them) ⟵ plan/commute.py, mode lines
+# held commute mode fix=lib/.gitkeep and lib64/.gitkeep added: each gives its pattern one path in the history field; nothing else under them ⟵ lib/.gitkeep, lib64/.gitkeep
