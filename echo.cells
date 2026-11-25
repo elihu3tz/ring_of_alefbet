@@ -31,3 +31,4 @@ echo=tx_bits|clean=T|torn=U|flip=F|short=U|not2=T->F,F->T,U->U,R->R|by=abab1c2|u
 echo=claude/hebrew-gematria-nasm-8d7m9a|from=ל|in=T|out=F|pulse=254faf5|by=17d6316|utc=2026-11-25T23:24:53Z
 echo=ל|from=claude/hebrew-gematria-nasm-8d7m9a|in=F|out=T|pulse=2b41260|by=c3a412d|utc=2026-11-25T23:25:47Z
 echo=ring|close=א|out=T|pulse=a3b85b2|by=804d912|utc=2026-11-25T23:28:29Z
+echo=א|from=claude/hebrew-gematria-nasm-8d7m9a|in=T|out=F|pulse=c55a5e0|by=8f022e1|utc=2026-11-25T23:28:39Z
