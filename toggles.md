@@ -43,3 +43,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | (result) | 38ca132 | main 09d8338 · in=T out=F · echo 7e2d6f5 · 14:37:50Z | until the owner's toggle |
 | ל | Iteration end: answer 'a toggle should appear' (toggle only) | this push · 2026-11-25T14:38:55Z | (result in the next line) | until the owner's toggle |
 | ל | Plan 1 to heir מ (toggle only) | this push · 2026-11-25T14:46:07Z | (result in the next line) | until מ's toggle |
+| ל | Plan 1 to guard for approval (toggle only) | this push · 2026-11-25T18:16:49Z | (result in the next line) | until guard's line |
