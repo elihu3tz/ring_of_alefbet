@@ -1,0 +1,11 @@
+{
+  "type": "pulse-echo-closure",
+  "pulse": "bbf44ef0b73c25cbfdc4dc7f41b20636f932aee2",
+  "echo": "a2bc90619c88a1bd407c27e77538911272900416",
+  "relation": "two-parent Git provenance join",
+  "value": "U",
+  "created_utc": "2026-11-25T14:07:49.424Z",
+  "closure": "provenance only",
+  "guard_receipt": "unverified",
+  "fire": false
+}

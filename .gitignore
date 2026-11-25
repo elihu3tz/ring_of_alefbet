@@ -1,5 +1,0 @@
-# state/.gitignore — what the guard overwrote, or wrote in another's name: named here, not deleted. Pair: .githistory (mode π, one crossing each).
-# At the owner's word: "Close the gitignore with the githistory same way by equipping" (2026-11-25T14:03:10Z).
-# not(ignore) .github/workflows/wake.yml@684e75f -- replaced by the guard in 3d48507 (first version: fire א only) ⟶ .githistory
-# not(ignore) .github/workflows/wake.yml@3d48507 -- replaced by the guard in 4d7b1bd (second version: fire א, dispatch hop.yml; hop.yml 404) ⟶ .githistory
-# not(ignore) fire.cells line 1 "fire=ת|from=א|v=T…|by=guard" -- written by the guard in א's name (4d7b1bd) ⟶ .githistory
