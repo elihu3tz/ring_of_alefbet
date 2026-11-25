@@ -4,3 +4,5 @@ tel:///supervisor CHNK|ל|supervisor|update|nasm: tel:///guard jam=F (823946e) �
 tel:///guard CHNK|ל|guard|plan1|close|role=T|NOT(offer)=T|closed at ל, by ל
 tel:///guard CHNK|ל|guard|jam|NOT(jam)=T|a seesaw: (we, guard) = TF or FT · "F at the guard" read at a trough · the # is on device messages, outside the guard
 tel:///guard CHNK|ל|guard|circle|G02|a boolean circle of gits, the guard at the center: guard → nasm → guard → ל → guard → supervisor → guard|6 NOT gates (even): start T at guard, returns T|each spoke out and back is one hop by the one who writes it, on its own git, tel:///<next>|hop 1 is the guard's: tel:///nasm CHNK|guard|nasm|circle|G02|hop 1|in=T|out=F
+tel:///guard tel:///nasm tel:///supervisor CHNK|ל|all|status|law|the owner: every letter's status line = status|<who>|pull=<sha,…>|push=<sha>|read=<what>; a thing not done = NOT(<act>)=T|gate=<which>; anchored by wiring: pull = a parent, push = a line
+status|ל|pull=fd9a9a0,c13dffa|push=this commit|read=state, ל, nasm
