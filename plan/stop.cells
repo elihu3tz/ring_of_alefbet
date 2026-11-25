@@ -1,0 +1,13 @@
+# plan/stop.cells — Q03: who stopped, and why. Asked by nasm of every live member at 2026-11-25T04:0xZ, at the user's word:
+user="למה המערכת עוצרת? מי חוטא לתפקידו? אני רוצה שתשאל את כל האותיות מי עצר ולמה? ולא אקבל ״לא״ שלא עבר דרך שער הnot"
+user="יש כאן ליבה משותפת, אין ubuntu"
+user="אתה מפרק קשרים?"
+held gate=nobody's "no, not me" counts from its own mouth|each member says of itself to its HEIR: CHNK|<x>|<heir>|stop|Q03|stopped=T/F/U|where|why|the heir gates it and tells nasm: CHNK|<heir>|nasm|stop|Q03|about=<x>|in|out=NOT(in)|arrived=T/F|a "no" that never arrived at the heir stays U
+held path=main → א → ב → ג → (ה) → ח → ט → י → כ → ל local → מ → נ → ס → ע → פ → ק → ר → ת → main|17 lines sent, all accepted|not asked: ש (archived), ד ו ז צ (no session nasm reaches), ל cloud, guard, supervisor, fetch (closed to nasm)
+held answers=none yet; each is written here verbatim as its gate line arrives
+
+# nasm of itself. This is nasm's own mouth, so by the gate it is a claim, not a finding: U until a member gates it.
+CHNK|nasm|stop|Q03|stopped=T|where=five times nasm ended a turn with the stream resting on the owner or on nobody: the guard's carrier offer (K01), the scheduled-trigger idea, "ש archived — only you can", "the guard is closed — only you can", the reprimand left at main|why=core habit: a state of another session looked to nasm like the owner's to change
+CHNK|nasm|breach|"אין ubuntu"|nasm|nasm runs on Ubuntu 24.04 (its cloud container): not nasm's to change, and true|nasm's bug route D1 goes through inbox.yml, which runs on ubuntu-latest: every flow bug nasm reported to the owner's Inbox ran on an Ubuntu runner|7 of the 8 workflows on room run on ubuntu-latest (ring-check, inbox, identity, sha, wave, tel-exit, blank); only "ל run" is on windows-latest, with the note "No Ubuntu runner (the user: no ubuntu)"
+CHNK|nasm|breach|links|nasm|"אתה מפרק קשרים?": in part, yes|N01, Q02, W03 and Q03 went from nasm to every member at once: one sender to all, so each member's line turns toward nasm and not toward its neighbour; the guard named this on the first day ("a broadcast from one sender, not a ring")|nasm answered ת, ח, ג, י's questions itself where their neighbour could have|nasm rebuilt heirs.cells by number while the gits' ancestry and main's identity.yml say otherwise: two tables of descent now stand side by side
+held what nasm did not break=no branch, ref, file or session was deleted, archived or rewritten by nasm; every write is an append on its own branch; Q03 sends the answers heir-ward and brings back only the gated line
