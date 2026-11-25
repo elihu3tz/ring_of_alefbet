@@ -9,3 +9,4 @@ ring:toggle2 a ring:Toggle ; ring:choice "Pulse א only" ; ring:move ring:move24
 ring:move246bd71 a ring:Move ; ring:commit "246bd71" ; ring:at "2026-11-25T13:49:13Z"^^xsd:dateTime ; ring:result "א 62dd09d in=U out=U" ; ring:closedAt "2026-11-25T13:49:24Z"^^xsd:dateTime .
 
 ring:toggle3 a ring:Toggle ; ring:choice "Pulse א with T" ; ring:move ring:pending ; ring:ttlUntil ring:nextToggle .
+ring:toggle3 ring:move ring:move3 . ring:move3 a ring:Move ; ring:at "2026-11-25T13:51:43Z"^^xsd:dateTime ; ring:fire "fire=א v=T" .
