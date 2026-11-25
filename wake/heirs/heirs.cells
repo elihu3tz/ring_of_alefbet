@@ -25,3 +25,14 @@
 ת | IDLE | session_01Hk3Ns2jLees4gpFmwYf9cx | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | ר session_01Hk3Nrzp5rfRnpBZqQqJYxB | U | listing has no parent
 # cloud tree (parent_session_id, T): NASM session_01Hk3NrwzVbU1ck16b9fK8G5 → nasm·fetch session_01Hk3NrxHbjnnAdt79Kg4j9e → guard session_01Hk3NryLeZeBZQWDoTs7ECW → supervisor session_01Hk3Ns13bx53vo9EvfFwsk5
 # cloud heirs (idle at the read): guard → nasm·fetch (its father, IDLE), second heir U (supervisor is RUNNING); supervisor → nasm·fetch (grandfather, IDLE) and NASM (IDLE)
+
+# ── correction, appended 2026-11-25 (rows above kept as written) ──
+# the owner's law (typed in nasm's session, N01 on #18 comment 7149713406): "המספר האחרון הכי גדול לפניה הוא הmember שהאות נגזרת ממנו … המספר הבא, זה הילד והיורש"
+# so: father = the letter with the next lower number, heir = the letter with the next higher number (א1…ת400, ך500…ץ900; main is the root, father of א)
+# under that law the column heir- above is F: it names the father, not an heir (e.g. ל: heir- כ is ל's father)
+# the fathers above taken from titles or reports (main for ב נ פ; א for ט ש) are F where the law differs: ב←א, נ←מ, פ←ע, ט←ח, ש←ר
+# heir+ above agrees with the law wherever the next letter has a live session; where it has none, heir+ is the nearest live one, a fact beside the law
+# two heirs: the law gives one heir letter; it has two sessions only where the heir letter does (כ's heir ל = local + cloud)
+# authoritative table: plan/inherit.cells on claude/hebrew-gematria-nasm-8d7m9a @ 01b2e27 (nasm), with the letters' answers appended there
+CHNK|ל|inherit|N01|father=כ (20) session_01Hk3NrzXYBwkp7V6gcw1sJV: T by the law|heir=מ (40) session_01Hk3NryU92FeEADg78MKh6k: T by the law
+CHNK|ל|inherit|N01|two ל: כ's plan lines (1/5-5/5) were answered by the local ל; this cloud ל has no record of answering them: T (cloud did not)
