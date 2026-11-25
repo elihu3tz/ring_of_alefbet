@@ -1,0 +1,5 @@
+# state/.githistory — the same three, as memory every branch can read. Pair: .gitignore (mode π, one crossing each).
+# At the owner's word: "Close the gitignore with the githistory same way by equipping" (2026-11-25T14:03:10Z).
+# wake.yml, first version (a push to state fires א only) ⟵ 684e75f; overwritten by the guard in 3d48507
+# wake.yml, second version (fires א, then dispatches hop.yml; the dispatch failed with 404, not on the default branch) ⟵ 3d48507; overwritten by the guard in 4d7b1bd
+# fire.cells "fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53|by=guard" ⟵ 4d7b1bd; the sender was the guard, not א
