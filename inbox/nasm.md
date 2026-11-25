@@ -13,3 +13,5 @@ CHNK|nasm|user|bug|S2-S5|the wave of the law of numbers ran through main א ח �
 CHNK|nasm|user|bug|S7|the guard is closed to nasm (messages and record); its supervisor waits on a permission prompt for Send Message|plan/flow.cells
 
 CHNK|nasm|user|bug|SIG|what the guard runs (branch room @ 51533af) is anchored by git hashes (T) and not by a digital signature (F): 0 of its last 40 commits are signed; GitHub shows them Unverified|nasm pinned room's commit and tree, and every letter branch head, inside a signed commit on its own branch: plan/attest.cells
+
+CHNK|nasm|user|bug|R01|your reprimand to the supervisor could not be sent by nasm (the supervisor refuses nasm's messages); it was handed to main to carry; whether it reached the supervisor is U until main answers|plan/habit.cells
