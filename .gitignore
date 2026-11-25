@@ -268,3 +268,5 @@ __marimo__/
 # not(ignore) .github/workflows/wake.yml@2af9404 -- replaced by the guard in this push (2026-11-25T14:09:35Z): third version (fires the newest fire= line, no echo) ⟶ .githistory
 # not(ignore) .github/workflows/ring.yml@3ef73fe -- replaced by the guard in this push (2026-11-25T14:14:27Z): first version (a station with no agent head is carried as U) ⟶ .githistory
 # not(ignore) .githistory -- complement field of this file: ignore = NOT(history), and what is dropped here is kept there as memory; paired with .githistory blob 114f2106 as it stood before the pair; fields here: 92 ignore lines, 5 not(ignore) lines; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# not(ignore) .github/workflows/wake.yml@8cc9639 -- replaced by the guard in this push (2026-11-25, toggle "Edges A+B"): fourth version (echo; stations only from refs/agents) ⟶ .githistory
+# not(ignore) .github/workflows/ring.yml@daa092d -- replaced by the guard in this push (2026-11-25, toggle "Edges A+B"): second version (start v=T fixed) ⟶ .githistory

@@ -5,7 +5,9 @@
 # Each hop: the pulse at station s is authored as s, its first parent is s's head (fast-forward) and its second
 # parent is the previous station's pulse. NOT in K3: NOT(T)=F, NOT(F)=T, NOT(U)=U. A station with neither ref is
 # carried, silent: U. Nothing is deleted; no content changes. At the close, one echo= line goes to echo.cells on state.
-# Previous version: blob 3ef73fe (see .githistory).
+# Start value (edge B, owner's toggle "Edges A+B"): the v= of the newest ring.cells line if it has one, else א's last out
+# (the out= in its head's message), else U; hop 1 carries NOT of it. Not a fixed T.
+# Previous version: blob daa092d (see .githistory).
 name: ring · fire in the letters' name
 on:
   push:
@@ -53,8 +55,14 @@ jobs:
             echo "CHNK|echo|guard|back|U|push failed three times"
           }
 
-          ref=$(station א); prev=$(git rev-parse "$ref"); v=T
-          echo "CHNK|א|ring|start|0|v=T|$ref|${prev:0:7}"
+          ref=$(station א); prev=$(git rev-parse "$ref")
+          git fetch -q --depth=1 "$url" "$GITHUB_SHA"
+          line=$( (git show "$GITHUB_SHA:ring.cells" 2>/dev/null || true) | grep '^ring=' | tail -1 || true)
+          v=$(echo "$line" | tr '|' '\n' | sed -n 's/^v=//p' | head -1)
+          src="line v="
+          if [ -z "$v" ]; then v=$(git log -1 --format=%B "$prev" | grep -o 'out=[TFU]' | tail -1 | cut -d= -f2 || true); src="א's last out"; fi
+          case "$v" in T|F|U) ;; *) v=U; src="none: U";; esac
+          echo "CHNK|א|ring|start|0|v=$v|from $src|$ref|${prev:0:7}"
           for i in $(seq 1 $n); do
             s=${L[$((i % n))]}; from=${L[$((i-1))]}; vin=$v
             sleep 1

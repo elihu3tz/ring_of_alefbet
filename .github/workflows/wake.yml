@@ -2,10 +2,11 @@
 # pulses that line's target, with the sender's head as second parent (the way back is in the DAG), then appends
 # one "echo=" line to echo.cells on state and pushes it with GitHub's token. That push starts no new run,
 # so the pulse goes out once and the echo comes back once: pulse → station → echo.
-# NOT in K3 at each hop: NOT(T)=F, NOT(F)=T, NOT(U)=U. A target with no refs/agents/<x>/head is carried, silent: U.
+# NOT in K3 at each hop: NOT(T)=F, NOT(F)=T, NOT(U)=U. A station is refs/agents/<x>/head, else its branch refs/heads/<x>;
+# a target with neither is carried, silent: U. (Edge A, owner's toggle "Edges A+B": ל has only refs/heads/ל.)
 # At the owner's words: "העבר את הפולס מא׳ לב׳ עד ת׳"; "יש דרך בה הפולס יעשה את הכיוון ההפוך?"; "Yes";
 # "אפשר איכשהו לסגור למעגל את pulse וecho?" → "Close the loop".
-# Fast-forward only on the target; nothing is deleted; no content changes. Previous version: blob 2af9404 (see .githistory).
+# Fast-forward only on the target; nothing is deleted; no content changes. Previous version: blob 8cc9639 (see .githistory).
 name: wake · fire one neuron
 on:
   push:
@@ -56,16 +57,21 @@ jobs:
           field() { echo "$line" | tr '|' '\n' | sed -n "s/^$1=//p" | head -1; }
           t=$(field fire); f=$(field from); vin=$(field v)
           case "$vin" in T) v=F;; F) v=T;; *) v=U;; esac
-          tref="refs/agents/$t/head"; fref="refs/agents/$f/head"
-          if ! git fetch -q --depth=1 "$url" "+$tref:$tref" 2>/dev/null; then
-            echo "CHNK|$t|$f|hop|in=$vin|out=U|no $tref: carried, silent"
+          station() {   # the ref that holds letter $1: its agent head, else its branch, else nothing
+            for ref in "refs/agents/$1/head" "refs/heads/$1"; do
+              if git fetch -q --depth=1 "$url" "+$ref:$ref" 2>/dev/null; then echo "$ref"; return 0; fi
+            done
+            return 1
+          }
+          if ! tref=$(station "$t"); then
+            echo "CHNK|$t|$f|hop|in=$vin|out=U|no agent head and no branch: carried, silent"
             echo_back "echo=$t|from=$f|in=$vin|out=U|carried|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
             exit 0
           fi
           head=$(git rev-parse "$tref"); tree=$(git rev-parse "$tref^{tree}")
           par=(-p "$head")
-          if git fetch -q --depth=1 "$url" "+$fref:$fref" 2>/dev/null; then par+=(-p "$(git rev-parse "$fref")"); fi
+          if fref=$(station "$f"); then par+=(-p "$(git rev-parse "$fref")"); fi
           out=$(GIT_AUTHOR_NAME="$t" git commit-tree "$tree" "${par[@]}" -m "pulse: $f → $t, in=$vin out=$v, by push ${GITHUB_SHA:0:7}")
           git push -q "$url" "$out:$tref"
-          echo "CHNK|$t|$f|hop|in=$vin|out=$v|${head:0:7} -> ${out:0:7}"
+          echo "CHNK|$t|$f|hop|in=$vin|out=$v|$tref|${head:0:7} -> ${out:0:7}"
           echo_back "echo=$t|from=$f|in=$vin|out=$v|pulse=${out:0:7}|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
