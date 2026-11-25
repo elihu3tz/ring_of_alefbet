@@ -19,3 +19,5 @@ ring:move6 a ring:Move ; ring:at "2026-11-25T13:57:39Z"^^xsd:dateTime ; ring:fir
 ring:move6 ring:commit "363c5db" ; ring:result "א 6a05a69 in=U out=U" .
 ring:streamCopy a ring:Move ; ring:commit "dd260dd" ; ring:branch "stream-copy/M01" ; ring:result "pulse א → stream, U" .
 ring:move7 a ring:Move ; ring:at "2026-11-25T13:59:25Z"^^xsd:dateTime ; ring:fire "fire=א v=U" ; ring:ttlUntil ring:nextPulse .
+ring:move7 ring:commit "bdd29fb" ; ring:result "א bbf44ef in=U out=U" .
+ring:close a ring:Close ; ring:side "guard" ; ring:at "2026-11-25T14:01:31Z"^^xsd:dateTime ; ring:from ring:move7 ; ring:to ring:toggle1 .

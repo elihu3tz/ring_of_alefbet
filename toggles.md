@@ -21,3 +21,5 @@ Note:    append only; ttl = until the next toggle replaces it
 | 6 | (result) | 363c5db | א 6a05a69 · in=U out=U · 13:57:55Z | until move 7 |
 | 6s | run to a copy of the stream | dd260dd | stream-copy/M01 · U | kept |
 | 7 | pulse toggle (after close) | this push · 2026-11-25T13:59:25Z | (result in the next line) | until the next pulse |
+| 7 | (result) | bdd29fb | א bbf44ef · in=U out=U · 13:59:36Z | closed |
+| close | guard side | this push · 2026-11-25T14:01:31Z | the diagram returns to toggle 1; further U→U pulses would be 2π and are not recorded | closed |
