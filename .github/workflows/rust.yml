@@ -27,6 +27,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
+          set +e   # GitHub runs bash -e; rust.go is expected to exit non-zero, and its exit code is the measurement
           set -uo pipefail
           url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           git init -q r && cd r
