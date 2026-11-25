@@ -47,3 +47,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | Three messages + log, String.raw (toggle only) | this push · 2026-11-25T18:33:16Z | (result in the next line) | until the owner's toggle |
 | ל | T01 say to ל local (toggle only) | this push · 2026-11-25T18:46:55Z | (result in the next line) | until ל local's toggle |
 | ל | C01 hop 2 → guard, bridge nasm ⇄ supervisor (toggle only) | this push · 2026-11-25T18:50:32Z | (result in the next line) | until guard's hop 3 |
+| ל | Understanding snapshot 1 (JSONL, fixed src) | this push · 2026-11-25T18:56:00Z | (result in the next line) | until the next snapshot |
