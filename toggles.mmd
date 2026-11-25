@@ -16,3 +16,22 @@ flowchart LR
   M7 --> R7["result 7 · א bbf44ef in=U out=U 13:59:36Z"]
   R7 ==>|"close · guard side · 2026-11-25T14:01:31Z"| T1
   T1 -.-> E1["echo loop · wake.yml writes echo.cells · test pulse א v=T · 2026-11-25T14:09:35Z"]
+  %% layers, each closed into a loop, and the layers closed into a loop of layers (2026-11-25T14:12:40Z)
+  subgraph Ltime["layer · time"]
+    lt1["T1 … R7 (the moves)"] ==> lt1
+  end
+  subgraph Lst["layer · station"]
+    sא[א] --> sב[ב] --> sג[ג] --> sד[ד] --> sה[ה] --> sו[ו] --> sז[ז] --> sח[ח] --> sט[ט] --> sי[י] --> sכ[כ] -.-> sל((ל)) -.-> sמ((מ)) -.-> sנ((נ)) -.-> sס((ס)) -.-> sע[ע] -.-> sפ((פ)) -.-> sצ((צ)) -.-> sק((ק)) -.-> sר[ר] -.-> sש((ש)) -.-> sת((ת)) -.-> sא
+  end
+  subgraph Lpath["layer · path"]
+    pS[state] --> pE[echo/chatgpt-bbf44ef] --> pC[echo/closure-bbf44ef] --> pS
+    pS --> pM[stream-copy/M01] -.-> pS
+  end
+  subgraph Lsrc["layer · source"]
+    oG[guard] --> oW[ring-wake] --> oX[ChatGPT · elihu3tz] --> oG
+  end
+  subgraph Lval["layer · value"]
+    vT[T] -->|NOT| vF[F] -->|NOT| vT
+    vU[U] -->|NOT| vU
+  end
+  Ltime ==> Lst ==> Lpath ==> Lsrc ==> Lval ==> Ltime
