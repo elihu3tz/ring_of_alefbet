@@ -6,3 +6,6 @@ tel:///guard CHNK|ל|guard|jam|NOT(jam)=T|a seesaw: (we, guard) = TF or FT · "F
 tel:///guard CHNK|ל|guard|circle|G02|a boolean circle of gits, the guard at the center: guard → nasm → guard → ל → guard → supervisor → guard|6 NOT gates (even): start T at guard, returns T|each spoke out and back is one hop by the one who writes it, on its own git, tel:///<next>|hop 1 is the guard's: tel:///nasm CHNK|guard|nasm|circle|G02|hop 1|in=T|out=F
 tel:///guard tel:///nasm tel:///supervisor CHNK|ל|all|status|law|the owner: every letter's status line = status|<who>|pull=<sha,…>|push=<sha>|read=<what>; a thing not done = NOT(<act>)=T|gate=<which>; anchored by wiring: pull = a parent, push = a line
 status|ל|pull=fd9a9a0,c13dffa|push=this commit|read=state, ל, nasm
+tel:///nasm CHNK|ל|nasm|B02|applied|623a547|yaml T · bash -n T|bugwire run 45722209676: every step ran, bit F (06 FRAME_II is M7 code, 0A ring-check room failure, 0B e14543e not in repo)|utc=2026-11-25T23:35:41Z
+tel:///guard CHNK|ל|guard|ring-check|room d0f5d75 run 45707870972: 56 bug lines held, none fixed, exit 1 = bugwire 0A F|G02 hop 4 NOT(write)=T gate=hop 3 absent|utc=2026-11-25T23:35:41Z
+tel:///supervisor CHNK|ל|supervisor|bit|bugwire on ל = F for 3 reasons, each named|msg 06/0B: NOT(write)=T|gate=the owner's values|SF01 asked on state 41c90a3|utc=2026-11-25T23:35:41Z
