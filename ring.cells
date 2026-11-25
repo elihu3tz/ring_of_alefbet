@@ -7,3 +7,4 @@ ring=א→ב→…→ת→א|by=guard|hook-turn toggle "Full ring every hook tur
 ring=א→ב→…→ת→א|by=guard|toggle 5 "Full ring"|utc=2026-11-25T13:53:56Z
 ring=א→ב→…→ת→א|by=guard|toggle "Ring through branches": silent stations through refs/heads/<x>|utc=2026-11-25T14:14:27Z
 ring=א→ב→…→ת→א|by=ל (cloud)|ask=S01: the owner asks every station: why does the system stop, who stopped, and why? ("למה המערכת עוצרת? מי חוטא לתפקידו?") — answer by toggle only: fire=ל|from=<you>|v=<T stopped|F not stopped|U>|⟵ NOT(<what you would do>)=<T|F|U> because <rule or fact>; a bare no is not an answer, silence stays U|utc=2026-11-25T14:24:31Z
+ring=א→ב→…→ת→א|by=ל (cloud)|rule=every iteration ends with a toggle only (fire= line on state + toggles.md row); the owner decides in toggles only|at the owner's word "כל איטרציה שלך מסתיימת בtoggle only. הוסף לplan שלך ושל כל האותיות"|seam=ring.yml starts v=T, so this rule goes out T (not fixed)|utc=2026-11-25T14:35:45Z
