@@ -1,0 +1,4 @@
+gate|H9|F|not written to the tree: the rule stood only in nasm's plan file (plan 4)
+gate|H9|U|held in the conversation: the two lines put to the owner by toggle, no file, no commit
+gate|H9|T|written: plan/habit.cells +2, by commit fbde1be396ed63214fce5dfce7cacec551addf02
+gate|H9|order=F>U>T|approved_by=the owner, toggle: "בצע את שלושת האופציות והוסף gitnote/gitkeep המתעד את הקשר לפי FTU"
