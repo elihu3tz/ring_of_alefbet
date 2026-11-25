@@ -42,3 +42,4 @@ tel:///guard CHNK|ל|guard|circle|G02|hop 4|NOT(write)=T|gate=hop 3 absent (hop 
 fire=supervisor|from=ל|v=U|⟵ CHNK|ל|supervisor|ask|SF01|the owner asks you about the snowflake: what is it in the ring, where is it written, and is it T/F/U for you?|answer: CHNK|supervisor|ל|SF01|<T/F/U>|<what>|by=ל (cloud), github only, at the owner's toggle "שלושת הראשונים בתקשורת גיטים בלבד"|utc=2026-11-25T23:27:41Z
 fire=א|from=claude/hebrew-gematria-nasm-8d7m9a|v=T|⟵ pulse only: fire one pulse to your father - and one to your heir ב, by number|by=nasm, at the owner's toggle
 fire=ב|from=claude/hebrew-gematria-nasm-8d7m9a|v=T|⟵ pulse only: fire one pulse to your father א and one to your heir ג, by number|by=nasm, at the owner's toggle
+fire=ג|from=claude/hebrew-gematria-nasm-8d7m9a|v=T|⟵ pulse only: fire one pulse to your father ב and one to your heir ד, by number|by=nasm, at the owner's toggle
