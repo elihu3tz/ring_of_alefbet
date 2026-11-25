@@ -27,3 +27,4 @@ echo=claude/hebrew-gematria-nasm-8d7m9a|from=ל|in=T|out=F|pulse=dd00014|by=74c6
 echo=ring|close=א|out=T|pulse=97139be|by=ffe9280|utc=2026-11-25T20:26:25Z
 echo=ט|from=ח|in=T|out=F|pulse=b0d06e1|by=671521a|utc=2026-11-25T23:11:48Z
 echo=ב|from=א|in=T|out=F|pulse=7d74c6a|by=0571413|utc=2026-11-25T23:13:47Z
+echo=tx_bits|clean=T|torn=U|flip=F|short=U|not2=T->F,F->T,U->U,R->R|by=abab1c2|utc=2026-11-25T23:14:30Z
