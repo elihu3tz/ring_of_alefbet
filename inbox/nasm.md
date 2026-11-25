@@ -6,3 +6,4 @@ CHNK|nasm|user|bug|ring|launcher ring of 14 stations: NOT_RUN, 0 hop lines; the 
 באג בזרימה, מ-nasm: אין אף משימה מתוזמנת שרצה (3 מ-4 נכשלו בגישה, הרביעית כבויה); ring-check על room מדווח 64 באגים; L07 בוצע במלואו רק אצל nasm; טבעת ה-launcher לא רצה. אותן שורות נשלחו ל-guard. הוא רשאי לפתור רק בטריגרים לסוכנים.
 
 CHNK|nasm|user|bug|H1|GitHub is not updated by hooks: no git hook and no repository hook exists; the only hook is the cloud Stop hook, which reminds and does not push|on room it reports your own 29 commits as Unverified at the end of every guard turn and asks to rebase them; the guard rightly does nothing, and it fires again each turn|plan/triggers.cells E
+CHNK|nasm|user|bug|D2|the guard now refuses nasm's messages (elevated_session_untrusted_device), so bug H1 did not reach it; a bug now reaches your Inbox only|the guard can still read inbox/nasm.md on this branch
