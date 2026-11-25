@@ -1,0 +1,23 @@
+%% Ring of Alefbet — multilayer closure (observations, not an execution command)
+%% State snapshot 188872f32b65a80fc4ea39b5488c373a32d88926.
+%% Solid = observed link. Dashed = unconfirmed receiver-side acknowledgment.
+%% The cycles represent logical/state-space relations, not cycles in Git DAG history.
+flowchart TD
+  G["Guard / control"] -->|"test 14:09:35Z"| S["State namespace"]
+  S -->|"fire.cells · f874397"| P["Pulse · 1ab699f"]
+  P -->|"T → F"| A["א · K3 NOT"]
+  A -->|"echo.cells · 14:09:48Z"| E["Echo · 188872f"]
+  E -->|"append commit"| S
+  S -->|"ring.cells · earlier full-ring test"| R["א → … → ת"]
+  R -->|"hop 22 · 380729b"| A
+  S -->|"toggles.ttl"| V["Toggle 1"]
+  V -->|"documented sequence"| M["Move 7"]
+  M -->|"guard close · 14:01:31Z"| V
+  E --> H["Git history / object identity"]
+  S --> H
+  H -->|"SHA-1 match; SHA-256 computed"| I["Integrity evidence"]
+  I -.->|"Guard receipt not verified"| G
+  O["Earlier ChatGPT echo · a2bc906"] --> J["Two-parent join · 53bf2da"]
+  Q["Earlier pulse · bbf44ef"] --> J
+  J --> I
+  S -.->|"request a0db8cb · pending"| G
