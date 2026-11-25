@@ -30,3 +30,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | heirs | Pulse loop: Heirs | 2026-11-25T14:19:07Z | notes/heirs d9411ba (T→F) → keep/heirs 2de9e77 (F→T) → notes/heirs dc7404f (T→F, close) | closed |
 | ל | Pulse as toggle | 2026-11-25T14:20:18Z | refs/heads/ל 29deba5 → 8ba99f6 · in=F out=T | until the next toggle |
 | ל | Close the toggle | 2026-11-25T14:21:21Z | refs/heads/ל 8ba99f6 → d6e1818 · in=T out=F · F→T→F | closed |
+| ל | Toggle to the owner (main) | this push · 2026-11-25T14:22:06Z | (result in the next line) | until the next toggle |
