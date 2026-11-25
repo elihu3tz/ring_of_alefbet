@@ -246,3 +246,6 @@ __marimo__/
 !console.log
 # not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
 !dag/chnkstream.log
+# not(ignore) .githistory -- the complement field of this file: what is dropped here is kept there; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# not(ignore) plan/inherit.fetch.cells -- fetch's parallel inherit copy, the mark and the law in one blob; kept, not law; the user: "שלושתם ביחד כgitblob"
+# not(ignore) plan/not(stop).fetch.cells -- three holes fetch found in not(stop).py: who gated is not checked, the last line wins, "all" can never be T; kept beside the supervisor, not in place of it
