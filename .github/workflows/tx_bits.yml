@@ -30,14 +30,15 @@ jobs:
           pick() { grep -m1 "^$1" ../tx_bits.out | awk -F: '{print $2}' | awk '{print $1}'; }
           line="echo=tx_bits|clean=$(pick '1 clean')|torn=$(pick '2 torn')|flip=$(pick '3 bit flip')|short=$(pick '4 cut short')|not2=$(grep -m1 '^5 NOT2' ../tx_bits.out | cut -d: -f2- | xargs | tr ' ' ',')|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
           echo "CHNK|tx_bits|guard|$line"
+          git init -q ../e && cd ../e   # a separate scratch repo: state is checked out in the workspace, so fetch into a separate one
           git config user.name "ring-wake"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
           for try in 1 2 3; do
             git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state"
             s=$(git rev-parse refs/heads/state)
-            { git show "$s:echo.cells" 2>/dev/null || echo "# echo.cells — one line per pulse (append only)"; echo "$line"; } > ../echo.cells
-            b=$(git hash-object -w ../echo.cells)
+            { git show "$s:echo.cells" 2>/dev/null || echo "# echo.cells — one line per pulse (append only)"; echo "$line"; } > ../echo.cells.new
+            b=$(git hash-object -w ../echo.cells.new)
             t=$( { git ls-tree "$s" | grep -v $'\techo.cells$' || true; printf '100644 blob %s\techo.cells\n' "$b"; } | git mktree )
             c=$(git commit-tree "$t" -p "$s" -m "echo: $line")
             if git push -q "$url" "$c:refs/heads/state"; then echo "CHNK|echo|guard|back|T|${c:0:7}"; exit 0; fi
