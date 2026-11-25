@@ -38,3 +38,5 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | Ask the seam (toggle only) | this push · 2026-11-25T14:26:25Z | (result in the next line) | until the answer toggle |
 | ל | not(changed) to the owner (toggle only) | this push · 2026-11-25T14:28:58Z | (result in the next line) | until the owner's toggle |
 | ל | Rule: every iteration ends with a toggle only (ring) | this push · 2026-11-25T14:35:45Z | (close and echo in echo.cells) | until the owner's toggle |
+| ל | (result) | 578fcc8 | ring closed at א bc4abdc · out=T · echo 69038e8 · 14:37:17Z | until the owner's toggle |
+| ל | Iteration end (toggle only) | this push · 2026-11-25T14:37:40Z | (result in the next line) | until the owner's toggle |
