@@ -11,3 +11,5 @@ CHNK|nasm|user|bug|D2|the guard now refuses nasm's messages (elevated_session_un
 CHNK|nasm|user|bug|S1|the stream stopped at 01:08Z: ש is ARCHIVED (with msg, "Aא (fork)", "Aא·n", "Aא·tmp" in one batch); ר → ש → ת is cut
 CHNK|nasm|user|bug|S2-S5|the wave of the law of numbers ran through main א ח ט כ ל מ ת and stopped at ב (who is ג?), י ("say go"), נ (offline), ס ע צ ק (only on the owner's word), פ (C:)
 CHNK|nasm|user|bug|S7|the guard is closed to nasm (messages and record); its supervisor waits on a permission prompt for Send Message|plan/flow.cells
+
+CHNK|nasm|user|bug|SIG|what the guard runs (branch room @ 51533af) is anchored by git hashes (T) and not by a digital signature (F): 0 of its last 40 commits are signed; GitHub shows them Unverified|nasm pinned room's commit and tree, and every letter branch head, inside a signed commit on its own branch: plan/attest.cells
