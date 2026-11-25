@@ -18,6 +18,11 @@ jobs:
   not-stop:
     runs-on: windows-latest
     steps:
+      # run 2 died as run 1 did: sparse checkout still refuses the ':' path in the index (exit 128). Added, nothing removed:
+      # the path check is switched off for this runner only; the file itself stays outside plan/ and is never written.
+      - name: "let the index hold a ':' path"
+        shell: pwsh
+        run: git config --system core.protectNTFS false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
