@@ -249,3 +249,5 @@ __marimo__/
 # not(ignore) .githistory -- the complement field of this file: what is dropped here is kept there; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
 # not(ignore) plan/inherit.fetch.cells -- fetch's parallel inherit copy, the mark and the law in one blob; kept, not law; the user: "שלושתם ביחד כgitblob"
 # not(ignore) plan/not(stop).fetch.cells -- three holes fetch found in not(stop).py: who gated is not checked, the last line wins, "all" can never be T; kept beside the supervisor, not in place of it
+# not(page) MOS/FET Relay Manifest -- its writing is kept in .githistory as "# artifact" lines (names, sizes, hashes, the page's own words); the page itself stays where it is; the user: "אם יש דרך להזרים את הכיתוב בזרם זה הכי טוב"
+# not(stop) three fixes -- kept in .githistory as "# not(stop)" lines: who gated, a stop kept, two totals; rules, not a program; the user: "re write only"
