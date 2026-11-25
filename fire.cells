@@ -8,3 +8,4 @@ fire=א|from=guard|v=U|⟵ toggle "Pulse א only"; last ring closed at א with U
 fire=א|from=guard|v=T|⟵ toggle 3 "Pulse א with T"|by=guard|utc=2026-11-25T13:51:43Z
 fire=א|from=guard|v=F|⟵ toggle 4 "Pulse א with F"|by=guard|utc=2026-11-25T13:53:06Z
 fire=א|from=guard|v=U|⟵ toggle by pulse after close: NOT(last out U)=U|by=guard|utc=2026-11-25T13:57:39Z
+fire=א|from=guard|v=U|⟵ toggle by pulse after close: NOT(last out U)=U|by=guard|utc=2026-11-25T13:59:25Z
