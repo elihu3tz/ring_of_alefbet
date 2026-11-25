@@ -230,3 +230,5 @@ __marimo__/
 # POINTER_2_REPOSITORY_CONTRIBUTORS: https://github.com/elihu3tz/ring_of_alefbet/graphs/contributors
 # Intent: review/remove @claude attribution where supported; no claim of removal.
 # not(ignore) .githistory -- complement field of this file: ignore = NOT(history), and what is dropped here is kept there as memory; paired with .githistory blob 114f2106 as it stood before the pair; fields here: 92 ignore lines, 5 not(ignore) lines; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"; the same two lines as on nasm's branch (claude/hebrew-gematria-nasm-8d7m9a, .gitignore 245-246)
+!console.log
