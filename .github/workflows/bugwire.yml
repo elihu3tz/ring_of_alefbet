@@ -1,9 +1,14 @@
-# bugwire.yml v3
+# bugwire.yml v4
 # [GITHUB_VALIDATION_PROPOSED] 00..0B
 #
 # T = IMPORT is kit
 # F = IMPORT is KIT
 # U = IMPORT is msg
+#
+# SELECT = T
+# EXIT_CODE = uint8
+# EXIT_CODE: 0..255
+# 256 = 0
 #
 # EXIT(k) -> EXIT(1-k)
 # STATUS[15] = k
@@ -35,6 +40,7 @@ jobs:
     env:
       BASE15: '15'
       BASE85: '85'
+      SELECT: 'T'
 
     steps:
       - id: checkout
@@ -156,10 +162,7 @@ jobs:
             code=${PIPESTATUS[0]}
           fi
 
-          case "$code" in
-            0|1|2) ;;
-            *) code=2 ;;
-          esac
+          code=$((code & 0xFF))
 
           echo "code=$code" >> "$GITHUB_OUTPUT"
 
@@ -177,23 +180,15 @@ jobs:
         run: |
           set -e
 
-          case "$CODE" in
-            0|1)
-              k=$CODE
+          EXIT_CODE=$((CODE & 0xFF))
 
-              EXIT=$((1 - k))
-              STATUS_BIT_15=$k
-              STATUS=$((STATUS_BIT_15 << 15))
-              ;;
-            *)
-              k=U
-              EXIT=U
-              STATUS_BIT_15=U
-              STATUS=U
-              ;;
-          esac
+          k=$(( (EXIT_CODE >> 7) & 1 ))
 
-          export EXIT STATUS STATUS_BIT_15
+          EXIT=$((1 - k))
+          STATUS_BIT_15=$k
+          STATUS=$((STATUS_BIT_15 << 15))
+
+          export EXIT_CODE EXIT STATUS STATUS_BIT_15 SELECT
 
           node --input-type=module <<'JS' | tee exit.json
 
@@ -205,8 +200,6 @@ jobs:
             "!#$%&()*+-;<=>?@^_`{|}~";
 
           function encode(value, alphabet) {
-            if (value === "U") return "U";
-
             let n = BigInt(value);
             const base = BigInt(alphabet.length);
             let result = "";
@@ -219,24 +212,40 @@ jobs:
             return result;
           }
 
-          const EXIT = process.env.EXIT;
-          const STATUS = process.env.STATUS;
-          const BIT15 = process.env.STATUS_BIT_15;
+          const EXIT_CODE = Number(process.env.EXIT_CODE);
+          const EXIT = Number(process.env.EXIT);
+          const STATUS = Number(process.env.STATUS);
+          const BIT15 = Number(process.env.STATUS_BIT_15);
 
           const result = {
-            EXIT: EXIT === "U" ? "U" : Number(EXIT),
+            SELECT: process.env.SELECT,
+
+            EXIT_CODE: EXIT_CODE,
+
+            HEX: EXIT_CODE
+              .toString(16)
+              .toUpperCase()
+              .padStart(2, "0"),
+
+            BIN: EXIT_CODE
+              .toString(2)
+              .padStart(8, "0"),
+
+            EXIT: EXIT,
 
             STATUS: {
-              value: STATUS === "U" ? "U" : Number(STATUS),
-              bit15: BIT15 === "U" ? "U" : Number(BIT15)
+              value: STATUS,
+              bit15: BIT15
             },
 
             BASE15: {
+              EXIT_CODE: encode(EXIT_CODE, BASE15),
               EXIT: encode(EXIT, BASE15),
               STATUS: encode(STATUS, BASE15)
             },
 
             BASE85: {
+              EXIT_CODE: encode(EXIT_CODE, BASE85),
               EXIT: encode(EXIT, BASE85),
               STATUS: encode(STATUS, BASE85)
             }
@@ -246,8 +255,14 @@ jobs:
 
           JS
 
+          echo "EXIT_CODE=$EXIT_CODE" >> "$GITHUB_OUTPUT"
           echo "EXIT=$EXIT" >> "$GITHUB_OUTPUT"
           echo "STATUS_BIT_15=$STATUS_BIT_15" >> "$GITHUB_OUTPUT"
+          echo "SELECT=$SELECT" >> "$GITHUB_OUTPUT"
+
+          printf 'EXIT_CODE\tEXIT\tSTATUS[15]\tSELECT\n'
+          printf '%s\t%s\t%s\t%s\n' \
+            "$EXIT_CODE" "$EXIT" "$STATUS_BIT_15" "$SELECT"
 
           {
             echo '```json'
@@ -255,4 +270,4 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-          exit "$CODE"
+          exit "$EXIT_CODE"
