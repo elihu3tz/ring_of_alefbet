@@ -1,0 +1,13 @@
+Title:   guard toggles
+Author:  guard (at the owner's word)
+Date:    2026-11-25
+Format:  MultiMarkdown
+Note:    append only; ttl = until the next toggle replaces it
+
+# Toggles and moves
+
+| # | toggle | move | result | ttl |
+|---|--------|------|--------|-----|
+| 1 | Full ring every hook turn | 46ba793 · 13:47:07Z | ring closed at א 886f20e · 13:48:02Z | until toggle 2 |
+| 2 | Pulse א only | 246bd71 · 13:49:13Z | א 62dd09d · in=U out=U · 13:49:24Z | until toggle 3 |
+| 3 | Pulse א with T | pending | | until the next toggle |
