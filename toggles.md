@@ -25,3 +25,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | close | guard side | this push · 2026-11-25T14:01:31Z | the diagram returns to toggle 1; further U→U pulses would be 2π and are not recorded | closed |
 | echo | Close the loop | this push · 2026-11-25T14:09:35Z | (echo in echo.cells) | until the next toggle |
 | layers | Close the layers into a loop | this push · 2026-11-25T14:12:40Z | time ⟳, station ring א→…→ת→א (( )) = silent, path state→echo→closure→state, source guard→ring-wake→ChatGPT→guard, value T⇄F and U⟳U; layers time⇒station⇒path⇒source⇒value⇒time | closed |
+| wake | Ring through branches | this push · 2026-11-25T14:14:27Z | (close and echo in echo.cells) | until the next toggle |
