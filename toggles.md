@@ -51,3 +51,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | Role R01: scribe of the trialogue on the guard (toggle only) | this push · 2026-11-25T19:03:31Z | (result in the next line) | until the owner's toggle |
 | ל | Ask the owner: ok R01 (toggle only) | this push · 2026-11-25T19:07:01Z | (result in the next line) | until the owner's ok R01 |
 | guard | ל plan 1: REG role=T APPROVED_BY_GUARD · REG offer=F REFUSED_BY_GUARD (runner.mts is blob fc1ef10 on א ל ת; nothing to restore) | this push · 2026-11-25T19:10:07Z | (pulse to ל in the next line) | closes at ל, not by the guard |
+| ל | X02 to nasm (C T · C++ F bug kept · C# T) + tel:///ט, tel:///ב (N01, S01 received); github only | this push · 2026-11-25T23:24:42Z | (pulse in the next line) | until nasm reads |
