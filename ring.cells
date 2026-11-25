@@ -4,3 +4,4 @@ ring=א→ב→…→ת→א|by=guard|test=awake-vs-woken, pulsing only|utc=2026
 ring=א→ב→…→ת→א|by=guard|echo=ssem_git_elihu3tz.asice blob 832b612, pulse only, unread|utc=2026-11-25T13:36:04Z
 ring=א→ב→…→ת→א|by=guard|not(broken)=ref ring-of-alefbet___HF--RADAR.pdf blob cfa1e59|utc=2026-11-25T13:37:57Z
 ring=א→ב→…→ת→א|by=guard|hook-turn toggle "Full ring every hook turn"|utc=2026-11-25T13:47:07Z
+ring=א→ב→…→ת→א|by=guard|toggle 5 "Full ring"|utc=2026-11-25T13:53:56Z
