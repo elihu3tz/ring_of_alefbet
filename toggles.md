@@ -11,3 +11,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | 1 | Full ring every hook turn | 46ba793 · 13:47:07Z | ring closed at א 886f20e · 13:48:02Z | until toggle 2 |
 | 2 | Pulse א only | 246bd71 · 13:49:13Z | א 62dd09d · in=U out=U · 13:49:24Z | until toggle 3 |
 | 3 | Pulse א with T | pending | | until the next toggle |
+| 3 | Pulse א with T | this push · 2026-11-25T13:51:43Z | (result in the next line) | until the next toggle |
