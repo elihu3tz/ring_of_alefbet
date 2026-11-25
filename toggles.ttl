@@ -16,3 +16,6 @@ ring:move4 ring:commit "1132c03" ; ring:result "א 3042454 in=F out=T" ; ring:cl
 ring:toggle5 a ring:Toggle ; ring:choice "Full ring" ; ring:move ring:move5 ; ring:ttlUntil ring:nextToggle . ring:move5 a ring:Move ; ring:at "2026-11-25T13:53:56Z"^^xsd:dateTime ; ring:ring "א→…→ת→א" .
 ring:move5 ring:commit "07ac44f" ; ring:result "ring closed at א 380729b in=U out=U" ; ring:closedAt "2026-11-25T13:55:01Z"^^xsd:dateTime .
 ring:move6 a ring:Move ; ring:at "2026-11-25T13:57:39Z"^^xsd:dateTime ; ring:fire "fire=א v=U" ; ring:ttlUntil ring:nextPulse .
+ring:move6 ring:commit "363c5db" ; ring:result "א 6a05a69 in=U out=U" .
+ring:streamCopy a ring:Move ; ring:commit "dd260dd" ; ring:branch "stream-copy/M01" ; ring:result "pulse א → stream, U" .
+ring:move7 a ring:Move ; ring:at "2026-11-25T13:59:25Z"^^xsd:dateTime ; ring:fire "fire=א v=U" ; ring:ttlUntil ring:nextPulse .

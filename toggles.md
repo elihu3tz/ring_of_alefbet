@@ -18,3 +18,6 @@ Note:    append only; ttl = until the next toggle replaces it
 | 5 | Full ring | this push · 2026-11-25T13:53:56Z | (result in the next line) | until the next toggle |
 | 5 | (result) | 07ac44f | ring closed at א 380729b · in=U out=U · 13:55:01Z | until move 6 |
 | 6 | pulse toggle (after close) | this push · 2026-11-25T13:57:39Z | (result in the next line) | until the next pulse |
+| 6 | (result) | 363c5db | א 6a05a69 · in=U out=U · 13:57:55Z | until move 7 |
+| 6s | run to a copy of the stream | dd260dd | stream-copy/M01 · U | kept |
+| 7 | pulse toggle (after close) | this push · 2026-11-25T13:59:25Z | (result in the next line) | until the next pulse |
