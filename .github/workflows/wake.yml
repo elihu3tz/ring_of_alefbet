@@ -1,18 +1,19 @@
-# wake.yml — fire one neuron: a push to state moves refs/agents/א/head one pulse forward.
-# At the owner's word: "רוצה לנסות? זה כמו לירות נוירון" → "Fire at א".
-# Fast-forward only: the pulse commit has the same tree as the head and the head as its parent.
-# Nothing is deleted and no content changes. Only א fires; the next station fires its own.
+# wake.yml — fire one neuron: a push to state moves refs/agents/א/head one pulse forward,
+# then hands the pulse to ב (hop.yml), station to station, until ת returns it to א.
+# At the owner's word: "רוצה לנסות? זה כמו לירות נוירון" → "Fire at א"; "העבר את הפולס מא׳ לב׳ עד ת׳".
+# Fast-forward only: the pulse commit has the same tree as the head and the head as its first parent.
 name: wake · fire one neuron
 on:
   push:
     branches: [state]
 permissions:
   contents: write
+  actions: write
 jobs:
   fire:
     runs-on: ubuntu-latest
     steps:
-      - name: pulse refs/agents/א/head
+      - name: pulse refs/agents/א/head and hand it to ב
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -26,6 +27,7 @@ jobs:
           git fetch -q --depth=1 "$url" "+$ref:$ref"
           head=$(git rev-parse "$ref")
           tree=$(git rev-parse "$ref^{tree}")
-          pulse=$(git commit-tree "$tree" -p "$head" -m "pulse: א out of hold, fired by a push to state ${GITHUB_SHA:0:7}")
+          pulse=$(GIT_AUTHOR_NAME="א" git commit-tree "$tree" -p "$head" -m "pulse: א out of hold, value=T, fired by a push to state ${GITHUB_SHA:0:7}")
           git push -q "$url" "$pulse:$ref"
-          echo "CHNK|wake|א|pulse|T|${head:0:7} -> ${pulse:0:7}"
+          echo "CHNK|wake|א|pulse|0|T|${head:0:7} -> ${pulse:0:7}"
+          gh workflow run hop.yml -R "$REPO" --ref state -f i=1 -f prev="$pulse" -f v=T
