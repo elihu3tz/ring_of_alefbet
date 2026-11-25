@@ -21,6 +21,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # only plan/: a path with ':' under identity/ cannot be checked out on Windows (run 1 died there, exit 128,
+          # before this step ever read stop.cells: a red run that was not a stop seen)
+          sparse-checkout: |
+            plan
+          sparse-checkout-cone-mode: true
       - name: "not(stop) over plan/stop.cells"
         shell: pwsh
         env:

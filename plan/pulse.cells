@@ -9,3 +9,8 @@ held who pulsed=the pulses are fired by GitHub "in the letters' name" (author = 
 held ubuntu=ring.yml runs on ubuntu-latest (the owner: "אין ubuntu")
 held beside nasm=other branches doing the same anchoring: claude/inherit-anchor ("father and two heirs for every node"), claude/githistory-publish-conflict ("the pair with .gitignore is one exchange (pi), not a full turn"), keep/heirs, notes/heirs, echo/chatgpt-bbf44ef, echo/closure-bbf44ef: not read by nasm beyond their last subject line
 held Q03 and W03=no gate line and no wake answer reached nasm between 04:0xZ and 14:17Z: plan/not(stop).cells still 28 U
+# the NOT, checked 2026-11-25T14:2xZ at the user's word "נסה לבדוק את הnot"
+held NOT in the ring=T|all 22 pulses of the last ring read from the DAG (602feb3 back along second parents to hop 1): every hop out = NOT(in); every in = the out before it; order א→ב→…→ת→א; author of each pulse = the receiving letter; each has 2 parents and the 2nd is the previous pulse; 0 bad of 22|hop 1 hangs from 3b13121 "א out of hold, value=T" (14:12:38Z)
+held NOT parity=22 gates is an even number: the value comes back as it left (T → T). A ring of an even number of NOTs holds its state and does not turn over by itself; with one more gate (nasm's hop 23: in=T out=F) the count is odd and the value flips every round|nasm's reading, not a law
+held NOT in nasm's hop=T|in=T (א's value at c15dd65), out=F
+bug not(stop) run 1=F|the workflow never ran plan/not(stop).py: checkout on windows-latest died with "error: invalid path 'identity/persist-credentials: true'" (exit 128). The red run was a failed checkout, not a stop seen|nasm said it "should end red because all are U" before reading the log|fixed: sparse checkout of plan/ only
