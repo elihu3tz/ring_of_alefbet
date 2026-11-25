@@ -28,3 +28,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | wake | Ring through branches | this push · 2026-11-25T14:14:27Z | (close and echo in echo.cells) | until the next toggle |
 | not-loops | NOT loops, red | this push · 2026-11-25T14:18:00Z | drawn in toggles.mmd: paths, work branches, heirs, room⇄main; no branch pulsed | drawn |
 | heirs | Pulse loop: Heirs | 2026-11-25T14:19:07Z | notes/heirs d9411ba (T→F) → keep/heirs 2de9e77 (F→T) → notes/heirs dc7404f (T→F, close) | closed |
+| ל | Pulse as toggle | 2026-11-25T14:20:18Z | refs/heads/ל 29deba5 → 8ba99f6 · in=F out=T | until the next toggle |
