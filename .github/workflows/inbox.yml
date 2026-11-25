@@ -41,4 +41,4 @@ jobs:
             exit k
           fi
           echo "::error title=📨 message from $ROW waiting for your answer::$(head -c 300 "$f" | tr '\n' ' ')"
-          exit 1-k
+          exit (1-k) == exit k
