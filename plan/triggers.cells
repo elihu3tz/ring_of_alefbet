@@ -1,0 +1,29 @@
+# plan/triggers.cells — every trigger nasm could find, anchored on GitHub at the user's word (2026-11-25T00:48Z):
+# "וודא שכל הטריגרים מעוגנים בgithub ואם יש באג בזרימה זה קופץ גם לי בinbox וגם לguard ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"
+# Three kinds: A scheduled tasks (list_triggers, read 2026-11-25T00:5xZ), B GitHub workflows (read from branch room), C lines that call a role (plan/roles.cells).
+
+# A. scheduled tasks: id|name|schedule|fires into|enabled|last run|prompt in short
+trig_012Uz4s5thvsJK35zA2qDnS4|guard: waiting-for-you sweep|cron 33 * * * *|guard session_01Hk3NryLeZeBZQWDoTs7ECW|enabled=false since 2026-11-24T23:38Z|last SUCCEEDED 23:33Z|read fan-in, quote needs_action of each session, prepare lines, send nothing
+trig_01QDi89BCjEKgLuf1ngRtQ64|supervisor 1-min guard check|once 2026-11-24T23:49Z, re-armed by send_later|supervisor session_01Hk3Ns13bx53vo9EvfFwsk5|enabled=true|last FAILED ACCESS_DENIED|read the guard's newest events, report changes, one line to main per change
+trig_01XjdzRxJ68P6TL4TRpxDSTc|supervisor 1-min guard check|once 2026-11-24T23:48Z, re-armed by send_later|supervisor session_01Hk3Ns13bx53vo9EvfFwsk5|enabled=true|last FAILED ACCESS_DENIED|the same without the line to main
+trig_015fijYRcP4zz9i7EfjT7WrD|Read the link-fetch child result|once 2026-11-24T19:14Z|nasm session_01Hk3NrwzVbU1ck16b9fK8G5|enabled=true|last FAILED ACCESS_DENIED|read the fetch child's result, report, archive the child
+bug A1=3 of the 4 scheduled tasks failed ACCESS_DENIED on their last fire and the 4th is disabled: no scheduled task is running in the ring now|a task that fires into nasm or into the supervisor is refused; the one that fired into the guard succeeded
+held A2=scheduled tasks kept only in the Cowork desktop app are not listed to nasm: U
+
+# B. GitHub workflows on branch room: file|name|on
+.github/workflows/ring-check.yml|ring-check|push to any branch; manual|run 82 (room @ 88d3b71, 2026-11-24T21:39Z): 64 bug lines, exit 1
+.github/workflows/inbox.yml|inbox|push to any branch that changes inbox/**|ends red on purpose: a red run lands in the owner's GitHub Inbox
+.github/workflows/identity.yml|🪪 identity|push to any branch|a row opens its environment only by inheritance, witnessed
+.github/workflows/sha.yml|🧬 sha|push to any branch that changes chunks.sha; manual
+.github/workflows/wave.yml|🌊 wave|push to any branch that changes identity/wave.cells
+.github/workflows/tel-exit.yml|tel-exit|push to room or ל
+.github/workflows/l-run.yml|ל run|manual; push to l-run that changes the workflow or ל/**
+.github/workflows/blank.yml|CI|push or pull request to main; manual
+held B1=nasm's branch carries 5 of the 8 (blank, identity, inbox, sha, wave); ring-check, tel-exit and l-run run on it only as far as the branch holds their file: not there
+
+# C. role triggers: plan/roles.cells, one line per member (the line or event that calls the role)
+
+# D. flow bug → the owner's Inbox and the guard
+held D1 inbox=a flow bug is written to inbox/nasm.md on this branch and pushed; inbox.yml ends red; the red run lands in the owner's GitHub Inbox
+held D2 guard=the same lines go to the guard by message from nasm: CHNK|nasm|guard|bug|<id>|<what>|<where>
+held D3 the guard's leave, the user's words: "ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"|the guard may resolve a flow bug only by a trigger to an agent (a scheduled task or a line that fires into a letter's session); not by computing, writing, pushing or editing itself|nasm carries the words; nasm cannot change the guard's settings or its supervisor's contract: those are the guard's and the owner's

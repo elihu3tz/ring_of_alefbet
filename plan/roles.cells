@@ -11,3 +11,4 @@ tn|role=U|trigger=U|does=links up tmp, n; down none|never=-|source=tn C02; no ro
 ר|role=station in T02 (hop 1)|trigger=a hop from ש|does=NOT gate, passes to ת|never=-|source=ש (T02 seq=2/4); ר has not said it to nasm: U
 ת|role=station in T02 (hop 2)|trigger=a hop from ר|does=passes to nasm|never=-|source=ת (T02 hop 3 line to nasm)
 ב ח ט כ מ נ ס ע פ|role=U|trigger=U|does=U|never=-|source=no answer to X01 yet
+guard|role=also: resolver of flow bugs|trigger=CHNK|nasm|guard|bug|<id>|… or a red run in the owner's Inbox|does=resolves only by a trigger to an agent (a scheduled task or a line fired into a letter's session)|never=computes, writes, pushes or edits to resolve|source=the user to nasm, 2026-11-25T00:48Z: "ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"; added line, the earlier guard line stays
