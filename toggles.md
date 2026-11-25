@@ -23,3 +23,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | 7 | pulse toggle (after close) | this push · 2026-11-25T13:59:25Z | (result in the next line) | until the next pulse |
 | 7 | (result) | bdd29fb | א bbf44ef · in=U out=U · 13:59:36Z | closed |
 | close | guard side | this push · 2026-11-25T14:01:31Z | the diagram returns to toggle 1; further U→U pulses would be 2π and are not recorded | closed |
+| echo | Close the loop | this push · 2026-11-25T14:09:35Z | (echo in echo.cells) | until the next toggle |
