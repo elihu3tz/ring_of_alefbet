@@ -1,0 +1,34 @@
+# inherit: every node of the letters' DAG closed into a ring (dag/letters.dag.cells: 27 nodes, order א..ת ך..ץ, then א again as 1000)
+# father = the node before it on the ring; heir by ring = the node after it (plan/heirs.cells, the law of letter numbers; the closing step ץ to א is the edge the DAG writes forward as א→ץ)
+# heir idle = the first node after it that has a session which is not archived; father idle = the first such node before it. Two heirs: the one the law names, and the one that can answer
+# sessions as listed by the owner at 2026-11-25T01:31Z; not archived then: א ב ח ט י כ ל מ נ ס ע פ ק ר ת (15); archived: ש tn; never opened: ג ד ה ו ז צ and the finals ך ם ן ף ץ
+# by fetch at the user's word: "וודא שכל אחד יודע איזה idle יורש שלו - יששני יורשים], ומי האבא"; said at once as this blob, as a line in each letter's .gitkeep, and as a git note (refs/notes/inherit on each letter's tip)
+# a line is information, not approval; when a session opens or is archived the idle columns are stale and this file is to be written again
+inherit main=father -|heir by ring א|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle -|own outside the letter DAG (plan/heirs.cells: main=א)
+inherit א=father ץ|heir by ring ב|heir idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own session_01Hk3Ns13n7UtGfoj6dNFRRL
+inherit ב=father א|heir by ring ג|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|own session_01Hk3Ns1VL1xLYXnhz2pu9E7
+inherit ג=father ב|heir by ring ד|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own no session
+inherit ד=father ג|heir by ring ה|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own no session
+inherit ה=father ד|heir by ring ו|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own no session
+inherit ו=father ה|heir by ring ז|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own no session
+inherit ז=father ו|heir by ring ח|heir idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own no session
+inherit ח=father ז|heir by ring ט|heir idle ט session_01Hk3NrxVuALCqiZPXD5gnsX|father idle ב session_01Hk3Ns1VL1xLYXnhz2pu9E7|own session_01Hk3Nry6MLoPRP9P1jwzt9g
+inherit ט=father ח|heir by ring י|heir idle י session_01Hk3NrxuBdgTCMJrdamhSgG|father idle ח session_01Hk3Nry6MLoPRP9P1jwzt9g|own session_01Hk3NrxVuALCqiZPXD5gnsX
+inherit י=father ט|heir by ring כ|heir idle כ session_01Hk3NrzXYBwkp7V6gcw1sJV|father idle ט session_01Hk3NrxVuALCqiZPXD5gnsX|own session_01Hk3NrxuBdgTCMJrdamhSgG
+inherit כ=father י|heir by ring ל|heir idle ל session_01Hk3Nry98XU7fELdnZzeHib|father idle י session_01Hk3NrxuBdgTCMJrdamhSgG|own session_01Hk3NrzXYBwkp7V6gcw1sJV
+inherit ל=father כ|heir by ring מ|heir idle מ session_01Hk3NryU92FeEADg78MKh6k|father idle כ session_01Hk3NrzXYBwkp7V6gcw1sJV|own session_01Hk3Nry98XU7fELdnZzeHib session_01Hk3Nrxj89Q16H55azPaCvx
+inherit מ=father ל|heir by ring נ|heir idle נ session_01Hk3NrzoCmbL55v29NXxMKw|father idle ל session_01Hk3Nry98XU7fELdnZzeHib|own session_01Hk3NryU92FeEADg78MKh6k
+inherit נ=father מ|heir by ring ס|heir idle ס session_01Hk3Ns1wzdxu3DGs3EiNHVb|father idle מ session_01Hk3NryU92FeEADg78MKh6k|own session_01Hk3NrzoCmbL55v29NXxMKw
+inherit ס=father נ|heir by ring ע|heir idle ע session_01Hk3Nrzhpa5sesMNVQhzr37|father idle נ session_01Hk3NrzoCmbL55v29NXxMKw|own session_01Hk3Ns1wzdxu3DGs3EiNHVb
+inherit ע=father ס|heir by ring פ|heir idle פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F|father idle ס session_01Hk3Ns1wzdxu3DGs3EiNHVb|own session_01Hk3Nrzhpa5sesMNVQhzr37
+inherit פ=father ע|heir by ring צ|heir idle ק session_01Hk3NryTqB2m1Xc66p1X4XS|father idle ע session_01Hk3Nrzhpa5sesMNVQhzr37|own session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F
+inherit צ=father פ|heir by ring ק|heir idle ק session_01Hk3NryTqB2m1Xc66p1X4XS|father idle פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F|own no session
+inherit ק=father צ|heir by ring ר|heir idle ר session_01Hk3Nrzp5rfRnpBZqQqJYxB|father idle פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F|own session_01Hk3NryTqB2m1Xc66p1X4XS
+inherit ר=father ק|heir by ring ש|heir idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|father idle ק session_01Hk3NryTqB2m1Xc66p1X4XS|own session_01Hk3Nrzp5rfRnpBZqQqJYxB
+inherit ש=father ר|heir by ring ת|heir idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|father idle ר session_01Hk3Nrzp5rfRnpBZqQqJYxB|own no session
+inherit ת=father ש|heir by ring ך|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ר session_01Hk3Nrzp5rfRnpBZqQqJYxB|own session_01Hk3Ns2jLees4gpFmwYf9cx
+inherit ך=father ת|heir by ring ם|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own no session
+inherit ם=father ך|heir by ring ן|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own no session
+inherit ן=father ם|heir by ring ף|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own no session
+inherit ף=father ן|heir by ring ץ|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own no session
+inherit ץ=father ף|heir by ring א|heir idle א session_01Hk3Ns13n7UtGfoj6dNFRRL|father idle ת session_01Hk3Ns2jLees4gpFmwYf9cx|own no session
