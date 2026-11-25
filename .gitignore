@@ -229,3 +229,4 @@ __marimo__/
 # POINTER_1_CLAUDE_ACCOUNT: https://github.com/claude
 # POINTER_2_REPOSITORY_CONTRIBUTORS: https://github.com/elihu3tz/ring_of_alefbet/graphs/contributors
 # Intent: review/remove @claude attribution where supported; no claim of removal.
+# not(ignore) .githistory -- complement field of this file: ignore = NOT(history), and what is dropped here is kept there as memory; paired with .githistory blob 114f2106 as it stood before the pair; fields here: 92 ignore lines, 5 not(ignore) lines; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
