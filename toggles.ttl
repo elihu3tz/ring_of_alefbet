@@ -24,3 +24,4 @@ ring:close a ring:Close ; ring:side "guard" ; ring:at "2026-11-25T14:01:31Z"^^xs
 ring:echoLoop a ring:Toggle ; ring:choice "Close the loop" ; ring:at "2026-11-25T14:09:35Z"^^xsd:dateTime ; ring:fire "fire=א v=T" ; ring:echoTo "echo.cells" .
 ring:layers a ring:Close ; ring:at "2026-11-25T14:12:40Z"^^xsd:dateTime ; ring:cycle ( ring:time ring:station ring:path ring:source ring:value ring:time ) .
 ring:wakeBranches a ring:Toggle ; ring:choice "Ring through branches" ; ring:at "2026-11-25T14:14:27Z"^^xsd:dateTime .
+ring:notLoops a ring:Drawing ; ring:at "2026-11-25T14:18:00Z"^^xsd:dateTime ; ring:color "red" ; ring:pulsed false .

@@ -26,3 +26,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | echo | Close the loop | this push · 2026-11-25T14:09:35Z | (echo in echo.cells) | until the next toggle |
 | layers | Close the layers into a loop | this push · 2026-11-25T14:12:40Z | time ⟳, station ring א→…→ת→א (( )) = silent, path state→echo→closure→state, source guard→ring-wake→ChatGPT→guard, value T⇄F and U⟳U; layers time⇒station⇒path⇒source⇒value⇒time | closed |
 | wake | Ring through branches | this push · 2026-11-25T14:14:27Z | (close and echo in echo.cells) | until the next toggle |
+| not-loops | NOT loops, red | this push · 2026-11-25T14:18:00Z | drawn in toggles.mmd: paths, work branches, heirs, room⇄main; no branch pulsed | drawn |

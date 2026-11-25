@@ -36,3 +36,14 @@ flowchart LR
   end
   Ltime ==> Lst ==> Lpath ==> Lsrc ==> Lval ==> Ltime
   Lst -.-> W1["wake through branches · ring.yml v2 · 2026-11-25T14:14:27Z"]
+  %% NOT loops over the active branches, colored red (2026-11-25T14:18:00Z) — at the owner's answer: "נסה למעגלי not וצבע באדום"
+  subgraph Nnot["NOT loops · active branches"]
+    nS[state] -->|NOT| nEC[echo/chatgpt-bbf44ef] -->|NOT| nEL[echo/closure-bbf44ef] -->|NOT| nSC[stream-copy/M01] -->|NOT| nS
+    nW1[claude/hebrew-gematria-nasm] -->|NOT| nW2[claude/githistory-publish-conflict] -->|NOT| nW3[claude/inherit-notes] -->|NOT| nW4[claude/inherit-anchor] -->|NOT| nW5[nasm/notes] -->|NOT| nW1
+    nH1[notes/heirs] -->|NOT| nH2[keep/heirs] -->|NOT| nH1
+    nR[room] -->|NOT| nM[main] -->|NOT| nR
+  end
+  Lpath ==> Nnot ==> Lsrc
+  classDef red fill:#ffd6d6,stroke:#c00000,color:#7a0000,stroke-width:2px
+  class nS,nEC,nEL,nSC,nW1,nW2,nW3,nW4,nW5,nH1,nH2,nR,nM red
+  linkStyle default stroke:#c00000
