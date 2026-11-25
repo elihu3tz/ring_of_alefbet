@@ -36,3 +36,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | Ask S01 through the ring (toggle only) | this push · 2026-11-25T14:24:31Z | (close and echo in echo.cells) | until the answer toggles |
 | zlib | Archive and pulse | this push · 2026-11-25T14:25:56Z | archive/gematria-unpaired.tar blob ab59aa7 (from 9cf676c) + fire=א | until the echo |
 | ל | Ask the seam (toggle only) | this push · 2026-11-25T14:26:25Z | (result in the next line) | until the answer toggle |
+| ל | not(changed) to the owner (toggle only) | this push · 2026-11-25T14:28:58Z | (result in the next line) | until the owner's toggle |
