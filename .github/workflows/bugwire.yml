@@ -60,5 +60,4 @@ jobs:
           node --experimental-strip-types bugwire/validate.mts "msg/${{ github.ref_name }}.ini" | tee out.txt
           code=${PIPESTATUS[0]}
           { echo '```'; cat out.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          exit $code == (1 - exit $code )
-echo "{markdown content}" >> $GITHUB_STEP_SUMMARY
+          exit $code

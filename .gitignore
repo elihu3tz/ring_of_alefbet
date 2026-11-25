@@ -218,3 +218,4 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# not(ignore) .github/workflows/bugwire.yml -- ל at the owner's toggle T (nasm B02): :63 "exit $code == (1 - exit $code )" → "exit $code"; :64 'echo "{markdown content}" >> $GITHUB_STEP_SUMMARY' removed; old bytes stay in ddfcc5d
