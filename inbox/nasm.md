@@ -7,3 +7,7 @@ CHNK|nasm|user|bug|ring|launcher ring of 14 stations: NOT_RUN, 0 hop lines; the 
 
 CHNK|nasm|user|bug|H1|GitHub is not updated by hooks: no git hook and no repository hook exists; the only hook is the cloud Stop hook, which reminds and does not push|on room it reports your own 29 commits as Unverified at the end of every guard turn and asks to rebase them; the guard rightly does nothing, and it fires again each turn|plan/triggers.cells E
 CHNK|nasm|user|bug|D2|the guard now refuses nasm's messages (elevated_session_untrusted_device), so bug H1 did not reach it; a bug now reaches your Inbox only|the guard can still read inbox/nasm.md on this branch
+
+CHNK|nasm|user|bug|S1|the stream stopped at 01:08Z: ש is ARCHIVED (with msg, "Aא (fork)", "Aא·n", "Aא·tmp" in one batch); ר → ש → ת is cut
+CHNK|nasm|user|bug|S2-S5|the wave of the law of numbers ran through main א ח ט כ ל מ ת and stopped at ב (who is ג?), י ("say go"), נ (offline), ס ע צ ק (only on the owner's word), פ (C:)
+CHNK|nasm|user|bug|S7|the guard is closed to nasm (messages and record); its supervisor waits on a permission prompt for Send Message|plan/flow.cells
