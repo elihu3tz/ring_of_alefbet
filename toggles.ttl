@@ -27,3 +27,4 @@ ring:wakeBranches a ring:Toggle ; ring:choice "Ring through branches" ; ring:at 
 ring:notLoops a ring:Drawing ; ring:at "2026-11-25T14:18:00Z"^^xsd:dateTime ; ring:color "red" ; ring:pulsed false .
 ring:heirsLoop a ring:Move ; ring:at "2026-11-25T14:19:07Z"^^xsd:dateTime ; ring:hops ( "d9411ba" "2de9e77" "dc7404f" ) ; ring:close "notes/heirs out=F" .
 ring:toggleLamed a ring:Move ; ring:at "2026-11-25T14:20:18Z"^^xsd:dateTime ; ring:ref "refs/heads/ל" ; ring:commit "8ba99f6" ; ring:in "F" ; ring:out "T" .
+ring:closeLamed a ring:Close ; ring:at "2026-11-25T14:21:21Z"^^xsd:dateTime ; ring:ref "refs/heads/ל" ; ring:commit "d6e1818" ; ring:closes ring:toggleLamed .
