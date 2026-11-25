@@ -49,3 +49,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | C01 hop 2 → guard, bridge nasm ⇄ supervisor (toggle only) | this push · 2026-11-25T18:50:32Z | (result in the next line) | until guard's hop 3 |
 | ל | Understanding snapshot 1 (JSONL, fixed src) | this push · 2026-11-25T18:56:00Z | (result in the next line) | until the next snapshot |
 | ל | Role R01: scribe of the trialogue on the guard (toggle only) | this push · 2026-11-25T19:03:31Z | (result in the next line) | until the owner's toggle |
+| ל | Ask the owner: ok R01 (toggle only) | this push · 2026-11-25T19:07:01Z | (result in the next line) | until the owner's ok R01 |
