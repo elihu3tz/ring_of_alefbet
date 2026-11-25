@@ -4,3 +4,5 @@ flowchart LR
   M1 --> T2["toggle 2 · Pulse א only"] --> M2["move 246bd71 13:49:13Z · א 62dd09d in=U out=U 13:49:24Z"]
   M2 --> T3["toggle 3 · Pulse א with T"] --> M3["move pending · next hook turn"]
   M3 -.-> M3b["move 3 · this push · fire=א v=T"]
+  M3b --> R3["result 3 · א 50f8f07 in=T out=F 13:51:59Z"]
+  R3 --> T4["toggle 4 · Pulse א with F"] --> M4["move 4 · this push · fire=א v=F"]

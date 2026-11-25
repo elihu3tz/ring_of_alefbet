@@ -12,3 +12,5 @@ Note:    append only; ttl = until the next toggle replaces it
 | 2 | Pulse א only | 246bd71 · 13:49:13Z | א 62dd09d · in=U out=U · 13:49:24Z | until toggle 3 |
 | 3 | Pulse א with T | pending | | until the next toggle |
 | 3 | Pulse א with T | this push · 2026-11-25T13:51:43Z | (result in the next line) | until the next toggle |
+| 3 | (result) | af35ed5 | א 50f8f07 · in=T out=F · 13:51:59Z | until toggle 4 |
+| 4 | Pulse א with F | this push · 2026-11-25T13:53:06Z | (result in the next line) | until the next toggle |

@@ -10,3 +10,5 @@ ring:move246bd71 a ring:Move ; ring:commit "246bd71" ; ring:at "2026-11-25T13:49
 
 ring:toggle3 a ring:Toggle ; ring:choice "Pulse א with T" ; ring:move ring:pending ; ring:ttlUntil ring:nextToggle .
 ring:toggle3 ring:move ring:move3 . ring:move3 a ring:Move ; ring:at "2026-11-25T13:51:43Z"^^xsd:dateTime ; ring:fire "fire=א v=T" .
+ring:move3 ring:commit "af35ed5" ; ring:result "א 50f8f07 in=T out=F" ; ring:closedAt "2026-11-25T13:51:59Z"^^xsd:dateTime . ring:toggle3 ring:ttlUntil ring:toggle4 .
+ring:toggle4 a ring:Toggle ; ring:choice "Pulse א with F" ; ring:move ring:move4 ; ring:ttlUntil ring:nextToggle . ring:move4 a ring:Move ; ring:at "2026-11-25T13:53:06Z"^^xsd:dateTime ; ring:fire "fire=א v=F" .
