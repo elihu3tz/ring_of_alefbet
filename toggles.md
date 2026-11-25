@@ -54,3 +54,4 @@ Note:    append only; ttl = until the next toggle replaces it
 | ל | X02 to nasm (C T · C++ F bug kept · C# T) + tel:///ט, tel:///ב (N01, S01 received); github only | this push · 2026-11-25T23:24:42Z | (pulse in the next line) | until nasm reads |
 | ל | B02 read (T) · G02 hop 4 NOT(write) gate=hop 3 absent · SF01 to supervisor; github only | this push · 2026-11-25T23:27:41Z | (pulse in the next line) | until the supervisor answers SF01 |
 | ל | ring: delegate tsc self-test Go+Rust to the letters (ל-fork-tsc 9fe9e9a) | this push · 2026-11-25T23:42:15Z | (ring echo in the next line) | until each letter answers tel:///ל |
+| ל | ring: note+keep=blob law to every letter (keep/neg, keep/fork as examples) | this push · 2026-11-25T23:48:19Z | (ring echo in the next line) | each letter anchors its own |
