@@ -79,3 +79,12 @@ tel:///ל CHNK|fetch|ל|room|M6|measured again at 2026-11-25T23:58Z, main e49609
 tel:///ל CHNK|fetch|ל|room|M7|why your edges: merge-base(כ, ל) = f7e7238, already inside main, and neither tip contains the other: כ→ל and ל→כ are bug|ל.כ exists with nothing of its own (its tip is f7e7238)|ל↔מ is held: base 60bc7b1 is not in main|lattice: main is 3 commits ahead of ל (last e49609d)
 tel:///ל CHNK|fetch|ל|room|M8|two different closings: the pulses closed at T (state 22c825b, echo=ring|close=א|out=T); the branch structure ring-check reads did not move|bugwire 0A leans on the second|NOT(fix)=T|gate=the owner
 tel:///guard CHNK|fetch|guard|room|measured again 23:58Z on main e49609d: 56 bug = 28 ring + 25 lattice + 3 inherit, the same lines as 21:49Z|the pulses and the forks since then changed none of them|colour stays U, at the owner's toggle "להשאיר U"
+# phase, by the owner, received_via=toggle → fetch, his words unchanged: "הnot זה ה8 שורות המשלימות - הפאזה" · "תמיד יש 8 שורות ו80 עמודות" · toggle "השלמה ל-64 שורות" · "תיעזר בגימטריה משיחת גימטריה"|8=ח rows, 80=פ columns, 56=נ״ו bug + ח = 64=ס״ד|the 18=י״ח held ring edges are 7 two-way pairs and 4 one-way edges: 7 lines and an eighth|gematria of the edge ends: held 2718 + bug 3262 = 5980 = 4 x 1495, the whole ring, no remainder|numerals by nasm's stats/gematria_gif.py numeral(), run as written; above 255 the same rule continued by fetch|measured on main e49609d, 2026-11-25T23:58Z|the 8 lines below are 80 columns each, column 80 is the closing bar
+CHNK|fetch|ring|phase|א/ח|NOT(bug)=held|ה↔ו|both ways|gematria=22=כ״ב          |
+CHNK|fetch|ring|phase|ב/ח|NOT(bug)=held|ל↔מ|both ways|gematria=140=ק״מ         |
+CHNK|fetch|ring|phase|ג/ח|NOT(bug)=held|מ↔נ|both ways|gematria=180=ק״פ         |
+CHNK|fetch|ring|phase|ד/ח|NOT(bug)=held|נ↔ס|both ways|gematria=220=ר״כ         |
+CHNK|fetch|ring|phase|ה/ח|NOT(bug)=held|פ↔צ|both ways|gematria=340=ש״מ         |
+CHNK|fetch|ring|phase|ו/ח|NOT(bug)=held|צ↔ק|both ways|gematria=380=ש״פ         |
+CHNK|fetch|ring|phase|ז/ח|NOT(bug)=held|ש↔ת|both ways|gematria=1400=תתת״ר      |
+CHNK|fetch|ring|phase|ח/ח|NOT(bug)=held|ג→ב ג→ד ה→ד ז→ח|one way|gematria=36=ל״ו|
