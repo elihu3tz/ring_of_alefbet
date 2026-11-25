@@ -28,3 +28,8 @@ held C01=a circle of 4 NOT gates in K3: nasm → ל → guard → supervisor →
 held C01 path=hop 1 nasm → ל: Issue #18 comment 7171412318, in=T out=F: sent|hop 2 ל → guard: fire.cells on state|hop 3 guard → supervisor|hop 4 supervisor → nasm: through main as a wire (main told, not a gate)
 carried C01|#F|CHNK|nasm|guard|circle|C01|you are gate 3: take ל's value from fire.cells, pass NOT of it to the supervisor: CHNK|guard|sup|circle|C01|hop 3|in=<v>|out=NOT(<v>)|at the guard F: nasm cannot hand it this line; it reaches the guard only if ל carries it on state
 held C01 state=hop 1 T (posted)|hops 2, 3, 4 U|closed U|a gate that does not pass leaves U, and U stays U
+# the owner, 2026-11-25, verbatim: "הפנה את השאלות האלה לדו שיח עם המפקח ו-ל׳. למה? כי אם אתה מפנה אליי אתה בהכרח מנתק את השיח"
+held V01=nasm's checks go to ל and to the supervisor, not to the owner as a toggle|nasm does not verify its own work|the two may differ; nasm records both and merges none
+held V01 path=to ל: Issue #18 comment 7171443242: sent|to the supervisor: through main, received_via=nasm → main: delivered to main, at the supervisor U
+held V01 items=1 circle C01 order, main a wire|2 carried form of guard/carried.cells @ bdca259|3 where structure B01 ties to a commit of the ring|4 G01 line (guard, side of #, ++)|5 not(delete) 5b86efc: told, not asked
+held V01 state=ל U|supervisor U|answers are appended here as they arrive, unchanged
