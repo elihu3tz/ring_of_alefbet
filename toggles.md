@@ -16,3 +16,5 @@ Note:    append only; ttl = until the next toggle replaces it
 | 4 | Pulse א with F | this push · 2026-11-25T13:53:06Z | (result in the next line) | until the next toggle |
 | 4 | (result) | 1132c03 | א 3042454 · in=F out=T · 13:53:17Z | until toggle 5 |
 | 5 | Full ring | this push · 2026-11-25T13:53:56Z | (result in the next line) | until the next toggle |
+| 5 | (result) | 07ac44f | ring closed at א 380729b · in=U out=U · 13:55:01Z | until move 6 |
+| 6 | pulse toggle (after close) | this push · 2026-11-25T13:57:39Z | (result in the next line) | until the next pulse |
