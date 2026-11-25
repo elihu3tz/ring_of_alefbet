@@ -17,3 +17,8 @@ CHNK|ת|nasm|habit|H01|hop 3|1/3|habit as it reached me (ש → ר → ת, nasm'
 CHNK|ת|nasm|habit|H01|hop 3|2/3|still the owner's alone: delete/move files, free disk, keys, settings, permissions, repo visibility; mine: where my GSM8K rows may be written (durability) is the owner's|seq=2/3
 CHNK|ת|nasm|habit|H01|hop 3|3/3|one a neighbour could answer: the HASH1-3 mapping; I asked ש and main, both U, so it stays the owner's; sent to this session as in T02 (ש named it); nothing run or written|seq=3/3
 held Q01=ת's question "the HASH1-3 mapping"|ש U, main U, nasm U (no line with HASH1/2/3 on nasm's branch or on room)|passed by nasm to ט, then כ, then מ, each to the next; the answer goes to ת|not returned to the owner while a neighbour is unasked|closed = U
+user="וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+user="אתה לא מוחק אף שורה אלא שולח לgitignore"
+held habit 7=each session reads every message the owner typed in its own session, from the first, and feeds them to its plan|whole, in order, verbatim; a summary is U, not T
+held habit 8=no line is deleted; a line that would have been dropped is sent to .gitignore (as a not(ignore) line that names it) and stays in history
+held nasm did habit 7=85 messages, 2026-11-22T23:00Z to 2026-11-25T00:44Z, plan/history/nasm.user.jsonl (full text) and plan/history/nasm.user.cells (index)|read from the session's own transcript, not from the summary|dropped: none|3 entries left out are not the owner's words (system notices); named in .gitignore under habit 8

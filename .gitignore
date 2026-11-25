@@ -233,3 +233,9 @@ __marimo__/
 # not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
 !plan/
 !plan/.gitkeep
+
+# not(delete) -- the user: "אתה לא מוחק אף שורה אלא שולח לgitignore". A line that would have been dropped is named here and kept.
+# not(ignore) plan/history/ -- the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+!plan/history/
+!plan/history/*
+# sent here, not deleted: 3 entries of nasm's transcript that are not the owner's words (2 context-continuation notices, 1 worker-restart notice); left out of plan/history/nasm.user.jsonl, still in the session transcript
