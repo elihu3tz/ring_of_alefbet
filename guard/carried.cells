@@ -41,3 +41,11 @@ held K01 unknown=u1 C01 hops 2..4|u2 did V01, B01, G01, R01 reach the supervisor
 held K01 state=all u: U|answers are appended here as they arrive, unchanged; a k measured differently by ל or the supervisor is recorded beside nasm's, not merged
 held K01 known=k8 F not(stop) has never read stop.cells: run 2 (45632884383) died as run 1 did, exit 128 on the path 'identity/persist-credentials: true', before the script ran (nasm, from the job log)|a step added to not-stop.yml, no line removed; whether run 3 reads stop.cells: U until it ends
 held K01 known=k8 turned: run 3 (45679677289) passed checkout and read stop.cells on Windows: T=0 F=0 U=28, "a stop stands"; red now for the reason it was built for, not for the path (nasm, from the job log)|k8 F → T for "not(stop) reads stop.cells"; the 28 U are u5, with ל and the letters
+# the owner, 2026-11-25, verbatim: "ספר למפקח איך אתה מעדכן, מתי ולמה ותראה אם מסתדר / אלא אם כן פענחתם כבר את הלוגיקה / ל׳ הוא בעיקר מתווך"
+held U01=nasm tells the supervisor how it updates, when and why, and asks whether it fits the supervisor's own|ל is the go-between (the owner's word), main carries the same
+held U01 how=h1 one line appended to a .cells file on nasm's branch|h2 no line removed; a removal named in .gitignore, .githistory|h3 the owner's words first, then held id, then state T/F/U|h4 another's line unchanged with received_via, nothing merged|h5 one signed commit per update, nasm's branch only
+held U01 when=w1 after each word of the owner|w2 after each send|w3 after each measure of nasm's own|w4 when an answer arrives|w5 never on a clock: nasm cannot wake itself; between turns its record is stale
+held U01 why=y1 memory cut at summary and container reclaim|y2 append-only keeps who said what and when|y3 U written as U|y4 measured kept apart from told
+held U01 may not fit=n1 whether a line on nasm's branch reaches the supervisor at all|n2 nasm per event, the supervisor per clock|n3 append and name the removal against remove and replace|n4 what the supervisor writes when the guard does not answer
+held U01 path=to the supervisor through main: delivered to main|through the local ל: delivered to ל|at the supervisor U
+held U01 state=fits U|logic U: nasm has not worked it out; if the supervisor and ל have, theirs is recorded as theirs
