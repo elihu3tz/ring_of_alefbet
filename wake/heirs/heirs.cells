@@ -1,0 +1,27 @@
+# heirs.cells — letter | state | session | heir+ (next idle forward) | heir- (next idle back) | father | father source
+# idle = SESSION_STATUS_IDLE in list_sessions (mine, limit 40) read 2026-11-25 ~01:31Z; a letter's heirs inherit it when it is not idle
+# a running or archived heir is skipped; father T only from parent_session_id, else U with where it came from
+א | RUNNING | session_01Hk3Ns13n7UtGfoj6dNFRRL | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | ת session_01Hk3Ns2jLees4gpFmwYf9cx | U | listing has no parent
+ב | IDLE | session_01Hk3Ns1VL1xLYXnhz2pu9E7 | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ת session_01Hk3Ns2jLees4gpFmwYf9cx | main | title 'derived from main's load' (U)
+ג | NONE | - | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | no session in the listing (limit 40)
+ד | NONE | - | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | no session in the listing (limit 40)
+ה | NONE | - | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | no session in the listing (limit 40)
+ו | NONE | - | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | no session in the listing (limit 40)
+ז | ARCHIVED | - | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | ח reports ז archived 2026-11-24 22:53Z, ה carries its link (U)
+ח | IDLE | session_01Hk3Nry6MLoPRP9P1jwzt9g | ט session_01Hk3NrxVuALCqiZPXD5gnsX | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | U | listing has no parent
+ט | IDLE | session_01Hk3NrxVuALCqiZPXD5gnsX | י session_01Hk3NrxuBdgTCMJrdamhSgG | ח session_01Hk3Nry6MLoPRP9P1jwzt9g | א | ש's report: letters started by א (U)
+י | IDLE | session_01Hk3NrxuBdgTCMJrdamhSgG | כ session_01Hk3NrzXYBwkp7V6gcw1sJV | ט session_01Hk3NrxVuALCqiZPXD5gnsX | U | listing has no parent
+כ | IDLE | session_01Hk3NrzXYBwkp7V6gcw1sJV | ל session_01Hk3Nry98XU7fELdnZzeHib | י session_01Hk3NrxuBdgTCMJrdamhSgG | U | listing has no parent
+ל | IDLE | session_01Hk3Nry98XU7fELdnZzeHib | מ session_01Hk3NryU92FeEADg78MKh6k | כ session_01Hk3NrzXYBwkp7V6gcw1sJV | U | local ל; cloud ל = session_01Hk3Nrxj89Q16H55azPaCvx (desktop_app, no parent)
+מ | IDLE | session_01Hk3NryU92FeEADg78MKh6k | נ session_01Hk3NrzoCmbL55v29NXxMKw | ל session_01Hk3Nry98XU7fELdnZzeHib | U | listing has no parent
+נ | IDLE | session_01Hk3NrzoCmbL55v29NXxMKw | ס session_01Hk3Ns1wzdxu3DGs3EiNHVb | מ session_01Hk3NryU92FeEADg78MKh6k | main | title 'derived from main's load' (U)
+ס | IDLE | session_01Hk3Ns1wzdxu3DGs3EiNHVb | ע session_01Hk3Nrzhpa5sesMNVQhzr37 | נ session_01Hk3NrzoCmbL55v29NXxMKw | U | listing has no parent
+ע | IDLE | session_01Hk3Nrzhpa5sesMNVQhzr37 | פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F | ס session_01Hk3Ns1wzdxu3DGs3EiNHVb | U | listing has no parent
+פ | IDLE | session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F | ק session_01Hk3NryTqB2m1Xc66p1X4XS | ע session_01Hk3Nrzhpa5sesMNVQhzr37 | main | title 'derived from main's load' (U)
+צ | NONE | - | ק session_01Hk3NryTqB2m1Xc66p1X4XS | פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F | U | no session in the listing (limit 40)
+ק | IDLE | session_01Hk3NryTqB2m1Xc66p1X4XS | ר session_01Hk3Nrzp5rfRnpBZqQqJYxB | פ session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F | U | listing has no parent
+ר | IDLE | session_01Hk3Nrzp5rfRnpBZqQqJYxB | ת session_01Hk3Ns2jLees4gpFmwYf9cx | ק session_01Hk3NryTqB2m1Xc66p1X4XS | U | listing has no parent
+ש | ARCHIVED | session_01Hk3NrzuKcnQebkyUJ7h2yS | ת session_01Hk3Ns2jLees4gpFmwYf9cx | ר session_01Hk3Nrzp5rfRnpBZqQqJYxB | א | ש's own report: started by א local_8760de29 (U)
+ת | IDLE | session_01Hk3Ns2jLees4gpFmwYf9cx | ב session_01Hk3Ns1VL1xLYXnhz2pu9E7 | ר session_01Hk3Nrzp5rfRnpBZqQqJYxB | U | listing has no parent
+# cloud tree (parent_session_id, T): NASM session_01Hk3NrwzVbU1ck16b9fK8G5 → nasm·fetch session_01Hk3NrxHbjnnAdt79Kg4j9e → guard session_01Hk3NryLeZeBZQWDoTs7ECW → supervisor session_01Hk3Ns13bx53vo9EvfFwsk5
+# cloud heirs (idle at the read): guard → nasm·fetch (its father, IDLE), second heir U (supervisor is RUNNING); supervisor → nasm·fetch (grandfather, IDLE) and NASM (IDLE)
