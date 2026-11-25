@@ -239,3 +239,10 @@ __marimo__/
 !plan/history/
 !plan/history/*
 # sent here, not deleted: 3 entries of nasm's transcript that are not the owner's words (2 context-continuation notices, 1 worker-restart notice); left out of plan/history/nasm.user.jsonl, still in the session transcript
+
+# commute -- .gitignore and .githistory are two complementary fields; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# The other field is .githistory: every not() line here has a line there "# commute gitignore=<pattern>|…". Checked by plan/commute.py.
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"
+!console.log
+# not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
+!dag/chnkstream.log

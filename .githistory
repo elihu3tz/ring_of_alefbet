@@ -870,3 +870,18 @@
 # held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows on a blob that is no turn of main: origin/ב:.gi ב; origin/ט:.gi ט; origin/מ:.gi מ; origin/n:.gi n; origin/tn:.g tn ⟵ git ls-tree of every row
 # bug githistory nasm=the line "held gitignore rows" above names five rows by a failed lookup ("origin/ב:.gi ב; ..."): the script printed the name it could not resolve as if it were a blob; kept, not erased ⟵ .githistory@e962e84
 # held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows with no .gitignore at all: ב ט מ n tn|rows on a blob that is no turn of main: none ⟵ git cat-file -e of every row
+
+# ---- 2026-11-25 commute: .gitignore and .githistory as complementary fields, append only (by nasm at the user's word)
+# user="חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# held commute fields=I: what .gitignore's rules leave out|H: what git holds, with history|complementary when no path is in both|[I,H] = I ∩ H; the fields commute when it is empty ⟵ plan/commute.py
+# bug commute nasm=before this block [I,H] held 2 paths: console.log, dag/chnkstream.log (tracked and ignored by "*.log"); and none of the 8 not() lines of .gitignore had a line here ⟵ plan/commute.py, first run
+# commute gitignore=__pycache__/|.gitignore line 2|.pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי" ⟵ .gitignore:2
+# commute gitignore=*.py[codz]|.gitignore line 3|.pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי" ⟵ .gitignore:3
+# commute gitignore=*.so|.gitignore line 7|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:7
+# commute gitignore=lib/|.gitignore line 17|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:17
+# commute gitignore=lib64/|.gitignore line 18|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:18
+# commute gitignore=plan/|.gitignore line 233|the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה" ⟵ .gitignore:233
+# commute gitignore=not(delete)|.gitignore line 237|the user: "אתה לא מוחק אף שורה אלא שולח לgitignore". A line that would have been dropped is named here and kept. ⟵ .gitignore:237
+# commute gitignore=plan/history/|.gitignore line 238|the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan" ⟵ .gitignore:238
+# commute gitignore=console.log|.gitignore line 245|a path with history may not also be ignored: it stood in both fields under "*.log" ⟵ .gitignore:245
+# commute gitignore=dag/chnkstream.log|.gitignore line 247|the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since ⟵ .gitignore:247
