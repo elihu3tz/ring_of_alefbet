@@ -1,0 +1,11 @@
+# toggles.ttl — the owner's toggles and the guard's moves, append only (Turtle, with time-to-live)
+@prefix ring: <https://github.com/elihu3tz/ring_of_alefbet/tree/state#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ring:toggle1 a ring:Toggle ; ring:choice "Full ring every hook turn" ; ring:move ring:move46ba793 ; ring:ttlUntil ring:toggle2 .
+ring:move46ba793 a ring:Move ; ring:commit "46ba793" ; ring:at "2026-11-25T13:47:07Z"^^xsd:dateTime ; ring:result "ring closed at א 886f20e" ; ring:closedAt "2026-11-25T13:48:02Z"^^xsd:dateTime .
+
+ring:toggle2 a ring:Toggle ; ring:choice "Pulse א only" ; ring:move ring:move246bd71 ; ring:ttlUntil ring:toggle3 .
+ring:move246bd71 a ring:Move ; ring:commit "246bd71" ; ring:at "2026-11-25T13:49:13Z"^^xsd:dateTime ; ring:result "א 62dd09d in=U out=U" ; ring:closedAt "2026-11-25T13:49:24Z"^^xsd:dateTime .
+
+ring:toggle3 a ring:Toggle ; ring:choice "Pulse א with T" ; ring:move ring:pending ; ring:ttlUntil ring:nextToggle .
