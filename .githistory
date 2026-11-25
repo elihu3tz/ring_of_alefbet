@@ -5,3 +5,5 @@
 # fire.cells "fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53|by=guard" ⟵ 4d7b1bd; the sender was the guard, not א
 # wake.yml, third version (fires the newest fire= line; no echo) ⟵ blob 2af9404 (4d7b1bd); replaced by the guard on 2026-11-25T14:09:35Z with the echo version
 # ring.yml, first version (stations only from refs/agents; silent stations carried as U; no echo) ⟵ blob 3ef73fe (cbdcca4); replaced by the guard on 2026-11-25T14:14:27Z with the branches version
+# wake.yml, fourth version (fires the newest fire= line and echoes; a target with no refs/agents head is carried U) ⟵ blob 8cc9639 (f874397); replaced by the guard at the owner's toggle "Edges A+B" with the branch fallback
+# ring.yml, second version (branches fallback; start v=T fixed) ⟵ blob daa092d (6569555); replaced by the guard at the owner's toggle "Edges A+B" with the start read from the line's v= or א's last out
