@@ -1,0 +1,22 @@
+# commute.cells — .gitignore = I, .githistory = H, read on HEAD (51533af); blank lines not counted
+# per commit: sizes, lines born, lines that flowed I→H and H→I, lines lost from I ∪ H, overlap I ∩ H
+a2b1434 | I 178 | H 0 | born 178 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+737094d | I 181 | H 0 | born 3 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+7dd4384 | I 183 | H 0 | born 2 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+2cb1e3e | I 1034 | H 0 | born 851 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+6bfb466 | I 1035 | H 0 | born 1 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+92892f5 | I 183 | H 854 | born 3 | I→H 851 | H→I 0 | lost 1 | I∩H 0 | commutator ≠ 0
+3a1b965 | I 183 | H 854 | born 0 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+0079b2b | I 183 | H 856 | born 1 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+7c62f4b | I 188 | H 856 | born 5 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+5519034 | I 192 | H 856 | born 4 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+88d3b71 | I 192 | H 867 | born 11 | I→H 0 | H→I 0 | lost 0 | I∩H 0 | commutes
+
+# fields at the tip: I only 192 · H only 867 · both (U) 0 · lost 0 · lines ever 1059
+# complement in(I) = NOT in(H): T
+# commutation [I,H] = 0 at the tip: T
+# transient (lost at a commit, back later): 1 · 92892f5 "# ---- the ring's bugs: every bug line of every letter, kept"
+
+# ── both (U): the same line in I and H ──
+
+# ── lost: in neither field at the tip; the bytes are still in git at the commit before 'lost' ──
