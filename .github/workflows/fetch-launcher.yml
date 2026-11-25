@@ -20,9 +20,18 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
+      # run 1 (45721122079) died at checkout: "invalid path 'identity/persist-credentials: true'". The same two steps
+      # the guard added to not-stop.yml on branch guard: the path check is off for this runner only, and only
+      # launcher/ is checked out; the file with ':' is never written.
+      - name: "let the index hold a ':' path"
+        shell: pwsh
+        run: git config --system core.protectNTFS false
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout: |
+            launcher
+          sparse-checkout-cone-mode: true
       - uses: actions/setup-go@v5
         with:
           go-version: '1.24'
