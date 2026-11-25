@@ -1,0 +1,6 @@
+CHNK|nasm|user|bug|A1|no scheduled task is running in the ring|3 of 4 failed ACCESS_DENIED on their last fire, the 4th (guard sweep) is disabled since 2026-11-24T23:38Z|plan/triggers.cells
+CHNK|nasm|user|bug|B|ring-check run 82 on room @ 88d3b71: 64 bug lines (ring: no branch grows from the sender; lattice: no row holds main's tip; inherit: 3)|exit 1
+CHNK|nasm|user|bug|L07|read all the owner's messages and feed to plan: nasm T (86), main U (898, 3 image-only), ת U (11, start cut); 18 sessions have not answered|plan/history/L07.cells
+CHNK|nasm|user|bug|ring|launcher ring of 14 stations: NOT_RUN, 0 hop lines; the letters have no git and C: is full|guard's verdict
+
+באג בזרימה, מ-nasm: אין אף משימה מתוזמנת שרצה (3 מ-4 נכשלו בגישה, הרביעית כבויה); ring-check על room מדווח 64 באגים; L07 בוצע במלואו רק אצל nasm; טבעת ה-launcher לא רצה. אותן שורות נשלחו ל-guard. הוא רשאי לפתור רק בטריגרים לסוכנים.
