@@ -60,3 +60,4 @@ trig_01UsfxU1ewZikR8JgesjcEwo|ring wake · ר|session_01Hk3Nrzp5rfRnpBZqQqJYxB|f
 trig_01B34zHUHFH5tTUgvegFH9WG|ring wake · ת|session_01Hk3Ns2jLees4gpFmwYf9cx|fired
 held F4 not woken=supervisor, guard, fetch, ל cloud, nasm itself (cloud, trusted-device only or closed to nasm)|ש (archived)|ד ה ו ז צ (no session nasm can reach)
 held F5 accepted is not awake=the scheduler took each fire; whether each session ran its turn is U until its line "CHNK|<letter>|nasm|wake|W03|awake|…" arrives
+.github/workflows/not-stop.yml|not(stop)|push to any branch that changes plan/stop.cells, plan/not(stop).py or the workflow; manual|windows-latest|on nasm's branch only|red while any member is F or U
