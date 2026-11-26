@@ -1,10 +1,15 @@
-name: All Lean experiments — eleven parallel lanes
+name: All Lean experiments — FormalConjectures Navier–Stokes — eleven lanes
 on:
   push:
     branches: [experiment/anthropic-navier-stokes-lean]
     paths: [.github/workflows/all-lean-eleven.yml]
 permissions:
   contents: read
+env:
+  FORMAL_CONJECTURES_REPO: google-deepmind/formal-conjectures
+  FORMAL_CONJECTURES_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+  FORMAL_CONJECTURES_FILE: FormalConjectures/Millennium/NavierStokes.lean
+  FORMAL_CONJECTURES_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
 jobs:
   flow:
     runs-on: ubuntu-latest
@@ -79,6 +84,30 @@ jobs:
             cat lane/summary.json
           } >> "$GITHUB_STEP_SUMMARY"
           exit "$code"
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p lane
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "flow",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "finite flow diagnostic; not a proof of the Millennium statements",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -277,6 +306,30 @@ jobs:
           raise SystemExit(code)
           
           PY
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p sat-lane
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "sat",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "independent SAT benchmark; no reduction from Navier-Stokes established",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("sat-lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -331,6 +384,30 @@ jobs:
             printf 'U\n' > lane/lean-exit.txt
           fi
           test "$numeric" -eq 0 && test "$code" -eq 0
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p lane
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "riemann",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "independent Riemann benchmark; no implication for Navier-Stokes established",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -340,7 +417,7 @@ jobs:
 
   certificate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout immutable certificate source
         uses: actions/checkout@v4
@@ -428,6 +505,72 @@ jobs:
           LEAN
           lake env lean Audit.lean | tee "$out/lean.log"
           printf '0\n' > "$out/lean-exit.txt"
+      - name: Checkout pinned FormalConjectures target
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Build and audit the exact Millennium NavierStokes declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/certificate-audit"
+          cd formal-conjectures
+          test "$(git rev-parse HEAD)" = "$FORMAL_CONJECTURES_COMMIT"
+          test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
+          cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
+          lean --version | tee "$out/formal-conjectures-engine.txt"
+          lake exe cache get > "$out/formal-conjectures-cache.log" 2>&1
+          lake build FormalConjectures.Millennium.NavierStokes > "$out/formal-conjectures-build.log" 2>&1
+          cat > ExperimentTargetAudit.lean <<'LEAN'
+          import FormalConjectures.Millennium.NavierStokes
+          #check NavierStokes.NavierStokesExistenceAndSmoothness
+          #check NavierStokes.navier_stokes_existence_and_smoothness_R3
+          #check NavierStokes.navier_stokes_existence_and_smoothness_periodic
+          #check NavierStokes.navier_stokes_breakdown_R3
+          #check NavierStokes.navier_stokes_breakdown_periodic
+          #print axioms NavierStokes.navier_stokes_existence_and_smoothness_R3
+          #print axioms NavierStokes.navier_stokes_existence_and_smoothness_periodic
+          #print axioms NavierStokes.navier_stokes_breakdown_R3
+          #print axioms NavierStokes.navier_stokes_breakdown_periodic
+          LEAN
+          lake env lean ExperimentTargetAudit.lean | tee "$out/formal-conjectures-lean.log"
+          printf '0\n' > "$out/formal-conjectures-lean-exit.txt"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "certificate-audit"
+          log = (root / "formal-conjectures-lean.log").read_text()
+          record = {"declaration_audit": "T", "sorryAx_detected_in_target_audit": "sorryAx" in log, "certificate_existence": "U", "bridge_to_formal_conjectures": "U", "scope": "Lean declaration and axiom audit only; upstream research metadata is not a proof by this experiment."}
+          (root / "formal-conjectures-audit.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p certificate-audit
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "certificate",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "original IsCertificate audit and independent target declaration audit; bridge theorem remains U",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
