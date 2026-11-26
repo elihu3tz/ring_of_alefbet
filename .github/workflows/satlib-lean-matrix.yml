@@ -1,0 +1,203 @@
+name: SATLIB — WalkSAT and exact solvers, Lean 3 and 4
+on:
+  push:
+    branches: [experiment/anthropic-navier-stokes-lean]
+    paths: [.github/workflows/satlib-lean-matrix.yml]
+permissions:
+  contents: read
+jobs:
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lean: ["3", "4"]
+        direction: [forward, reverse]
+    env:
+      ENGINE: ${{ matrix.lean }}
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: python-sat==1.8.dev30
+      - name: Install pinned Lean engine
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/lean-engine"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-3.51.1-linux/bin" >> "$GITHUB_PATH"
+          else
+            curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Solve SATLIB and check Lean witnesses
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, os, random, subprocess, tarfile, time, urllib.request
+          from pathlib import Path
+          from pysat.solvers import Solver
+          from pysat.formula import CNF
+          
+          engine, direction = os.environ['ENGINE'], os.environ['DIRECTION']
+          root=Path('sat-lane'); root.mkdir(exist_ok=True)
+          base='https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/'
+          dataset=[]
+          for group, expected in [('uf20-91','SAT'),('uf50-218','SAT'),('uuf50-218','UNSAT')]:
+              with urllib.request.urlopen(base+group+'.tar.gz', timeout=60) as response:
+                  data=response.read(30_000_001)
+              assert len(data)<=30_000_000
+              with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+                  members=sorted((m for m in archive.getmembers() if m.isfile() and m.name.endswith('.cnf')),key=lambda m:m.name)
+                  assert len(members)>=10
+                  for member in members[:10]:
+                      assert member.size<100_000
+                      raw=archive.extractfile(member).read()
+                      formula=CNF(from_string=raw.decode('ascii'))
+                      dataset.append((group+'/'+Path(member.name).name,expected,formula.nv,formula.clauses,hashlib.sha256(raw).hexdigest()))
+          assert len(dataset)==30
+          manifest=[{'id':x[0],'expected':x[1],'variables':x[2],'clauses':len(x[3]),'sha256':x[4]} for x in dataset]
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          if direction=='reverse': dataset.reverse()
+          
+          solvers=['cadical103','cadical153','cadical195','gluecard3','gluecard4','glucose3','glucose4','glucose42','lingeling','maplechrono','maplecm','maplesat','mergesat3','minicard','minisat22','minisatgh']
+          available=[]
+          for name in solvers:
+              try:
+                  with Solver(name=name, bootstrap_with=[[1]]) as s:
+                      assert s.solve()
+                  available.append(name)
+              except Exception as e:
+                  print('Unavailable:',name,type(e).__name__)
+          assert 'glucose3' in available and 'minisat22' in available
+          def valid(clauses,model):
+              m=set(model)
+              return all(-l not in m for l in m) and all(any(l in m for l in c) for c in clauses)
+          
+          def local_search(clauses,n,seed,mode):
+              rng=random.Random(seed)
+              # Incremental clause truth counts and per-variable occurrence lists.
+              occ=[[] for _ in range(n+1)]
+              for j,c in enumerate(clauses):
+                  for l in c: occ[abs(l)].append((j,l>0))
+              for restart in range(2):
+                  a=[False]+[bool(rng.getrandbits(1)) for _ in range(n)]
+                  counts=[sum(a[abs(l)]==(l>0) for l in c) for c in clauses]
+                  bad={i for i,k in enumerate(counts) if not k}
+                  for step in range(2001):
+                      if not bad: return [i if a[i] else -i for i in range(1,n+1)],restart*2000+step
+                      if step==2000: break
+                      def score(v):
+                          breaks=sum(counts[j]==1 and a[v]==sign for j,sign in occ[v])
+                          makes=sum(counts[j]==0 and a[v]!=sign for j,sign in occ[v])
+                          return breaks if mode=='walksat' else breaks-makes
+                      choices=sorted(set(abs(l) for l in clauses[rng.choice(sorted(bad))])) if mode=='walksat' else list(range(1,n+1))
+                      best=min(map(score,choices))
+                      if rng.random()<0.5: v=rng.choice(choices)
+                      else: v=rng.choice([v for v in choices if score(v)==best])
+                      for j,sign in occ[v]:
+                          counts[j]+=(-1 if a[v]==sign else 1)
+                          if counts[j]==0: bad.add(j)
+                          else: bad.discard(j)
+                      a[v]=not a[v]
+              return None,4000
+          
+          # Independent reverse-unit-propagation validator for proof-producing Glucose.
+          # Deletions are ignored (keeping already proved clauses is sound).
+          def rup_check(clauses,proof):
+              known=[tuple(c) for c in clauses]
+              def conflict(assumptions):
+                  a={}
+                  for l in assumptions:
+                      v=abs(l); b=l>0
+                      if v in a and a[v]!=b: return True
+                      a[v]=b
+                  while True:
+                      changed=False
+                      for c in known:
+                          if any(a.get(abs(l))==(l>0) for l in c): continue
+                          pending=[l for l in c if abs(l) not in a]
+                          if not pending: return True
+                          if len(pending)==1:
+                              l=pending[0]; a[abs(l)]=l>0; changed=True
+                      if not changed: return False
+              for line in proof or []:
+                  if line.startswith('d '): continue
+                  toks=[int(x) for x in line.split()]
+                  if not toks or toks[-1]!=0: return False
+                  c=tuple(dict.fromkeys(toks[:-1]))
+                  if not conflict([-l for l in c]): return False
+                  if not c: return True
+                  known.append(c)
+              return False
+          
+          B='bool' if engine=='3' else 'Bool'
+          T='tt' if engine=='3' else 'true'
+          F='ff' if engine=='3' else 'false'
+          neg='bnot' if engine=='3' else 'Bool.not'
+          lean=[]
+          rows=[]
+          count=0
+          def balanced(xs,op,identity):
+              if not xs: return identity
+              if len(xs)==1: return xs[0]
+              k=len(xs)//2
+              return '('+balanced(xs[:k],op,identity)+' '+op+' '+balanced(xs[k:],op,identity)+')'
+          for idx,(id_,expected,n,clauses,sha) in enumerate(dataset,1):
+              # Every returned SAT model is checked against the original CNF, not a constant.
+              args=' '.join('x'+str(i) for i in range(1,n+1))
+              expr=balanced([balanced([('x'+str(l) if l>0 else '('+neg+' x'+str(-l)+')') for l in c],'||',F) for c in clauses],'&&',T)
+              fn='formula_'+str(idx)
+              lean.append('def '+fn+' ('+args+' : '+B+') : '+B+' := '+expr)
+              record={'id':id_,'expected':expected,'sha256':sha,'solvers':{}}
+              for name in ['walksat','gsat']+available:
+                  started=time.perf_counter()
+                  proof_ok=None
+                  if name in ('walksat','gsat'):
+                      seed=int(sha[:16],16)
+                      model,flips=local_search(clauses,n,seed,name)
+                      status='SAT' if model else 'U'
+                  else:
+                      flips=None
+                      with Solver(name=name,bootstrap_with=clauses,with_proof=(name=='glucose3')) as s:
+                          sat=s.solve()
+                          model=s.get_model() if sat else None
+                          status='SAT' if sat else 'UNSAT'
+                          if not sat and name=='glucose3':
+                              proof=s.get_proof()
+                              proof_ok=rup_check(clauses,proof)
+                              (root/('proof_'+str(idx)+'.drup')).write_text('\n'.join(proof or [])+'\n')
+                  elapsed=time.perf_counter()-started
+                  if status=='SAT':
+                      assert expected=='SAT' and valid(clauses,model), (name,id_,status)
+                      assignment=set(model)
+                      lean.append('example : '+fn+' '+' '.join(T if i in assignment else F for i in range(1,n+1))+' = '+T+' := rfl')
+                      count+=1
+                  elif status=='UNSAT':
+                      assert expected=='UNSAT', (name,id_,status)
+                  record['solvers'][name]={'status':status,'model':model,'flips':flips,'seconds':elapsed,'rup_verified':proof_ok}
+              rows.append(record)
+              print(idx,id_,expected,'WalkSAT',record['solvers']['walksat']['status'],flush=True)
+          (root/'results.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+          (root/'Certificate.lean').write_text('\n'.join(lean)+'\n')
+          with (root/'lean.log').open('w') as f:
+              code=subprocess.run(['lean',str(root/'Certificate.lean')],stdout=f,stderr=subprocess.STDOUT).returncode
+          stats={name:{status:sum(r['solvers'][name]['status']==status for r in rows) for status in ['SAT','UNSAT','U']} for name in ['walksat','gsat']+available}
+          summary={'engine':engine,'direction':direction,'version':subprocess.check_output(['lean','--version'],text=True).strip(),'cases':len(rows),'order':[r['id'] for r in rows],'manifest_sha256':hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),'solvers':stats,'lean_sat_witnesses':count,'lean_exit':code,'rup_unsat_verified':sum(r['solvers']['glucose3']['rup_verified'] is True for r in rows),'scope':'Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted.'}
+          (root/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps(summary,indent=2))
+          if code: print((root/'lean.log').read_text()[:20000])
+          raise SystemExit(code)
+          
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sat-lean-${{ matrix.lean }}-${{ matrix.direction }}
+          path: sat-lane/
+          if-no-files-found: warn
