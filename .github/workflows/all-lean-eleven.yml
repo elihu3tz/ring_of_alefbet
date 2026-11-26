@@ -522,8 +522,8 @@ jobs:
           test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
           cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
           lean --version | tee "$out/formal-conjectures-engine.txt"
-          lake exe cache get > "$out/formal-conjectures-cache.log" 2>&1
-          lake build FormalConjectures.Millennium.NavierStokes > "$out/formal-conjectures-build.log" 2>&1
+          lake exe cache get |& tee "$out/formal-conjectures-cache.log"
+          lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
           cat > ExperimentTargetAudit.lean <<'LEAN'
           import FormalConjectures.Millennium.NavierStokes
           #check NavierStokes.NavierStokesExistenceAndSmoothness
@@ -634,7 +634,7 @@ jobs:
 
           def R3Target : Prop :=
             ∀ (nu : ℝ), nu > 0 →
-              ∀ (u₀ : EuclideanSpace ℝ (Fin 3)),
+              ∀ (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)),
                 NavierStokes.InitialVelocityConditionDecay u₀ →
                 ∃ v p, NavierStokes.NavierStokesExistenceAndSmoothnessRn nu u₀ (f := 0) v p
 
@@ -644,16 +644,13 @@ jobs:
           cp TargetAudit.lean "$out/"
           lake env lean -o TargetAudit.olean TargetAudit.lean |& tee "$out/target.log"
           source="$GITHUB_WORKSPACE/experiment/research/lean/MyExperiment1.lean"
+          supplied=0
+          result=U
           if [ -f "$source" ]; then
-            cp "$source" MyExperiment1.lean
-            lake env lean -o MyExperiment1.olean MyExperiment1.lean |& tee "$out/candidate-build.log"
-            printf 'import MyExperiment1\n' > CandidateAudit.lean
             supplied=1
-          else
-            : > CandidateAudit.lean
-            supplied=0
-          fi
-          cat >> CandidateAudit.lean <<'LEAN'
+            cp "$source" MyExperiment1.lean
+            cat > CandidateAudit.lean <<'LEAN'
+          import MyExperiment1
           import TargetAudit
 
           theorem experiment_checked : R3Target :=
@@ -661,11 +658,20 @@ jobs:
 
           #print axioms experiment_checked
           LEAN
-          cp CandidateAudit.lean "$out/"
-          set +e
-          lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean CandidateAudit.lean' |& tee "$out/candidate-lean.log"
-          result=${PIPESTATUS[0]}
-          set -e
+            cp CandidateAudit.lean "$out/"
+            set +e
+            lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -o MyExperiment1.olean MyExperiment1.lean' |& tee "$out/candidate-build.log"
+            result=${PIPESTATUS[0]}
+            if [ "$result" -eq 0 ]; then
+              lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean CandidateAudit.lean' |& tee "$out/candidate-lean.log"
+              result=${PIPESTATUS[0]}
+            else
+              cp "$out/candidate-build.log" "$out/candidate-lean.log"
+            fi
+            set -e
+          else
+            printf '%s\n' 'No MyExperiment1.lean supplied; candidate check not executed.' | tee "$out/candidate-lean.log"
+          fi
           export CANDIDATE_SUPPLIED="$supplied" CANDIDATE_EXIT="$result"
           python3 - <<'PY'
           import json, os, re
@@ -674,7 +680,7 @@ jobs:
           log = (out / "candidate-lean.log").read_text()
           target_log = (out / "target.log").read_text()
           supplied = os.environ["CANDIDATE_SUPPLIED"] == "1"
-          code = int(os.environ["CANDIDATE_EXIT"])
+          code = int(os.environ["CANDIDATE_EXIT"]) if supplied else None
           axioms = None
           if code == 0:
               match = re.search(r"'experiment_checked' depends on axioms:\s*\[([^\]]*)\]", log, re.S)
