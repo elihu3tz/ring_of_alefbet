@@ -1,7 +1,7 @@
 """Create a finite rational-bound certificate from a numerical benchmark.
 
 Lean checks integer inequalities and case order, not the PDE or floating
-point evaluations. Units are 10^-12; residuals round upward, tolerances down.
+point evaluations. Units are 10^-6; residuals round upward, tolerances down.
 """
 import json
 import sys
@@ -13,7 +13,7 @@ rows = [json.loads(line, parse_float=Decimal) for line in Path(source).read_text
 expected = list(range(1, 31)) if direction == "forward" else list(range(30, 0, -1))
 assert len(rows) == len(expected)
 assert [r["case"] for r in rows] == expected
-scale = Decimal(10**12)
+scale = Decimal(10**6)
 nat = "nat" if version == "3" else "Nat"
 proof = "dec_trivial" if version == "3" else "by decide"
 lines = ["-- Integer certificate for reported numerical residuals, not a PDE proof."]
