@@ -1,0 +1,6 @@
+[submodule "research/lean/navier-stokes"]
+	path = research/lean/navier-stokes
+	url = https://github.com/tristanbuckmaster/navier-stokes.git
+[submodule "research/lean/riemann-hypothesis"]
+	path = research/lean/riemann-hypothesis
+	url = https://github.com/leanprover-community/riemann-hypothesis.git
