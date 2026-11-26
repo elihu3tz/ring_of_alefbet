@@ -1,7 +1,7 @@
 name: All Lean experiments — FormalConjectures Navier–Stokes — twelve lanes
 on:
   push:
-    branches: [experiment/anthropic-navier-stokes-lean]
+    branches: [experiment/elihu3tz-sparse-audit]
     paths: [.github/workflows/all-lean-eleven.yml]
 permissions:
   contents: read
@@ -351,6 +351,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: 912f0ef490de2964e7fc2518fad48d0885e7ad88
+          sparse-checkout: research/riemann/finite_benchmark.py
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -493,8 +495,8 @@ jobs:
           out="$GITHUB_WORKSPACE/certificate-audit"
           cd upstream/lean
           lean --version > "$out/engine.txt"
-          lake exe cache get > "$out/cache.log" 2>&1
-          lake build CertificateChallenge > "$out/build.log" 2>&1
+          time lake exe cache get 2>&1 | tee "$out/cache.log"
+          time lake build CertificateChallenge 2>&1 | tee "$out/build.log"
           cat > Audit.lean <<'LEAN'
           import CertificateChallenge
           #check Breakdown.CertificateData
