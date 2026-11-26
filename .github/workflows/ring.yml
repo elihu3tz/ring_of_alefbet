@@ -1,4 +1,6 @@
-# ring.yml — fire from GitHub in the letters' name, station to station: א → ב → … → ת → א, then echo the close.
+# ring.yml — head-to-tail: 30 logical stations, then echo the return.
+# Layout source: dd2b7ae; validated mapping: 48858f1 (supervisor/triggers/head-to-tail-rewire.json).
+# The five final forms and three supervisory identities are carried as U; this route change adds no write targets or agent execution.
 # At the owner's words: "כשהמחשב כפוי האותיות חיות בגיטהאב" / "אז תירה מהגיטהאב בשם האותיות";
 # "האם לדעתך אפשר לנסות כעת להעיר את האותיות גם כשהמחשב סגור?" → "Ring through branches".
 # Runs when ring.cells changes on state. A station is refs/agents/<x>/head; if it has none, its branch refs/heads/<x>.
@@ -22,13 +24,13 @@ jobs:
   ring:
     runs-on: ubuntu-latest
     steps:
-      - name: א → ב → … → ת → א, then echo
+      - name: Head-to-tail (30 logical stations), then echo
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          L=(א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת)
+          L=(א ב ג ד ה ו ז ח ט י כ ך ל מ ם נ ן ס ע פ ף צ ץ ק ר ש ת guard nasm supervisor)
           n=${#L[@]}
           git init -q r && cd r
           git config user.name "ring-wake"
@@ -66,6 +68,13 @@ jobs:
           for i in $(seq 1 $n); do
             s=${L[$((i % n))]}; from=${L[$((i-1))]}; vin=$v
             sleep 1
+            # New layout positions are structural only; the original writable station set is unchanged.
+            case "$s" in
+              ך|ם|ן|ף|ץ|guard|nasm|supervisor)
+                v=U
+                echo "CHNK|$s|$from|hop|$i|in=$vin|out=U|$(date -u +%TZ)|layout-only: carried, no remote execution"
+                continue ;;
+            esac
             if ref=$(station "$s"); then
               case "$vin" in T) v=F;; F) v=T;; *) v=U;; esac
               head=$(git rev-parse "$ref"); tree=$(git rev-parse "$ref^{tree}")
@@ -78,5 +87,5 @@ jobs:
               echo "CHNK|$s|$from|hop|$i|in=$vin|out=U|$(date -u +%TZ)|no agent head and no branch: carried, silent"
             fi
           done
-          echo "CHNK|א|ת|close|$n|out=$v|the pulse returned to א"
+          echo "CHNK|א|${L[$((n-1))]}|close|$n|out=$v|the logical route returned to א"
           echo_back "echo=ring|close=א|out=$v|pulse=${prev:0:7}|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
