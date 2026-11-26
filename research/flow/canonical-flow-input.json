@@ -1,0 +1,48 @@
+{
+  "format": "canonical-flow-input/v1",
+  "description": "Canonical 2D incompressible Navier–Stokes residual benchmark",
+  "families": [
+    "UNIFORM",
+    "COUETTE",
+    "POISEUILLE",
+    "SOLID_ROTATION",
+    "STAGNATION",
+    "TAYLOR_GREEN",
+    "DECAYING_SHEAR",
+    "TRAVELING_SHEAR",
+    "STOKES_LAYER",
+    "POTENTIAL_VORTEX"
+  ],
+  "parameters": [
+    {
+      "amplitude": 0.5,
+      "nu": 0.02
+    },
+    {
+      "amplitude": -1,
+      "nu": 0.05
+    },
+    {
+      "amplitude": 1.5,
+      "nu": 0.1
+    }
+  ],
+  "sample_grid": {
+    "x": [
+      0.4,
+      0.9,
+      11
+    ],
+    "y": [
+      0.15,
+      0.9,
+      13
+    ]
+  },
+  "test_time": 0.37,
+  "finite_difference_step": 0.0001,
+  "residual_tolerance": 0.00002,
+  "wave_number": 2,
+  "transverse_velocity": 0.25,
+  "oscillation_frequency": 2
+}
