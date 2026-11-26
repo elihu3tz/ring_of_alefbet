@@ -1,0 +1,6 @@
+CHNK|כ|rows|GSM8K 357-366|10 of 10 T|fix=de32ba95bb997fdcc1ee391892d0cb9267847e53 (git hash-object, before key)
+CHNK|כ|rows|GSM8K ans|357=21 358=2 359=20 360=4 361=25 362=20 363=23 364=6 365=49 366=18
+CHNK|כ|rows|HMMT 8-14|5T 1U 1F|fix=853d447866f77dd0541447157dc6d6663e42cb0a (git hash-object, 62 B, no newline)
+CHNK|כ|rows|HMMT ans|8=U 9=50-50/(2^101-1) 10=2023(F) 11=2/5 12=875/128 13=324 14=63/256
+CHNK|כ|rows|HMMT2 10|retry after feedback, own row beside the first: 289 T|fix=22b37b5fa20065186e39d1b92de6a9b68ec8020d
+CHNK|כ|rows|rule|F stays F, U stays U; a retry is a new row; no sheet is edited; no keys here
