@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: experiment/anthropic-navier-stokes-lean
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,6 +30,10 @@ jobs:
           cat results/transcendental-vortex-summary.json >> "$GITHUB_STEP_SUMMARY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- results/transcendental-vortex.jsonl results/transcendental-vortex-summary.json
-          git commit -m "results: exact symbolic transcendental vortex analysis"
+          record="results/transcendental-runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$record"
+          cp results/transcendental-vortex.jsonl "$record/records.jsonl"
+          cp results/transcendental-vortex-summary.json "$record/summary.json"
+          git add -- "$record"
+          git commit -m "results: symbolic bidirectional run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
           git push origin HEAD:refs/heads/experiment/anthropic-navier-stokes-lean
