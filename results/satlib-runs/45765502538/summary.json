@@ -1,0 +1,534 @@
+{
+  "run_id": "45765502538",
+  "source_commit": "08c42a304ae789fd783162a82724b7f95f79a831",
+  "benchmark": "SATLIB: lexicographically first ten CNFs from each of uf20-91, uf50-218, uuf50-218",
+  "lanes": [
+    {
+      "engine": "3",
+      "direction": "forward",
+      "version": "Lean (version 3.51.1, commit cce7990ea86a, Release)",
+      "cases": 30,
+      "order": [
+        "uf20-91/uf20-01.cnf",
+        "uf20-91/uf20-010.cnf",
+        "uf20-91/uf20-0100.cnf",
+        "uf20-91/uf20-01000.cnf",
+        "uf20-91/uf20-0101.cnf",
+        "uf20-91/uf20-0102.cnf",
+        "uf20-91/uf20-0103.cnf",
+        "uf20-91/uf20-0104.cnf",
+        "uf20-91/uf20-0105.cnf",
+        "uf20-91/uf20-0106.cnf",
+        "uf50-218/uf50-01.cnf",
+        "uf50-218/uf50-010.cnf",
+        "uf50-218/uf50-0100.cnf",
+        "uf50-218/uf50-01000.cnf",
+        "uf50-218/uf50-0101.cnf",
+        "uf50-218/uf50-0102.cnf",
+        "uf50-218/uf50-0103.cnf",
+        "uf50-218/uf50-0104.cnf",
+        "uf50-218/uf50-0105.cnf",
+        "uf50-218/uf50-0106.cnf",
+        "uuf50-218/uuf50-01.cnf",
+        "uuf50-218/uuf50-010.cnf",
+        "uuf50-218/uuf50-0100.cnf",
+        "uuf50-218/uuf50-01000.cnf",
+        "uuf50-218/uuf50-0101.cnf",
+        "uuf50-218/uuf50-0102.cnf",
+        "uuf50-218/uuf50-0103.cnf",
+        "uuf50-218/uuf50-0104.cnf",
+        "uuf50-218/uuf50-0105.cnf",
+        "uuf50-218/uuf50-0106.cnf"
+      ],
+      "manifest_sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941",
+      "solvers": {
+        "walksat": {
+          "SAT": 20,
+          "UNSAT": 0,
+          "U": 10
+        },
+        "gsat": {
+          "SAT": 19,
+          "UNSAT": 0,
+          "U": 11
+        },
+        "cadical103": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical153": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical195": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose42": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "lingeling": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplechrono": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplecm": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplesat": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "mergesat3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minicard": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minisat22": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        }
+      },
+      "lean_sat_witnesses": 339,
+      "lean_exit": 0,
+      "rup_unsat_verified": 10,
+      "scope": "Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted."
+    },
+    {
+      "engine": "3",
+      "direction": "reverse",
+      "version": "Lean (version 3.51.1, commit cce7990ea86a, Release)",
+      "cases": 30,
+      "order": [
+        "uuf50-218/uuf50-0106.cnf",
+        "uuf50-218/uuf50-0105.cnf",
+        "uuf50-218/uuf50-0104.cnf",
+        "uuf50-218/uuf50-0103.cnf",
+        "uuf50-218/uuf50-0102.cnf",
+        "uuf50-218/uuf50-0101.cnf",
+        "uuf50-218/uuf50-01000.cnf",
+        "uuf50-218/uuf50-0100.cnf",
+        "uuf50-218/uuf50-010.cnf",
+        "uuf50-218/uuf50-01.cnf",
+        "uf50-218/uf50-0106.cnf",
+        "uf50-218/uf50-0105.cnf",
+        "uf50-218/uf50-0104.cnf",
+        "uf50-218/uf50-0103.cnf",
+        "uf50-218/uf50-0102.cnf",
+        "uf50-218/uf50-0101.cnf",
+        "uf50-218/uf50-01000.cnf",
+        "uf50-218/uf50-0100.cnf",
+        "uf50-218/uf50-010.cnf",
+        "uf50-218/uf50-01.cnf",
+        "uf20-91/uf20-0106.cnf",
+        "uf20-91/uf20-0105.cnf",
+        "uf20-91/uf20-0104.cnf",
+        "uf20-91/uf20-0103.cnf",
+        "uf20-91/uf20-0102.cnf",
+        "uf20-91/uf20-0101.cnf",
+        "uf20-91/uf20-01000.cnf",
+        "uf20-91/uf20-0100.cnf",
+        "uf20-91/uf20-010.cnf",
+        "uf20-91/uf20-01.cnf"
+      ],
+      "manifest_sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941",
+      "solvers": {
+        "walksat": {
+          "SAT": 20,
+          "UNSAT": 0,
+          "U": 10
+        },
+        "gsat": {
+          "SAT": 19,
+          "UNSAT": 0,
+          "U": 11
+        },
+        "cadical103": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical153": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical195": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose42": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "lingeling": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplechrono": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplecm": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplesat": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "mergesat3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minicard": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minisat22": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        }
+      },
+      "lean_sat_witnesses": 339,
+      "lean_exit": 0,
+      "rup_unsat_verified": 10,
+      "scope": "Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted."
+    },
+    {
+      "engine": "4",
+      "direction": "forward",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "cases": 30,
+      "order": [
+        "uf20-91/uf20-01.cnf",
+        "uf20-91/uf20-010.cnf",
+        "uf20-91/uf20-0100.cnf",
+        "uf20-91/uf20-01000.cnf",
+        "uf20-91/uf20-0101.cnf",
+        "uf20-91/uf20-0102.cnf",
+        "uf20-91/uf20-0103.cnf",
+        "uf20-91/uf20-0104.cnf",
+        "uf20-91/uf20-0105.cnf",
+        "uf20-91/uf20-0106.cnf",
+        "uf50-218/uf50-01.cnf",
+        "uf50-218/uf50-010.cnf",
+        "uf50-218/uf50-0100.cnf",
+        "uf50-218/uf50-01000.cnf",
+        "uf50-218/uf50-0101.cnf",
+        "uf50-218/uf50-0102.cnf",
+        "uf50-218/uf50-0103.cnf",
+        "uf50-218/uf50-0104.cnf",
+        "uf50-218/uf50-0105.cnf",
+        "uf50-218/uf50-0106.cnf",
+        "uuf50-218/uuf50-01.cnf",
+        "uuf50-218/uuf50-010.cnf",
+        "uuf50-218/uuf50-0100.cnf",
+        "uuf50-218/uuf50-01000.cnf",
+        "uuf50-218/uuf50-0101.cnf",
+        "uuf50-218/uuf50-0102.cnf",
+        "uuf50-218/uuf50-0103.cnf",
+        "uuf50-218/uuf50-0104.cnf",
+        "uuf50-218/uuf50-0105.cnf",
+        "uuf50-218/uuf50-0106.cnf"
+      ],
+      "manifest_sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941",
+      "solvers": {
+        "walksat": {
+          "SAT": 20,
+          "UNSAT": 0,
+          "U": 10
+        },
+        "gsat": {
+          "SAT": 19,
+          "UNSAT": 0,
+          "U": 11
+        },
+        "cadical103": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical153": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical195": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose42": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "lingeling": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplechrono": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplecm": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplesat": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "mergesat3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minicard": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minisat22": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        }
+      },
+      "lean_sat_witnesses": 339,
+      "lean_exit": 0,
+      "rup_unsat_verified": 10,
+      "scope": "Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted."
+    },
+    {
+      "engine": "4",
+      "direction": "reverse",
+      "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "cases": 30,
+      "order": [
+        "uuf50-218/uuf50-0106.cnf",
+        "uuf50-218/uuf50-0105.cnf",
+        "uuf50-218/uuf50-0104.cnf",
+        "uuf50-218/uuf50-0103.cnf",
+        "uuf50-218/uuf50-0102.cnf",
+        "uuf50-218/uuf50-0101.cnf",
+        "uuf50-218/uuf50-01000.cnf",
+        "uuf50-218/uuf50-0100.cnf",
+        "uuf50-218/uuf50-010.cnf",
+        "uuf50-218/uuf50-01.cnf",
+        "uf50-218/uf50-0106.cnf",
+        "uf50-218/uf50-0105.cnf",
+        "uf50-218/uf50-0104.cnf",
+        "uf50-218/uf50-0103.cnf",
+        "uf50-218/uf50-0102.cnf",
+        "uf50-218/uf50-0101.cnf",
+        "uf50-218/uf50-01000.cnf",
+        "uf50-218/uf50-0100.cnf",
+        "uf50-218/uf50-010.cnf",
+        "uf50-218/uf50-01.cnf",
+        "uf20-91/uf20-0106.cnf",
+        "uf20-91/uf20-0105.cnf",
+        "uf20-91/uf20-0104.cnf",
+        "uf20-91/uf20-0103.cnf",
+        "uf20-91/uf20-0102.cnf",
+        "uf20-91/uf20-0101.cnf",
+        "uf20-91/uf20-01000.cnf",
+        "uf20-91/uf20-0100.cnf",
+        "uf20-91/uf20-010.cnf",
+        "uf20-91/uf20-01.cnf"
+      ],
+      "manifest_sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941",
+      "solvers": {
+        "walksat": {
+          "SAT": 20,
+          "UNSAT": 0,
+          "U": 10
+        },
+        "gsat": {
+          "SAT": 19,
+          "UNSAT": 0,
+          "U": 11
+        },
+        "cadical103": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical153": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "cadical195": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "gluecard4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose4": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "glucose42": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "lingeling": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplechrono": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplecm": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "maplesat": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "mergesat3": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minicard": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        },
+        "minisat22": {
+          "SAT": 20,
+          "UNSAT": 10,
+          "U": 0
+        }
+      },
+      "lean_sat_witnesses": 339,
+      "lean_exit": 0,
+      "rup_unsat_verified": 10,
+      "scope": "Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted."
+    }
+  ],
+  "same_input": true,
+  "reverse_order": true,
+  "aggregate_status_match": true,
+  "solver_case_runs": 2040,
+  "lean_sat_witnesses": 1356,
+  "rup_unsat_checks": 40,
+  "scope": "Lean checks witnesses only; RUP verified in Python; aggregate status comparison, not byte-identical models. Each original CNF has a recorded SHA-256 in workflow artifacts."
+}
