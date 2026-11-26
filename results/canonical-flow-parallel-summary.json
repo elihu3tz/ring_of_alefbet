@@ -1,6 +1,6 @@
 {
-  "run_id": "45762120767",
-  "source_commit": "98e219f116872be83938b7ea49b8db3f4bcf3565",
+  "run_id": "45762373574",
+  "source_commit": "6248bea000ab023fe34322ab225630bc4020aa99",
   "lanes": [
     {
       "engine": "3",
@@ -9,7 +9,7 @@
       "numeric_pass": 30,
       "numeric_fail": 0,
       "order_correct": true,
-      "lean_exit": 1,
+      "lean_exit": 0,
       "input_sha256": "40367b881d67a5a80f69867ead8807fe322ea43c7d08043b87ce2393557dfeac",
       "max_residual": 2.28987778427836e-06
     },
@@ -20,7 +20,7 @@
       "numeric_pass": 30,
       "numeric_fail": 0,
       "order_correct": true,
-      "lean_exit": 1,
+      "lean_exit": 0,
       "input_sha256": "40367b881d67a5a80f69867ead8807fe322ea43c7d08043b87ce2393557dfeac",
       "max_residual": 2.28987778427836e-06
     },
@@ -48,6 +48,6 @@
     }
   ],
   "numeric_total_pass": 120,
-  "certificate_pass": 2,
+  "certificate_pass": 4,
   "scope": "Numerical PDE residuals calculated by Python; Lean checks integer inequalities on reported measurements and case order, not the PDE."
 }
