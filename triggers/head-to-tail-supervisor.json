@@ -1,0 +1,27 @@
+[
+  {
+    "GITKEEP": 30,
+    "GITNOTE": 30,
+    "HEAD_TO_TAIL": "T",
+    "UNIQUE_NODES": 30,
+    "CLOSED_CYCLE": "T",
+    "BRANCHES": 0,
+    "TAILS": {
+      "כ": "ך",
+      "מ": "ם",
+      "נ": "ן",
+      "פ": "ף",
+      "צ": "ץ"
+    },
+    "LOCAL_EXECUTION": "T",
+    "REMOTE_EXECUTION": "U"
+  },
+  {
+    "BRANCH": "supervisor",
+    "GITKEEP_FOUND": 27,
+    "GITKEEP_MISSING": 0,
+    "FINAL_LETTERS_FOUND": 5,
+    "REMOTE_LINKED": "U",
+    "REMOTE_EXECUTED": false
+  }
+]
