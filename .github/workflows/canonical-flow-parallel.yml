@@ -1,4 +1,4 @@
-name: Canonical flow — Lean 3 and 4 parallel directions
+name: Canonical flow — Lean 3 and 4 parallel directions (bounded retry)
 
 on:
   push:
