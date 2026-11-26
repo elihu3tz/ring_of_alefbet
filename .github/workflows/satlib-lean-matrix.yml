@@ -59,7 +59,8 @@ jobs:
                   for member in members[:10]:
                       assert member.size<100_000
                       raw=archive.extractfile(member).read()
-                      formula=CNF(from_string=raw.decode('ascii'))
+                      formula=CNF(from_string=raw.decode('ascii').split('%',1)[0])
+                      assert len(formula.clauses)==int(group.split('-')[1]) and all(len(c)==3 for c in formula.clauses), member.name
                       dataset.append((group+'/'+Path(member.name).name,expected,formula.nv,formula.clauses,hashlib.sha256(raw).hexdigest()))
           assert len(dataset)==30
           manifest=[{'id':x[0],'expected':x[1],'variables':x[2],'clauses':len(x[3]),'sha256':x[4]} for x in dataset]
