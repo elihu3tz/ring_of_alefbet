@@ -2,7 +2,7 @@
   "total": 30,
   "pass": 30,
   "fail": 0,
-  "elapsed_seconds": 0.0168,
+  "elapsed_seconds": 0.0403,
   "max_residual": 2.28987778427836e-06,
   "source_commit": "ad127c369a846889d180254791212aa4ce4ca0bb",
   "run_id": "45760320377",
