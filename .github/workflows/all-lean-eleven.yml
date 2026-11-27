@@ -816,14 +816,49 @@ jobs:
               reverse = "T" if restored == raw else "F"
           states = ["T" if v=="success" else "F" if v=="failure" else "U" for v in groups.values()]
           states += [reverse,"T" if not missing and files and os.environ["DOWNLOAD"]=="success" else "U"]
-          nand = "U" if "U" in states else "T" if "F" in states else "F"
+          # Verify the operators independently from their output values.
+          from itertools import product
+          truth = ("T","F","U")
+          neg = {"T":"F","F":"T","U":"U"}
+          def NOT(a): return neg[a]
+          def AND(*values):
+              return "U" if "U" in values else "F" if "F" in values else "T"
+          def XOR(a,b):
+              return "U" if "U" in (a,b) else "F" if a==b else "T"
+          def NAND(*values): return NOT(AND(*values))
+          expected_and = (("T","F","U"),("F","F","U"),("U","U","U"))
+          expected_xor = (("F","T","U"),("T","F","U"),("U","U","U"))
+          tests = []
+          def check(name, inputs, output, expected):
+              tests.append({"gate":name,"inputs":list(inputs),"output":output,
+                            "expected":expected,"verified":"T" if output==expected else "F"})
+          for a in truth:
+              check("NOT",(a,),NOT(a),neg[a])
+              check("NOT_INVERSE",(a,),NOT(NOT(a)),a)
+          for i,a in enumerate(truth):
+              for j,b in enumerate(truth):
+                  check("AND",(a,b),AND(a,b),expected_and[i][j])
+                  check("XOR",(a,b),XOR(a,b),expected_xor[i][j])
+                  check("NOT_XOR",(a,b),NOT(XOR(a,b)),neg[expected_xor[i][j]])
+                  check("NAND",(a,b),NAND(a,b),neg[expected_and[i][j]])
+          for values in product(truth,repeat=3):
+              expected = neg["U" if "U" in values else "F" if "F" in values else "T"]
+              check("NAND3",values,NAND(*values),expected)
+          for a,b,e in product(truth,repeat=3):
+              inputs = (a,b,e,NOT(XOR(a,b)))
+              expected = "U" if "U" in (a,b,e) else "F" if (a,b,e)==("T","T","T") else "T"
+              check("GIT_LINK_NAND",(a,b,e),NAND(*inputs),expected)
+          gate_state = "T" if all(row["verified"]=="T" for row in tests) else "F"
+          (out/"gate-tests.json").write_text(json.dumps({"tests":tests,"verification":gate_state},indent=2)+"\n")
+          states.append(gate_state)
+          nand = NAND(*states)
           result = {"receipt_sha256":hashlib.sha256(raw).hexdigest(),"pack_sha256":hashlib.sha256(pack).hexdigest(),
                     "blob_oid":oid,"roundtrip":reverse,"nand":nand,
                     "route":"FIX" if nand=="F" else "fix" if nand=="T" else "HOLD",
-                    "git_note_binding":"U","mathematical_proof":"U"}
+                    "git_note_binding":"U","gate_verification":gate_state,"gate_cases":len(tests),"mathematical_proof":"U"}
           (out/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result,indent=2))
-          if reverse != "T":
+          if reverse != "T" or gate_state != "T":
               raise SystemExit(1)
           PY
       - name: Preserve Runtime R receipt and pack
