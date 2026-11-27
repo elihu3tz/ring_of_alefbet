@@ -111,3 +111,15 @@ flowchart TD
 - The current recorded remote snapshot 1U0 maps to 0U1, so both closure checks remain open (no false inverse closure).
 
 All 27 combinations passed tests including NOT(NOT(bits)) = bits, complementary HOT counts and mutually exclusive closure. This is a state-classification circuit, not a proof and not an automatic Git/CI trigger.
+
+## Bug classification — Boolean NOT
+
+Canonical mapping: `NOT(true) = false`, `NOT(false) = true`, `NOT(U) = U`. A confirmed defect (bug_present=true) is marked bug_free=false. Unknown root cause remains U. A failed CI job is marked ci_pass=false, not automatically bug_present=true. Do not reinterpret failures as successful checks or change raw GitHub run conclusions.
+
+Verified CI observations:
+- Run 45948616372: 13 failed jobs, zero successful; ci_pass=false, root_cause=U.
+- Run 45949012032: two failed jobs, zero successful; ci_pass=false, root_cause=U.
+- Run 45933900605: 12 successful jobs; ci_pass=true for that run only.
+- The exposed open GitHub issue list filtered by the bug label was empty; this does not establish that the repository has no defects.
+
+HOT closure is a separate logical classification; NOT does not overwrite evidence or establish mathematical proof.
