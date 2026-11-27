@@ -505,6 +505,9 @@ jobs:
           #check Breakdown.certificate_orbit
           #print axioms Breakdown.certificate_orbit
           LEAN
+          cp Audit.lean "$out/Audit.lean"
+          cp lean-toolchain "$out/certificate-lean-toolchain.txt"
+          cp lake-manifest.json "$out/certificate-lake-manifest.json"
           lake env lean Audit.lean | tee "$out/lean.log"
           printf '0\n' > "$out/lean-exit.txt"
       - name: Preserve certificate checkpoint before releasing build storage
@@ -551,6 +554,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$FORMAL_CONJECTURES_COMMIT"
           test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
           cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
+          cp lake-manifest.json "$out/formal-conjectures-lake-manifest.json"
           lean --version | tee "$out/formal-conjectures-engine.txt"
           df -h | tee "$out/formal-conjectures-disk-before.txt"
           time lake exe cache get |& tee "$out/formal-conjectures-cache.log"
@@ -568,6 +572,7 @@ jobs:
           #print axioms NavierStokes.navier_stokes_breakdown_R3
           #print axioms NavierStokes.navier_stokes_breakdown_periodic
           LEAN
+          cp ExperimentTargetAudit.lean "$out/ExperimentTargetAudit.lean"
           lake env lean ExperimentTargetAudit.lean | tee "$out/formal-conjectures-lean.log"
           printf '0\n' > "$out/formal-conjectures-lean-exit.txt"
           python3 - <<'PY'
@@ -634,10 +639,10 @@ jobs:
                   return None
           opener = urllib.request.build_opener(NoRedirect())
           headers = {"apikey": key, "Authorization": "Bearer " + key}
-          def request(path, data=None):
+          def request(path, data=None, content_type="application/json"):
               h = dict(headers)
               if data is not None:
-                  h.update({"Content-Type": "application/json", "x-upsert": "false"})
+                  h.update({"Content-Type": content_type, "x-upsert": "false"})
               try:
                   with opener.open(urllib.request.Request(url + path, data=data, headers=h), timeout=30) as response:
                       return response.read()
@@ -649,15 +654,25 @@ jobs:
           if meta.get("public") is not False:
               raise SystemExit("Refusing upload to a non-private bucket")
           root = Path("certificate-audit")
-          # Only named research receipts, not runner logs, credentials or arbitrary files.
+          # Explicit research evidence allowlist; no full runner environment or credentials.
           names = ("summary.json", "candidate-probe.json", "entry-point.json",
-                   "formal-conjectures-audit.json", "formal-conjectures-target.json")
+                   "formal-conjectures-audit.json", "formal-conjectures-target.json",
+                   "engine.txt", "cache.log", "build.log", "lean.log", "lean-exit.txt",
+                   "Audit.lean", "certificate-lean-toolchain.txt",
+                   "certificate-lake-manifest.json",
+                   "formal-conjectures-toolchain.txt", "formal-conjectures-engine.txt",
+                   "formal-conjectures-lake-manifest.json", "formal-conjectures-cache.log",
+                   "formal-conjectures-build.log", "formal-conjectures-lean.log",
+                   "formal-conjectures-lean-exit.txt", "ExperimentTargetAudit.lean",
+                   "disk-before-release.txt", "disk-after-release.txt",
+                   "formal-conjectures-disk-before.txt", "formal-conjectures-disk-after.txt")
           files = {}
           for name in names:
               file = root / name
               if file.is_file() and not file.is_symlink():
                   raw = file.read_bytes()
-                  json.loads(raw)
+                  if name.endswith(".json"):
+                      json.loads(raw)
                   files[name] = raw
           if not files:
               raise SystemExit("No certificate receipts available")
@@ -669,9 +684,11 @@ jobs:
                       "job_status": "${{ job.status }}",
                       "mathematical_proof": "U",
                       "files": {name: hashlib.sha256(raw).hexdigest() for name, raw in files.items()},
+                      "missing": [name for name in names if name not in files],
                       "scope": "Evidence archive only; no theorem established"}
           for name, raw in files.items():
-              request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/" + name, raw)
+              mime = "application/json" if name.endswith(".json") else "text/plain"
+              request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/" + name, raw, mime)
           raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
           request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/manifest.json", raw)
           print("Certificate receipt archive uploaded; manifest SHA-256:", hashlib.sha256(raw).hexdigest())
