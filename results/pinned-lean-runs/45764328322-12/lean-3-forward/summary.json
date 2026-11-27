@@ -1,0 +1,13 @@
+{
+  "total": 30,
+  "pass": 30,
+  "fail": 0,
+  "elapsed_seconds": 0.0128,
+  "max_residual": 2.28987778427836e-06,
+  "source_commit": "e2edc13e48684ea91551a2681606f10b26324d35",
+  "room_input_commit": "ee0251398be044edf93ec0f45ed03a43a3b53c86",
+  "room_input_sha256": "40367b881d67a5a80f69867ead8807fe322ea43c7d08043b87ce2393557dfeac",
+  "run_id": "45764328322",
+  "numpy_version": "2.3.5",
+  "method": "canonical analytic 2D incompressible flow residual tests"
+}
