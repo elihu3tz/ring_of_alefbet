@@ -43,3 +43,34 @@ Read-only evaluator: [research/roa_equality_gate.py](../research/roa_equality_ga
 ## CI evidence
 
 [Run 45933900605](https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45933900605), source commit `a21fd5f39689c5ac1ec73f47b90310861b580499`: all 12 jobs completed successfully, including certificate and r3-proof. CI status is separate from the equality gate and is not proof of a Millennium problem. This run predates the gate implementation.
+
+## Current gate — XOR / NOT / NAND (supersedes equality gate above)
+
+```mermaid
+flowchart TD
+    H["Git Bare Repository"] --> C["Commit"]
+    H --> N["Git Note"]
+    N --> C
+    N --> B["Blob"]
+    B --> P["Git Pack"]
+    C --> A{"Commit exists?"}
+    B --> D{"Blob exists?"}
+    N --> E{"Link valid?"}
+    A --> X{{XOR}}
+    D --> X
+    X --> NX{{NOT}}
+    A --> G{{NAND}}
+    D --> G
+    E --> G
+    NX --> G
+    G -->|0| T["FIX · Closed"]
+    G -->|1 or U| F["fix · Open"]
+    T -->|Reference| H
+    F -->|Recheck| H
+```
+
+A=C (exact commit object), D=B (exact blob object, loose or packed), E=N (native note attached to commit referencing the blob, both endpoints verified). Membership in the commit tree and pack index membership are separately reported; neither replaces the note predicate. NAND = NOT(C AND B AND N AND NOT(C XOR B)), with U propagated using three-valued logic. Only 111 closes; 000 no longer closes. A confirmed zero forces NAND=1; an unresolved NAND stays U/open. Reference/Recheck are output labels, not automatic remote writes or executions.
+
+Remote observation at update: C=1; B=U (binary retrieval failed UTF-8 decoding, no independent object verification); N=0 (27 exposed native notes trees inspected, no note attached to the target commit). XOR=U, NOT_XOR=U, NAND=1, **fix · Open**. Pack membership=U remotely. The older tree-membership result B=0 used a different predicate and is preserved above. No native note or binary data was invented.
+
+The revised read-only evaluator was tested on all 27 logic inputs and six temporary bare-repository checks, including a packed blob and a valid note pointing to a blob outside the commit tree. CI remains independent.
