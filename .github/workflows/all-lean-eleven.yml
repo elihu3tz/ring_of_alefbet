@@ -507,6 +507,34 @@ jobs:
           LEAN
           lake env lean Audit.lean | tee "$out/lean.log"
           printf '0\n' > "$out/lean-exit.txt"
+      - name: Preserve certificate checkpoint before releasing build storage
+        uses: actions/upload-artifact@v4
+        with:
+          name: certificate-elaboration-checkpoint
+          path: certificate-audit/
+          if-no-files-found: error
+      - name: Release completed certificate build storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/certificate-audit"
+          test "$(cat "$out/lean-exit.txt")" = 0
+          df -h | tee "$out/disk-before-release.txt"
+          # Only disposable generated build data in this runner, after the audit.
+          test -z "$(git -C upstream ls-files -- lean/.lake)"
+          python3 - <<'PY'
+          import os, shutil
+          from pathlib import Path
+          build = Path(os.environ["GITHUB_WORKSPACE"]) / "upstream/lean/.lake"
+          if build.is_dir():
+              shutil.rmtree(build)
+          cache = Path.home() / ".cache/mathlib"
+          if cache.is_dir():
+              for archive in cache.glob("*.ltar"):
+                  if archive.is_file() and not archive.is_symlink():
+                      archive.unlink()
+          PY
+          df -h | tee "$out/disk-after-release.txt"
       - name: Checkout pinned FormalConjectures target
         uses: actions/checkout@v4
         with:
@@ -524,8 +552,10 @@ jobs:
           test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
           cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
           lean --version | tee "$out/formal-conjectures-engine.txt"
-          lake exe cache get |& tee "$out/formal-conjectures-cache.log"
-          lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
+          df -h | tee "$out/formal-conjectures-disk-before.txt"
+          time lake exe cache get |& tee "$out/formal-conjectures-cache.log"
+          time lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
+          df -h | tee "$out/formal-conjectures-disk-after.txt"
           cat > ExperimentTargetAudit.lean <<'LEAN'
           import FormalConjectures.Millennium.NavierStokes
           #check NavierStokes.NavierStokesExistenceAndSmoothness
