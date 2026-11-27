@@ -1364,3 +1364,4 @@ Line |
 PS C:\Users\elihu>             echo "Expected exactly one tracked MyExperiment1.lean; found ${#candidates[@]}" | tee bridge-evidence/status.txt
 Expected exactly one tracked MyExperiment1.lean; found
 PS C:\Users\elihu>             exit 1
+@elihu3tz
