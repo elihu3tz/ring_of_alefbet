@@ -783,3 +783,83 @@ jobs:
           name: navier-stokes-r3-proof-audit
           path: proof-audit/
           if-no-files-found: warn
+
+  runtime-r:
+    name: Runtime R — reversible evidence audit
+    needs: [flow, sat, riemann, certificate, r3-proof]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download available Lean evidence
+        id: download
+        uses: actions/download-artifact@v4
+        with:
+          path: runtime-input
+        continue-on-error: true
+      - name: Verify reversible Git object evidence
+        id: verify
+        shell: bash
+        env:
+          FLOW: ${{ needs.flow.result }}
+          SAT: ${{ needs.sat.result }}
+          RIEMANN: ${{ needs.riemann.result }}
+          CERTIFICATE: ${{ needs.certificate.result }}
+          R3: ${{ needs.r3-proof.result }}
+          DOWNLOAD: ${{ steps.download.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p runtime-r
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, tempfile
+          from pathlib import Path
+          root = Path("runtime-input")
+          out = Path("runtime-r")
+          groups = {name: os.environ[name] for name in ("FLOW","SAT","RIEMANN","CERTIFICATE","R3")}
+          files = []
+          for path in sorted(root.rglob("*")):
+              if path.is_symlink() or not path.is_file():
+                  continue
+              with path.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              files.append({"path": path.relative_to(root).as_posix(), "sha256": digest, "size": path.stat().st_size})
+          expected = ["lean-3-forward","lean-3-reverse","lean-4-forward","lean-4-reverse","sat-lean-3-forward","sat-lean-3-reverse","sat-lean-4-forward","sat-lean-4-reverse","riemann-forward","riemann-reverse","certificate-IsCertificate-audit","navier-stokes-r3-proof-audit"]
+          present = {item["path"].split("/")[0] for item in files}
+          missing = sorted(set(expected) - present)
+          receipt = {"schema":"roa-runtime-r-v1", "run_id":os.environ["GITHUB_RUN_ID"],
+                     "attempt":os.environ["GITHUB_RUN_ATTEMPT"], "source_commit":os.environ["GITHUB_SHA"],
+                     "jobs":groups, "download":os.environ["DOWNLOAD"], "files":files, "missing_artifacts":missing,
+                     "mathematical_proof":"U", "scope":"Reversible encoding of an evidence manifest, not inverse Lean computation"}
+          raw = json.dumps(receipt,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+          (out/"receipt.json").write_bytes(raw)
+          def git(repo,*args,input=None):
+              return subprocess.run(["git","--git-dir",str(repo),*args],input=input,stdout=subprocess.PIPE,check=True).stdout
+          with tempfile.TemporaryDirectory() as tmp:
+              a,b = Path(tmp)/"forward.git",Path(tmp)/"reverse.git"
+              for repo in (a,b):
+                  subprocess.run(["git","init","--bare","--quiet",str(repo)],check=True)
+              oid = git(a,"hash-object","-w","--stdin",input=raw).decode().strip()
+              pack = git(a,"pack-objects","--stdout",input=(oid+"\n").encode())
+              (out/"receipt.pack").write_bytes(pack)
+              git(b,"unpack-objects",input=pack)
+              restored = git(b,"cat-file","blob",oid)
+              reverse = "T" if restored == raw else "F"
+          states = ["T" if v=="success" else "F" if v=="failure" else "U" for v in groups.values()]
+          states += [reverse,"T" if not missing and files and os.environ["DOWNLOAD"]=="success" else "U"]
+          nand = "U" if "U" in states else "T" if "F" in states else "F"
+          result = {"receipt_sha256":hashlib.sha256(raw).hexdigest(),"pack_sha256":hashlib.sha256(pack).hexdigest(),
+                    "blob_oid":oid,"roundtrip":reverse,"nand":nand,
+                    "route":"FIX" if nand=="F" else "fix" if nand=="T" else "HOLD",
+                    "git_note_binding":"U","mathematical_proof":"U"}
+          (out/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          if reverse != "T":
+              raise SystemExit(1)
+          PY
+      - name: Preserve Runtime R receipt and pack
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-r-evidence
+          path: runtime-r/
+          if-no-files-found: error
