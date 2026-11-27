@@ -907,11 +907,11 @@ jobs:
           neg = {"T":"F","F":"T","U":"U"}
           def NOT(a): return neg[a]
           def AND(*values):
-              return "U" if "U" in values else "F" if "F" in values else "T"
+              return "F" if "F" in values else "U" if "U" in values else "T"
           def XOR(a,b):
               return "U" if "U" in (a,b) else "F" if a==b else "T"
           def NAND(*values): return NOT(AND(*values))
-          expected_and = (("T","F","U"),("F","F","U"),("U","U","U"))
+          expected_and = (("T","F","U"),("F","F","F"),("U","F","U"))
           expected_xor = (("F","T","U"),("T","F","U"),("U","U","U"))
           tests = []
           def check(name, inputs, output, expected):
@@ -926,21 +926,46 @@ jobs:
                   check("XOR",(a,b),XOR(a,b),expected_xor[i][j])
                   check("NOT_XOR",(a,b),NOT(XOR(a,b)),neg[expected_xor[i][j]])
                   check("NAND",(a,b),NAND(a,b),neg[expected_and[i][j]])
+          def expected_and_fold(values):
+              result = "T"
+              for value in values:
+                  result = expected_and[truth.index(result)][truth.index(value)]
+              return result
+          # 24 ordinary input combinations + 3 representative historical bug probes.
+          bug_cases = {("F","F","U"):3, ("F","T","U"):6, ("F","U","U"):3}
+          ordinary = []
+          bugs = []
           for values in product(truth,repeat=3):
-              expected = neg["U" if "U" in values else "F" if "F" in values else "T"]
-              check("NAND3",values,NAND(*values),expected)
+              expected = neg[expected_and_fold(values)]
+              output = NAND(*values)
+              check("NAND3",values,output,expected)
+              row = dict(tests[-1])
+              if values in bug_cases:
+                  legacy = "U" if "U" in values else "T" if "F" in values else "F"
+                  row.update({"legacy_output":legacy,
+                              "legacy_bug":"T" if legacy != expected else "F",
+                              "affected_permutations":bug_cases[values]})
+                  bugs.append(row)
+              else:
+                  ordinary.append(row)
+          assert len(ordinary) == 24 and len(bugs) == 3
           for a,b,e in product(truth,repeat=3):
               inputs = (a,b,e,NOT(XOR(a,b)))
-              expected = "U" if "U" in (a,b,e) else "F" if (a,b,e)==("T","T","T") else "T"
+              expected = neg[expected_and_fold(inputs)]
               check("GIT_LINK_NAND",(a,b,e),NAND(*inputs),expected)
           gate_state = "T" if all(row["verified"]=="T" for row in tests) else "F"
-          (out/"gate-tests.json").write_text(json.dumps({"tests":tests,"verification":gate_state},indent=2)+"\n")
+          (out/"bug-probes.json").write_text(json.dumps({"schema":"roa-ftu-bugs/v1","historical_bug_classes":3,
+                       "affected_ordered_combinations":sum(x["affected_permutations"] for x in bugs),
+                       "outputs":bugs},indent=2)+"\n")
+          (out/"gate-tests.json").write_text(json.dumps({"tests":tests,"verification":gate_state,
+                       "ordinary_combinations":ordinary,"bug_outputs":bugs},indent=2)+"\n")
           states.append(gate_state)
           nand = NAND(*states)
           result = {"receipt_sha256":hashlib.sha256(raw).hexdigest(),"pack_sha256":hashlib.sha256(pack).hexdigest(),
                     "blob_oid":oid,"roundtrip":reverse,"nand":nand,
                     "route":"FIX" if nand=="F" else "fix" if nand=="T" else "HOLD",
-                    "git_note_binding":"U","gate_verification":gate_state,"gate_cases":len(tests),"mathematical_proof":"U"}
+                    "git_note_binding":"U","gate_verification":gate_state,"gate_cases":len(tests),
+                    "ordinary_combinations":len(ordinary),"bug_outputs":len(bugs),"mathematical_proof":"U"}
           (out/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
           print(json.dumps(result,indent=2))
           if reverse != "T" or gate_state != "T":
