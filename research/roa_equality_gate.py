@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""Read-only Commit/Blob/Note equality gate for a local bare Git repository."""
+"""Read-only Commit/Blob/Note XOR-NOT-NAND gate for a local bare Git repository."""
 import argparse
 import json
 import os
 import re
 import subprocess
+from pathlib import Path
 
 HEX = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
 
 def gate(c, b, n):
-    bits = "".join((c, b, n))
-    return {"bits": bits, "state": {"111": "FIX", "000": "fix"}.get(bits, "Open"),
-            "closed": bits in ("111", "000")}
+    if any(v not in ("0", "1", "U") for v in (c, b, n)):
+        raise ValueError("Expected 0, 1, or U")
+    xor = "U" if "U" in (c, b) else str(int(c != b))
+    nx = {"0": "1", "1": "0", "U": "U"}[xor]
+    inputs = (c, b, n, nx)
+    nand = "1" if "0" in inputs else ("0" if all(v == "1" for v in inputs) else "U")
+    return {"bits": c+b+n, "XOR": xor, "NOT_XOR": nx, "NAND": nand,
+            "state": "FIX" if nand == "0" else "fix",
+            "closed": nand == "0",
+            "feedback": "Reference" if nand == "0" else "Recheck",
+            "unresolved": "U" in inputs}
 
 def inspect(repo, commit, blob):
     env = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_NO_REPLACE_OBJECTS="1")
@@ -36,14 +45,14 @@ def inspect(repo, commit, blob):
 
     k = kind(commit)
     c = "1" if k == "commit" else ("0" if k is not None else "U")
+    bk = kind(blob)
+    b = "1" if bk == "blob" else ("0" if bk is not None else "U")
     paths = []
+    membership = "U"
     if c == "0":
-        b = "0"
-    elif c == "U":
-        b = "U"
-    else:
+        membership = "0"
+    elif c == "1":
         p = git("ls-tree", "-r", "-z", commit)
-        b = "U"
         if p is not None and p.returncode == 0:
             for entry in p.stdout.split(b"\0"):
                 if not entry:
@@ -51,7 +60,31 @@ def inspect(repo, commit, blob):
                 meta, path = entry.split(b"\t", 1)
                 if meta.split()[1:] == [b"blob", blob.encode()]:
                     paths.append(os.fsdecode(path))
-            b = "1" if paths else "0"
+            membership = "1" if paths else "0"
+
+    # Pack index membership is informational, not a condition of closure.
+    # Loose blobs are valid Git objects too.
+    packed = []
+    pack_unknown = False
+    try:
+        pack_dir = Path(repo) / "objects" / "pack"
+        for idx in pack_dir.glob("*.idx"):
+            try:
+                res = git("show-index", data=idx.read_bytes())
+                if res is None or res.returncode:
+                    pack_unknown = True
+                    continue
+                if any(len(line.split()) >= 2 and line.split()[1] == blob.encode()
+                       for line in res.stdout.splitlines()):
+                    if idx.with_suffix(".pack").is_file():
+                        packed.append(idx.with_suffix(".pack").name)
+                    else:
+                        pack_unknown = True
+            except OSError:
+                pack_unknown = True
+    except OSError:
+        pack_unknown = True
+    pack_status = "1" if packed else ("U" if pack_unknown else "0")
 
     notes = []
     bad_notes = False
@@ -78,8 +111,14 @@ def inspect(repo, commit, blob):
                 if note_oid == blob or re.search(rb"(?<![0-9a-f])"+blob.encode()+rb"(?![0-9a-f])", raw.stdout, re.I):
                     notes.append({"ref": ref, "note_blob": note_oid})
         n = "1" if notes else ("U" if bad_notes else "0")
+    # A syntactically matching note is not a valid link if either endpoint
+    # is absent; missing evidence remains unknown rather than affirmative.
+    if n == "1":
+        n = "0" if "0" in (c, b) else ("U" if "U" in (c, b) else "1")
     return {"commit": commit, "blob": blob, "C": c, "B": b, "N": n,
-            "blob_paths": paths, "matching_notes": notes, **gate(c, b, n),
+            "commit_tree_membership": membership, "blob_paths": paths,
+            "pack_index_membership": pack_status, "packs": packed,
+            "matching_notes": notes, **gate(c, b, n),
             "scope": "Local object and notes snapshot only; no proof or workflow execution"}
 
 def main():
