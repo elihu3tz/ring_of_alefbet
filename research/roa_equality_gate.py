@@ -16,7 +16,12 @@ def gate(c, b, n):
     nx = {"0": "1", "1": "0", "U": "U"}[xor]
     inputs = (c, b, n, nx)
     nand = "1" if "0" in inputs else ("0" if all(v == "1" for v in inputs) else "U")
+    inverse = {"0": "1", "1": "0", "U": "U"}[nand]
     return {"bits": c+b+n, "XOR": xor, "NOT_XOR": nx, "NAND": nand,
+            "inverse_NOT": inverse,
+            "inverse_closed": inverse == "0",
+            "inverse_state": "FIX_INVERSE" if inverse == "0" else ("UNKNOWN" if inverse == "U" else "OPEN_INVERSE"),
+            "inverse_feedback": "RecordRecheck" if inverse == "0" else ("AwaitEvidence" if inverse == "U" else "Reference"),
             "state": "FIX" if nand == "0" else "fix",
             "closed": nand == "0",
             "feedback": "Reference" if nand == "0" else "Recheck",
