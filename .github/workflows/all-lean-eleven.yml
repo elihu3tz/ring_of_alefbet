@@ -933,8 +933,24 @@ jobs:
           report = {"zlib_verification":gate,"reference":"main/main.mos (not fet.mos)",
                     "source_commit":"1962a2e8b29058074078cce5e44a353c85d3d7e4","results":results}
           (out/"zlib-verification.json").write_text(json.dumps(report,indent=2)+"\n")
+          # #F is the outside endpoint; F# is the guard-side orientation.
+          # The marker is a validity label, not logical negation.
+          endpoints = []
+          for row in results:
+              endpoints.append({"entry":"#F","return":"F#","name":row["name"],
+                                "blob_oid":row["blob_oid"],"sha256":row["sha256"],
+                                "validity":"T" if row["roundtrip"]==row["identity"]=="T" else "F"})
+          (out/"endpoint-closure.json").write_text(json.dumps({
+              "schema":"roa-endpoint-closure-v1","entry":"#F","return":"F#",
+              "validity":gate,"endpoints":endpoints,
+              "scope":"Local byte roundtrip; no remote delivery or mathematical proof claimed"
+          },indent=2)+"\n")
+
           existing = json.loads((out/"verification.json").read_text())
           existing["zlib_verification"] = gate
+          existing["endpoint_validity"] = gate
+          existing["entry_endpoint"] = "#F"
+          existing["return_endpoint"] = "F#"
           prior = existing["pre_zlib_nand"]
           combined = "U" if prior == "U" else "T" if gate == "F" else prior
           existing["nand"] = combined
