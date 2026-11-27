@@ -92,3 +92,22 @@ flowchart TD
 Define inverse output Q = NOT(NAND), preserving NOT(U)=U. Inverse closure (Q=0) records a determined primary open condition; it does not validate the original link. Primary closure and inverse closure cannot both be true in the same evaluation. Any unresolved input remains reported even when a known zero determines the NAND output. A snapshot of C=1, B=U, N=0 gives NAND=1 and Q=0, thus primary open and inverse feedback closed (recheck recorded); B remains unverified. Feedback edges are reported states only, not an automatic workflow trigger, ref update, or repeated execution.
 
 Tested independently on 27 input combinations and two temporary bare-repository native-note cases. No mathematical proof is asserted.
+
+## Final HOT closure — bitwise NOT (supersedes prior scalar inverse closure)
+
+```mermaid
+flowchart TD
+    A["111 · HOT-3 · FIX CLOSED"] --> N{{NOT all three bits}}
+    N --> B["000 · HOT-0 · fix CLOSED"]
+    B --> M{{NOT all three bits}}
+    M --> A
+```
+
+- FIX = 111 = HOT-3 = CLOSED.
+- fix = 000 = HOT-0 = CLOSED.
+- HOT-1, HOT-2 and any input containing U remain Open.
+- NOT(HOT-k) = HOT-(3-k) for fully resolved inputs; NOT(U)=U per bit.
+- The forward NAND checks original bits; the inverse NAND checks all three complemented bits. A scalar NOT(NAND) alone is not sufficient to close the inverse circuit.
+- The current recorded remote snapshot 1U0 maps to 0U1, so both closure checks remain open (no false inverse closure).
+
+All 27 combinations passed tests including NOT(NOT(bits)) = bits, complementary HOT counts and mutually exclusive closure. This is a state-classification circuit, not a proof and not an automatic Git/CI trigger.
