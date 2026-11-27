@@ -16,15 +16,22 @@ def gate(c, b, n):
     nx = {"0": "1", "1": "0", "U": "U"}[xor]
     inputs = (c, b, n, nx)
     nand = "1" if "0" in inputs else ("0" if all(v == "1" for v in inputs) else "U")
-    inverse = {"0": "1", "1": "0", "U": "U"}[nand]
-    return {"bits": c+b+n, "XOR": xor, "NOT_XOR": nx, "NAND": nand,
-            "inverse_NOT": inverse,
-            "inverse_closed": inverse == "0",
-            "inverse_state": "FIX_INVERSE" if inverse == "0" else ("UNKNOWN" if inverse == "U" else "OPEN_INVERSE"),
-            "inverse_feedback": "RecordRecheck" if inverse == "0" else ("AwaitEvidence" if inverse == "U" else "Reference"),
-            "state": "FIX" if nand == "0" else "fix",
-            "closed": nand == "0",
-            "feedback": "Reference" if nand == "0" else "Recheck",
+    not_bit = {"0": "1", "1": "0", "U": "U"}
+    inverse_bits = "".join(not_bit[v] for v in (c, b, n))
+    inverse_inputs = (*inverse_bits, nx)
+    inverse_nand = "1" if "0" in inverse_inputs else ("0" if all(v == "1" for v in inverse_inputs) else "U")
+    bits = c+b+n
+    hot = None if "U" in bits else bits.count("1")
+    forward_closed = nand == "0"
+    inverse_closed = inverse_nand == "0"
+    return {"bits": bits, "inverse_bits": inverse_bits,
+            "HOT": hot, "inverse_HOT": None if hot is None else 3-hot,
+            "XOR": xor, "NOT_XOR": nx, "NAND": nand,
+            "inverse_NOT": not_bit[nand], "inverse_NAND": inverse_nand,
+            "forward_closed": forward_closed, "inverse_closed": inverse_closed,
+            "state": "FIX" if forward_closed else ("fix" if inverse_closed else "Open"),
+            "closed": forward_closed or inverse_closed,
+            "feedback": "Reference" if forward_closed or inverse_closed else "Recheck",
             "unresolved": "U" in inputs}
 
 def inspect(repo, commit, blob):
