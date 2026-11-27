@@ -123,3 +123,23 @@ Verified CI observations:
 - The exposed open GitHub issue list filtered by the bug label was empty; this does not establish that the repository has no defects.
 
 HOT closure is a separate logical classification; NOT does not overwrite evidence or establish mathematical proof.
+
+## MOS/FET parallel π modes — direct-current measurement reference
+
+Recorded 2026-11-27 at the owner's request.
+
+The two Git join refs are verified:
+- π (half turn): `refs/join/pi` = `f23992a5d25ffb2f26ce520a32f329847732989b`.
+- 2π (full turn): `refs/join/2pi` = `9b570a9f2eeee610245bc83e411616dc89151975`.
+
+They contain the same two commit parents in reverse order. This is Git topology evidence, not an electrical measurement.
+
+For actual parallel electrical branches, the signed total current obeys `I_total = I_pi + I_2pi`. If both branch currents are measured as 0.5 mA in the same reference direction, the total is 1 mA. Equal branch currents are an example, not an observed fact.
+
+| Predicate | FTU |
+|---|---|
+| Two Git join refs verified | T |
+| Physical parallel electrical connection verified | U |
+| Direct measured total current = 1 mA | U |
+
+The inspected MOS/FET stdout records provide no direct current measurement. A physical measurement or its recorded instrument evidence is required. Do not convert Git connectivity, HOT/NOT classifications, CI conclusions, or computed digest values into amperes.
