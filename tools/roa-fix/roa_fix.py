@@ -2,6 +2,7 @@
 """Verify or deliberately create a local, append-only Git-note evidence link."""
 from __future__ import annotations
 import argparse
+from datetime import datetime, timezone
 import hashlib
 import json
 import os
@@ -9,6 +10,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
+import tempfile
 
 SCHEMA = "roa-fix/v1"
 NOTE_REF = "refs/notes/roa-fix"
@@ -171,13 +173,102 @@ def link_local(repo, commit, path, expected_blob=None):
         git(repo, "pack-objects", str(prefix), data=(blob + "\n").encode())
     return inspect(repo, commit, path, expected_blob)
 
+def utc_now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+def verified_member(repo, commit, path, expected_sha256, expected_oid=None):
+    blob = commit_blob(repo, commit, checked_path(path))
+    if not blob or oid_type(repo, blob) != "blob" or (expected_oid and expected_oid != blob):
+        raise Unknown("Referenced member does not match commit tree")
+    raw = git(repo, "cat-file", "blob", blob).stdout
+    if hashlib.sha256(raw).hexdigest() != expected_sha256:
+        raise Unknown("Referenced member digest differs")
+    return raw, blob
+
+def execute_lean(repo, commit, path, expected_blob, run_id, lane, lean_exe, timeout):
+    """One explicit Lean invocation, gated by immutable publication evidence."""
+    gate = inspect(repo, commit, path, expected_blob)
+    result = {"schema":"roa-fix-lean/v1", "gate":gate, "AND":gate["AND"],
+              "run_id":run_id, "lane":lane, "runtime":"Lean", "execution":"U",
+              "mathematical_proof":"U", "state":"fix · Open", "next":"Recheck",
+              "observed_at_utc":utc_now(), "reasons":[]}
+    if gate["AND"] != "T":
+        result["reasons"].append("No Lean execution: evidence gate is not T")
+        result["receipt_sha256"] = hashlib.sha256(json.dumps(result,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+        return result
+    try:
+        index = json.loads(git(repo, "cat-file", "blob", gate["blob"]).stdout)
+        if index.get("schema") != "roa-publication-index/v1":
+            raise Unknown("FIX requires the verified publication index")
+        entries = [x for x in index["manifests"] if str(x["run"]) == str(run_id)]
+        if len(entries) != 1:
+            raise Unknown("Run not uniquely present in verified index")
+        entry = entries[0]
+        raw, manifest_oid = verified_member(repo, commit, entry["path"], entry["sha256"], entry["blob"])
+        manifest = json.loads(raw)
+        if str(manifest["run_id"]) != str(run_id) or manifest.get("conclusion") != "success":
+            raise Unknown("Manifest run binding or conclusion differs")
+        if not re.fullmatch(r"(?:sat-)?lean-[34]-(?:forward|reverse)|riemann-(?:forward|reverse)", lane):
+            raise Unknown("Only archived standalone finite certificate lanes are supported")
+        matches = [a for a in manifest["artifacts"] if a["name"] == lane and a.get("hash_verified") is True]
+        if len(matches) != 1:
+            raise Unknown("Lane not uniquely present in manifest")
+        members = [f for f in matches[0]["files"] if f["name"] == "Certificate.lean"]
+        if len(members) != 1:
+            raise Unknown("Certificate not uniquely present in manifest")
+        member = members[0]
+        certificate_path = str(PurePosixPath(entry["path"]).parent / lane / "Certificate.lean")
+        source, certificate_oid = verified_member(repo, commit, certificate_path, member["sha256"])
+        if len(source) != member["size"]:
+            raise Unknown("Certificate byte size differs")
+        wanted_version = "3.51.1" if "lean-3-" in lane else "4.33.1"
+        if not lean_exe.is_absolute() or not lean_exe.is_file():
+            raise Unknown("Supply the absolute path to an installed Lean executable")
+        lean_exe = lean_exe.resolve()
+        probe = subprocess.run([str(lean_exe), "--version"], stdout=subprocess.PIPE,
+                               stderr=subprocess.PIPE, timeout=min(timeout,30), check=False)
+        version = probe.stdout.decode("utf-8", errors="replace").strip()
+        version_match = re.search(r"\bversion\s+(\d+\.\d+\.\d+)\b", version)
+        result.update({"manifest_blob":manifest_oid,"certificate_blob":certificate_oid,
+                       "certificate_sha256":member["sha256"],"certificate_path":certificate_path,
+                       "required_lean_version":wanted_version,"observed_lean_version":version})
+        if probe.returncode or not version_match or version_match.group(1) != wanted_version:
+            raise Unknown("Lean engine version does not match the archived certificate")
+        with tempfile.TemporaryDirectory(prefix="roa-lean-") as tmp:
+            file = Path(tmp) / "Certificate.lean"
+            file.write_bytes(source)
+            result["started_at_utc"] = utc_now()
+            try:
+                proc = subprocess.run([str(lean_exe), str(file)], cwd=tmp,
+                                      stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                      timeout=timeout, check=False)
+                result.update({"finished_at_utc":utc_now(), "lean_exit":proc.returncode,
+                               "stdout_sha256":hashlib.sha256(proc.stdout).hexdigest(),
+                               "stderr_sha256":hashlib.sha256(proc.stderr).hexdigest(),
+                               "execution":"T" if proc.returncode == 0 else "F"})
+            except subprocess.TimeoutExpired:
+                result.update({"finished_at_utc":utc_now(),"execution":"U","lean_exit":None})
+                result["reasons"].append("Lean execution timed out")
+        if result["execution"] == "T":
+            result.update({"state":"FIX · R executed","next":"Reference"})
+        elif result["execution"] == "F":
+            result["reasons"].append("Lean returned a nonzero exit")
+    except (Unknown, OSError, ValueError, UnicodeError, KeyError, TypeError, subprocess.TimeoutExpired) as e:
+        result["reasons"].append(str(e))
+    result["receipt_sha256"] = hashlib.sha256(json.dumps(result,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+    return result
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("operation", choices=["verify", "link-local"])
+    p.add_argument("operation", choices=["verify", "link-local", "fix-lean"])
     p.add_argument("--bare", type=Path, required=True)
     p.add_argument("--commit", required=True, help="Full immutable commit OID")
     p.add_argument("--path", required=True, help="Exact receipt path in the commit")
     p.add_argument("--blob", help="Optional independently pinned full blob OID")
+    p.add_argument("--run-id")
+    p.add_argument("--lane")
+    p.add_argument("--lean-exe", type=Path)
+    p.add_argument("--timeout", type=int, default=300)
     args = p.parse_args()
     repo = args.bare.resolve()
     try:
@@ -189,11 +280,16 @@ def main():
             if not re.fullmatch("[0-9a-f]{%d}" % width, oid):
                 raise ValueError("Expected full lowercase object ID")
         path = checked_path(args.path)
-        result = (inspect if args.operation == "verify" else link_local)(repo, args.commit, path, args.blob)
+        if args.operation == "fix-lean":
+            if not args.run_id or not args.lane or not args.lean_exe or not args.blob or args.timeout <= 0:
+                raise ValueError("FIX requires --blob, --run-id, --lane, --lean-exe and a positive timeout")
+            result = execute_lean(repo, args.commit, path, args.blob, args.run_id, args.lane, args.lean_exe, args.timeout)
+        else:
+            result = (inspect if args.operation == "verify" else link_local)(repo, args.commit, path, args.blob)
     except (Unknown, OSError, UnicodeError, ValueError, KeyError) as e:
         result = {"schema":SCHEMA, "state":"fix · Open", "AND":"U", "next":"Recheck", "reasons":[str(e)]}
     print(json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True))
-    return {"T":0, "F":1, "U":2}[result["AND"]]
+    return {"T":0, "F":1, "U":2}[result.get("execution", result["AND"])]
 
 if __name__ == "__main__":
     sys.exit(main())
