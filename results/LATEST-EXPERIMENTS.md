@@ -74,3 +74,21 @@ A=C (exact commit object), D=B (exact blob object, loose or packed), E=N (native
 Remote observation at update: C=1; B=U (binary retrieval failed UTF-8 decoding, no independent object verification); N=0 (27 exposed native notes trees inspected, no note attached to the target commit). XOR=U, NOT_XOR=U, NAND=1, **fix · Open**. Pack membership=U remotely. The older tree-membership result B=0 used a different predicate and is preserved above. No native note or binary data was invented.
 
 The revised read-only evaluator was tested on all 27 logic inputs and six temporary bare-repository checks, including a packed blob and a valid note pointing to a blob outside the commit tree. CI remains independent.
+
+## Complementary feedback loop — NOT(NAND)
+
+```mermaid
+flowchart TD
+    H["Git Bare Repository"] --> G{{NAND}}
+    G -->|0| F["FIX · Closed"]
+    G --> I{{NOT}}
+    I -->|0| R["FIX_INVERSE · Closed"]
+    I -->|1 or U| W["Inverse · Open"]
+    F -->|Reference| H
+    R -->|Record recheck| H
+    W -->|Await evidence| H
+```
+
+Define inverse output Q = NOT(NAND), preserving NOT(U)=U. Inverse closure (Q=0) records a determined primary open condition; it does not validate the original link. Primary closure and inverse closure cannot both be true in the same evaluation. Any unresolved input remains reported even when a known zero determines the NAND output. A snapshot of C=1, B=U, N=0 gives NAND=1 and Q=0, thus primary open and inverse feedback closed (recheck recorded); B remains unverified. Feedback edges are reported states only, not an automatic workflow trigger, ref update, or repeated execution.
+
+Tested independently on 27 input combinations and two temporary bare-repository native-note cases. No mathematical proof is asserted.
