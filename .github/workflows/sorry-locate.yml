@@ -1,0 +1,35 @@
+# sorry-locate.yml — read only: where are sorry / admit / axiom in the certificate source the audit used.
+# The audit (all-lean-eleven.yml, job "certificate") printed:
+#   'Breakdown.certificate_orbit' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+# This lists every candidate line in tristanbuckmaster/navier-stokes @ ad53419 (the same pinned source) to the job log.
+# No write back to any repository. At the owner's toggle "Via workflow".
+name: sorry · locate in the certificate source
+on:
+  push:
+    branches: [experiment/anthropic-navier-stokes-lean]
+    paths: [.github/workflows/sorry-locate.yml]
+permissions:
+  contents: read
+jobs:
+  locate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout immutable certificate source (same pin as the audit)
+        uses: actions/checkout@v4
+        with:
+          repository: tristanbuckmaster/navier-stokes
+          ref: ad53419de079eb8f95f60313473374624a348546
+          path: upstream
+          persist-credentials: false
+      - name: grep sorry / admit / axiom
+        run: |
+          set +e
+          cd upstream
+          echo "== lean files: $(find . -name '*.lean' | wc -l)"
+          echo "== per file (sorry|admit|axiom)"
+          grep -rcE '\bsorry\b|\badmit\b|^[[:space:]]*axiom[[:space:]]' --include='*.lean' . | grep -v ':0$' | sort
+          echo "== lines"
+          grep -rnE '\bsorry\b|\badmit\b|^[[:space:]]*axiom[[:space:]]' --include='*.lean' . | head -300
+          echo "== CertificateChallenge"
+          grep -rln 'CertificateChallenge\|certificate_orbit\|CertificateHypothesis' --include='*.lean' . | head -50
+          exit 0
