@@ -1,0 +1,26 @@
+# puddling.yml — compiles puddling.c and runs it on opaque text records from the state branch.
+# At the owner's word in א's chat: "אז הרץ אתזה בACTIONS". Read only: nothing is executed from the inputs, nothing is written back.
+name: puddling · group opaque records
+on:
+  push:
+    branches: [puddling/001]
+permissions:
+  contents: read
+jobs:
+  puddle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+      - name: build
+        run: gcc -std=c11 -O2 -Wall -Wextra -o puddling puddling.c && sha256sum puddling.c
+      - name: run on state records
+        run: |
+          for f in fire.cells echo.cells ring.cells state.cells; do
+            [ -f "state/$f" ] || { echo "== $f: absent"; continue; }
+            echo "== $f  sha256=$(sha256sum "state/$f" | cut -d' ' -f1)"
+            ./puddling "state/$f"; echo "exit=$?"
+          done
