@@ -1,0 +1,53 @@
+note|aag-sha2|blob=d6ecfcf6430d254f7770f327ff24cdc9c7793d0d|keep=d317d2ac38c6b87b4c613c835cad14abdf846f48
+measured|ma=T 16bac1e is the head of refs/heads/ma/main in ring_of_alefbet
+measured|st=U 819c3dfe is the head of no ref in ring_of_alefbet (state is cfa98e4)
+measured|r3=U 00f2fbb4 is the head of no ref in ring_of_alefbet; the script itself: R3 content unverified
+output|python3 aag_sha2.py
+{
+  "schema": "ma/aag-sha2/1",
+  "scope": "logical reference chain; R3 content unverified",
+  "verified_mask": 3,
+  "unknown_mask": 4,
+  "edges": [
+    {
+      "source_sha1": "16bac1e745cb344e4c85ccdf0048ffb66dfcc142",
+      "target_sha1": "819c3dfe25be0e297f6801429cd807776c851f77",
+      "chain_sha256": "e13d1db84b10c570ba4a069e5ad41421bd055c5286bcc9adf9cd05e7192bbb9e",
+      "aag": [
+        1,
+        1
+      ],
+      "not_aag": [
+        1,
+        0
+      ]
+    },
+    {
+      "source_sha1": "819c3dfe25be0e297f6801429cd807776c851f77",
+      "target_sha1": "00f2fbb4d50c137d3560eed533e2128b3a0078c7",
+      "chain_sha256": "65a6d62475fe9aa2f2501aa420d7c330e72b3341df52abe7c3d82feb9638e5e6",
+      "aag": [
+        0,
+        0
+      ],
+      "not_aag": [
+        0,
+        0
+      ]
+    },
+    {
+      "source_sha1": "00f2fbb4d50c137d3560eed533e2128b3a0078c7",
+      "target_sha1": "16bac1e745cb344e4c85ccdf0048ffb66dfcc142",
+      "chain_sha256": "ec5d6636088fb084c939fd20cf6f74ff35f7f6765576aa3c31c424ae219a9f54",
+      "aag": [
+        0,
+        0
+      ],
+      "not_aag": [
+        0,
+        0
+      ]
+    }
+  ],
+  "assertion": "PASS"
+}
