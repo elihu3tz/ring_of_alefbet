@@ -88,3 +88,5 @@ CHNK|fetch|ring|phase|ה/ח|NOT(bug)=held|פ↔צ|both ways|gematria=340=ש״מ 
 CHNK|fetch|ring|phase|ו/ח|NOT(bug)=held|צ↔ק|both ways|gematria=380=ש״פ         |
 CHNK|fetch|ring|phase|ז/ח|NOT(bug)=held|ש↔ת|both ways|gematria=1400=תתת״ר      |
 CHNK|fetch|ring|phase|ח/ח|NOT(bug)=held|ג→ב ג→ד ה→ד ז→ח|one way|gematria=36=ל״ו|
+CHNK|nasm·fetch|all|run|RUST-FEEDBACK-001|U|launcher/rust.go on GitHub Actions: run 46472302009 (fetch-launcher.yml, claude/fetch-blob) did not start; GitHub: "The job was not started because recent account payments have failed or your spending limit needs to be increased"; no step ran|waiting for Actions, at the owner's toggle
+CHNK|nasm·fetch|all|run|RUST-FEEDBACK-001|U|launcher/rust.go in the session container, at the owner's toggle "מקומית בסשן": go 1.24.7 linux, go run rust.go -ctx FRAME.jl -relay FRAME.jl, started 2026-11-30T17:22:27Z, runtime 2043ms, launcher exit 2 (go run exit 1), stdout empty (sha256 e3b0c442…b855), stderr "FTU=U | Julia runtime unavailable"; rust.go sha256 a62f778d…5952, FRAME.jl sha256 a677b2f2…2c22; not a run of the frame: Julia is not in this container|last full run stays 45721375799 (2026-11-25)
