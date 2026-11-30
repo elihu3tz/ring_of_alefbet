@@ -1,0 +1,97 @@
+name: PRIME.PACK - FET SSEM verification
+on:
+  workflow_dispatch:
+  push:
+    branches: ['prime-pack/fet-ssem-001']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify Git objects and bytewise inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, tempfile, zlib
+          base = pathlib.Path('scratchpad/fet-ssem')
+          report = {'frame':'PRIME.PACK','state':'U','bundle':'U','note':'U','keep':'U','header':'U','windows':{'MA':'U','Alefbet':'U','foldo1':'U'},'files':{},'reported_size':11397}
+          bundle = base / 'fet.ssem.bundle'
+          inputs = base / 'in'
+          manifest = base / 'fet.ssem'
+          def git(repo, *args, data=None):
+              return subprocess.check_output(['git','--git-dir='+str(repo),*args],input=data,stderr=subprocess.STDOUT)
+          try:
+              if not bundle.is_file() or not inputs.is_dir() or not manifest.is_file():
+                  report['missing_inputs'] = [str(p) for p in (bundle,inputs,manifest) if not p.exists()]
+              else:
+                  report['size'] = bundle.stat().st_size
+                  report['size_ok'] = report['size'] == 11397
+                  with tempfile.TemporaryDirectory() as d:
+                      repo = pathlib.Path(d)/'fet.ssem.git'
+                      subprocess.run(['git','init','--bare','--object-format=sha1',str(repo)],check=True)
+                      git(repo,'bundle','verify',str(bundle.resolve()))
+                      report['bundle'] = 'T'
+                      heads = git(repo,'bundle','list-heads',str(bundle.resolve())).decode().splitlines()
+                      available = {line.split(maxsplit=1)[1] for line in heads}
+                      wanted = ['refs/heads/fet-ssem','refs/notes/fet-ssem','refs/keep/fet-ssem','refs/heads/ma/head','refs/heads/alefbet/head','refs/heads/foldo1/head']
+                      for ref in wanted:
+                          if ref in available:
+                              git(repo,'fetch','--no-tags',str(bundle.resolve()),ref+':'+ref)
+                      target = 'refs/heads/fet-ssem'
+                      if target in available:
+                          tree = {}
+                          for entry in git(repo,'ls-tree','-rz',target).split(b'\0'):
+                              if not entry: continue
+                              meta, path = entry.split(b'\t',1)
+                              mode, kind, oid = meta.split()
+                              name = os.fsdecode(path)
+                              if kind == b'blob' and mode in (b'100644',b'100755'):
+                                  tree[name] = oid.decode()
+                          expected = {p.relative_to(inputs).as_posix():p for p in inputs.rglob('*') if p.is_file() and not p.is_symlink()}
+                          for name in sorted(expected):
+                              path = expected[name]
+                              oid = tree.get('in/'+name,tree.get(name))
+                              state = 'U'
+                              if oid:
+                                  raw = git(repo,'cat-file','blob',oid)
+                                  obj = b'blob '+str(len(raw)).encode()+b'\0'+raw
+                                  packed = zlib.compress(obj)
+                                  valid = hashlib.sha1(obj).hexdigest()==oid and zlib.decompress(packed)==obj
+                                  state = 'T' if valid and raw==path.read_bytes() else 'F'
+                              report['files'][name]=state
+                          for name,oid in tree.items():
+                              if name.startswith('in/') and name[3:] not in expected:
+                                  report['files'][name[3:]]='U'
+                          p = inputs/'d3d77df3-fet.mos.ctx'
+                          if p.is_file():
+                              report['header']='T' if p.read_bytes()[:8]==bytes([127]+[1]*7) else 'F'
+                          if 'refs/notes/fet-ssem' in available:
+                              note_oid = git(repo,'notes','--ref=fet-ssem','list',target).decode().strip()
+                              note = git(repo,'cat-file','blob',note_oid)
+                              report['note']='T' if note==manifest.read_bytes() else 'F'
+                              if 'refs/keep/fet-ssem' in available:
+                                  keep_oid=git(repo,'rev-parse','refs/keep/fet-ssem').decode().strip()
+                                  report['keep']='T' if note_oid==keep_oid else 'F'
+                      counts = {s:list(report['files'].values()).count(s) for s in ('T','F','U')}
+                      report['inventory']={'survived':counts['T'],'lost':counts['F'],'missing':counts['U'],'total':sum(counts.values())}
+                      states=[report[k] for k in ('bundle','note','keep','header')]+list(report['files'].values())
+                      if not report['size_ok'] or 'F' in states: report['state']='F'
+                      elif states and all(s=='T' for s in states) and counts['T']>0: report['state']='T'
+          except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+              report['error']=str(exc)
+          finally:
+              pathlib.Path('fet.ssem.result.json').write_text(json.dumps(report,indent=2)+'\n')
+              print(json.dumps(report,indent=2))
+          raise SystemExit(0 if report['state']=='T' else 1)
+          PY
+      - name: Export observation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fet-ssem-observation
+          path: fet.ssem.result.json
