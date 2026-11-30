@@ -157,12 +157,10 @@ function selfTest(): void {
   const okText = ok.frame?.body ? new TextDecoder().decode(ok.frame.body) : null;
   console.log("1 clean     :", ok.STATUS, ok.frame?.id6, ok.frame?.truth, JSON.stringify(okText));
 
-  const flipped = wire.slice(); // one bit flipped inside the body: TAB -> 4 spaces would change length, so swap a 0 run for a TAB
-  const line7 = 7 * 0; // locate the 6th line (first body byte) and turn its first 4 spaces into TAB + 3 spaces -> unreadable
+  // tear line 5 (the first body byte): its first two spaces become TAB + SPACE -> a 3-space run, not whole zeros
   let lineStart = 0, seen = 0;
-  for (let i = 0; i < flipped.length && seen < 5; i++) if (flipped[i] === LF) { seen++; lineStart = i + 1; }
-  void line7;
-  const bad = Uint8Array.from([...flipped.subarray(0, lineStart), TAB, SPACE, ...flipped.subarray(lineStart + 2)]);
+  for (let i = 0; i < wire.length && seen < 5; i++) if (wire[i] === LF) { seen++; lineStart = i + 1; }
+  const bad = Uint8Array.from([...wire.subarray(0, lineStart), TAB, SPACE, ...wire.subarray(lineStart + 2)]);
   const u = RECEIVE(bad, 4);
   console.log("2 torn line :", u.STATUS, "bytes U at", u.bytes.map((b, i) => (b === "U" ? i : -1)).filter(i => i >= 0));
 

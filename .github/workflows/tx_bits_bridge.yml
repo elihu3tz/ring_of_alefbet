@@ -1,0 +1,27 @@
+name: TX_BITS · Saturn–Mars bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [state, 'gitbee/tx-bits-action-001']
+    paths: [tx_bits.ts, scripts/tx_bits_bridge.sh, .github/workflows/tx_bits_bridge.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Observe and compare both anchors
+        env:
+          GH_TOKEN: ${{ secrets.MA_READ_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git
+          bash scripts/tx_bits_bridge.sh
