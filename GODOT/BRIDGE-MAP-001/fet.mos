@@ -1,0 +1,52 @@
+# FET.MOS — bridge map collision contract, in MA's own form (ring-of-ma/fet-mos/1, TOML syntax)
+# what ל connects to MA is wrapped here: ל's projection is the source, MA's Godot render is the drain
+schema = "ring-of-ma/fet-mos/1"
+id = "MA-BRIDGE-MAP-001-FET"
+mode = "projection_collision"
+unit = "count"
+current_changed = false
+fuse_changed = false
+
+[source]
+runtime = "node gen.mjs (fresh bare fetch of every keep/* and notes ref)"
+path = "GODOT/BRIDGE-MAP-001/model.json"
+blob = "dd89bfe9f318f1c9b334e2d5044e59cc2ca26b31"
+sha256 = "38b168476e7a1fb89aa9d72e7b610515efc9a8f0bfefe9d39b7e5b39b10cae3d"
+abi = 1
+quantity = "keep_note_blob_T"
+value = 10
+of = 11
+unknown = 1
+
+[drain]
+runtime = "Godot 4.7.2 (MA side, /usr/local/bin/godot4)"
+path = "UNBOUND"
+abi = "UNOBSERVED"
+quantity = "keep_note_blob_T"
+
+[gate]
+type = "MOS-FET semantic gate"
+signal = "observed_and_same_frame"
+reference = "GitHub pinned commit alefbet/lamed-bridge-map-001 @ 35610e3 + common event ID MA-BRIDGE-MAP-001"
+tolerance = 0
+operation = "delta = drain - source"
+missing = "UNOBSERVED"
+zero = "MEASURED_ZERO"
+conflict = "RESIDUAL"
+match = "MATCH"
+physical_electronics = false
+
+[boundary]
+allow_collision = true
+same_quantity_required = true
+same_unit_required = true
+same_event_required = true
+overwrite_binary = false
+load_unbound_library = false
+preserve_both_projections = true
+
+[wire]
+level = "git"
+parents = ["8816434", "c41ac7e", "1e90d17", "e59a729", "0e10b9c", "ea54b0e", "5868f23", "13c24cf", "f8ad9a9"]
+pull = "parent"
+push = "the map tree"
