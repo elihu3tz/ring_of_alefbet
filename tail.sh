@@ -1,0 +1,1 @@
+ls -l /mnt/elihu3tz/mos/workspace/x.RData 2>/dev/null || true; ls -l /workspace/LOCAL/foldo1-name-test/julia-1.10.10/bin/julia; gh repo view elihu3tz/foldo1 --json name,url,defaultBranchRef; rg --files --hidden /workspace -g '*.RData' -g '*.rdata' -g '!**/.git/**' | head -20
