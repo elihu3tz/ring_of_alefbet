@@ -104,7 +104,7 @@ func update_camera() -> void:
 	camera.position = center + Vector3(sin(yaw)*25,28,cos(yaw)*25)
 	camera.look_at(center)
 	var p := pets[selected].position
-	hud.text = "MA MARS  ·  THARSIS_LOCAL_V1\nPET: %s   x %.1f  z %.1f\nWASD move · Tab PET · +/- zoom · Q/E rotate\nLocal projection, not live presence" % [pets[selected].name,p.x,p.z]
+	hud.text = "MA + ALEFBET  ·  SO TERRAIN 9\nPET: %s   x %.1f  z %.1f\nWASD move · Tab PET · +/- zoom · Q/E rotate\nLocal projection, not live presence" % [pets[selected].name,p.x,p.z]
 
 func _process(delta: float) -> void:
 	if pets.is_empty():
