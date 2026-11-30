@@ -1,0 +1,14 @@
+# recovered.cells — what came back from /workspace/bithop-parallel/recovered.git/runfiles, as the owner pasted it into nasm's session.
+# Short lines are copied as they came. The two code ranges are not copied: they are named by range, boundary lines and nasm's own hash of that range.
+got|mount|requested mount unavailable
+got|where|/workspace/bithop-parallel/recovered.git/runfiles
+got|bithop.go 120-380|first=func (h Hop) label(c Channel) string {|last=_, _, err = repo.KEEP(b, body) // no parent: would overwrite the keep
+got|trafficlight.ts tail 25|first=const ADD = "--- a/f\n+++ b/f\n@@ -1 +1,2 @@\n one\n+two\n";|last=console.log("06 LIGHT", back.head.light, "| diff", back.head.diff, "| connect=" + back.head.connect);
+got|sha256 run.mjs|0b8c8ce65f305709d2662844737e818afe6e3ebeea0bcb90555804c7535d9078
+got|sha256 sha2-bithop.gpdot|0fc661d43a18bd976b0ed0b216966a8c6f22444be51cbc4438f1a43d8ca25755
+got|file /usr/bin/go|ELF 64-bit LSB pie executable, x86-64, dynamically linked, stripped
+got|ls *go*|/opt/godot
+got|curl go.dev|HTTP/1.1 200 OK, then HTTP/2 302, location: https://dl.google.com/go/go1.24.7.linux-amd64.tar.gz
+got|which go|/usr/bin/go
+got|go version|Go: Unknown option: version
+got|go version|go version go1.24.7 linux/amd64

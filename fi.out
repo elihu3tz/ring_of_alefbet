@@ -1,0 +1,14 @@
+F | mount
+T | sha256 run.mjs
+T | sha256 sha2-bithop.gpdot
+T | bithop.go 120 first line
+T | bithop.go 380 last line
+U | bithop.go 120-380 sha256
+T | trafficlight.ts tail first line
+T | trafficlight.ts tail last line
+U | trafficlight.ts tail 25 sha256
+T | go version
+F | go answered once
+U | go run bithop.go there
+[fi] F | T 7 F 2 U 3
+[fi] without the F rows: U | with one row broken: F | not(T)=F not(U)=U
