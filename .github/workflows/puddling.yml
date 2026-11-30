@@ -1,9 +1,10 @@
-# puddling.yml — compiles puddling.c and runs it on opaque text records from the state branch.
-# At the owner's word in א's chat: "אז הרץ אתזה בACTIONS". Read only: nothing is executed from the inputs, nothing is written back.
-name: puddling · group opaque records
+# Reverse observation only: state inputs are opaque, never executed or changed.
+name: puddling · reverse records and code delta
 on:
+  workflow_dispatch:
   push:
-    branches: [puddling/001]
+    branches: [puddling/001, 'gitbee/puddling-reverse-001']
+    paths: [puddling.c, .github/workflows/puddling.yml]
 permissions:
   contents: read
 jobs:
@@ -11,16 +12,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/checkout@v4
         with:
           ref: state
           path: state
+          fetch-depth: 2
+          persist-credentials: false
       - name: build
-        run: gcc -std=c11 -O2 -Wall -Wextra -o puddling puddling.c && sha256sum puddling.c
-      - name: run on state records
+        run: gcc -std=c11 -O2 -Wall -Wextra -Werror -o puddling puddling.c && sha256sum puddling.c
+      - name: reverse state records and compare forward
+        shell: bash
         run: |
-          for f in fire.cells echo.cells ring.cells state.cells; do
-            [ -f "state/$f" ] || { echo "== $f: absent"; continue; }
-            echo "== $f  sha256=$(sha256sum "state/$f" | cut -d' ' -f1)"
-            ./puddling "state/$f"; echo "exit=$?"
+          set -euo pipefail
+          for f in state.cells ring.cells echo.cells fire.cells; do
+            [ -f "state/$f" ] || { echo "== $f: absent (U)"; continue; }
+            echo "== $f sha256=$(sha256sum "state/$f" | cut -d' ' -f1)"
+            reverse=$(./puddling --reverse "state/$f")
+            forward=$(./puddling "state/$f")
+            printf '%s\n' "$reverse"
+            test "$reverse" = "$forward"
+            echo 'reverse_matches_forward=T'
           done
+      - name: reverse Git deltas (new to old)
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(git rev-parse HEAD)
+          state_head=$(git -C state rev-parse HEAD)
+          echo "SOURCE=$head STATE=$state_head"
+          if parent=$(git rev-parse --verify HEAD^ 2>/dev/null); then
+            git --no-pager diff --no-ext-diff --no-textconv "$head" "$parent" -- puddling.c .github/workflows/puddling.yml
+          else
+            echo 'Source parent unavailable (U)'
+          fi
+          if parent=$(git -C state rev-parse --verify HEAD^ 2>/dev/null); then
+            git -C state --no-pager diff --no-ext-diff --no-textconv --numstat "$state_head" "$parent" -- state.cells ring.cells echo.cells fire.cells
+          else
+            echo 'State parent unavailable (U)'
+          fi
