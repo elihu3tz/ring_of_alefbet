@@ -1,26 +1,61 @@
-# puddling.yml — compiles puddling.c and runs it on opaque text records from the state branch.
-# At the owner's word in א's chat: "אז הרץ אתזה בACTIONS". Read only: nothing is executed from the inputs, nothing is written back.
-name: puddling · group opaque records
+name: puddling · CCW · delta
+
 on:
   push:
     branches: [puddling/001]
+
 permissions:
   contents: read
+
 jobs:
   puddle:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
       - uses: actions/checkout@v4
         with:
           ref: state
           path: state
-      - name: build
-        run: gcc -std=c11 -O2 -Wall -Wextra -o puddling puddling.c && sha256sum puddling.c
-      - name: run on state records
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Build
         run: |
-          for f in fire.cells echo.cells ring.cells state.cells; do
-            [ -f "state/$f" ] || { echo "== $f: absent"; continue; }
-            echo "== $f  sha256=$(sha256sum "state/$f" | cut -d' ' -f1)"
-            ./puddling "state/$f"; echo "exit=$?"
+          gcc -std=c11 -O2 -Wall -Wextra -Werror \
+            -o puddling puddling.c
+          sha256sum puddling.c
+
+      - name: Source delta CCW
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff HEAD HEAD^ -- puddling.c
+          else
+            echo "SOURCE_DELTA=U"
+          fi
+
+      - name: Reverse puddling
+        run: |
+          for f in state.cells ring.cells echo.cells fire.cells; do
+            if [ ! -f "state/$f" ]; then
+              echo "$f STATUS=U"
+              continue
+            fi
+
+            tac "state/$f" > "$RUNNER_TEMP/reverse.cells"
+
+            ./puddling "$RUNNER_TEMP/reverse.cells"
+
+            echo "EXIT=$?"
+            echo "DIRECTION=CCW"
+
+            if git -C state cat-file -e "HEAD^:$f" 2>/dev/null; then
+              git -C state diff HEAD HEAD^ -- "$f"
+            else
+              echo "STATE_DELTA=U"
+            fi
           done
