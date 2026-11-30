@@ -60,4 +60,64 @@ int main(int argc, char **argv) {
     }
     puts("]}");
     return 0;
-}
+} name: puddling · CCW · delta
+
+on:
+  push:
+    branches: [puddling/001]
+
+permissions:
+  contents: read
+
+jobs:
+  puddle:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - uses: actions/checkout@v4
+        with:
+          ref: state
+          path: state
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Build
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Werror \
+            -o puddling puddling.c
+          sha256sum puddling.c
+
+      - name: Source delta CCW
+        run: |
+          if git rev-parse HEAD^ >/dev/null 2>&1; then
+            git diff HEAD HEAD^ -- puddling.c
+          else
+            echo "SOURCE_DELTA=U"
+          fi
+
+      - name: Reverse puddling
+        run: |
+          for f in state.cells ring.cells echo.cells fire.cells; do
+            if [ ! -f "state/$f" ]; then
+              echo "$f STATUS=U"
+              continue
+            fi
+
+            tac "state/$f" > "$RUNNER_TEMP/reverse.cells"
+
+            ./puddling "$RUNNER_TEMP/reverse.cells"
+
+            echo "EXIT=$?"
+            echo "DIRECTION=CCW"
+
+            if git -C state cat-file -e "HEAD^:$f" 2>/dev/null; then
+              git -C state diff HEAD HEAD^ -- "$f"
+            else
+              echo "STATE_DELTA=U"
+            fi
+          done
