@@ -1,3 +1,5 @@
+# encoding = "u8[]"
+# indent = 8
 name: All Lean experiments — FormalConjectures Navier–Stokes — twelve lanes
 on:
   push:
@@ -6,12 +8,92 @@ on:
 permissions:
   contents: read
 env:
+  SERIALIZATION_ENCODING: "u8[]"
+  SERIALIZATION_INDENT: "8"
+  SUBMODULE_NAVIER_STOKES_MODE: "160000"
+  SUBMODULE_NAVIER_STOKES_PATH: research/lean/navier-stokes
+  SUBMODULE_NAVIER_STOKES_COMMIT: ad53419de079eb8f95f60313473374624a348546
+  SUBMODULE_RIEMANN_MODE: "160000"
+  SUBMODULE_RIEMANN_PATH: research/lean/riemann-hypothesis
+  SUBMODULE_RIEMANN_COMMIT: 40e56bab026552e089d7afcfeff08d2defb9c005
   FORMAL_CONJECTURES_REPO: google-deepmind/formal-conjectures
   FORMAL_CONJECTURES_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
   FORMAL_CONJECTURES_FILE: FormalConjectures/Millennium/NavierStokes.lean
   FORMAL_CONJECTURES_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
 jobs:
+  submodule-inputs:
+    name: "u8[] submodule inputs"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: "Verify 160000 inputs and serialize u8[]"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          indent = int(os.environ["SERIALIZATION_INDENT"])
+          assert os.environ["SERIALIZATION_ENCODING"] == "u8[]"
+          expected = [
+              {
+                  "mode": os.environ["SUBMODULE_NAVIER_STOKES_MODE"],
+                  "path": os.environ["SUBMODULE_NAVIER_STOKES_PATH"],
+                  "commit": os.environ["SUBMODULE_NAVIER_STOKES_COMMIT"],
+              },
+              {
+                  "mode": os.environ["SUBMODULE_RIEMANN_MODE"],
+                  "path": os.environ["SUBMODULE_RIEMANN_PATH"],
+                  "commit": os.environ["SUBMODULE_RIEMANN_COMMIT"],
+              },
+          ]
+          for entry in expected:
+              line = subprocess.check_output(
+                  ["git", "ls-tree", "HEAD", "--", entry["path"]],
+                  text=True,
+              ).strip()
+              fields = line.split(None, 3)
+              if len(fields) != 4:
+                  raise SystemExit(f"missing tree entry: {entry['path']}")
+              mode, object_type, commit, path = fields
+              actual = {
+                  "mode": mode,
+                  "type": object_type,
+                  "commit": commit,
+                  "path": path,
+              }
+              wanted = {**entry, "type": "commit"}
+              if actual != wanted:
+                  raise SystemExit(
+                      f"submodule input mismatch: wanted={wanted!r} actual={actual!r}"
+                  )
+          record = {
+              "encoding": "u8[]",
+              "indent": indent,
+              "git_tree": expected,
+          }
+          payload: bytes = (
+              json.dumps(record, ensure_ascii=False, indent=indent) + "\n"
+          ).encode()
+          Path("submodule-inputs.u8.json").write_bytes(payload)
+          print(payload.decode(), end="")
+          PY
+      - name: Upload verified submodule inputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: submodule-inputs-u8
+          path: submodule-inputs.u8.json
+          if-no-files-found: error
+
   flow:
+    needs: submodule-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -105,7 +187,7 @@ jobs:
               "scope": "finite flow diagnostic; not a proof of the Millennium statements",
               "millennium_proof_from_this_lane": "U"
           }
-          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=8) + "\n")
           print(json.dumps(record))
           PY
       - uses: actions/upload-artifact@v4
@@ -116,6 +198,7 @@ jobs:
           if-no-files-found: warn
 
   sat:
+    needs: submodule-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -173,7 +256,7 @@ jobs:
                       dataset.append((group+'/'+Path(member.name).name,expected,formula.nv,formula.clauses,hashlib.sha256(raw).hexdigest()))
           assert len(dataset)==30
           manifest=[{'id':x[0],'expected':x[1],'variables':x[2],'clauses':len(x[3]),'sha256':x[4]} for x in dataset]
-          (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=8)+'\n')
           if direction=='reverse': dataset.reverse()
           
           solvers=['cadical103','cadical153','cadical195','gluecard3','gluecard4','glucose3','glucose4','glucose42','lingeling','maplechrono','maplecm','maplesat','mergesat3','minicard','minisat22','minisatgh']
@@ -300,8 +383,8 @@ jobs:
               code=subprocess.run(['lean',str(root/'Certificate.lean')],stdout=f,stderr=subprocess.STDOUT).returncode
           stats={name:{status:sum(r['solvers'][name]['status']==status for r in rows) for status in ['SAT','UNSAT','U']} for name in ['walksat','gsat']+available}
           summary={'engine':engine,'direction':direction,'version':subprocess.check_output(['lean','--version'],text=True).strip(),'cases':len(rows),'order':[r['id'] for r in rows],'manifest_sha256':hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),'solvers':stats,'lean_sat_witnesses':count,'lean_exit':code,'rup_unsat_verified':sum(r['solvers']['glucose3']['rup_verified'] is True for r in rows),'scope':'Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted.'}
-          (root/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-          print(json.dumps(summary,indent=2))
+          (root/'summary.json').write_text(json.dumps(summary,indent=8)+'\n')
+          print(json.dumps(summary,indent=8))
           if code: print((root/'lean.log').read_text()[:20000])
           raise SystemExit(code)
           
@@ -327,7 +410,7 @@ jobs:
               "scope": "independent SAT benchmark; no reduction from Navier-Stokes established",
               "millennium_proof_from_this_lane": "U"
           }
-          Path("sat-lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          Path("sat-lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=8) + "\n")
           print(json.dumps(record))
           PY
       - uses: actions/upload-artifact@v4
@@ -338,6 +421,7 @@ jobs:
           if-no-files-found: warn
 
   riemann:
+    needs: submodule-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -405,7 +489,7 @@ jobs:
               "scope": "independent Riemann benchmark; no implication for Navier-Stokes established",
               "millennium_proof_from_this_lane": "U"
           }
-          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=8) + "\n")
           print(json.dumps(record))
           PY
       - uses: actions/upload-artifact@v4
@@ -416,6 +500,7 @@ jobs:
           if-no-files-found: warn
 
   certificate:
+    needs: submodule-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -458,8 +543,8 @@ jobs:
           root=Path('certificate-audit')
           files=sorted(str(p.relative_to('room-input')) for p in Path('room-input/research/lean').rglob('*') if p.is_file())
           report={'original_commit':'ad53419de079eb8f95f60313473374624a348546','room_commit':'12e83039104a97354800f0405e281064f613621c','declaration':'Breakdown.IsCertificate','room_files':files,'complete_certificate_data_supplied':False,'partial_candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','obligations':[{'name':n,'status':'U','reason':'No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately.'} for n in names],'forward_order':names,'reverse_order':names[::-1],'certificate_existence':'U','scope':'Inspection of formal obligations; no full CertificateData witness invented; not a proof of CertificateHypothesis.'}
-          (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
-          print(json.dumps(report,indent=2))
+          (root/'summary.json').write_text(json.dumps(report,indent=8)+'\n')
+          print(json.dumps(report,indent=8))
           PY
       - name: Checkout newly supplied candidate probe at immutable commit
         uses: actions/checkout@v4
@@ -555,7 +640,7 @@ jobs:
           root = Path(os.environ["GITHUB_WORKSPACE"]) / "certificate-audit"
           log = (root / "formal-conjectures-lean.log").read_text()
           record = {"declaration_audit": "T", "sorryAx_detected_in_target_audit": "sorryAx" in log, "certificate_existence": "U", "bridge_to_formal_conjectures": "U", "scope": "Lean declaration and axiom audit only; upstream research metadata is not a proof by this experiment."}
-          (root / "formal-conjectures-audit.json").write_text(json.dumps(record, indent=2) + "\n")
+          (root / "formal-conjectures-audit.json").write_text(json.dumps(record, indent=8) + "\n")
           print(json.dumps(record))
           PY
       - name: Record pinned FormalConjectures target and lane scope
@@ -579,7 +664,7 @@ jobs:
               "scope": "original IsCertificate audit and independent target declaration audit; bridge theorem remains U",
               "millennium_proof_from_this_lane": "U"
           }
-          Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=8) + "\n")
           print(json.dumps(record))
           PY
       - uses: actions/upload-artifact@v4
@@ -590,6 +675,7 @@ jobs:
           if-no-files-found: warn
 
   r3-proof:
+    needs: submodule-inputs
     env:
       TARGET_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
       TARGET_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
@@ -728,8 +814,8 @@ jobs:
               "proof_status": status,
               "reason": reason
           }
-          (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
-          print(json.dumps(report, indent=2))
+          (out / "summary.json").write_text(json.dumps(report, indent=8) + "\n")
+          print(json.dumps(report, indent=8))
           if not valid:
               print("::warning::" + reason + "; no proof of the R3 theorem established.")
           if supplied and not valid:
