@@ -605,7 +605,7 @@ jobs:
           }
           Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PYC
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -828,7 +828,7 @@ jobs:
               print("::warning::" + reason + "; no proof of the R3 theorem established.")
           if supplied and not valid:
               raise SystemExit(1)
-          PYC
+          PY
       - name: Upload proof audit
         if: always()
         uses: actions/upload-artifact@v4
