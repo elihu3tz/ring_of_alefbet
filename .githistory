@@ -867,3 +867,9 @@
 # guard delta=TTUUUU value=0x30 validity=0x30 unknown=0x0F AND=U NAND=U ENABLE=F HOLD=T
 # guard invariant=blob match != execution; frame hop != station hop; hash != signature; NOT_RUN != failure; NOT(U)=U
 # guard next=read-only inspection of Julia inputs proposed, not executed; independent hash verification U; full SHA256 unavailable; auto approval F; source execution F
+# ---- pair of .gitignore: each not(ignore) line, as written there ⟵ .gitignore
+# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"

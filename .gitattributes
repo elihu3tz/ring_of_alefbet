@@ -6,3 +6,5 @@
 # Secondary preference
 *.ttl linguist-language=TypeScript
 *.tsx linguist-language=TypeScript
+.gitignore merge=union
+.githistory merge=union
