@@ -89,7 +89,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p lane
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os
           from pathlib import Path
           record = {
@@ -107,7 +107,7 @@ jobs:
           }
           Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -148,7 +148,7 @@ jobs:
       - name: Solve SATLIB and check Lean witnesses
         shell: bash
         run: |
-          python - <<'PY'
+          python - <<'PYC'
           import hashlib, io, json, os, random, subprocess, tarfile, time, urllib.request
           from pathlib import Path
           from pysat.solvers import Solver
@@ -305,13 +305,13 @@ jobs:
           if code: print((root/'lean.log').read_text()[:20000])
           raise SystemExit(code)
           
-          PY
+          PYC
       - name: Record pinned FormalConjectures target and lane scope
         if: always()
         shell: bash
         run: |
           mkdir -p sat-lane
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os
           from pathlib import Path
           record = {
@@ -329,7 +329,7 @@ jobs:
           }
           Path("sat-lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -391,7 +391,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p lane
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os
           from pathlib import Path
           record = {
@@ -409,7 +409,7 @@ jobs:
           }
           Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -435,7 +435,7 @@ jobs:
           set -euo pipefail
           mkdir -p certificate-audit
           test "$(git -C reverse-entry rev-parse HEAD)" = "423cf9501a3eda6386d7ef4efec5cc752aea40eb"
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import hashlib,json
           from pathlib import Path
           source=Path('reverse-entry/.githistory')
@@ -449,7 +449,7 @@ jobs:
           record={'coordination_id':'ROA-SPARSE-45777064640','history_commit':'423cf9501a3eda6386d7ef4efec5cc752aea40eb','history_sha256':hashlib.sha256(raw).hexdigest(),'historical_entry':entry,'certificate_source_commit':'ad53419de079eb8f95f60313473374624a348546','room_plan_commit':'12e83039104a97354800f0405e281064f613621c','candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','canonical_input_commit':'ee0251398be044edf93ec0f45ed03a43a3b53c86','binding_status':'T','scope':'Provenance binding only; no proof or witness inferred from historical status.'}
           Path('certificate-audit/entry-point.json').write_text(json.dumps(record,indent=2)+'\n')
           print(json.dumps(record,indent=2))
-          PY
+          PYC
       - name: Checkout immutable certificate source
         uses: actions/checkout@v4
         with:
@@ -472,7 +472,7 @@ jobs:
           test "$(git -C upstream rev-parse HEAD)" = "ad53419de079eb8f95f60313473374624a348546"
           test "$(git -C room-input rev-parse HEAD)" = "12e83039104a97354800f0405e281064f613621c"
           cp room-input/research/lean/certificate-experiment-plan.md certificate-audit/room-plan.md
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import re,json
           from pathlib import Path
           s=Path('upstream/lean/CertificateChallenge.lean').read_text()
@@ -484,7 +484,7 @@ jobs:
           report={'original_commit':'ad53419de079eb8f95f60313473374624a348546','room_commit':'12e83039104a97354800f0405e281064f613621c','declaration':'Breakdown.IsCertificate','room_files':files,'complete_certificate_data_supplied':False,'partial_candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','obligations':[{'name':n,'status':'U','reason':'No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately.'} for n in names],'forward_order':names,'reverse_order':names[::-1],'certificate_existence':'U','scope':'Inspection of formal obligations; no full CertificateData witness invented; not a proof of CertificateHypothesis.'}
           (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
           print(json.dumps(report,indent=2))
-          PY
+          PYC
       - name: Checkout newly supplied candidate probe at immutable commit
         uses: actions/checkout@v4
         with:
@@ -554,7 +554,7 @@ jobs:
           df -h | tee "$out/disk-before-release.txt"
           # Only disposable generated build data in this runner, after the audit.
           test -z "$(git -C upstream ls-files -- lean/.lake)"
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import os, shutil
           from pathlib import Path
           build = Path(os.environ["GITHUB_WORKSPACE"]) / "upstream/lean/.lake"
@@ -565,7 +565,7 @@ jobs:
               for archive in cache.glob("*.ltar"):
                   if archive.is_file() and not archive.is_symlink():
                       archive.unlink()
-          PY
+          PYC
           df -h | tee "$out/disk-after-release.txt"
       - name: Checkout pinned FormalConjectures target
         uses: actions/checkout@v4
@@ -603,7 +603,7 @@ jobs:
           LEAN
           lake env lean ExperimentTargetAudit.lean | tee "$out/formal-conjectures-lean.log"
           printf '0\n' > "$out/formal-conjectures-lean-exit.txt"
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os
           from pathlib import Path
           root = Path(os.environ["GITHUB_WORKSPACE"]) / "certificate-audit"
@@ -611,13 +611,13 @@ jobs:
           record = {"declaration_audit": "T", "sorryAx_detected_in_target_audit": "sorryAx" in log, "certificate_existence": "U", "bridge_to_formal_conjectures": "U", "scope": "Lean declaration and axiom audit only; upstream research metadata is not a proof by this experiment."}
           (root / "formal-conjectures-audit.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - name: Record pinned FormalConjectures target and lane scope
         if: always()
         shell: bash
         run: |
           mkdir -p certificate-audit
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os
           from pathlib import Path
           record = {
@@ -635,7 +635,7 @@ jobs:
           }
           Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -651,7 +651,7 @@ jobs:
           ROA_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.ROA_SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           set -euo pipefail
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import hashlib, json, os, re, urllib.request, urllib.error
           from pathlib import Path
           from urllib.parse import quote
@@ -720,7 +720,7 @@ jobs:
           raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
           request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/manifest.json", raw)
           print("Certificate receipt archive uploaded; manifest SHA-256:", hashlib.sha256(raw).hexdigest())
-          PY
+          PYC
 
   r3-proof:
     env:
@@ -817,7 +817,7 @@ jobs:
             printf '%s\n' 'No MyExperiment1.lean supplied; candidate check not executed.' | tee "$out/candidate-lean.log"
           fi
           export CANDIDATE_SUPPLIED="$supplied" CANDIDATE_EXIT="$result"
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import json, os, re
           from pathlib import Path
           out = Path(os.environ["GITHUB_WORKSPACE"]) / "proof-audit"
@@ -858,7 +858,7 @@ jobs:
               print("::warning::" + reason + "; no proof of the R3 theorem established.")
           if supplied and not valid:
               raise SystemExit(1)
-          PY
+          PYC
       - name: Upload proof audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -893,7 +893,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p runtime-r
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import hashlib, json, os, subprocess, tempfile
           from pathlib import Path
           root = Path("runtime-input")
@@ -974,7 +974,7 @@ jobs:
           print(json.dumps(result,indent=2))
           if reverse != "T" or gate_state != "T":
               raise SystemExit(1)
-          PY
+          PYC
       - name: Checkout pinned MOS reference for zlib audit
         uses: actions/checkout@v4
         with:
@@ -988,7 +988,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git -C runtime-mos-reference rev-parse HEAD)" = "1962a2e8b29058074078cce5e44a353c85d3d7e4"
-          python3 - <<'PY'
+          python3 - <<'PYC'
           import hashlib, json, zlib
           from pathlib import Path
           out = Path("runtime-r")
@@ -1042,7 +1042,7 @@ jobs:
           print(json.dumps(report,indent=2))
           if gate != "T":
               raise SystemExit(1)
-          PY
+          PYC
       - name: Preserve Runtime R receipt and pack
         uses: actions/upload-artifact@v4
         if: always()
