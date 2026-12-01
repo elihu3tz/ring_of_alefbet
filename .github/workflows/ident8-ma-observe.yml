@@ -1,0 +1,34 @@
+name: IDENT8 MA observation
+on:
+  pull_request:
+    paths:
+      - 'observation/ident8/**'
+      - '.github/workflows/ident8-ma-observe.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: elihu3tz
+  IDENT: '8'
+jobs:
+  observe:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        channel: ['.gitignore', '.githistory']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Observe local anchor
+        env:
+          CHANNEL: ${{ matrix.channel }}
+        run: |
+          set -eu
+          git cat-file -e "HEAD:$CHANNEL"
+          git rev-parse "HEAD:$CHANNEL"
+          git cat-file -s "HEAD:$CHANNEL"
+          echo 'MA_TRIGGER=U'
+          echo 'RUST_GO_EXECUTION=U'
+          echo 'COVERAGE=U'
