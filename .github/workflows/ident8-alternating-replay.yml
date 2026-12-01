@@ -21,6 +21,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Replay historical runs in opposite order
         shell: bash
         run: |
@@ -38,13 +42,20 @@ jobs:
               *) lane=reverse ;;
             esac
             [[ "$lane" == "$DIRECTION" ]] || continue
-            gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$sha&status=completed&per_page=100" --jq '.workflow_runs[] | select(.path | startswith(".github/workflows/all-lean-eleven.yml") or startswith(".github/workflows/roa-mos-fet-fuses.yml") or startswith(".github/workflows/roa-fix-lean.yml")) | .id' > "receipt/$sha.ids"
+            git cat-file commit "$sha" > "receipt/$sha.commit"
+            python3 -c 'import hashlib,json,sys; b=open(sys.argv[1],"rb").read(); print(json.dumps({"sha2_256":hashlib.sha256(b).hexdigest(),"sha3_256":hashlib.sha3_256(b).hexdigest(),"md5":hashlib.md5(b,usedforsecurity=False).hexdigest()}))' "receipt/$sha.commit" > "receipt/$sha.hashes.json"
+            gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$sha&per_page=100" --jq '.workflow_runs[] | select(.path | startswith(".github/workflows/all-lean-eleven.yml") or startswith(".github/workflows/roa-mos-fet-fuses.yml") or startswith(".github/workflows/roa-fix-lean.yml")) | [.id,.status] | @tsv' > "receipt/$sha.ids"
             if [[ ! -s "receipt/$sha.ids" ]]; then
               echo "$sha UNKNOWN no matching historical run" | tee -a receipt/status.txt
               rc=1
               continue
             fi
-            while read -r id; do
+            while read -r id state; do
+              if [[ "$state" != completed ]]; then
+                echo "$sha $id UNKNOWN $state" | tee -a receipt/status.txt
+                rc=1
+                continue
+              fi
               if gh run rerun "$id" -R "$GH_REPO"; then
                 echo "$sha $id REQUEST_ACCEPTED" | tee -a receipt/status.txt
               else
