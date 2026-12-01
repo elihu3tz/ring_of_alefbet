@@ -1,0 +1,9 @@
+note|hf-card-all-lean-attempt-3|blob=6593d41f845a8ca714af21e61e488c0df0026b71|keep=efbed54110cc790c44b64fc2e06f3c51aff4fe2a
+measured|by=nasm|from=GitHub API|run=46322963876
+measured|attempt 3=T 12/12 success, started 2026-12-01T00:21:13Z, updated 2026-12-01T00:35:21Z, sha 3948663: every field of the card matches
+measured|attempt 2=T 12/12 success on the same sha 3948663
+measured|attempt 4=T 12/12 success on the same sha, completed after the card was written; the card stays on attempt 3
+measured|attempt 1=F 12/12 failure in 1-2 s, no runner (2026-11-29)
+measured|mars side (ring-of-ma b/ma-r-core)=U, no access from nasm
+published|huggingface=U not published: host blocked from nasm, no token; passed to the register session (HF01)
+jobs|import/raw eba6396 input/all-lean-jobs.jsonl (36 lines)
