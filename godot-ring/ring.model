@@ -1,0 +1,128 @@
+# encoding = "u8[]"
+# indent = 8
+# values copied from git and the Actions API (2026-12-01 20:5xZ); nothing computed
+[INODES
+        [REF
+                i01 = f09127a
+                i02 = 760c569
+                i03 = 604e15d
+                i04 = c9654a1
+                i05 = 365c87a
+                i06 = 2372c27
+                i07 = 183c4fd
+                i08 = 67efa20
+                i09 = b5afe99
+                i10 = 1aa8fcc
+                i11 = 7ee1b11
+                i12 = 34791ea
+                i13 = 1e21614
+        ]
+        [EVENT
+                e01 = 20:33:26Z|i01|tel|skipped
+                e02 = 20:33:26Z|i01|identity|skipped
+                e03 = 20:33:26Z|i01|ring-check|failure
+                e04 = 20:33:22Z|i02|identity|skipped
+                e05 = 20:33:21Z|i02|rerun-slsa|failure
+                e06 = 20:33:20Z|i02|go.yml|failure
+                e07 = 18:44:51Z|i13|identity|skipped
+                e08 = 18:44:50Z|i13|go.yml|failure
+        ]
+]
+[CLOCK
+        i01 = 20:33:22Z
+        i02 = 20:33:16Z
+        i03 = 18:40:29Z
+        i04 = 18:18:14Z
+        i05 = 15:42:33Z
+        i06 = 15:41:31Z
+        i07 = 15:39:00Z
+        i08 = 15:20:44Z
+        i09 = 15:17:08Z
+        i10 = 15:09:35Z
+        i11 = 14:07:07Z
+        i12 = 14:06:02Z
+        i13 = 18:20:04Z
+]
+[LETTERS
+        # letter = tip|utc|by|hop|in|out   (U where the tip is not a pulse)
+        א = e31b732|2026-11-24T21:20:51Z|elihu3tz|U|U|U
+        ב = 5045e41|2026-11-24T21:20:51Z|elihu3tz|U|U|U
+        ג = dec82eb|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        ד = be0fab2|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        ה = 1c61bcd|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        ו = 085e277|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        ז = 358c883|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        ח = d07309d|2026-11-24T21:20:51Z|elihu3tz|U|U|U
+        ט = e896204|2026-11-26T00:13:48Z|elihu3tz|U|U|U
+        י = 935d936|2026-11-24T21:22:12Z|elihu3tz|U|U|U
+        כ = 477e80b|2026-11-26T00:10:03Z|כ|U|U|U
+        ל = e23cc88|2026-12-01T05:25:44Z|ל|12|U|U
+        מ = dbce9fa|2026-12-01T05:25:47Z|מ|13|U|U
+        נ = e1762eb|2026-12-01T05:25:52Z|נ|15|U|U
+        ס = 21508be|2026-12-01T05:25:56Z|ס|17|U|U
+        ע = 21f962b|2026-11-24T21:20:51Z|elihu3tz|U|U|U
+        פ = 6224dcc|2026-12-01T05:26:02Z|פ|19|U|U
+        צ = 18f8a9b|2026-12-01T05:26:07Z|צ|21|U|U
+        ק = 4f99c97|2026-12-01T05:26:11Z|ק|23|U|U
+        ר = 1917ef2|2026-11-24T21:20:51Z|elihu3tz|U|U|U
+        ש = d51cebe|2026-12-01T05:26:18Z|ש|25|U|U
+        ת = 45275ba|2026-12-01T05:26:21Z|ת|26|U|U
+]
+[gitattributes
+        [UNION
+                REF
+                EVENT
+                CLOCK
+                LETTERS
+        ]
+        [NOT
+                MERGE_IDENTITY
+                DELETE_EVENT
+                FAILURE_EQ_SKIPPED
+                SHARED_REF_EQ_SHARED_RUNTIME
+        ]
+]
+[DOT
+        [HOME
+                .gitignore
+        ]
+        [FEEDBACK
+                .githistory
+        ]
+        [GATE
+                NOT(USER_TOGGLE)        # as the owner wrote it; flagged F (inverts the toggle), U until the owner picks
+        ]
+        [PLUMBING
+                rust.go
+                wc -c                   # a letter's count; read in, never computed here
+                HEX
+                .clipy
+        ]
+]
+[REG
+        [COUNT
+                REF_RECORDS = 13
+                CLOCK_RECORDS = 13
+                EVENT_RECORDS = 8
+                LETTER_RECORDS = 22
+                UNIQUE_REF = 13
+                FAILURE = 4
+                SKIPPED = 4
+        ]
+        [ATTRIBUTION
+                SOURCE = USER
+                PHYSICAL_INODE = U
+                ANCESTRY = U
+                MA_ACTIVATION = U
+        ]
+]
+[RESIDUAL 5%
+        [INTERPRETATION
+        ]
+        [MA
+        ]
+        [GPT
+        ]
+        [CLAUDE
+        ]
+]

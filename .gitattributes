@@ -1,2 +1,6 @@
 .gitignore merge=union
 .githistory merge=union
+godot-ring/ring.model merge=union -text
+godot-ring/*.gd -text
+godot-ring/*.tscn -text
+godot-ring/env/*.zz binary

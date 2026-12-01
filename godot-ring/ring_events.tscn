@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ring_events.gd" id="1"]
+
+[node name="Ring" type="Node"]
+script = ExtResource("1")
+model_path = "res://ring.model"
+gate_mode = "NOT(USER_TOGGLE)"
+user_toggle = "U"
+
+[node name="HOME" type="Node" parent="."]
+editor_description = ".gitignore"
+
+[node name="FEEDBACK" type="Node" parent="."]
+editor_description = ".githistory"
+
+[node name="RESIDUAL" type="Node" parent="."]
+editor_description = "5%: INTERPRETATION, MA, GPT, CLAUDE"
