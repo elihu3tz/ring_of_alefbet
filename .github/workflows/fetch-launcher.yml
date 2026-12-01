@@ -19,6 +19,14 @@ jobs:
   launcher:
     runs-on: windows-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        direction: [forward, reverse]
+    env:
+      IDENT: '8'
+      DIRECTION: ${{ matrix.direction }}
     steps:
       # run 1 (45721122079) died at checkout: "invalid path 'identity/persist-credentials: true'". The same two steps
       # the guard added to not-stop.yml on branch guard: the path check is off for this runner only, and only
