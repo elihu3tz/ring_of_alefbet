@@ -11,9 +11,11 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         direction: [forward, reverse]
     env:
+      IDENT: '8'
       DIRECTION: ${{ matrix.direction }}
       INDEX_BLOB: 58630624f6d124cbabab8b04e87a0b5447907bd9
       SOURCE_RUN: "45933899016"
