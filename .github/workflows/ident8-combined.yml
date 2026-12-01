@@ -1,0 +1,55 @@
+name: IDENT 8 combined assert links
+on:
+  push:
+    branches: [assert/sha2-bithop]
+    paths: [.github/workflows/ident8-combined.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combined:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        direction: [forward, reverse]
+    env:
+      IDENT: '8'
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Bind blob note and keep locally
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git ls-tree -r HEAD > receipt/tree.txt
+          oid=$(git hash-object -w receipt/tree.txt)
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          printf 'ident=%s\ncommit=%s\nblob=%s\nrun=%s\nattempt=%s\ndirection=%s\nassert_execution=U\n' "$IDENT" "$GITHUB_SHA" "$oid" "$url" "$GITHUB_RUN_ATTEMPT" "$DIRECTION" > receipt/.gitkeep
+          ref="refs/notes/ident8-$DIRECTION"
+          if [[ "$DIRECTION" == forward ]]; then
+            git notes --ref="$ref" add -f -F receipt/.gitkeep HEAD
+            git notes --ref="$ref" show HEAD > receipt/note.txt
+            git cat-file blob "$oid" > receipt/restored.txt
+          else
+            git cat-file blob "$oid" > receipt/restored.txt
+            git notes --ref="$ref" add -f -F receipt/.gitkeep HEAD
+            git notes --ref="$ref" show HEAD > receipt/note.txt
+          fi
+          cmp receipt/tree.txt receipt/restored.txt
+          cmp receipt/.gitkeep receipt/note.txt
+          git bundle create receipt/note.bundle "$ref"
+          cat receipt/note.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: combined-${{ matrix.direction }}
+          path: receipt/
+          include-hidden-files: true
