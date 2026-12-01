@@ -1,7 +1,7 @@
 name: All Lean experiments — FormalConjectures Navier–Stokes — twelve lanes
 on:
   push:
-    branches: [main, room, experiment/elihu3tz-sparse-audit]
+    branches: [experiment/elihu3tz-sparse-audit]
     paths: [.github/workflows/all-lean-eleven.yml]
 permissions:
   contents: read
@@ -534,9 +534,6 @@ jobs:
           #check Breakdown.certificate_orbit
           #print axioms Breakdown.certificate_orbit
           LEAN
-          cp Audit.lean "$out/Audit.lean"
-          cp lean-toolchain "$out/certificate-lean-toolchain.txt"
-          cp lake-manifest.json "$out/certificate-lake-manifest.json"
           lake env lean Audit.lean | tee "$out/lean.log"
           printf '0\n' > "$out/lean-exit.txt"
       - name: Checkout pinned FormalConjectures target
@@ -555,7 +552,6 @@ jobs:
           test "$(git rev-parse HEAD)" = "$FORMAL_CONJECTURES_COMMIT"
           test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
           cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
-          cp lake-manifest.json "$out/formal-conjectures-lake-manifest.json"
           lean --version | tee "$out/formal-conjectures-engine.txt"
           lake exe cache get |& tee "$out/formal-conjectures-cache.log"
           lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
@@ -605,92 +601,13 @@ jobs:
           }
           Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PYC
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: certificate-IsCertificate-audit
           path: certificate-audit/
           if-no-files-found: warn
-      - name: Archive certificate receipts in configured private Supabase bucket
-        if: ${{ always() && vars.ROA_SUPABASE_ENABLED == 'true' }}
-        shell: bash
-        env:
-          ROA_SUPABASE_URL: ${{ vars.ROA_SUPABASE_URL }}
-          ROA_SUPABASE_BUCKET: ${{ vars.ROA_SUPABASE_BUCKET }}
-          ROA_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.ROA_SUPABASE_SERVICE_ROLE_KEY }}
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import hashlib, json, os, re, urllib.request, urllib.error
-          from pathlib import Path
-          from urllib.parse import quote
-          url = os.environ["ROA_SUPABASE_URL"].rstrip("/")
-          bucket = os.environ["ROA_SUPABASE_BUCKET"]
-          key = os.environ["ROA_SUPABASE_SERVICE_ROLE_KEY"]
-          if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url):
-              raise SystemExit("Configure a hosted Supabase project URL")
-          if not re.fullmatch(r"[A-Za-z0-9_-]+", bucket) or not key:
-              raise SystemExit("Supabase bucket or credential not configured")
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, req, fp, code, msg, headers, newurl):
-                  return None
-          opener = urllib.request.build_opener(NoRedirect())
-          headers = {"apikey": key, "Authorization": "Bearer " + key}
-          def request(path, data=None, content_type="application/json"):
-              h = dict(headers)
-              if data is not None:
-                  h.update({"Content-Type": content_type, "x-upsert": "false"})
-              try:
-                  with opener.open(urllib.request.Request(url + path, data=data, headers=h), timeout=30) as response:
-                      return response.read()
-              except urllib.error.HTTPError as error:
-                  raise SystemExit(f"Supabase request failed: HTTP {error.code}") from None
-              except urllib.error.URLError:
-                  raise SystemExit("Supabase connection failed") from None
-          meta = json.loads(request("/storage/v1/bucket/" + quote(bucket, safe="")))
-          if meta.get("public") is not False:
-              raise SystemExit("Refusing upload to a non-private bucket")
-          root = Path("certificate-audit")
-          # Explicit research evidence allowlist; no full runner environment or credentials.
-          names = ("summary.json", "candidate-probe.json", "entry-point.json",
-                   "formal-conjectures-audit.json", "formal-conjectures-target.json",
-                   "engine.txt", "cache.log", "build.log", "lean.log", "lean-exit.txt",
-                   "Audit.lean", "certificate-lean-toolchain.txt",
-                   "certificate-lake-manifest.json",
-                   "formal-conjectures-toolchain.txt", "formal-conjectures-engine.txt",
-                   "formal-conjectures-lake-manifest.json", "formal-conjectures-cache.log",
-                   "formal-conjectures-build.log", "formal-conjectures-lean.log",
-                   "formal-conjectures-lean-exit.txt", "ExperimentTargetAudit.lean",
-                   "disk-before-release.txt", "disk-after-release.txt",
-                   "formal-conjectures-disk-before.txt", "formal-conjectures-disk-after.txt")
-          files = {}
-          for name in names:
-              file = root / name
-              if file.is_file() and not file.is_symlink():
-                  raw = file.read_bytes()
-                  if name.endswith(".json"):
-                      json.loads(raw)
-                  files[name] = raw
-          if not files:
-              raise SystemExit("No certificate receipts available")
-          prefix = "/".join((os.environ["GITHUB_RUN_ID"],
-                             os.environ["GITHUB_RUN_ATTEMPT"], os.environ["GITHUB_SHA"]))
-          manifest = {"run_id": os.environ["GITHUB_RUN_ID"],
-                      "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
-                      "commit": os.environ["GITHUB_SHA"],
-                      "job_status": "${{ job.status }}",
-                      "mathematical_proof": "U",
-                      "files": {name: hashlib.sha256(raw).hexdigest() for name, raw in files.items()},
-                      "missing": [name for name in names if name not in files],
-                      "scope": "Evidence archive only; no theorem established"}
-          for name, raw in files.items():
-              mime = "application/json" if name.endswith(".json") else "text/plain"
-              request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/" + name, raw, mime)
-          raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
-          request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/manifest.json", raw)
-          print("Certificate receipt archive uploaded; manifest SHA-256:", hashlib.sha256(raw).hexdigest())
-          PY
 
   r3-proof:
     env:
@@ -828,7 +745,7 @@ jobs:
               print("::warning::" + reason + "; no proof of the R3 theorem established.")
           if supplied and not valid:
               raise SystemExit(1)
-          PYC
+          PY
       - name: Upload proof audit
         if: always()
         uses: actions/upload-artifact@v4
