@@ -38,13 +38,15 @@ jobs:
         env:
           ROW: ${{ github.ref_name }}
           GH_API: ${{ github.api_url }}/repos/${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}   # contents: read only; the repo is private, so fetch and the API need it (exit 128 without)
         run: |
           git config core.quotepath false
-          git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
           if [ "$ROW" = main ]; then echo "held inherit main=the root, no parent"; echo "witness=the user" >> "$GITHUB_OUTPUT"; exit 0; fi
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$auth" fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
           parents=$(tr ' ' '\n' <<< "$PARENTS" | grep "^$ROW=" | cut -d= -f2 | tr ',' ' ')
           for p in $parents; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "$GH_API/environments/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$p")")
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$GH_API/environments/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$p")")
             if [ "$code" != 200 ]; then echo "held inherit $ROW=parent $p has no environment yet"; continue; fi
             if git merge-base --is-ancestor "refs/remotes/origin/$p" HEAD; then
               echo "held inherit $ROW=from $p: $p has its environment and $ROW holds $p's tip"
@@ -79,9 +81,11 @@ jobs:
         env:
           ROW: ${{ github.ref_name }}
           WITNESS: ${{ needs.inherit.outputs.witness }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config core.quotepath false
-          git fetch -q origin '+refs/notes/*:refs/notes/*' || true
+          auth="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=$auth" fetch -q origin '+refs/notes/*:refs/notes/*' || echo "bug identity $ROW=notes fetch failed"
           echo "held identity $ROW=environment $ROW, address https://github.com/${GITHUB_REPOSITORY}/tree/$ROW"
           echo "held witness $ROW=$WITNESS sees $ROW open its environment; $WITNESS confirms by a note in refs/notes/$WITNESS on $(git rev-parse --short HEAD)"
           echo "held identity $ROW=head $(git log -1 --format='%h by %an <%ae>')"
