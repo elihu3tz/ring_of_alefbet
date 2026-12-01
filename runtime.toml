@@ -1,0 +1,12 @@
+[ctx]
+        format = ".Qiskit"
+        encoding = "u8[]"
+        ident = 8
+[trigger]
+        suffix = "suffix.xof"
+        algorithm = "SHAKE256"
+        output_bytes = 32
+[git]
+        repository = "https://github.com/elihu3tz/ring_of_alefbet.git"
+        ref = "refs/heads/import/raw"
+        auto_push = false

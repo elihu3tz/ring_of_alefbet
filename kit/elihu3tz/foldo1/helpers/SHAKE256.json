@@ -1,0 +1,8 @@
+{
+        "algorithm": "SHAKE256",
+        "output_bytes": 32,
+        "digests": {
+                "meta-repo.cac": "c2785141a6b35c053e5dcb43de0aef0c0adc0f044c1e3b097649244a268b54ff",
+                "meta-repo.casc": "e1114e1686a66ea26d1fea1f6f90078a029aef3cb27dd6fde003392520c518dd"
+        }
+}

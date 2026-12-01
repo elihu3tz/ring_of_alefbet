@@ -1,0 +1,4 @@
+{
+        "algorithm": "SHAKE256",
+        "output_bytes": 32
+}

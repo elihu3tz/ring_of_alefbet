@@ -1,0 +1,25 @@
+[ctx]
+        frame = "META.REPO.HELPERS"
+        format = ".gitkit"
+        encoding = "u8[]"
+        ident = 8
+        soft_wrap = true
+
+[head]
+        repository = "elihu3tz/foldo1"
+
+[core]
+        repository = "elihu3tz/ring-of-ma"
+
+[tail]
+        repository = "elihu3tz/ring_of_alefbet"
+
+[helpers]
+        base = "meta-repo.cac"
+        cascade = "meta-repo.casc"
+        auto_exec = false
+        auto_push = false
+
+[return]
+        ACK = "U"
+        CLOSED = "U"

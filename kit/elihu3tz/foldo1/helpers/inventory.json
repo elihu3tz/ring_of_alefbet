@@ -1,0 +1,30 @@
+{
+        "virtual_root": "/kit/elihu3tz",
+        "physical_mount": false,
+        "files": [
+                {
+                        "name": "meta-repo.cac",
+                        "bytes": 274007,
+                        "sha1": "432094852f8b0b0311b6fde15ca5b4d2f06928d7",
+                        "git_oid": "901e24728b63560bb0f25c7c723a4dca61912d72"
+                },
+                {
+                        "name": "meta-repo.casc",
+                        "bytes": 307346,
+                        "sha1": "024270288fbe456f3b728f2a870f657eddff7295",
+                        "git_oid": "55abcc0d2d7fbb0628a31b677764fea342b3fa8c"
+                },
+                {
+                        "name": "helpers.toml",
+                        "bytes": 470,
+                        "sha1": "c4e1b1ae4a969e7e1e8a1ce47febed63d89ae78e",
+                        "git_oid": "ef717d45b9ba7e4a94f04dd433aa6575a857d18e"
+                },
+                {
+                        "name": "SHA1SUMS",
+                        "bytes": 168,
+                        "sha1": "c0a2fc06c4ea95f97ec91a2ae8ba928bf3fc2e33",
+                        "git_oid": "f38d86e858147ccccd19404e50c0f8c62e30c32c"
+                }
+        ]
+}

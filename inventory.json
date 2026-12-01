@@ -1,0 +1,54 @@
+{
+        "kit/elihu3tz/foldo1/helpers/meta-repo.cac": {
+                "sha1": "432094852f8b0b0311b6fde15ca5b4d2f06928d7",
+                "shake256": "c2785141a6b35c053e5dcb43de0aef0c0adc0f044c1e3b097649244a268b54ff"
+        },
+        "kit/elihu3tz/foldo1/helpers/meta-repo.casc": {
+                "sha1": "024270288fbe456f3b728f2a870f657eddff7295",
+                "shake256": "e1114e1686a66ea26d1fea1f6f90078a029aef3cb27dd6fde003392520c518dd"
+        },
+        "kit/elihu3tz/foldo1/helpers/helpers.toml": {
+                "sha1": "c4e1b1ae4a969e7e1e8a1ce47febed63d89ae78e",
+                "shake256": "f2dde83e84ced9a69017f3bfd349e0a58df8ef75ee83ee0ef00a78e494354a43"
+        },
+        "kit/elihu3tz/foldo1/helpers/SHA1SUMS": {
+                "sha1": "c0a2fc06c4ea95f97ec91a2ae8ba928bf3fc2e33",
+                "shake256": "dbc030df9cbc41e1b9e35a069956f98def867a4db599ea883810cacb6fc422ac"
+        },
+        "kit/elihu3tz/foldo1/helpers/inventory.json": {
+                "sha1": "0201f167101388e620c6ff3527ede99c9cab79ce",
+                "shake256": "ac1cbc44c9bd4f19cd1699327233efbca5bc69fb84fcc4c89464ea4b69c348f2"
+        },
+        "kit/elihu3tz/foldo1/helpers/shake256.py": {
+                "sha1": "ef971de59909cd345dc4f0b0e61d8a80491ebedf",
+                "shake256": "027a57163302de923eddf6d9d04eb66674bd63f1cdb4d1a18b99b20cba1ed0e1"
+        },
+        "kit/elihu3tz/foldo1/helpers/suffix.xof": {
+                "sha1": "939c3dc5e2f1c9ae8fb87d3415dadfe869987d36",
+                "shake256": "9bd22efff9c5ea0efae8a1fb29e67f866341790ed9306a3084d5c70432be4910"
+        },
+        "kit/elihu3tz/foldo1/helpers/xof.toml": {
+                "sha1": "82c7389d16d965d0ed8a9fb81b98ccec90c42767",
+                "shake256": "80e29ee6d54dd0f172b6a54e1eaffd0d61368d6e55c23cbcae51e08b4ee93f78"
+        },
+        "kit/elihu3tz/foldo1/helpers/SHAKE256.json": {
+                "sha1": "dfe00e585789561a64890c64736f0e1b7c458eb8",
+                "shake256": "a30322a84670020edf274d9d4ff579b71df98407b4e9655d64af7e213921320b"
+        },
+        "helpers-xof.gitkit": {
+                "sha1": "b794b4018a10efe6a25cad5159488992c948f7bc",
+                "shake256": "682727281bea9f2b26dcfa5258ccdbfe630ccd44b3a0e90347c4eb99ebda8176"
+        },
+        "import.sh": {
+                "sha1": "2290c94d23ab3b0712abd042e0f4036a403aea92",
+                "shake256": "0459297c4a1c3aa330cd5d334b149bc58a1c825cf171f21229329fad28a1c702"
+        },
+        "verify.py": {
+                "sha1": "ee8d71e07add29b7565f4997e36630be512b4b95",
+                "shake256": "bab01e1fd1e964a46b61a38eeab7b0e330d5519973aafd4ef83a736e0263d563"
+        },
+        "runtime.toml": {
+                "sha1": "07adef53f29f83e872ff544b4bf6ba95c212ebd3",
+                "shake256": "f33abad0da3a4920a7ca4d8f4caff3691f674ae36b97cc2799fe2e7ebc3f77e6"
+        }
+}

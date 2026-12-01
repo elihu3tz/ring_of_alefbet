@@ -1,0 +1,6 @@
+[xof]
+        algorithm = "SHAKE256"
+        trigger = "suffix.xof"
+        output_bytes = 32
+        command = "python3 shake256.py"
+        auto_exec = false
