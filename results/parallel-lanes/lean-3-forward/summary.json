@@ -2,7 +2,7 @@
   "total": 30,
   "pass": 30,
   "fail": 0,
-  "elapsed_seconds": 0.0124,
+  "elapsed_seconds": 0.0182,
   "max_residual": 2.28987778427836e-06,
   "source_commit": "6248bea000ab023fe34322ab225630bc4020aa99",
   "room_input_commit": "ee0251398be044edf93ec0f45ed03a43a3b53c86",
