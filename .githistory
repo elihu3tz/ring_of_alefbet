@@ -64,3 +64,5 @@
 # not(ignore) bug inherit: א.ב first commit is by א, the opener is ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
 # not(ignore) bug inherit: no note for א.ב in refs/notes/ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
 # not(ignore) bug inherit: no note for ל.כ in refs/notes/כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+
+# Claude Code files (.claude/, CLAUDE.md, CLAUDE.local.md) added to .gitignore ⟵ the owner's word "every claude code to gitignore" (2026-12-01); none was tracked on state at 39b3b2e, so nothing left the tree
