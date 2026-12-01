@@ -38,6 +38,14 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
+            /launcher/
+          sparse-checkout-cone-mode: false
+      - name: Preserve Git byte representation
+        shell: bash
+        run: |
+          git config core.autocrlf false
+          git checkout-index -f -- launcher/rust.go launcher/FRAME.jl
+          sparse-checkout: |
             launcher
           sparse-checkout-cone-mode: true
       - uses: actions/setup-go@v5
@@ -47,6 +55,24 @@ jobs:
       - uses: julia-actions/setup-julia@v2
         with:
           version: '1.10'
+      - name: SHA2 SHA3 MD5 NAND witness
+        shell: bash
+        run: |
+          python - <<'PYC'
+          import hashlib, subprocess, json
+          from pathlib import Path
+          rows = []
+          for name in ("launcher/rust.go", "launcher/FRAME.jl"):
+              a = subprocess.check_output(["git", "show", "HEAD:"+name])
+              b = Path(name).read_bytes()
+              def hashes(x):
+                  return [hashlib.sha256(x).hexdigest(), hashlib.sha3_256(x).hexdigest(), hashlib.md5(x, usedforsecurity=False).hexdigest()]
+              x,y = hashes(a),hashes(b)
+              states = ["T" if p == q else "F" for p,q in zip(x,y)]
+              rows.append({"path":name,"sha2_sha3_md5":states,"nand":"F" if all(s=="T" for s in states) else "T","source":x,"working":y})
+          print(json.dumps(rows,indent=2))
+          if any(r["nand"] != "F" for r in rows): raise SystemExit(1)
+          PYC
       - name: "sha256 of the launcher and the frame"
         shell: pwsh
         run: |
