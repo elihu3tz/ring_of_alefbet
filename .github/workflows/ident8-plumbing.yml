@@ -1,0 +1,44 @@
+name: IDENT8 plumbing
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/ident8-plumbing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  ROOT: elihu3tz
+  IDENT: '8'
+jobs:
+  plumbing:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - channel: .gitignore
+            lane: home
+          - channel: .githistory
+            lane: feedback
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stream plumbing receipt
+        env:
+          CHANNEL: ${{ matrix.channel }}
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          oid=$(git rev-parse "HEAD:$CHANNEL")
+          test "$(git cat-file -t "$oid")" = blob
+          size=$(git cat-file -s "$oid")
+          replay=$(git cat-file blob "$oid" | git hash-object --stdin)
+          test "$oid" = "$replay"
+          mkdir -p receipt
+          printf 'ROOT=%s\nIDENT=%s\nLANE=%s\nBLOB=%s\nBYTES=%s\nROUNDTRIP=T\nMA_TRIGGER=U\nRUST_GO=U\n' "$ROOT" "$IDENT" "$LANE" "$oid" "$size" | tee "receipt/$LANE.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plumbing-${{ matrix.lane }}
+          path: receipt/
