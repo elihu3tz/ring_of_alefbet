@@ -24,7 +24,7 @@ env:
 jobs:
   inherit:
     if: contains(fromJSON('["main","א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל","מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","tmp","n","tn"]'), github.ref_name)
-    runs-on: ubuntu-latest
+    runs-on: jl
     outputs:
       witness: ${{ steps.gate.outputs.witness }}
     steps:
