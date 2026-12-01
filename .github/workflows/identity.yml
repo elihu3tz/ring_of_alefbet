@@ -18,6 +18,7 @@ permissions:
   contents: read
 
 env:
+  IDENT: '8'
   # a hosted row (no session) is opened by its host and witnessed by another parent, never the host (the user: "Another parent witnesses");
   # where every parent is the host or has no session, the nearest ancestor with a session that is not the host
   HOSTED: 'ב=א:main ג=main:א ד=main:א נ=ה:מ פ=main:ע'
@@ -35,7 +36,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - id: gate
-        name: inheritance of ${{ github.ref_name }}
+        name: inheritance (ident=8) of ${{ github.ref_name }}
         shell: bash
         env:
           ROW: ${{ github.ref_name }}
