@@ -1,1 +1,0 @@
-tel:///lib held keep=.gitignore says not(ignore) lib/ (the user: "אלו הקבצים הכי חשובים"); until now no path under lib/ had history, so the line stood at phase 0 (neither field held it)|this file gives lib/ a path in the history field: I=0, H=1, mode pi|by nasm at the user's word 2026-11-25, plan/commute.py
