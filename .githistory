@@ -971,3 +971,4 @@
 # commute gitignore=not(delete)|supervisor|named in .gitignore ⟵ .gitignore
 # commute gitignore=not(delete)|plan file|named in .gitignore ⟵ .gitignore
 # held not(delete) sum=273 lines in 66 file changes in 6 commits; the clone is shallow (to 2026-11-16): older commits of nasm, if any, were not read: U
+# ROA-SPARSE-45777064640 | direction=reverse | source=97ae624fef4fd5a615037aa9b8b6fde1a9d268ac | run=45857528724 | certificate_job=140254743206 | certificate_output=certificate-audit/ | artifact=certificate-IsCertificate-audit | ci_certificate=F | artifact_observed=F | root_cause=U | mathematical_proof=U | last_verified_checkpoint=Checkout pinned FormalConjectures target | evidence=https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45857528724/job/140254743206 | scope=historical evidence reference only, not an execution trigger or proof

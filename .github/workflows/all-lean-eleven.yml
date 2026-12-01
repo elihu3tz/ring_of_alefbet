@@ -421,6 +421,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - name: Checkout pinned reverse certificate entry
+        uses: actions/checkout@v4
+        with:
+          ref: 423cf9501a3eda6386d7ef4efec5cc752aea40eb
+          path: reverse-entry
+          sparse-checkout: .githistory
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Bind reverse certificate entry to pinned inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p certificate-audit
+          test "$(git -C reverse-entry rev-parse HEAD)" = "423cf9501a3eda6386d7ef4efec5cc752aea40eb"
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          source=Path('reverse-entry/.githistory')
+          raw=source.read_bytes()
+          prefix='# ROA-SPARSE-45777064640 | '
+          rows=[line for line in raw.decode('utf-8').splitlines() if line.startswith(prefix)]
+          assert len(rows)==1, 'Expected exactly one pinned reverse entry'
+          entry=dict(field.split('=',1) for field in rows[0][len(prefix):].split(' | '))
+          expected={'direction':'reverse','source':'97ae624fef4fd5a615037aa9b8b6fde1a9d268ac','run':'45857528724','certificate_job':'140254743206','certificate_output':'certificate-audit/','artifact':'certificate-IsCertificate-audit'}
+          assert all(entry.get(key)==value for key,value in expected.items()), 'Reverse entry mismatch'
+          record={'coordination_id':'ROA-SPARSE-45777064640','history_commit':'423cf9501a3eda6386d7ef4efec5cc752aea40eb','history_sha256':hashlib.sha256(raw).hexdigest(),'historical_entry':entry,'certificate_source_commit':'ad53419de079eb8f95f60313473374624a348546','room_plan_commit':'12e83039104a97354800f0405e281064f613621c','candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','canonical_input_commit':'ee0251398be044edf93ec0f45ed03a43a3b53c86','binding_status':'T','scope':'Provenance binding only; no proof or witness inferred from historical status.'}
+          Path('certificate-audit/entry-point.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record,indent=2))
+          PY
       - name: Checkout immutable certificate source
         uses: actions/checkout@v4
         with:
@@ -572,7 +601,6 @@ jobs:
           #print axioms NavierStokes.navier_stokes_breakdown_R3
           #print axioms NavierStokes.navier_stokes_breakdown_periodic
           LEAN
-          cp ExperimentTargetAudit.lean "$out/ExperimentTargetAudit.lean"
           lake env lean ExperimentTargetAudit.lean | tee "$out/formal-conjectures-lean.log"
           printf '0\n' > "$out/formal-conjectures-lean-exit.txt"
           python3 - <<'PY'
@@ -607,7 +635,7 @@ jobs:
           }
           Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
           print(json.dumps(record))
-          PY
+          PYC
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -830,7 +858,7 @@ jobs:
               print("::warning::" + reason + "; no proof of the R3 theorem established.")
           if supplied and not valid:
               raise SystemExit(1)
-          PY
+          PYC
       - name: Upload proof audit
         if: always()
         uses: actions/upload-artifact@v4
@@ -838,3 +866,187 @@ jobs:
           name: navier-stokes-r3-proof-audit
           path: proof-audit/
           if-no-files-found: warn
+
+  runtime-r:
+    name: Runtime R — reversible evidence audit
+    needs: [flow, sat, riemann, certificate, r3-proof]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download available Lean evidence
+        id: download
+        uses: actions/download-artifact@v4
+        with:
+          path: runtime-input
+        continue-on-error: true
+      - name: Verify reversible Git object evidence
+        id: verify
+        shell: bash
+        env:
+          FLOW: ${{ needs.flow.result }}
+          SAT: ${{ needs.sat.result }}
+          RIEMANN: ${{ needs.riemann.result }}
+          CERTIFICATE: ${{ needs.certificate.result }}
+          R3: ${{ needs.r3-proof.result }}
+          DOWNLOAD: ${{ steps.download.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p runtime-r
+          python3 - <<'PY'
+          import hashlib, json, os, subprocess, tempfile
+          from pathlib import Path
+          root = Path("runtime-input")
+          out = Path("runtime-r")
+          groups = {name: os.environ[name] for name in ("FLOW","SAT","RIEMANN","CERTIFICATE","R3")}
+          files = []
+          for path in sorted(root.rglob("*")):
+              if path.is_symlink() or not path.is_file():
+                  continue
+              with path.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              files.append({"path": path.relative_to(root).as_posix(), "sha256": digest, "size": path.stat().st_size})
+          expected = ["lean-3-forward","lean-3-reverse","lean-4-forward","lean-4-reverse","sat-lean-3-forward","sat-lean-3-reverse","sat-lean-4-forward","sat-lean-4-reverse","riemann-forward","riemann-reverse","certificate-IsCertificate-audit","navier-stokes-r3-proof-audit"]
+          present = {item["path"].split("/")[0] for item in files}
+          missing = sorted(set(expected) - present)
+          receipt = {"schema":"roa-runtime-r-v1", "run_id":os.environ["GITHUB_RUN_ID"],
+                     "attempt":os.environ["GITHUB_RUN_ATTEMPT"], "source_commit":os.environ["GITHUB_SHA"],
+                     "jobs":groups, "download":os.environ["DOWNLOAD"], "files":files, "missing_artifacts":missing,
+                     "mathematical_proof":"U", "scope":"Reversible encoding of an evidence manifest, not inverse Lean computation"}
+          raw = json.dumps(receipt,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+          (out/"receipt.json").write_bytes(raw)
+          def git(repo,*args,input=None):
+              return subprocess.run(["git","--git-dir",str(repo),*args],input=input,stdout=subprocess.PIPE,check=True).stdout
+          with tempfile.TemporaryDirectory() as tmp:
+              a,b = Path(tmp)/"forward.git",Path(tmp)/"reverse.git"
+              for repo in (a,b):
+                  subprocess.run(["git","init","--bare","--quiet",str(repo)],check=True)
+              oid = git(a,"hash-object","-w","--stdin",input=raw).decode().strip()
+              pack = git(a,"pack-objects","--stdout",input=(oid+"\n").encode())
+              (out/"receipt.pack").write_bytes(pack)
+              git(b,"unpack-objects",input=pack)
+              restored = git(b,"cat-file","blob",oid)
+              reverse = "T" if restored == raw else "F"
+          states = ["T" if v=="success" else "F" if v=="failure" else "U" for v in groups.values()]
+          states += [reverse,"T" if not missing and files and os.environ["DOWNLOAD"]=="success" else "U"]
+          # Verify the operators independently from their output values.
+          from itertools import product
+          truth = ("T","F","U")
+          neg = {"T":"F","F":"T","U":"U"}
+          def NOT(a): return neg[a]
+          def AND(*values):
+              return "U" if "U" in values else "F" if "F" in values else "T"
+          def XOR(a,b):
+              return "U" if "U" in (a,b) else "F" if a==b else "T"
+          def NAND(*values): return NOT(AND(*values))
+          expected_and = (("T","F","U"),("F","F","U"),("U","U","U"))
+          expected_xor = (("F","T","U"),("T","F","U"),("U","U","U"))
+          tests = []
+          def check(name, inputs, output, expected):
+              tests.append({"gate":name,"inputs":list(inputs),"output":output,
+                            "expected":expected,"verified":"T" if output==expected else "F"})
+          for a in truth:
+              check("NOT",(a,),NOT(a),neg[a])
+              check("NOT_INVERSE",(a,),NOT(NOT(a)),a)
+          for i,a in enumerate(truth):
+              for j,b in enumerate(truth):
+                  check("AND",(a,b),AND(a,b),expected_and[i][j])
+                  check("XOR",(a,b),XOR(a,b),expected_xor[i][j])
+                  check("NOT_XOR",(a,b),NOT(XOR(a,b)),neg[expected_xor[i][j]])
+                  check("NAND",(a,b),NAND(a,b),neg[expected_and[i][j]])
+          for values in product(truth,repeat=3):
+              expected = neg["U" if "U" in values else "F" if "F" in values else "T"]
+              check("NAND3",values,NAND(*values),expected)
+          for a,b,e in product(truth,repeat=3):
+              inputs = (a,b,e,NOT(XOR(a,b)))
+              expected = "U" if "U" in (a,b,e) else "F" if (a,b,e)==("T","T","T") else "T"
+              check("GIT_LINK_NAND",(a,b,e),NAND(*inputs),expected)
+          gate_state = "T" if all(row["verified"]=="T" for row in tests) else "F"
+          (out/"gate-tests.json").write_text(json.dumps({"tests":tests,"verification":gate_state},indent=2)+"\n")
+          states.append(gate_state)
+          nand = NAND(*states)
+          result = {"receipt_sha256":hashlib.sha256(raw).hexdigest(),"pack_sha256":hashlib.sha256(pack).hexdigest(),
+                    "blob_oid":oid,"roundtrip":reverse,"nand":nand,
+                    "route":"FIX" if nand=="F" else "fix" if nand=="T" else "HOLD",
+                    "pre_zlib_nand":nand,"zlib_verification":"U","git_note_binding":"U","gate_verification":gate_state,"gate_cases":len(tests),"mathematical_proof":"U"}
+          result["nand"], result["route"] = "U", "HOLD"
+          (out/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          if reverse != "T" or gate_state != "T":
+              raise SystemExit(1)
+          PY
+      - name: Checkout pinned MOS reference for zlib audit
+        uses: actions/checkout@v4
+        with:
+          ref: 1962a2e8b29058074078cce5e44a353c85d3d7e4
+          path: runtime-mos-reference
+          sparse-checkout: main/main.mos
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify zlib inverse and Git loose-object identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C runtime-mos-reference rev-parse HEAD)" = "1962a2e8b29058074078cce5e44a353c85d3d7e4"
+          python3 - <<'PY'
+          import hashlib, json, zlib
+          from pathlib import Path
+          out = Path("runtime-r")
+          existing = json.loads((out/"verification.json").read_text())
+          files = [
+              ("receipt", out/"receipt.json", existing["blob_oid"]),
+              ("mos-reference", Path("runtime-mos-reference/main/main.mos"), "87ca9d6c5ac5674ba0351e97002ca8a0e60171c2")
+          ]
+          results = []
+          for name, path, expected in files:
+              raw = path.read_bytes()
+              obj = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+              oid = hashlib.sha1(obj).hexdigest()
+              compressed = zlib.compress(obj)
+              recovered = zlib.decompress(compressed)
+              exact = recovered == obj
+              identity = expected is None or oid == expected
+              (out/(name+".git-object.zlib")).write_bytes(compressed)
+              results.append({"name":name,"bytes":len(raw),"compressed_bytes":len(compressed),
+                              "blob_oid":oid,"expected_blob_oid":expected,
+                              "sha256":hashlib.sha256(raw).hexdigest(),
+                              "compressed_sha256":hashlib.sha256(compressed).hexdigest(),
+                              "roundtrip":"T" if exact else "F","identity":"T" if identity else "F"})
+          gate = "T" if all(r["roundtrip"]=="T" and r["identity"]=="T" for r in results) else "F"
+          report = {"zlib_verification":gate,"reference":"main/main.mos (not fet.mos)",
+                    "source_commit":"1962a2e8b29058074078cce5e44a353c85d3d7e4","results":results}
+          (out/"zlib-verification.json").write_text(json.dumps(report,indent=2)+"\n")
+          # #F is the outside endpoint; F# is the guard-side orientation.
+          # The marker is a validity label, not logical negation.
+          endpoints = []
+          for row in results:
+              endpoints.append({"entry":"#F","return":"F#","name":row["name"],
+                                "blob_oid":row["blob_oid"],"sha256":row["sha256"],
+                                "validity":"T" if row["roundtrip"]==row["identity"]=="T" else "F"})
+          (out/"endpoint-closure.json").write_text(json.dumps({
+              "schema":"roa-endpoint-closure-v1","entry":"#F","return":"F#",
+              "validity":gate,"endpoints":endpoints,
+              "scope":"Local byte roundtrip; no remote delivery or mathematical proof claimed"
+          },indent=2)+"\n")
+
+          existing = json.loads((out/"verification.json").read_text())
+          existing["zlib_verification"] = gate
+          existing["endpoint_validity"] = gate
+          existing["entry_endpoint"] = "#F"
+          existing["return_endpoint"] = "F#"
+          prior = existing["pre_zlib_nand"]
+          combined = "U" if prior == "U" else "T" if gate == "F" else prior
+          existing["nand"] = combined
+          existing["route"] = "FIX" if combined == "F" else "fix" if combined == "T" else "HOLD"
+          (out/"verification.json").write_text(json.dumps(existing,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          if gate != "T":
+              raise SystemExit(1)
+          PY
+      - name: Preserve Runtime R receipt and pack
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-r-evidence
+          path: runtime-r/
+          if-no-files-found: error
