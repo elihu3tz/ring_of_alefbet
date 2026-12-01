@@ -1,0 +1,212 @@
+[
+  {
+    "id": "uf20-91/uf20-01.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "bbb43578ee4f0634de44a7632b6df4ee6b9204f1c82e77660616b0891b00eb24"
+  },
+  {
+    "id": "uf20-91/uf20-010.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "63eaf772326a657b653d9c80e8df3715a298d621392cff0dfff281cc5486e35a"
+  },
+  {
+    "id": "uf20-91/uf20-0100.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "a41cdfef7f617306139249d0dd80e3dd42f8d71ff635b8d139f425999884a4d3"
+  },
+  {
+    "id": "uf20-91/uf20-01000.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "10fde5a52f77b0ef88d6381a6ea99399da1f59cf8e9249b5ed9f921b0db5096d"
+  },
+  {
+    "id": "uf20-91/uf20-0101.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "bbe6caaab1c55a06baad6572beea01d508351f125a0b063364d761e4597f24f4"
+  },
+  {
+    "id": "uf20-91/uf20-0102.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "7ab7912ddef3b044318081513ab41853d6771be29df3367e16983d6e216aafcd"
+  },
+  {
+    "id": "uf20-91/uf20-0103.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "2a3799c78e80ca53b40032b5bd1decb871ac56ac8ba61ab0a9dbb9ef14ef9975"
+  },
+  {
+    "id": "uf20-91/uf20-0104.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "5b2d871945a5fc53a50d1285490ca87366f5e0ad9de311b314a2afe5fa24ad16"
+  },
+  {
+    "id": "uf20-91/uf20-0105.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "a2b31bd39bb420d3530fe68508732ffc0c17c637016e7a67b80a65f64137bbdc"
+  },
+  {
+    "id": "uf20-91/uf20-0106.cnf",
+    "expected": "SAT",
+    "variables": 20,
+    "clauses": 91,
+    "sha256": "f86bb1fde01686641183f66c12f02fab6d72552da97e2a16f41b433bb8f2c3bc"
+  },
+  {
+    "id": "uf50-218/uf50-01.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "cf33c163b99d2a10e25dff937fdc76db79e45079116c0890d130219666fd3ba5"
+  },
+  {
+    "id": "uf50-218/uf50-010.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "710d3329c698670f6588b96cfebbba4c542422f73f1ab793e0bfb167b37b09e1"
+  },
+  {
+    "id": "uf50-218/uf50-0100.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "faf354667bc33ea4ab56faf82d389a99ad4f867b65270a5e3773e1efaec87672"
+  },
+  {
+    "id": "uf50-218/uf50-01000.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "1a4013061bcb304a5d0c85e3a9c86bb5d2839de584bea93e610d663ed2e3d69e"
+  },
+  {
+    "id": "uf50-218/uf50-0101.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "7dc752bd3fd8ca5ec87a6104408146b8a43b7e20831f8d58e1ef2a9b467d1124"
+  },
+  {
+    "id": "uf50-218/uf50-0102.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "cc409bfa5704053845628a32299eb1dff4a48c564ae8d27295f3b0da0774f1ef"
+  },
+  {
+    "id": "uf50-218/uf50-0103.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "0de4a1cd0dbdeb0bb410e5db75780d8d7d4a3dbbc0ac53b2189ddc7c4b55f86d"
+  },
+  {
+    "id": "uf50-218/uf50-0104.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "d4306ac2b2e9e0cb8f42c906a12b9466231327219a137649df0158cff5fa40b2"
+  },
+  {
+    "id": "uf50-218/uf50-0105.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "ad022ca487586220e6e6fb36caacedb319a698ed48cd1488adbb0269ffc8c073"
+  },
+  {
+    "id": "uf50-218/uf50-0106.cnf",
+    "expected": "SAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "a113c9ae573d25f11c9501ff482b27a81c41722b32b1d7f231bbd7ee68981ec0"
+  },
+  {
+    "id": "uuf50-218/uuf50-01.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "d95207c572bc997a7f83240c0cd39e9ec82cc2c8fb20bf95e551bc9870484966"
+  },
+  {
+    "id": "uuf50-218/uuf50-010.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "e0e69e8076800ea1b705b38dbfa4ce377cb200107f8f97d5c8f074a0ddb43332"
+  },
+  {
+    "id": "uuf50-218/uuf50-0100.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "158c337446c0f04a916d3b222f6edb1626e0a9048027a80f5069b15061cf4d42"
+  },
+  {
+    "id": "uuf50-218/uuf50-01000.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "dcca9dae0f5e4a20148278c3e6fd92ad9a6f2e034dbfb8eae8f26814152a076b"
+  },
+  {
+    "id": "uuf50-218/uuf50-0101.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "2652bd92c417c976e0abc7bf606429d9f07754e08480f96d93ace8338fd7d3ea"
+  },
+  {
+    "id": "uuf50-218/uuf50-0102.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "08f953b5f71799acbeb73d7727c23149044657a5fa25e897e9a376ed9e1afaad"
+  },
+  {
+    "id": "uuf50-218/uuf50-0103.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "86c274309a8ae5637349b53e04aa467c9e2ce3a3f2198bc8bb7b9deb14c0ec39"
+  },
+  {
+    "id": "uuf50-218/uuf50-0104.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "69e1f58b7528f7431356a80c1a5bbec94f1a6ff19a186440003011792de58c13"
+  },
+  {
+    "id": "uuf50-218/uuf50-0105.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "b84093da9789d6e1a42787847dafacb62a8a8bd5f394573ec4e766d093207ca6"
+  },
+  {
+    "id": "uuf50-218/uuf50-0106.cnf",
+    "expected": "UNSAT",
+    "variables": 50,
+    "clauses": 218,
+    "sha256": "9acf84e12f4d7d2433131a23308646df7ceb82b8c1b2dc10ce3c1b91d552e284"
+  }
+]
