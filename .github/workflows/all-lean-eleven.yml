@@ -722,6 +722,10 @@ jobs:
 
   r3-proof:
     env:
+      IDENT: '8'
+      CANDIDATE_OWNER: elihu3tz
+      CANDIDATE_REF: ${{ github.ref }}
+      CANDIDATE_SHA: ${{ github.sha }}
       TARGET_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
       TARGET_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
       TARGET_PATH: FormalConjectures/Millennium/NavierStokes.lean
@@ -843,6 +847,11 @@ jobs:
               "experiment_commit": os.environ["GITHUB_SHA"],
               "target_type_check": "T",
               "upstream_sorryAx_detected": "sorryAx" in target_log,
+              "candidate_owner": os.environ["CANDIDATE_OWNER"],
+              "candidate_ref": os.environ["CANDIDATE_REF"],
+              "candidate_sha": os.environ["CANDIDATE_SHA"],
+              "ident": int(os.environ["IDENT"]),
+              "rebase_status": "UNKNOWN",
               "candidate": "MyExperiment1.my_proof_theorem",
               "candidate_supplied": supplied,
               "candidate_lean_exit": code,
