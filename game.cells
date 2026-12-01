@@ -1,4 +1,0 @@
-std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg b523963 | std 194 lines · 7c14d11
-held game main→א=tel|arrived, found in the slot by its id|traced to abc|main's tell line, its thread null|cost one line|std same at its time (189 · 5eac9d8)
-held game א→main=git note on main's blob 1b1fc38 in refs|notes|א|arrived on GitHub, 765c3da|traced: author א, target blob, parent notes commit|cost a fetch and a push|std 194 · 7c14d11
-degenerate pass=slots.py pass of a token with no wave and no thread went to null|it arrives nowhere; a tel to the member carries it instead
