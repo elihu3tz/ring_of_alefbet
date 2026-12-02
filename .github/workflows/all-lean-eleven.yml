@@ -92,8 +92,104 @@ jobs:
           path: submodule-inputs.u8.json
           if-no-files-found: error
 
-  flow:
+
+  zig-inputs:
+    name: "Zig u8[] submodule gate"
     needs: submodule-inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.13.0
+      - name: "Run Zig u8[] verification"
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > verify-inputs.zig <<'ZIG'
+          const std = @import("std");
+
+          const Entry = struct {
+              mode: []const u8,
+              kind: []const u8,
+              commit: []const u8,
+              path: []const u8,
+          };
+
+          fn parse(line: []const u8) !Entry {
+              var parts = std.mem.tokenizeAny(u8, line, " \t\r\n");
+              return .{
+                  .mode = parts.next() orelse return error.MissingMode,
+                  .kind = parts.next() orelse return error.MissingType,
+                  .commit = parts.next() orelse return error.MissingCommit,
+                  .path = parts.next() orelse return error.MissingPath,
+              };
+          }
+
+          fn require(entry: Entry, expected_path: []const u8, expected_commit: []const u8) !void {
+              if (!std.mem.eql(u8, entry.mode, "160000")) return error.InvalidMode;
+              if (!std.mem.eql(u8, entry.kind, "commit")) return error.InvalidType;
+              if (!std.mem.eql(u8, entry.path, expected_path)) return error.InvalidPath;
+              if (!std.mem.eql(u8, entry.commit, expected_commit)) return error.InvalidCommit;
+          }
+
+          pub fn main() !void {
+              var gpa = std.heap.GeneralPurposeAllocator(.{}){};
+              defer _ = gpa.deinit();
+              const allocator = gpa.allocator();
+              const args = try std.process.argsAlloc(allocator);
+              defer std.process.argsFree(allocator, args);
+              if (args.len != 3) return error.ExpectedTwoGitTreeEntries;
+
+              const navier = try parse(args[1]);
+              const riemann = try parse(args[2]);
+              try require(navier, "research/lean/navier-stokes", "ad53419de079eb8f95f60313473374624a348546");
+              try require(riemann, "research/lean/riemann-hypothesis", "40e56bab026552e089d7afcfeff08d2defb9c005");
+
+              const encoding: []const u8 = "u8[]";
+              const indent: u8 = 8;
+              const out = std.io.getStdOut().writer();
+              try out.print(
+                  "{{\n" ++
+                  "        \"encoding\": \"{s}\",\n" ++
+                  "        \"indent\": {d},\n" ++
+                  "        \"git_tree\": [\n" ++
+                  "                {{\"mode\": \"{s}\", \"path\": \"{s}\", \"commit\": \"{s}\"}},\n" ++
+                  "                {{\"mode\": \"{s}\", \"path\": \"{s}\", \"commit\": \"{s}\"}}\n" ++
+                  "        ]\n" ++
+                  "}}\n",
+                  .{
+                      encoding,
+                      indent,
+                      navier.mode,
+                      navier.path,
+                      navier.commit,
+                      riemann.mode,
+                      riemann.path,
+                      riemann.commit,
+                  },
+              );
+          }
+          ZIG
+          navier="$(git ls-tree HEAD -- research/lean/navier-stokes)"
+          riemann="$(git ls-tree HEAD -- research/lean/riemann-hypothesis)"
+          zig run verify-inputs.zig -- "$navier" "$riemann" > zig-submodule-inputs.u8.json
+          test "$(sed -n '2p' zig-submodule-inputs.u8.json)" = '        "encoding": "u8[]",'
+          test "$(sed -n '3p' zig-submodule-inputs.u8.json)" = '        "indent": 8,'
+          cat zig-submodule-inputs.u8.json
+      - name: Upload Zig verification
+        uses: actions/upload-artifact@v4
+        with:
+          name: zig-submodule-inputs-u8
+          path: zig-submodule-inputs.u8.json
+          if-no-files-found: error
+
+  flow:
+    needs: zig-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -198,7 +294,7 @@ jobs:
           if-no-files-found: warn
 
   sat:
-    needs: submodule-inputs
+    needs: zig-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -421,7 +517,7 @@ jobs:
           if-no-files-found: warn
 
   riemann:
-    needs: submodule-inputs
+    needs: zig-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     strategy:
@@ -500,7 +596,7 @@ jobs:
           if-no-files-found: warn
 
   certificate:
-    needs: submodule-inputs
+    needs: zig-inputs
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -675,7 +771,7 @@ jobs:
           if-no-files-found: warn
 
   r3-proof:
-    needs: submodule-inputs
+    needs: zig-inputs
     env:
       TARGET_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
       TARGET_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
