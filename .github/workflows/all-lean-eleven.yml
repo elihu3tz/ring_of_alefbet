@@ -103,13 +103,15 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.13.0
       - name: "Run Zig u8[] verification"
         shell: bash
         run: |
           set -euo pipefail
+          zig_root="$RUNNER_TEMP/zig-linux-x86_64-0.13.0"
+          curl -fsSL --retry 3 https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz |
+            tar -xJ -C "$RUNNER_TEMP"
+          zig_bin="$zig_root/zig"
+          "$zig_bin" version
           cat > verify-inputs.zig <<'ZIG'
           const std = @import("std");
 
@@ -177,7 +179,7 @@ jobs:
           ZIG
           navier="$(git ls-tree HEAD -- research/lean/navier-stokes)"
           riemann="$(git ls-tree HEAD -- research/lean/riemann-hypothesis)"
-          zig run verify-inputs.zig -- "$navier" "$riemann" > zig-submodule-inputs.u8.json
+          "$zig_bin" run verify-inputs.zig -- "$navier" "$riemann" > zig-submodule-inputs.u8.json
           test "$(sed -n '2p' zig-submodule-inputs.u8.json)" = '        "encoding": "u8[]",'
           test "$(sed -n '3p' zig-submodule-inputs.u8.json)" = '        "indent": 8,'
           cat zig-submodule-inputs.u8.json
