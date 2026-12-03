@@ -1,0 +1,36 @@
+# pull-close.yml — a pull request runs the Boolean circle check; read only, nothing is written back.
+# At the owner's word: "בוא נסגור בpull לaction ... תזהה הצלחה בסגירת המעגל הבוליאני" (2026-12-03).
+# CLOSED=T only if (1) 22 NOTs from T return T (even ring) and (2) in every echo line read, out = NOT(in) in K3.
+name: pull · close the boolean circle
+on:
+  pull_request:
+    branches: [state]
+permissions:
+  contents: read
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: K3 circle over the 22 stations, then echo.cells
+        shell: bash
+        run: |
+          set +e
+          not() { case "$1" in T) echo F;; F) echo T;; *) echo U;; esac; }
+          start=T; v=$start; hops=0
+          for s in א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת; do v=$(not "$v"); hops=$((hops+1)); done
+          back=$(not "$v"); hops=$((hops+1))   # ת returns the line to א
+          echo "circle: start=$start after_22=$v back_at_א=$back hops=$hops"
+          ok_even=F; [ "$v" = "$start" ] && ok_even=T
+          bad=0; n=0
+          while IFS= read -r l; do
+            i=$(grep -o 'in=[TFU]' <<<"$l" | head -1 | cut -c4); o=$(grep -o 'out=[TFU]' <<<"$l" | head -1 | cut -c5)
+            [ -z "$i" ] || [ -z "$o" ] && continue
+            n=$((n+1)); e=$(not "$i"); [ "$o" = "$e" ] || { bad=$((bad+1)); echo "NOT-mismatch: $(cut -c1-120 <<<"$l")"; }
+          done < <(grep -E '^echo=.*in=[TFU].*out=[TFU]' echo.cells 2>/dev/null | tail -30)
+          echo "echo lines read=$n mismatches=$bad even_ring_returns_start=$ok_even"
+          res=U; [ "$n" -gt 0 ] && { [ "$ok_even" = T ] && [ "$bad" = 0 ] && res=T || res=F; }
+          echo "CLOSED=$res"
+          { echo "### CLOSED=$res"; echo "22 NOTs from T return $v; echo lines read: $n, NOT mismatches: $bad"; } >> "$GITHUB_STEP_SUMMARY"
