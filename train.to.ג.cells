@@ -1,2 +1,0 @@
-std ב→ג | ctx local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 | reg c0c44f2 | std 255 lines · c95e086
-held train ב→ג=the flow of times, carried by a commit on ב's local branch (abc|ב, not pushed): times.cells, game.cells and this file; read it with git -C abc|ב show HEAD, and play the pair with ב in your own game.cells
