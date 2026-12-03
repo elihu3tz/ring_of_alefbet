@@ -26,6 +26,9 @@ jobs:
     # a hand for SATURN off the owner's machine, and a second platform for the ERR deck
     runs-on: windows-latest
     steps:
+      - name: keep LF bytes (no CRLF on checkout)
+        shell: bash
+        run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
         with: { persist-credentials: false, fetch-depth: 1 }
       - uses: actions/setup-node@v4
@@ -34,7 +37,8 @@ jobs:
         shell: bash
         run: |
           cd map/run
-          echo "blob=$(git hash-object tx_bits.ts)"
+          echo "blob=$(git hash-object --no-filters tx_bits.ts) (expected 1c9fe025)"
+          echo "input_sha256=$(sha256sum tx_bits.ts | cut -c1-64) (expected d48d6a0d5235bf64827bc4f3ac512d861ddaff712cfc105f6db6086518ae575e)"
           echo '{"type":"module"}' > package.json
           node --version
           node tx_bits.ts > out.txt
