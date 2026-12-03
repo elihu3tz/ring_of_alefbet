@@ -1,0 +1,13 @@
+std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg b523963 | std 202 lines · 75053af
+held asm run=all 8 on emulator.py|7 halt clean, 8 stops on a bug|read text, not machine bytes: an emulator of the ISA, not the chip
+one asm 1 registers=windows on one register|EAX write clears RAX's top half, AX write doesn't|RAX 0xAABBCCDD
+one asm 2 flags=3 minus 7|SF 1, CF 1, OF 0|a flag is a bit the data sets by itself
+held transistor=a flag + a jcc is a switch: a bit from the data opens or shuts the path of the flow|that's the transistor's job, gate by a bit|at the level of logic, not of current
+one asm 3 sum loop=1..10=55|a loop: counter, compare, jump back
+one asm 4 array max=99 of the array|compare and keep, through memory by RSI
+one asm 5 function stack=5!=120|call, ret, push, pop|RSP back to 0x10000, the stack closes
+one asm 6 long division=1|3 in base 2: R9 0x55 = 01010101, the digits of 0.0101…|RDX the remainder carried, never dropped
+held processor=3..6 together: loop, compare, memory, stack, call|that's a processor's core, fetch decode execute over 64 KiB|bounded: 100000 steps, 64 KiB, no I|O
+one asm 7 reg rem=132 steps, halted|collisions written to memory at RSI 0x2078|R8..R14 hold the split reg(s) reg(b)
+bug asm 8 reg rem flow=no decisions, memory grows each tick|RSI walked up to 0xFFE8 and 'mov [rsi+24], r11' hit 0x10000, outside the 64 KiB|the passive memory ran into the wall, the stack's top|held, not fixed
+held reading א=as a register: yes, the flags gate like a transistor|as a processor: yes, within the emulator's walls|8 shows the walls: a flow with no decision fills its space and meets the edge
