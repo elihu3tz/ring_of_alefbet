@@ -1,7 +1,0 @@
-{
-  "declaration_audit": "T",
-  "sorryAx_detected_in_target_audit": true,
-  "certificate_existence": "U",
-  "bridge_to_formal_conjectures": "U",
-  "scope": "Lean declaration and axiom audit only; upstream research metadata is not a proof by this experiment."
-}
