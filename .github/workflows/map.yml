@@ -1,0 +1,45 @@
+name: map · plumbing
+# Runs only on a push to map/plumbing-001. Read only: it never pushes and writes nothing back.
+on:
+  push:
+    branches: ['map/plumbing-001']
+permissions:
+  contents: read
+jobs:
+  map:
+    # ubuntu here only to see where the mapping errs (the owner's rule)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - name: tools/map.sh (plumbing only, prints the commit it would make)
+        shell: bash
+        env: { GIT_TERMINAL_PROMPT: '0' }
+        run: |
+          git init -q --bare /tmp/b
+          git --git-dir=/tmp/b fetch -q "$GITHUB_WORKSPACE" HEAD
+          base=$(git --git-dir=/tmp/b rev-parse FETCH_HEAD)
+          c=$(bash tools/map.sh /tmp/b "$base" map/letters.cells elihu3tz ring_of_alefbet ring-of-ma hub.gitlib foldo1 hash-core)
+          echo "map commit (not pushed): $c"
+          git --git-dir=/tmp/b cat-file -p "$c:map/repos.cells"
+  saturn:
+    # a hand for SATURN off the owner's machine, and a second platform for the ERR deck
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, fetch-depth: 1 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: tx_bits self-test (blob 1c9fe025)
+        shell: bash
+        run: |
+          cd map/run
+          echo "blob=$(git hash-object tx_bits.ts)"
+          echo '{"type":"module"}' > package.json
+          node --version
+          node tx_bits.ts > out.txt
+          echo "output_sha256=$(sha256sum out.txt | cut -c1-64) bytes=$(wc -c < out.txt)"
+          echo "expected 76587b703355811cebf33dda8161000bb225500172200e47121f188d0477679e"
+      - name: ERR deck rebuilt by plumbing
+        shell: bash
+        run: bash tools/deck.sh "$RUNNER_TEMP/deck.git"

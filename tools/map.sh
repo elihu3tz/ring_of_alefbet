@@ -18,13 +18,18 @@ blob_str()  { printf '%s' "$1" | git hash-object -w --stdin; }
 refs_tree="" ; mods_tree="" ; gitmodules="" ; repos="repo|head|refs|url"$'\n'
 for r in "$@"; do
   url="https://github.com/$owner/$r.git"
-  list=$(git ls-remote "$url" | LC_ALL=C sort -k2)          # sha<TAB>ref, sorted by ref
-  head=$(printf '%s\n' "$list" | awk '$2=="HEAD"{print $1}')
-  n=$(printf '%s\n' "$list" | grep -c .)
+  if list=$(git ls-remote "$url" 2>&1 | LC_ALL=C sort -k2) && [ "${PIPESTATUS[0]:-0}" = 0 ] && printf '%s\n' "$list" | grep -q $'\tHEAD$'; then
+    head=$(printf '%s\n' "$list" | awk '$2=="HEAD"{print $1}')
+    n=$(printf '%s\n' "$list" | grep -c .)
+    mods_tree+="160000 commit $head"$'\t'"$r"$'\n'
+    gitmodules+="[submodule \"mods/$r\"]"$'\n\t'"path = mods/$r"$'\n\t'"url = $url"$'\n'
+  else
+    # unreachable from here: record U with the error, keep going (missing is not false)
+    head=U; n=U; list="U: $(printf '%s' "$list" | head -c 300)"
+    echo "map: $r: U ($list)" >&2
+  fi
   b=$(blob_str "$list"$'\n')
   refs_tree+="100644 blob $b"$'\t'"$r.refs"$'\n'
-  mods_tree+="160000 commit $head"$'\t'"$r"$'\n'
-  gitmodules+="[submodule \"mods/$r\"]"$'\n\t'"path = mods/$r"$'\n\t'"url = $url"$'\n'
   repos+="$r|$head|$n|$url"$'\n'
 done
 
