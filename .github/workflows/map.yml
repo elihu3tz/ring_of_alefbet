@@ -10,6 +10,11 @@ permissions:
   contents: read
 env:
   GIT_TERMINAL_PROMPT: '0'
+  # the commit map.sh makes is never pushed; it still needs an ident to exist
+  GIT_AUTHOR_NAME: map (Actions)
+  GIT_AUTHOR_EMAIL: map@users.noreply.github.com
+  GIT_COMMITTER_NAME: map (Actions)
+  GIT_COMMITTER_EMAIL: map@users.noreply.github.com
 jobs:
   map:
     # ubuntu here only to see where the mapping errs (the owner's rule)
