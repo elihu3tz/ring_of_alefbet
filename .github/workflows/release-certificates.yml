@@ -1,0 +1,75 @@
+name: release-certificates
+
+# Activation: a push of the manifest to @copilot releases the 9 Lean/SAT/certificate
+# artifacts of run 46961527988 as a GitHub Release, after checking every ZIP
+# against the sha256 and size in the manifest (jq).
+on:
+  push:
+    branches: ["@copilot"]
+    paths:
+      - certificates/release-46961527988.json
+      - .github/workflows/release-certificates.yml
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: release-certificates
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MANIFEST: certificates/release-46961527988.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: certificates
+          sparse-checkout-cone-mode: true
+
+      - name: manifest (jq)
+        run: |
+          jq -e '.certificates | length == 9' "$MANIFEST"
+          jq -r '.certificates[] | "\(.name)\t\(.artifact_id)\t\(.bytes)\t\(.sha256)"' "$MANIFEST"
+
+      - name: download artifacts of run 46961527988
+        run: |
+          mkdir -p dl
+          jq -r '.certificates[] | "\(.artifact_id) \(.name)"' "$MANIFEST" |
+          while read -r id name; do
+            gh api "repos/${{ github.repository }}/actions/artifacts/$id/zip" > "dl/$name.zip"
+          done
+          ls -l dl
+
+      - name: verify sha256 + size (jq)
+        run: |
+          fail=0
+          while IFS=$'\t' read -r name bytes sha; do
+            got_sha=$(sha256sum "dl/$name.zip" | cut -d' ' -f1)
+            got_bytes=$(stat -c%s "dl/$name.zip")
+            if [ "$got_sha" = "$sha" ] && [ "$got_bytes" = "$bytes" ]; then
+              echo "OK   $name"
+            else
+              echo "FAIL $name sha=$got_sha bytes=$got_bytes"; fail=1
+            fi
+          done < <(jq -r '.certificates[] | "\(.name)\t\(.bytes)\t\(.sha256)"' "$MANIFEST")
+          exit $fail
+
+      - name: release
+        run: |
+          tag=$(jq -r .tag "$MANIFEST")
+          cp "$MANIFEST" dl/manifest.json
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dl/*.zip dl/manifest.json --clobber
+          else
+            gh release create "$tag" dl/*.zip dl/manifest.json \
+              --target "$GITHUB_SHA" \
+              --title "Certificates — run 46961527988" \
+              --notes "9 certificates (lean-3/4, sat-lean-3/4, IsCertificate audit) from run 46961527988 on $(jq -r .commit "$MANIFEST"), each ZIP checked against manifest.json (sha256 + size)."
+          fi
+          n=$(gh release view "$tag" --json assets --jq '.assets | length')
+          echo "assets: $n"; [ "$n" -eq 10 ]

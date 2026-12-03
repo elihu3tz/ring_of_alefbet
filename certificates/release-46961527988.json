@@ -1,0 +1,63 @@
+{
+  "run": 46961527988,
+  "repo": "elihu3tz/ring_of_alefbet",
+  "workflow": "All Lean experiments — FormalConjectures Navier–Stokes — twelve lanes",
+  "commit": "726cebc1e5aeb6ce851d8ae95b81d00537e9e22b",
+  "tag": "certificates-46961527988",
+  "certificates": [
+    {
+      "artifact_id": 15672588763,
+      "bytes": 16001,
+      "name": "certificate-IsCertificate-audit",
+      "sha256": "94375ba0e6fe798d91dea2d33dc8c370457304ec7bd4a73bf3ec47c7fa518322"
+    },
+    {
+      "artifact_id": 15673481697,
+      "bytes": 3120,
+      "name": "lean-3-forward",
+      "sha256": "249eaee2ee7131f63b96ef545c909141ad7b6a477e3e242269f1efa2e3f55ddd"
+    },
+    {
+      "artifact_id": 15672014965,
+      "bytes": 3220,
+      "name": "lean-3-reverse",
+      "sha256": "2ef873546be5476c7090acaa781fc3c85d693552a5dfa089de70373cdd76180a"
+    },
+    {
+      "artifact_id": 15673116238,
+      "bytes": 3166,
+      "name": "lean-4-forward",
+      "sha256": "525b19966dfdbd76f320143e32d4f30262d6a608e57ef726b09cbc6eaa8cc228"
+    },
+    {
+      "artifact_id": 15671902544,
+      "bytes": 3265,
+      "name": "lean-4-reverse",
+      "sha256": "fff30a4c278885ddc2028850db31eeffe6535d5bbc6c016abceb6a82a6102f46"
+    },
+    {
+      "artifact_id": 15672307234,
+      "bytes": 53643,
+      "name": "sat-lean-3-forward",
+      "sha256": "c3952e9428f7f596a98d307911616e89e5c75dade09eea2d18ce9db92716fd00"
+    },
+    {
+      "artifact_id": 15673585620,
+      "bytes": 53654,
+      "name": "sat-lean-3-reverse",
+      "sha256": "909bd496bc6e97eaefea4eeb5f8d8ae7f7ac32a0ebed618dc3e7d5a997b41faa"
+    },
+    {
+      "artifact_id": 15673176234,
+      "bytes": 55668,
+      "name": "sat-lean-4-forward",
+      "sha256": "cdea4a6aa2ed4df39f511701fc9e60489713eb7720a85eed75be934ea0e3dd5b"
+    },
+    {
+      "artifact_id": 15672626648,
+      "bytes": 55882,
+      "name": "sat-lean-4-reverse",
+      "sha256": "e7d855edeab79d356a57fb2c71fd5eb4f0f9bfe17598ba8462e52b320b2542b2"
+    }
+  ]
+}
