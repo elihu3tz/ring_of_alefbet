@@ -1,6 +1,6 @@
 # wave.yml -- each row opens its own pull requests, by its own push, in the order of inheritance. Written by main.
 # The user: "זה צריך להופיע לי כאן לפי סדר הירושה ורק שכל אחד פותח בעצמו. ת׳ חוזרת ל-א׳ שמחזיר אליך שהסתיים סבב
-#            ואז אתה מאשר לכל האותיות כפידבק שחוזר מ-ת׳ ל-א׳ ואליך חזרה"
+#           ואז אתה מאשר לכל האותיות כפידבק שחוזר מ-ת׳ ל-א׳ ואליך חזרה"
 # A row pushes its own branch with its own line in identity/wave.cells. This run, started by that push, opens one
 # PR from the row to each of its members (its DAG children): "🎯 <emoji> <row> → <member>". The body carries the row's
 # identity lines from the wave, for the user to approve by merging. He merges one by one, and the member then holds the
