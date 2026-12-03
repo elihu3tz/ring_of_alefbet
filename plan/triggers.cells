@@ -1,0 +1,63 @@
+# plan/triggers.cells — every trigger nasm could find, anchored on GitHub at the user's word (2026-11-25T00:48Z):
+# "וודא שכל הטריגרים מעוגנים בgithub ואם יש באג בזרימה זה קופץ גם לי בinbox וגם לguard ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"
+# Three kinds: A scheduled tasks (list_triggers, read 2026-11-25T00:5xZ), B GitHub workflows (read from branch room), C lines that call a role (plan/roles.cells).
+
+# A. scheduled tasks: id|name|schedule|fires into|enabled|last run|prompt in short
+trig_012Uz4s5thvsJK35zA2qDnS4|guard: waiting-for-you sweep|cron 33 * * * *|guard session_01Hk3NryLeZeBZQWDoTs7ECW|enabled=false since 2026-11-24T23:38Z|last SUCCEEDED 23:33Z|read fan-in, quote needs_action of each session, prepare lines, send nothing
+trig_01QDi89BCjEKgLuf1ngRtQ64|supervisor 1-min guard check|once 2026-11-24T23:49Z, re-armed by send_later|supervisor session_01Hk3Ns13bx53vo9EvfFwsk5|enabled=true|last FAILED ACCESS_DENIED|read the guard's newest events, report changes, one line to main per change
+trig_01XjdzRxJ68P6TL4TRpxDSTc|supervisor 1-min guard check|once 2026-11-24T23:48Z, re-armed by send_later|supervisor session_01Hk3Ns13bx53vo9EvfFwsk5|enabled=true|last FAILED ACCESS_DENIED|the same without the line to main
+trig_015fijYRcP4zz9i7EfjT7WrD|Read the link-fetch child result|once 2026-11-24T19:14Z|nasm session_01Hk3NrwzVbU1ck16b9fK8G5|enabled=true|last FAILED ACCESS_DENIED|read the fetch child's result, report, archive the child
+bug A1=3 of the 4 scheduled tasks failed ACCESS_DENIED on their last fire and the 4th is disabled: no scheduled task is running in the ring now|a task that fires into nasm or into the supervisor is refused; the one that fired into the guard succeeded
+held A2=scheduled tasks kept only in the Cowork desktop app are not listed to nasm: U
+
+# B. GitHub workflows on branch room: file|name|on
+.github/workflows/ring-check.yml|ring-check|push to any branch; manual|run 82 (room @ 88d3b71, 2026-11-24T21:39Z): 64 bug lines, exit 1
+.github/workflows/inbox.yml|inbox|push to any branch that changes inbox/**|ends red on purpose: a red run lands in the owner's GitHub Inbox
+.github/workflows/identity.yml|🪪 identity|push to any branch|a row opens its environment only by inheritance, witnessed
+.github/workflows/sha.yml|🧬 sha|push to any branch that changes chunks.sha; manual
+.github/workflows/wave.yml|🌊 wave|push to any branch that changes identity/wave.cells
+.github/workflows/tel-exit.yml|tel-exit|push to room or ל
+.github/workflows/l-run.yml|ל run|manual; push to l-run that changes the workflow or ל/**
+.github/workflows/blank.yml|CI|push or pull request to main; manual
+held B1=nasm's branch carries 5 of the 8 (blank, identity, inbox, sha, wave); ring-check, tel-exit and l-run run on it only as far as the branch holds their file: not there
+
+# C. role triggers: plan/roles.cells, one line per member (the line or event that calls the role)
+
+# D. flow bug → the owner's Inbox and the guard
+held D1 inbox=a flow bug is written to inbox/nasm.md on this branch and pushed; inbox.yml ends red; the red run lands in the owner's GitHub Inbox
+held D2 guard=the same lines go to the guard by message from nasm: CHNK|nasm|guard|bug|<id>|<what>|<where>
+held D3 the guard's leave, the user's words: "ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"|the guard may resolve a flow bug only by a trigger to an agent (a scheduled task or a line that fires into a letter's session); not by computing, writing, pushing or editing itself|nasm carries the words; nasm cannot change the guard's settings or its supervisor's contract: those are the guard's and the owner's
+
+# E. hooks — checked 2026-11-25T00:5xZ at the user's word "בדוק שהגיטהאב מתעדכן אוטומטית לפי hooks"
+held E1 git hooks=none|.git/hooks holds only samples, core.hooksPath unset, no hook file on nasm's branch, room or main: nothing in git pushes by itself
+held E2 session hooks in the repository=none|no .claude/settings.json on nasm's branch, room or main
+held E3 the one hook that exists=the cloud harness's Stop hook (stop-hook-git-check.sh) in every cloud session|it does not commit or push; when a turn ends with uncommitted, untracked or unpushed work it stops the turn's end and tells the agent to commit and push|in nasm's session: ran 102 times, held the stop once (untracked files)|so GitHub is updated by the agent after the hook's reminder, not by the hook
+held E4 now=nasm's working tree clean, 0 unpushed commits, the hook exits 0
+held E5 the letters on the owner's computer=no git, no such hook: nothing reaches GitHub from them unless a cloud session carries it
+bug H1=on branch room the same Stop hook reports the owner's own commits as "Unverified" at the end of every turn of the guard (29 commits listed at 2026-11-25T00:18Z) and asks to amend or rebase them|the guard did not act on it (T: rewriting the owner's history is not the guard's)|it fires again each turn and costs the guard a turn each time
+bug D2=at 2026-11-25T00:5xZ the guard began to refuse nasm's messages (elevated_session_untrusted_device); the last one that reached it was the flow-bug message of 00:50Z|bug H1 reached the owner's Inbox and did NOT reach the guard|until the guard accepts nasm again, the guard half of D is F; the lines wait in inbox/nasm.md, which the guard can read on this branch
+
+# F. wake W03 by scheduled tasks — 2026-11-25T03:41–03:43Z, at the user's word "הער את כל המערכת על ידי" + his listing of the 4 tasks
+held F1 the 4 listed tasks=fired by nasm, all 4 refused, the same words each: "its session can only be used from your trusted devices now, so scheduled runs can't continue it. To keep the schedule, ask Claude in that session to recreate it."|trig_01AqzwZfW4bKiwXtMJj1pTbH (supervisor 5-min check), trig_01QDi89BCjEKgLuf1ngRtQ64, trig_01XjdzRxJ68P6TL4TRpxDSTc (supervisor 1-min), trig_015fijYRcP4zz9i7EfjT7WrD (nasm)
+held F2 cause of bug A1=a session that is limited to trusted devices (the supervisor, nasm; and the guard since ~00:55Z) cannot be woken by any scheduled task; this is why 3 of 4 failed ACCESS_DENIED
+held F3 wake tasks made by nasm=17, one per live session on the owner's computer; no schedule (they fire only when fired); each fired once at 03:41–03:43Z and the scheduler accepted all 17
+trig_01LuuYwKPEa858XsGee658WQ|ring wake · main|session_01Hk3Nrx8x5q11jRTf6ZY6c6|fired
+trig_01BRamgXLEU1nHDH64Euzbth|ring wake · א|session_01Hk3Ns13n7UtGfoj6dNFRRL|fired
+trig_01Q7psPdgjUCuPKomCH8SfmC|ring wake · ב|session_01Hk3Ns1VL1xLYXnhz2pu9E7|fired
+trig_01V3Z7TuUPmsGJkniAPDoj4h|ring wake · ג (register)|session_01Hk3Ns2EGRnDQPg8gBZPnn3|fired
+trig_01NeWbdqKikNCUpiQJTgL7nW|ring wake · ח|session_01Hk3Nry6MLoPRP9P1jwzt9g|fired
+trig_013mwHPpqJMxob4SEBdJMWXA|ring wake · ט|session_01Hk3NrxVuALCqiZPXD5gnsX|fired
+trig_012b481aBFHLeEF1iE5ZoUCG|ring wake · י|session_01Hk3NrxuBdgTCMJrdamhSgG|fired
+trig_01QDw6fegh5bFCFjRUJiu6us|ring wake · כ|session_01Hk3NrzXYBwkp7V6gcw1sJV|fired
+trig_018EhYqgv9FrUGXrXPXe6HCw|ring wake · ל local|session_01Hk3Nry98XU7fELdnZzeHib|fired
+trig_01Mgt2rtGT7rwSkhLGBT9wEa|ring wake · מ|session_01Hk3NryU92FeEADg78MKh6k|fired
+trig_014Mn3yyqqEU5R6xyttfHHey|ring wake · נ|session_01Hk3NrzoCmbL55v29NXxMKw|fired
+trig_016Dz1cDRpEmBuBW4UjxVQM6|ring wake · ס|session_01Hk3Ns1wzdxu3DGs3EiNHVb|fired
+trig_01AfHmWMkgNFcPJHgLPj8T2j|ring wake · ע|session_01Hk3Nrzhpa5sesMNVQhzr37|fired
+trig_014ZNq1KwEA2WsRXFTuFE9J5|ring wake · פ|session_01Hk3Nrx2Kj3iMm2Y3N5Lh6F|fired
+trig_01YaQi5q9okZr15eh4PM2xSz|ring wake · ק|session_01Hk3NryTqB2m1Xc66p1X4XS|fired
+trig_01UsfxU1ewZikR8JgesjcEwo|ring wake · ר|session_01Hk3Nrzp5rfRnpBZqQqJYxB|fired
+trig_01B34zHUHFH5tTUgvegFH9WG|ring wake · ת|session_01Hk3Ns2jLees4gpFmwYf9cx|fired
+held F4 not woken=supervisor, guard, fetch, ל cloud, nasm itself (cloud, trusted-device only or closed to nasm)|ש (archived)|ד ה ו ז צ (no session nasm can reach)
+held F5 accepted is not awake=the scheduler took each fire; whether each session ran its turn is U until its line "CHNK|<letter>|nasm|wake|W03|awake|…" arrives
+.github/workflows/not-stop.yml|not(stop)|push to any branch that changes plan/stop.cells, plan/not(stop).py or the workflow; manual|windows-latest|on nasm's branch only|red while any member is F or U

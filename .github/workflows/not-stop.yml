@@ -1,0 +1,44 @@
+# not-stop.yml -- not(stop): the supervisor of plan/stop.cells. Written by nasm at the user's word, 2026-11-25:
+# "צור גם קובץ not(stop) שמפקח על הstop.cells". Runs plan/not(stop).py on every push that changes stop.cells.
+# No Ubuntu runner (the user: "אין ubuntu"): windows-latest. Read only: contents: read, never pushes.
+# It ends red while any member is F or U in not(stop): a red run is a stop seen, and it lands in the pusher's Inbox.
+name: not(stop)
+run-name: "not(stop) ${{ github.ref_name }}: ${{ github.event.head_commit.message }}"
+
+on:
+  push:
+    branches: ['**']
+    paths: ['plan/stop.cells', 'plan/not(stop).py', '.github/workflows/not-stop.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  not-stop:
+    runs-on: windows-latest
+    steps:
+      # run 2 died as run 1 did: sparse checkout still refuses the ':' path in the index (exit 128). Added, nothing removed:
+      # the path check is switched off for this runner only; the file itself stays outside plan/ and is never written.
+      - name: "let the index hold a ':' path"
+        shell: pwsh
+        run: git config --system core.protectNTFS false
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # only plan/: a path with ':' under identity/ cannot be checked out on Windows (run 1 died there, exit 128,
+          # before this step ever read stop.cells: a red run that was not a stop seen)
+          sparse-checkout: |
+            plan
+          sparse-checkout-cone-mode: true
+      - name: "not(stop) over plan/stop.cells"
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+          python "plan/not(stop).py" "plan/stop.cells" | Tee-Object -FilePath not-stop.out
+          $code = $LASTEXITCODE
+          "## not(stop)" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          Get-Content -Encoding utf8 not-stop.out | ForEach-Object { "    $_" } | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          exit $code

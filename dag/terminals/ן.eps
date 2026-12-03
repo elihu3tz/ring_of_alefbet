@@ -1,0 +1,47 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 0 0 420 220
+%%Title: terminal final-nun (U+05DF) - core (main)
+%%Creator: dag/make_terminals.py
+%%LanguageLevel: 2
+%%Pages: 1
+%%DocumentNeededResources: font Helvetica
+%%EndComments
+%%+ letter final-nun U+05DF value 700 tip no branch
+%%+ core main tip f8dbc53edb89fffecbe107cf291efe4180b3daed
+%%+ final-nun.main none | main.final-nun none
+%%+ link final-nun.eps U+05DF -> final-mem.eps U+05DD
+%%+ link final-nun.eps U+05DF -> final-pe.eps U+05E3
+%%Page: 1 1
+gsave
+0 70 translate
+/box { 4 dict begin /h exch def /w exch def /y exch def /x exch def
+  newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath stroke end } bind def
+/txt { moveto show } bind def
+1 setlinewidth 0 setgray
+20 60 110 60 box
+290 60 110 60 box
+gsave [4 3] 0 setdash newpath 130 90 moveto 290 90 lineto stroke grestore
+/Helvetica findfont 14 scalefont setfont
+(final-nun) 30 96 txt
+(core) 300 96 txt
+/Helvetica findfont 8 scalefont setfont
+(U+05DF  value 700) 30 80 txt
+(no branch) 30 68 txt
+(main) 300 80 txt
+(f8dbc53edb89) 300 68 txt
+(terminal: none) 170 96 txt
+(final-nun.main none  |  main.final-nun none) 20 36 txt
+(pair branches on the remote: none) 20 24 txt
+grestore
+gsave 1 setlinewidth 0 setgray /Helvetica findfont 8 scalefont setfont
+20 20 130 40 box
+newpath 75 130 moveto 85 60 lineto stroke
+(final-mem.eps  U+05DD) 28 44 txt
+(neighbour 1 of 2, through its terminal) 28 30 txt
+170 20 130 40 box
+newpath 75 130 moveto 235 60 lineto stroke
+(final-pe.eps  U+05E3) 178 44 txt
+(neighbour 2 of 2, through its terminal) 178 30 txt
+grestore
+showpage
+%%EOF
