@@ -1,0 +1,3 @@
+sha1=1c52926a8dae9c96062019ac9bc3ea9263dae72b|sha256=778d4c39a476c3c1cae0d769c8966afb345e2b17e1f1653a214294494b02e1d5|bytes=63511|source=@elihu3tz:2ff9404:.github/workflows/identity.yml|path=identity.yml.transcript
+sha1=816ee7f9cf8682e5129cdbaef0c90dc797838f5a|sha256=029f2bcfdb48f2cf6d3fe829d2f7020792182610abfb581aaadbbbcbf2ae7540|bytes=7903|source=5409d39:.github/workflows/identity.yml|path=identity.yml.5409d39
+click|keep=385e6e80a60fce484cbee596cd71dd84a1702cd4|T when sha1 and sha256 of each blob, recomputed from a fresh fetch, equal the lines above
