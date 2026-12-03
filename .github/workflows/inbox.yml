@@ -23,6 +23,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 2
       - name: "📨 from ${{ github.ref_name }}"
         shell: bash
         env:
@@ -31,7 +32,13 @@ jobs:
           ACTOR: ${{ github.triggering_actor }}
         run: |
           f="inbox/$ROW.md"
-          [ -f "$f" ] || f=$(git diff --name-only HEAD~1 HEAD -- inbox/ 2>/dev/null | head -n 1)
+          if [ ! -f "$f" ]; then
+            IFS= read -r -d '' f < <(git diff-tree --root --first-parent -m --no-commit-id --name-only -r -z --diff-filter=ACMRT HEAD -- inbox/) || true
+          fi
+          if [ ! -f "$f" ]; then
+            echo "::error::No existing inbox message found for $ROW in this commit"
+            exit 1
+          fi
           echo "held inbox $ROW=message in $f, commit $GITHUB_SHA; answer with a comment on this commit"
           cat "$f"
           { echo "## 📨 from $ROW"; echo; cat "$f"; echo; echo "answer: a comment on commit ${GITHUB_SHA:0:7}"; } >> "$GITHUB_STEP_SUMMARY"
