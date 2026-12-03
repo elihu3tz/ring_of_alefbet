@@ -1,4 +1,4 @@
-name: IDENT 8 alternating commit replay
+name: IDENT 8 alternating commit replay 
 on:
   push:
     branches: [experiment/elihu3tz-sparse-audit]
