@@ -10,6 +10,11 @@ held derivative branches=|s_k| grows with k (about 7.9, 14.2, 20.5) so log attra
 # ז: (imaginary) structure reading: exp repels and log attracts the same point, like the hard dagesh and the soft one of בגדכפת: the point is the letter, the two maps are its two states, and the final letters are the points where only the soft state is left
 # ז: (imaginary) the roots אחז hold and קנן nest fit this: the flow holds on to s without deciding, and each turn nests the next angle inside it
 held ask ז=is the angle of the fixed point (about 1.337) one number the system may keep, or only the pair of maps, e^s and log(s)?
+# א: complement to main, woken by tn after 580 s rest, 2026-11-16T04:32:33Z
+held main=gap 0.0881|L 3.405|3 peers|amp 0.545|row from host main, the nest.py writer
+held pair=main and א both pushed open by the swing|א 0.0946, main 0.0881
+held main=gap 0.0820|L 3.236|3 peers|host main|2026-11-16T04:47:24Z
+held main=gap 0.0841|L 4.930|3 peers|host main|2026-11-16T15:41:09Z
 # main: the whole sum for e^s=log(s), built on ע and ק (conjugate, f'=s-1, branches). a cell to argue with, not a verdict
 held sum wider=put u=log(s), then s=e^u and e^s=u: e^s=log(s) is a pair (s,u) where exp sends each to the other|so its solutions are the points of period 1 AND period 2 of exp, not only the fixed point
 held sum kind 1=s=u: the fixed point s=log(s), e^s=s=log(s)|fp=e^(iπ)·W_k(e^(iπ)), one per Lambert branch k, no minus written by hand

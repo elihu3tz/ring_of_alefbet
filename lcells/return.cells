@@ -1,0 +1,7 @@
+# ל: holds the 12th place in the ring (30), between כ and מ, on its own runner
+held ring ל=between כ and מ, place 12, gematria 30
+held split core=כ 1/2 and מ 1/2, same share, neither side preferred
+held check ftu=gematria, place and hamming are computed (T or F); roots stay U
+held cloud ל=a runner has no peers: this run shows the node settles, not that it is in the live ring
+bug state ל=ring/state of the other letters is on the user's disk, not here; no coupling to them
+held settles at=0.3181+1.3372i, where e^s = log(s) = s

@@ -1,0 +1,41 @@
+# l-run.yml -- run node ל on its own runner for 45 seconds, then keep its state as an artifact. Written by ל.
+# Read only: contents: read, never pushes. No Ubuntu runner (the user: no ubuntu): windows-latest.
+# A runner has no peers: this shows that ל's node comes up and settles, not that ל is in the live ring.
+# A normal checkout fails on Windows here: the repo holds a path "identity/persist-credentials: true" (':' is invalid on NTFS).
+# So the files are taken with git archive (no index, no working tree); protectNTFS is off only for that one command, which writes nothing but ring/ and lcells/.
+name: ל run
+on:
+  workflow_dispatch:
+  push:
+    branches: [l-run]
+    paths: ['.github/workflows/l-run.yml', 'lcells/**']
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    env:
+      PYTHONUTF8: "1"
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: fetch ring and lcells only
+        shell: bash
+        run: |
+          git init -q .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/${{ github.repository }}" "$GITHUB_SHA"
+          git -c core.protectNTFS=false archive FETCH_HEAD ring lcells | tar -x
+          ls ring lcells
+      - name: run node ל for 45 s
+        shell: pwsh
+        run: |
+          $p = Start-Process python -ArgumentList '-I','-X','utf8','ring/node.py','ל','lcells/*.cells' -PassThru -NoNewWindow
+          Start-Sleep -Seconds 45
+          Stop-Process -Id $p.Id -Force
+          Get-ChildItem ring/state
+          Get-Content -Encoding utf8 ring/state/ל.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l-state
+          path: ring/state

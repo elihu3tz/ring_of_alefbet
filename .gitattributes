@@ -1,0 +1,8 @@
+# Existing primary preference
+*.pyc linguist-language=c
+*.pyw linguist-language=C
+*.pyi linguist-language=C
+
+# Secondary preference
+*.ttl linguist-language=TypeScript
+*.tsx linguist-language=TypeScript

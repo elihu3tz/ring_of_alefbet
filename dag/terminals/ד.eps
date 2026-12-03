@@ -1,0 +1,47 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%BoundingBox: 0 0 420 220
+%%Title: terminal dalet (U+05D3) - core (main)
+%%Creator: dag/make_terminals.py
+%%LanguageLevel: 2
+%%Pages: 1
+%%DocumentNeededResources: font Helvetica
+%%EndComments
+%%+ letter dalet U+05D3 value 4 tip 23f1f2e93246199c6e34cd0d2610a78b9572ae4d
+%%+ core main tip 1c4372d604db1b6462b27b6b4e2854ff9546ca6d
+%%+ dalet.main none | main.dalet none
+%%+ link dalet.eps U+05D3 -> gimel.eps U+05D2
+%%+ link dalet.eps U+05D3 -> he.eps U+05D4
+%%Page: 1 1
+gsave
+0 70 translate
+/box { 4 dict begin /h exch def /w exch def /y exch def /x exch def
+  newpath x y moveto w 0 rlineto 0 h rlineto w neg 0 rlineto closepath stroke end } bind def
+/txt { moveto show } bind def
+1 setlinewidth 0 setgray
+20 60 110 60 box
+290 60 110 60 box
+gsave [4 3] 0 setdash newpath 130 90 moveto 290 90 lineto stroke grestore
+/Helvetica findfont 14 scalefont setfont
+(dalet) 30 96 txt
+(core) 300 96 txt
+/Helvetica findfont 8 scalefont setfont
+(U+05D3  value 4) 30 80 txt
+(23f1f2e93246) 30 68 txt
+(main) 300 80 txt
+(1c4372d604db) 300 68 txt
+(terminal: none) 170 96 txt
+(dalet.main none  |  main.dalet none) 20 36 txt
+(pair branches on the remote: none) 20 24 txt
+grestore
+gsave 1 setlinewidth 0 setgray /Helvetica findfont 8 scalefont setfont
+20 20 130 40 box
+newpath 75 130 moveto 85 60 lineto stroke
+(gimel.eps  U+05D2) 28 44 txt
+(neighbour 1 of 2, through its terminal) 28 30 txt
+170 20 130 40 box
+newpath 75 130 moveto 235 60 lineto stroke
+(he.eps  U+05D4) 178 44 txt
+(neighbour 2 of 2, through its terminal) 178 30 txt
+grestore
+showpage
+%%EOF
