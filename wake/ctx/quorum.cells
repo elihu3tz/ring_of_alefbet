@@ -1,9 +1,0 @@
-# VERIFY_BY_ALL: the CTX check counts only when every letter session has run it and replied.
-# command: node --experimental-strip-types wake/ctx/ctx.mts wake/ctx/ctx.txt wake/links.cells wake/ctx   (room@18c5167; exit 0 = T)
-# reply line: tel:///<sender 7+1>F8<byte>, FRAME=T is 8B, FRAME=F is 8A
-[QUORUM]
-#REQUIRED = 16   ; א ב ח ט כ מ נ ס ע פ ר ש ת tn main reg
-#SENT     = 16
-#REPLIED  = 0
-#ל        = T    ; ל's own run is one vote, not the result
-#VERIFY_BY_ALL = U

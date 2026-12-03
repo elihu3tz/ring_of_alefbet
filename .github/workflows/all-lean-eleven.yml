@@ -585,8 +585,10 @@ jobs:
           cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
           cp lake-manifest.json "$out/formal-conjectures-lake-manifest.json"
           lean --version | tee "$out/formal-conjectures-engine.txt"
-          lake exe cache get |& tee "$out/formal-conjectures-cache.log"
-          lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
+          df -h | tee "$out/formal-conjectures-disk-before.txt"
+          time lake exe cache get |& tee "$out/formal-conjectures-cache.log"
+          time lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
+          df -h | tee "$out/formal-conjectures-disk-after.txt"
           cat > ExperimentTargetAudit.lean <<'LEAN'
           import FormalConjectures.Millennium.NavierStokes
           #check NavierStokes.NavierStokesExistenceAndSmoothness

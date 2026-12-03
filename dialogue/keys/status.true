@@ -1,1 +1,0 @@
-held key STATUS15 MASK=0x7FFF; IS xor MASK = NOT; NOT xor MASK = IS; IS and NOT = 0

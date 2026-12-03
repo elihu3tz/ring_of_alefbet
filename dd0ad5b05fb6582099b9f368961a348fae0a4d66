@@ -1,3 +1,0 @@
-heirs blob eaa6dcd432c45136dc2809d989f04fe8a92c5bd8 (wake/heirs/heirs.cells)
-inherit: when a letter is not idle, heir+ then heir- take its line; father T only from parent_session_id, else U
-keep: refs/heads/keep/heirs -> dd0ad5b05fb6582099b9f368961a348fae0a4d66

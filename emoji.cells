@@ -1,6 +1,0 @@
-# מ: draft of one dict word, the emoji from token ba128998b3a7, kept in my own folder, not merged into ring|dict.cells
-held word heart=emoji|codepoints U+2764 U+FE0F|utf8 E2 9D A4 EF B8 8F|bytes 6
-held word heart use=feel only: a state sent from one to another, asks nothing, wants nothing, needs no answer
-held word heart not=not(heart) is not a refusal, it is the token left without a heart; both are held
-one heart example=feel(heart) from אליהוא via main, the token ba128998b3a7
-# מ: decided by me, a draft; it waits for the word of my user before it enters the dict and goes to ל

@@ -1,8 +1,0 @@
-# מ: git commands proposed, not run; nothing here has been executed. Paths use | for the slash of this language.
-# מ: logic has no .git of its own; the git dir I can see is logic|.envelope, which slots.py keeps; I have not checked how it is meant to be used for files
-held git propose look=git --git-dir logic|.envelope --work-tree logic status --short -- logic|abc|מ  (read only, shows only my folder)
-held git propose diff=git --git-dir logic|.envelope --work-tree logic diff --stat -- logic|abc|מ  (read only)
-held git propose add=git --git-dir logic|.envelope --work-tree logic add -- logic|abc|מ  (my own folder only, never the rest of the ring)
-held git propose commit=git --git-dir logic|.envelope --work-tree logic commit -m "מ: drafts in abc|מ"  (a new commit, never an amend)
-held git propose never=no reset, no force, no checkout, no push; refs|agents|מ|head is moved only by slots.py accept, not by me
-# מ: waits for my user's word before any of it is run

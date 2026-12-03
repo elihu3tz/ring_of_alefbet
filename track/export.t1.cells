@@ -1,7 +1,0 @@
-# SOURCE_01 export script, extracted from FRAME_SOURCE_01 (String.raw evaluated, lines "#!/usr/bin/env bash" .. 'echo "EXPORT = ring.tar"'), run once here
-# on two dummy files (x.ts 2 B, y.gift 3 B) with EXEC=true, in a scratch directory. Not run on link.ts / frame-logic.ts / frame-source.ts / link.gift (not here).
-exit = 0
-FRAME_CHAIN = x.ts 2 | y.gift 3 | TOTAL 5
-VERIFIED_READ = T
-VERIFIED_EXECUTED = U, then appended: VERIFIED_EXECUTED = T, EXECUTED = T
-TAR = ring.tar holds .git/HEAD = T
