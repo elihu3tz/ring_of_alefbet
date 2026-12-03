@@ -1,0 +1,81 @@
+name: Canonical flow — output to input (inverse lanes)
+# The same flow lanes as all-lean-eleven.yml, run the other way: each lane's output
+# (results.jsonl) is turned back into the input it came from, checked against the
+# pinned input, and then run again from the rebuilt input; the second output must
+# equal the first.
+on:
+  push:
+    branches: [claude/runs-until-publish-9bvug0]
+    paths:
+      - .github/workflows/canonical-flow-output-to-input.yml
+      - research/flow/canonical_flows_output_to_input.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inverse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        direction: [forward, reverse]
+    env:
+      PINNED_EXPERIMENT_COMMIT: 6248bea000ab023fe34322ab225630bc4020aa99
+      ROOM_INPUT_COMMIT: ee0251398be044edf93ec0f45ed03a43a3b53c86
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: inverse
+          sparse-checkout: research/flow/canonical_flows_output_to_input.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 6248bea000ab023fe34322ab225630bc4020aa99
+          path: experiment
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: room-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: python -m pip install numpy==2.3.5
+      - name: Output, then output to input, then input again
+        shell: bash
+        run: |
+          set -eu
+          input="$GITHUB_WORKSPACE/room-input/research/flow/canonical-flow-input.json"
+          inverse="$GITHUB_WORKSPACE/inverse/research/flow/canonical_flows_output_to_input.py"
+          cd experiment
+          if [ "$DIRECTION" = forward ]; then
+            script=research/flow/canonical_flows_room.py; out=results/canonical-flow-room-results.jsonl
+          else
+            script=research/flow/canonical_flows_reverse.py; out=results/canonical-flow-reverse-results.jsonl
+          fi
+          mkdir -p ../lane
+          python "$script" "$input" > /dev/null
+          cp "$out" ../lane/output.jsonl
+          python "$inverse" ../lane/output.jsonl "$input" ../lane/rebuilt-input.json | tee ../lane/inverse-report.json
+          python "$script" ../lane/rebuilt-input.json > /dev/null
+          cp "$out" ../lane/output-again.jsonl
+          python - <<'EOF'
+          import json
+          a = [json.loads(l) for l in open('../lane/output.jsonl')]
+          b = [json.loads(l) for l in open('../lane/output-again.jsonl')]
+          same = a == b
+          print(json.dumps({'direction': __import__('os').environ['DIRECTION'], 'cases': len(a), 'loop_identical': same}))
+          raise SystemExit(0 if same else 1)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: output-to-input-${{ matrix.direction }}
+          path: lane/
