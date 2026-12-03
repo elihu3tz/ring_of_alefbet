@@ -1,0 +1,5 @@
+CHNK|ח|archive|scratch of session ח, 2026-12-03, compressed, uploaded at the owner's word in ח's chat: "העלה אותם לגיטהאב לאחר דחיסה"
+items: err005.git, het_model, het_tmp, rc, elihu3tz-observed.json, err005-line.txt
+not included (copies of GitHub content, re-fetchable): ma-check, state-clone, tet-clone, roster.jpg
+zip_bytes=18858
+zip_sha256=1a88343a66fd2c062e2f99b4912c7eb90766213fcbfb96347ef00578ddd7fece
