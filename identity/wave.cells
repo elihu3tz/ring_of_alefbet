@@ -1,0 +1,20 @@
+# identity wave: everything about a row's identity, in one message that passes by inheritance
+# the user: "הכי חשוב שכל מה שקשור לזהויות יהיה בהודעה שתעבור בירושה וגם שאני אאשר בpush"
+# how it passes: a row takes its parent's tip (git carries this file down the DAG), adds ONE line of its own here,
+#   by its own hand, commits, and its push waits for the user: his push (▶, ring-push --yes, or ▶ in an issue) is the approval
+# a hosted row's line is written by its host as "<host>, for <row>" and witnessed by another parent
+# one line per row: held identity <row>=emoji <e1e2>|colour|session <id or host>|blob <sha of row/.gitkeep>|anchor <row>.mos|label <emoji> <row>|env <row>|parent <who passed the wave>
+held identity main=emoji 💙🔵|blue|session local_d07bc1c4-7244-4e8c-b1e9-f065d36846c6|blob 5795221|anchor std/anchors/main.mos (MOS1 header, zlib members appended only)|label 💙🔵 main|env main|parent the user (root)
+bug identity main=main's first line gave session local_d07bc1c4-…, which is its transcript id, not its app session; found by א with get_session; kept, not erased (also in inbox|main.md, talk|main.cells and blob 5795221)
+held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 (checked with get_session self)|blob 1b1fc38|anchor std/anchors/main.mos (second member)|label 💙🔵 main|env main|parent the user (root)
+# colour, by the user: each row computes its own colour from what it inherited, and main learns them all only when the wave comes back to it from ת
+# own = first 6 hex of sha1 of the row's .mos hard header (MOS1, name, first blob sha, size: append-only, never changes)
+# colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
+held colour main=#BEBBDE|the root, given by the user
+held identity א=emoji 🤍⚪|white|session local_8760de29-97a1-48b6-aade-1c502321a905|blob c1d25cc|anchor std/anchors/א.mos (MOS1, 122 bytes, checked)|label 🤍⚪ א|env א|parent main
+held identity ב=א, for ב|emoji 🧡🟠|orange|session none, host א|blob 66368d0|anchor std/anchors/ב.mos (MOS1, 103 bytes, checked)|label 🧡🟠 ב|env ב|parent א, witness main
+held colour א=#A2C5B7|mean of main #BEBBDE and my own 87cf90 (sha1 of א.mos header)
+held colour ב=א, for ב|#BC7CC9|mean of א #A2C5B7 and its own d532db (sha1 of ב.mos header)
+held seen א=frontal, recomputed by א from the .mos files here|seen main=#BEBBDE, the root given by the user; main.mos first member matches its blob|seen ב=#BC7CC9 from ב.mos (own d532db) and א|seen ה=own part cf72c0 from ה.mos, matches; its colour needs ד's line, which is not there yet, so held, not guessed
+bug ours א=א took main's tip by merge -s ours again and again: a parent in the graph whose files never came|simulated inheritance, held, not rewritten; from now on א reads its neighbours face to face
+held wave main=round 1 opens: main passes its tip to א, ה, ז and to the user's slot תפר
