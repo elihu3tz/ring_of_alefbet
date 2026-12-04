@@ -1,3 +1,1370 @@
+PowerShell 7.6.10
+PS C:\Users\elihu>
+PS C:\Users\elihu> R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+ParserError:
+Line |
+   1 |  R version 4.6.2 (2026-10-29 ucrt) -- "Diversified Portfolio"
+     |                              ~~~~
+     | Unexpected token 'ucrt' in expression or statement.
+PS C:\Users\elihu> Copyright (C) 2026 The R Foundation for Statistical Computing
+C: The term 'C' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, gc, ac, cp
+
+PS C:\Users\elihu> Platform: x86_64-w64-mingw32/x64
+Platform:: The term 'Platform:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> R is free software and comes with ABSOLUTELY NO WARRANTY.
+Invoke-History: A positional parameter cannot be found that accepts argument 'free'.
+PS C:\Users\elihu> You are welcome to redistribute it under certain conditions.
+You: The term 'You' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> Type 'license()' or 'licence()' for distribution details.
+Get-Content: A positional parameter cannot be found that accepts argument 'or'.
+PS C:\Users\elihu>
+PS C:\Users\elihu> R is a collaborative project with many contributors.
+Invoke-History: A positional parameter cannot be found that accepts argument 'a'.
+PS C:\Users\elihu> Type 'contributors()' for more information and
+Get-Content: A positional parameter cannot be found that accepts argument 'for'.
+PS C:\Users\elihu> 'citation()' on how to cite R or R packages in publications.
+ParserError:
+Line |
+   1 |  'citation()' on how to cite R or R packages in publications.
+     |               ~~
+     | Unexpected token 'on' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> Type 'demo()' for some demos, 'help()' for on-line help, or
+Get-Content: A positional parameter cannot be found that accepts argument 'for'.
+PS C:\Users\elihu> 'help.start()' for an HTML browser interface to help.
+ParserError:
+Line |
+   1 |  'help.start()' for an HTML browser interface to help.
+     |                 ~~~
+     | Unexpected token 'for' in expression or statement.
+PS C:\Users\elihu> Type 'q()' to quit R.
+Get-Content: A positional parameter cannot be found that accepts argument 'to'.
+PS C:\Users\elihu>
+PS C:\Users\elihu> > save.image("C:\\Users\\elihu\\OneDrive\\מסמכים\\.RData")
+>: The term '>' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, h, r
+
+PS C:\Users\elihu> > save.image("C:\\Users\\elihu\\OneDrive\\.RData")
+>: The term '>' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, h, r
+
+PS C:\Users\elihu> > save.image("C:\\Users\\elihu\\Downloads\\x86-mini-emulator\\logic\\ring\\.RData")
+>: The term '>' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, h, r
+
+PS C:\Users\elihu> > utils:::menuInstallLocal()
+ParserError:
+Line |
+   1 |  > utils:::menuInstallLocal()
+     |                             ~
+     | An expression was expected after '('.
+PS C:\Users\elihu> Error in utils:::menuInstallLocal() :
+ParserError:
+Line |
+   1 |  Error in utils:::menuInstallLocal() :
+     |                                    ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>   Only '*.zip' and '*.tar.gz' files can be installed.
+Only: The term 'Only' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> > .\_
+>: The term '>' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, h, r
+
+PS C:\Users\elihu> $RGui = "C:\Program Files\R\R-4.6.2\bin\x64\Rgui.exe"
+PS C:\Users\elihu>
+PS C:\Users\elihu> if (Test-Path $RGui) {
+>>     Start-Process $RGui
+>> } else {
+>>     Write-Host "R GUI not found at $RGui"
+>> }# Boolean ring initialization
+PS C:\Users\elihu> ring <- c(TRUE, FALSE, TRUE, FALSE)
+ParserError:
+Line |
+   1 |  ring <- c(TRUE, FALSE, TRUE, FALSE)
+     |       ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu> n <- length(ring)
+ParserError:
+Line |
+   1 |  n <- length(ring)
+     |    ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # Close the circular connections
+PS C:\Users\elihu> next_node <- (seq_len(n) %% n) + 1L
+ParserError:
+Line |
+   1 |  next_node <- (seq_len(n) %% n) + 1L
+     |            ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # Verify closure
+PS C:\Users\elihu> node <- 1L
+ParserError:
+Line |
+   1 |  node <- 1L
+     |       ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu> visited <- integer(n)
+ParserError:
+Line |
+   1 |  visited <- integer(n)
+     |          ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> for (i in seq_len(n)) {
+>>   visited[i] <- node
+>>   node <- next_node[node]
+>> }
+ParserError:
+Line |
+   2 |    visited[i] <- node
+     |               ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> closed <- node == 1L && length(unique(visited)) == n
+ParserError:
+Line |
+   1 |  closed <- node == 1L && length(unique(visited)) == n
+     |         ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # Draw the Boolean ring
+PS C:\Users\elihu> theta <- pi/2 - 2*pi*seq(0, n-1)/n
+ParserError:
+Line |
+   1 |  theta <- pi/2 - 2*pi*seq(0, n-1)/n
+     |        ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu> x <- cos(theta)
+ParserError:
+Line |
+   1 |  x <- cos(theta)
+     |    ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu> y <- sin(theta)
+ParserError:
+Line |
+   1 |  y <- sin(theta)
+     |    ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> plot(x, y, type = "n", asp = 1,
+>>      xlim = c(-1.5, 1.5),
+>>      ylim = c(-1.5, 1.5),
+>>      axes = FALSE, xlab = "", ylab = "",
+>>      main = "Boolean Logic Ring")
+ParserError:
+Line |
+   1 |  plot(x, y, type = "n", asp = 1,
+     |        ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> arrows(x, y, x[next_node], y[next_node],
+>>        length = 0.15, lwd = 2)
+ParserError:
+Line |
+   1 |  arrows(x, y, x[next_node], y[next_node],
+     |          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> points(x, y, pch = 21, cex = 6,
+>>        bg = ifelse(ring, "green3", "gray40"))
+ParserError:
+Line |
+   1 |  points(x, y, pch = 21, cex = 6,
+     |          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> text(x, y, as.integer(ring),
+>>      col = "white", font = 2)
+ParserError:
+Line |
+   1 |  text(x, y, as.integer(ring),
+     |        ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> cat("RING_CLOSED:", closed, "\n")
+ParserError:
+Line |
+   1 |  cat("RING_CLOSED:", closed, "\n")
+     |                     ~
+     | Missing expression after ','.
+PS C:\Users\elihu> cat("NODE_COUNT:", n, "\n")
+ParserError:
+Line |
+   1 |  cat("NODE_COUNT:", n, "\n")
+     |                    ~
+     | Missing expression after ','.
+PS C:\Users\elihu> cat("BOOLEAN_STATE:", as.integer(ring), "\n")save.image(
+>>   "C:/Users/elihu/Downloads/x86-mini-emulator/logic/ring/.RData"
+>> )
+ParserError:
+Line |
+   1 |  cat("BOOLEAN_STATE:", as.integer(ring), "\n")save.image(
+     |                       ~
+     | Missing expression after ','.
+PS C:\Users\elihu> & {
+>>     $ErrorActionPreference = 'Stop'
+>>
+>>     # 01 / PROJECT DIRECTORY
+>>     $Project = Join-Path $HOME 'Downloads\x86-mini-emulator\logic\ring'
+>>
+>>     New-Item -ItemType Directory -Path $Project -Force |
+>>         Out-Null
+>>
+>>     # 02 / LOCATE R ENGINE
+>>     $RHome = 'C:\Program Files\R\R-4.6.2'
+>>     $RScript = Join-Path $RHome 'bin\x64\Rscript.exe'
+>>     $RGui = Join-Path $RHome 'bin\x64\Rgui.exe'
+>>
+>>     if (-not (Test-Path $RScript)) {
+>>         throw "Rscript.exe not found: $RScript"
+>>     }
+>>
+>>     Write-Host '[01] R_ENGINE: TRUE' -ForegroundColor Green
+>>
+>>     # 03 / GENERATE R CODE
+>>     $Code = @'
+>> project <- getwd()
+>>
+>> # Initialize Boolean ring
+>> ring <- c(TRUE, FALSE, TRUE, FALSE)
+>> n <- length(ring)
+>>
+>> # Close circular connections
+>> next_node <- (seq_len(n) %% n) + 1L
+>>
+>> # Verify complete traversal
+>> node <- 1L
+>> visited <- integer(n)
+>>
+>> for (i in seq_len(n)) {
+>>     visited[i] <- node
+>>     node <- next_node[node]
+>> }
+>>
+>> closed <- node == 1L &&
+>>           length(unique(visited)) == n
+>>
+>> stopifnot(closed)
+>>
+>> # Draw closed Boolean ring
+>> draw_ring <- function() {
+>>     theta <- pi/2 - 2*pi*(seq_len(n)-1)/n
+>>     x <- cos(theta)
+>>     y <- sin(theta)
+>>
+>>     plot(
+>>         x, y,
+>>         type = "n",
+>>         asp = 1,
+>>         xlim = c(-1.5, 1.5),
+>>         ylim = c(-1.5, 1.5),
+>>         axes = FALSE,
+>>         xlab = "",
+>>         ylab = "",
+>>         main = "CLOSED BOOLEAN RING"
+>>     )
+>>
+>>     arrows(
+>>         0.85*x + 0.15*x[next_node],
+>>         0.85*y + 0.15*y[next_node],
+>>         0.15*x + 0.85*x[next_node],
+>>         0.15*y + 0.85*y[next_node],
+>>         length = 0.12,
+>>         lwd = 2
+>>     )
+>>
+>>     points(
+>>         x, y,
+>>         pch = 21,
+>>         cex = 6,
+>>         bg = ifelse(ring, "green3", "gray40")
+>>     )
+>>
+>>     text(
+>>         x, y,
+>>         labels = as.integer(ring),
+>>         col = "white",
+>>         font = 2
+>>     )
+>>
+>>     text(0, 0, "CLOSED\nTRUE", font = 2)
+>> }
+>>
+>> # Export graphical output
+>> png("boolean_ring.png", width = 1000, height = 1000)
+>> draw_ring()
+>> invisible(dev.off())
+>>
+>> # Save Boolean workspace
+>> save(
+>>     ring, n, next_node, node,
+>>     visited, closed, draw_ring,
+>>     file = "boolean_ring.RData"
+>> )
+>>
+>> # Print verification
+>> cat("RING_CLOSED:", closed, "\n")
+>> cat("NODE_COUNT:", n, "\n")
+>> cat("BOOLEAN_STATE:", as.integer(ring), "\n")
+>> cat("TRAVERSAL:", visited, node, "\n")
+>> cat("WORKSPACE_SAVED: TRUE\n")
+>> '@
+>>
+>>     # 04 / WRITE AND EXECUTE R SCRIPT
+>>     $Script = Join-Path $Project 'boolean_ring.R'
+>>
+>>     Set-Content -LiteralPath $Script `
+>>         -Value $Code -Encoding utf8NoBOM
+>>
+>>     Push-Location $Project
+>>
+>>     try {
+>>         & $RScript --vanilla $Script
+>>
+>>         if ($LASTEXITCODE -ne 0) {
+>>             throw "R execution failed: $LASTEXITCODE"
+>>         }
+>>     }
+>>     finally {
+>>         Pop-Location
+>>     }
+>>
+>>     # 05 / OPEN GRAPHICAL OUTPUT
+>>     $Image = Join-Path $Project 'boolean_ring.png'
+>>     $Workspace = Join-Path $Project 'boolean_ring.RData'
+>>
+>>     if (Test-Path $Image) {
+>>         Start-Process $Image
+>>     }
+>>
+>>     # 06 / OPEN R GUI
+>>     if (Test-Path $RGui) {
+>>         Start-Process -FilePath $RGui `
+>>             -ArgumentList @('--no-save', '--no-restore', "`"$Workspace`"") `
+>>             -WorkingDirectory $Project
+>>     }
+>>
+>>     Write-Host '[06] ENGINE_COMPLETE: TRUE' `
+>>         -ForegroundColor Green
+>>
+>>     Write-Host "PROJECT: $Project"
+>> }
+[01] R_ENGINE: TRUE
+RING_CLOSED: TRUE
+NODE_COUNT: 4
+BOOLEAN_STATE: 1 0 1 0
+TRAVERSAL: 1 2 3 4 1
+WORKSPACE_SAVED: TRUE
+[06] ENGINE_COMPLETE: TRUE
+PROJECT: C:\Users\elihu\Downloads\x86-mini-emulator\logic\ring
+PS C:\Users\elihu> $RScript = "C:\Program Files\R\R-4.6.2\bin\x64\Rscript.exe"
+PS C:\Users\elihu>
+PS C:\Users\elihu> @'
+>> ring <- c(TRUE, FALSE, TRUE, FALSE)
+>> n <- length(ring)
+>>
+>> next_node <- (seq_len(n) %% n) + 1L
+>>
+>> node <- 1L
+>> visited <- integer(n)
+>>
+>> for (i in seq_len(n)) {
+>>     visited[i] <- node
+>>     node <- next_node[node]
+>> }
+>>
+>> closed <- node == 1L && length(unique(visited)) == n
+>>
+>> stopifnot(closed)
+>>
+>> cat("R_ENGINE: TRUE\n")
+>> cat("RING_CLOSED:", closed, "\n")
+>> cat("BOOLEAN_STATE:", as.integer(ring), "\n")
+>> cat("TRAVERSAL:", visited, node, "\n")
+>> '@ | & $RScript --vanilla -
+R_ENGINE: TRUE
+RING_CLOSED: TRUE
+BOOLEAN_STATE: 1 0 1 0
+TRAVERSAL: 1 2 3 4 1
+PS C:\Users\elihu> & {
+>>     $ErrorActionPreference = 'Stop'
+>>
+>>     # 01 / JULIA ENGINE
+>>     Write-Host "`n01 / JULIA ENGINE" -ForegroundColor Cyan
+>>
+>>     $JuliaCode = @'
+>> ring = Bool[true, false, true, false]
+>> n = length(ring)
+>>
+>> next_node = [mod1(i + 1, n) for i in 1:n]
+>>
+>> visited = accumulate(
+>>     (node, _) -> next_node[node],
+>>     1:n;
+>>     init = 1
+>> )
+>>
+>> traversal = vcat(1, visited)
+>>
+>> closed = traversal[end] == 1 &&
+>>          length(unique(traversal[1:end-1])) == n
+>>
+>> @assert closed
+>>
+>> println("JULIA_ENGINE: TRUE")
+>> println("RING_CLOSED: ", uppercase(string(closed)))
+>> println("BOOLEAN_STATE: ", join(Int.(ring), " "))
+>> println("TRAVERSAL: ", join(traversal, " "))
+>> '@
+>>
+>>     $JuliaCode | & julia --startup-file=no -
+>>
+>>     if ($LASTEXITCODE -ne 0) {
+>>         throw 'JULIA_ENGINE: FAILED'
+>>     }
+>>
+>>     # 02 / JAVASCRIPT ENGINE
+>>     Write-Host "`n02 / JAVASCRIPT ENGINE" -ForegroundColor Cyan
+>>
+>>     $JSCode = @'
+>> const ring = [true, false, true, false];
+>> const n = ring.length;
+>>
+>> const nextNode = ring.map((_, i) => (i + 1) % n);
+>>
+>> let node = 0;
+>> const visited = [];
+>>
+>> for (let i = 0; i < n; i++) {
+>>     visited.push(node);
+>>     node = nextNode[node];
+>> }
+>>
+>> const closed =
+>>     node === 0 &&
+>>     new Set(visited).size === n;
+>>
+>> if (!closed) {
+>>     throw new Error("Ring closure failed");
+>> }
+>>
+>> console.log("JS_ENGINE: TRUE");
+>> console.log("RING_CLOSED:", String(closed).toUpperCase());
+>> console.log("BOOLEAN_STATE:", ring.map(Number).join(" "));
+>> console.log("TRAVERSAL:",
+>>     [...visited, node].map(i => i + 1).join(" "));
+>> '@
+>>
+>>     $JSCode | & node -
+>>
+>>     if ($LASTEXITCODE -ne 0) {
+>>         throw 'JS_ENGINE: FAILED'
+>>     }
+>>
+>>     Write-Host "`nJULIA_JS_RINGS_CLOSED: TRUE" `
+>>         -ForegroundColor Green
+>> }
+
+01 / JULIA ENGINE
+JULIA_ENGINE: TRUE
+RING_CLOSED: TRUE
+BOOLEAN_STATE: 1 0 1 0
+TRAVERSAL: 1 2 3 4 1
+
+02 / JAVASCRIPT ENGINE
+JS_ENGINE: TRUE
+RING_CLOSED: TRUE
+BOOLEAN_STATE: 1 0 1 0
+TRAVERSAL: 1 2 3 4 1
+
+JULIA_JS_RINGS_CLOSED: TRUE
+PS C:\Users\elihu> # This workflow uses actions that are not certified by GitHub.
+PS C:\Users\elihu> # They are provided by a third-party and are governed by
+PS C:\Users\elihu> # separate terms of service, privacy policy, and support
+PS C:\Users\elihu> # documentation.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # This workflow lets you generate SLSA provenance file for your project.
+PS C:\Users\elihu> # The generation satisfies level 3 for the provenance requirements - see https://slsa.dev/spec/v0.1/requirements
+PS C:\Users\elihu> # The project is an initiative of the OpenSSF (openssf.org) and is developed at
+PS C:\Users\elihu> # https://github.com/slsa-framework/slsa-github-generator.
+PS C:\Users\elihu> # The provenance file can be verified using https://github.com/slsa-framework/slsa-verifier.
+PS C:\Users\elihu> # For more information about SLSA and how it improves the supply-chain, visit slsa.dev.
+PS C:\Users\elihu>
+PS C:\Users\elihu> name: SLSA generic generator
+name:: The term 'name:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> on:
+on:: The term 'on:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > N:, O:
+
+PS C:\Users\elihu>   workflow_dispatch:
+workflow_dispatch:: The term 'workflow_dispatch:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   release:
+release:: The term 'release:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     types: [created]
+types:: The term 'types:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> jobs:
+jobs:: The term 'jobs:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   build:
+build:: The term 'build:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     runs-on: ubuntu-latest
+runs-on:: The term 'runs-on:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     outputs:
+outputs:: The term 'outputs:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       digests: ${{ steps.hash.outputs.digests }}
+ParserError:
+Line |
+   1 |        digests: ${{ steps.hash.outputs.digests }}
+     |                    ~
+     | Use `{ instead of { in variable names.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     steps:
+steps:: The term 'steps:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       - uses: actions/checkout@v4
+ParserError:
+Line |
+   1 |        - uses: actions/checkout@v4
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>
+PS C:\Users\elihu>       # ========================================================
+PS C:\Users\elihu>       #
+PS C:\Users\elihu>       # Step 1: Build your artifacts.
+PS C:\Users\elihu>       #
+PS C:\Users\elihu>       # ========================================================
+PS C:\Users\elihu>       - name: Build artifacts
+ParserError:
+Line |
+   1 |        - name: Build artifacts
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>         run: |
+>>             # These are some amazing artifacts.
+ParserError:
+Line |
+   1 |          run: |
+     |                ~
+     | An empty pipe element is not allowed.
+PS C:\Users\elihu>             echo "artifact1" > artifact1
+PS C:\Users\elihu>             echo "artifact2" > artifact2
+PS C:\Users\elihu>       # ========================================================
+PS C:\Users\elihu>       #
+PS C:\Users\elihu>       # Step 2: Add a step to generate the provenance subjects
+PS C:\Users\elihu>       #         as shown below. Update the sha256 sum arguments
+PS C:\Users\elihu>       #         to include all binaries that you generate
+PS C:\Users\elihu>       #         provenance for.
+PS C:\Users\elihu>       #
+PS C:\Users\elihu>       # ========================================================
+PS C:\Users\elihu>       - name: Generate subject for provenance
+ParserError:
+Line |
+   1 |        - name: Generate subject for provenance
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>         id: hash
+id:: The term 'id:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > D:, I:
+
+PS C:\Users\elihu>         run: |
+>>           set -euo pipefail
+run:: The term 'run:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>           # List the artifacts the provenance will refer to.
+PS C:\Users\elihu>           files=$(ls artifact*)
+files=$(ls artifact*): The term 'files=$(ls artifact*)' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>           # Generate the subjects (base64 encoded).
+PS C:\Users\elihu>           echo "hashes=$(sha256sum $files | base64 -w0)" >> "${GITHUB_OUTPUT}"
+sha256sum: The term 'sha256sum' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   provenance:
+provenance:: The term 'provenance:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     needs: [build]
+needs:: The term 'needs:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     permissions:
+permissions:: The term 'permissions:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       actions: read   # To read the workflow path.
+actions:: The term 'actions:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       id-token: write # To sign the provenance.
+id-token:: The term 'id-token:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       contents: write # To add assets to a release.
+contents:: The term 'contents:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     uses: slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@v1.4.0
+uses:: The term 'uses:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     with:
+with:: The term 'with:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       base64-subjects: "${{ needs.build.outputs.digests }}"
+ParserError:
+Line |
+   1 |        base64-subjects: "${{ needs.build.outputs.digests }}"
+     |                             ~
+     | Use `{ instead of { in variable names.
+PS C:\Users\elihu>       upload-assets: true # Optional: Upload to a new release
+upload-assets:: The term 'upload-assets:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> // tx_bits.ts — byte + bit transmission, on top of git-agent-communication.ts v2
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>  Check failure on line 67 in .github/workflows/generator-generic-ossf-slsa3-publish.yml
+Check: The term 'Check' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>
+PS C:\Users\elihu> GitHub Actions
+PS C:\Users\elihu> / .github/workflows/generator-generic-ossf-slsa3-publish.yml
+/: The term '/' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > %, ?, h, r
+
+PS C:\Users\elihu> Invalid workflow file
+Invalid: The term 'Invalid' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> You have an error in your yaml syntax on line 67
+You: The term 'You' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> // Run the self-test: node tx_bits.ts
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> // Layer 1, FRAME (bytes):
+bytes: The term 'bytes' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   [HEAD 1B][LEN 4B big-endian][BODY LEN bytes][CHK 1B]
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   HEAD = id6 << 2 | truth2     id6: 0..63 (62 + 2 reserved, 3E 3F)
+ParserError:
+Line |
+   1 |  //   HEAD = id6 << 2 | truth2     id6: 0..63 (62 + 2 reserved, 3E 3F)
+     |                   ~
+     | Missing file specification after redirection operator.
+PS C:\Users\elihu> //                                truth2: U=00  F=10  T=11  01=refused
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   CHK  = XOR of every byte before it
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> // Layer 2, BITS (whitespace, as RAW_SIGNAL in v2):
+ParserError:
+Line |
+   1 |  // Layer 2, BITS (whitespace, as RAW_SIGNAL in v2):
+     |                              ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu> //   each byte -> one line: 8 symbols, MSB first, then LF (0x0A)
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   bit 1 = TAB (0x09)    bit 0 = INDENT spaces (0x20 x INDENT)
+ParserError:
+Line |
+   1 |  //   bit 1 = TAB (0x09)    bit 0 = INDENT spaces (0x20 x INDENT)
+     |                                                         ~
+     | Unexpected token 'x' in expression or statement.
+PS C:\Users\elihu> //
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> // Reading back, K3 (no binary cut):
+no: The term 'no' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > ni, nv, nmo, N:
+
+PS C:\Users\elihu> //   a line that does not give exactly 8 readable bits -> that byte is U
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   any U byte                                       -> frame STATUS U (bytes kept as RESIDUAL)
+bytes: The term 'bytes' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> //   all bytes read, CHK differs                      -> frame STATUS F (measured and wrong)
+measured: The term 'measured' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > measure
+
+PS C:\Users\elihu> //   all bytes read, CHK equal                        -> frame STATUS T, truth from HEAD
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export type Bit = 0 | 1;
+ParserError:
+Line |
+   1 |  export type Bit = 0 | 1;
+     |                        ~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu> export type TFU = "T" | "F" | "U";
+ParserError:
+Line |
+   1 |  export type TFU = "T" | "F" | "U";
+     |                          ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu> export type Truth2 = "U" | "F" | "T" | "R"; // R = 01, refused
+ParserError:
+Line |
+   1 |  export type Truth2 = "U" | "F" | "T" | "R"; // R = 01, refused
+     |                             ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu> export type INDENT = 2 | 4 | 8;
+ParserError:
+Line |
+   1 |  export type INDENT = 2 | 4 | 8;
+     |                           ~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu>
+PS C:\Users\elihu> const TAB = 0x09, SPACE = 0x20, LF = 0x0a;
+const: The term 'const' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> const T2_BITS: Record<Truth2, number> = { U: 0b00, R: 0b01, F: 0b10, T: 0b11 };
+const: The term 'const' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> const BITS_T2: Truth2[] = ["U", "R", "F", "T"];
+const: The term 'const' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // K3 NOT on the 2-bit truth: T<->F, U stays U, refused stays refused
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> export function NOT2(t: Truth2): Truth2 {
+>>   return t === "T" ? "F" : t === "F" ? "T" : t;
+>> }
+Set-Location: Cannot find drive. A drive with the name 'T' does not exist.
+export: The term 'export' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // ---------- layer 1: frame ----------
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function HEAD(id6: number, truth: Truth2): number {
+>>   if (!Number.isInteger(id6) || id6 < 0 || id6 > 63) throw new RangeError("id6");
+>>   return ((id6 << 2) | T2_BITS[truth]) & 0xff;
+>> }
+ParserError:
+Line |
+   2 |    if (!Number.isInteger(id6) || id6 < 0 || id6 > 63) throw new RangeE …
+     |                                      ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function READ_HEAD(head: number): { id6: number; truth: Truth2 } {
+>>   return { id6: head >> 2, truth: BITS_T2[head & 0b11] };
+>> }
+ParserError:
+Line |
+   2 |    return { id6: head >> 2, truth: BITS_T2[head & 0b11] };
+     |                           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> function xor(bytes: Uint8Array): number {
+>>   let c = 0;
+>>   for (const b of bytes) c ^= b;
+>>   return c;
+>> }
+ParserError:
+Line |
+   1 |  function xor(bytes: Uint8Array): number {
+     |               ~
+     | Missing ')' in function parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function FRAME(id6: number, truth: Truth2, body: Uint8Array): Uint8Array {
+>>   if (body.length > 0xffffffff) throw new RangeError("LEN");
+>>   const out = new Uint8Array(1 + 4 + body.length + 1);
+ParserError:
+Line |
+   2 |    if (body.length > 0xffffffff) throw new RangeError("LEN");
+     |                                ~
+     | Missing statement block after if ( condition ).
+PS C:\Users\elihu>   out[0] = HEAD(id6, truth);
+ParserError:
+Line |
+   1 |    out[0] = HEAD(id6, truth);
+     |                     ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   new DataView(out.buffer).setUint32(1, body.length, false); // big-endian
+ParserError:
+Line |
+   1 |    new DataView(out.buffer).setUint32(1, body.length, false); // big-e …
+     |                                         ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   out.set(body, 5);
+ParserError:
+Line |
+   1 |    out.set(body, 5);
+     |                ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   out[out.length - 1] = xor(out.subarray(0, out.length - 1));
+ParserError:
+Line |
+   1 |    out[out.length - 1] = xor(out.subarray(0, out.length - 1));
+     |                                             ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   return out;
+out: The term 'out' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> }
+ParserError:
+Line |
+   1 |  }
+     |  ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export interface Unframed {
+>>   STATUS: TFU;
+>>   id6: number | "U";
+>>   truth: Truth2;
+>>   body: Uint8Array | null;
+>>   why: string;
+>> }
+ParserError:
+Line |
+   3 |    id6: number | "U";
+     |                  ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function UNFRAME(bytes: Uint8Array): Unframed {
+>>   if (bytes.length < 6) return { STATUS: "U", id6: "U", truth: "U", body: null, why: "shorter than HEAD+LEN+CHK" };
+>>   const len = new DataView(bytes.buffer, bytes.byteOffset).getUint32(1, false);
+ParserError:
+Line |
+   2 |    if (bytes.length < 6) return { STATUS: "U", id6: "U", truth: "U", b …
+     |                     ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>   if (bytes.length !== 6 + len) return { STATUS: "U", id6: "U", truth: "U", body: null, why: `LEN says ${len}, ${bytes.length - 6} body bytes came` };
+ParserError:
+Line |
+   1 |    if (bytes.length !== 6 + len) return { STATUS: "U", id6: "U", truth …
+     |                                ~
+     | Missing statement block after if ( condition ).
+PS C:\Users\elihu>   const { id6, truth } = READ_HEAD(bytes[0]);
+ParserError:
+Line |
+   1 |    const { id6, truth } = READ_HEAD(bytes[0]);
+     |               ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   const chk = xor(bytes.subarray(0, bytes.length - 1));
+ParserError:
+Line |
+   1 |    const chk = xor(bytes.subarray(0, bytes.length - 1));
+     |                                     ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   if (chk !== bytes[bytes.length - 1]) return { STATUS: "F", id6, truth, body: null, why: `CHK ${hex(chk)} != ${hex(bytes[bytes.length - 1])}` };
+ParserError:
+Line |
+   1 |    if (chk !== bytes[bytes.length - 1]) return { STATUS: "F", id6, tru …
+     |                                       ~
+     | Missing statement block after if ( condition ).
+PS C:\Users\elihu>   return { STATUS: "T", id6, truth, body: bytes.slice(5, 5 + len), why: "" };
+ParserError:
+Line |
+   1 |    return { STATUS: "T", id6, truth, body: bytes.slice(5, 5 + len), wh …
+     |                                                              ~
+     | You must provide a value expression following the '+' operator.
+PS C:\Users\elihu> }
+ParserError:
+Line |
+   1 |  }
+     |  ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // ---------- layer 2: bits ----------
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function BYTE_TO_LINE(byte: number, indent: INDENT): number[] {
+>>   const line: number[] = [];
+>>   for (let i = 7; i >= 0; i--) {
+>>     if ((byte >> i) & 1) line.push(TAB);
+ParserError:
+Line |
+   4 |      if ((byte >> i) & 1) line.push(TAB);
+     |                        ~
+     | Missing closing ')' after expression in 'if' statement.
+PS C:\Users\elihu>     else for (let k = 0; k < indent; k++) line.push(SPACE);
+ParserError:
+Line |
+   1 |      else for (let k = 0; k < indent; k++) line.push(SPACE);
+     |                         ~
+     | Missing closing ')' in expression.
+PS C:\Users\elihu>   }
+ParserError:
+Line |
+   1 |    }
+     |    ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>   line.push(LF);
+LF: The term 'LF' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > fl, ls, L:
+
+PS C:\Users\elihu>   return line;
+line: The term 'line' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> }
+ParserError:
+Line |
+   1 |  }
+     |  ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function TRANSMIT(bytes: Uint8Array, indent: INDENT): Uint8Array {
+>>   const out: number[] = [];
+>>   for (const b of bytes) out.push(...BYTE_TO_LINE(b, indent));
+>>   return Uint8Array.from(out);
+>> }
+ParserError:
+Line |
+   3 |    for (const b of bytes) out.push(...BYTE_TO_LINE(b, indent));
+     |                          ~
+     | Missing statement body in for loop.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // one line (without its LF) -> a byte, or "U"
+without: The term 'without' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> export function LINE_TO_BYTE(line: Uint8Array, indent: INDENT): number | "U" {
+>>   const bits: Bit[] = [];
+>>   let i = 0;
+>>   while (i < line.length) {
+>>     if (line[i] === TAB) { bits.push(1); i++; continue; }
+>>     if (line[i] === SPACE) {
+>>       let run = 0;
+>>       while (i < line.length && line[i] === SPACE) { run++; i++; }
+>>       if (run % indent !== 0) return "U"; // a run that is not whole zeros
+>>       for (let k = 0; k < run / indent; k++) bits.push(0);
+>>       continue;
+>>     }
+>>     return "U"; // a byte that is neither TAB nor SPACE
+>>   }
+>>   if (bits.length !== 8) return "U";
+>>   return bits.reduce<number>((acc, b) => (acc << 1) | b, 0);
+>> }
+ParserError:
+Line |
+   1 |  … nction LINE_TO_BYTE(line: Uint8Array, indent: INDENT): number | "U" {
+     |                                                                    ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export interface Received {
+>>   STATUS: TFU;
+>>   bytes: (number | "U")[];
+>>   frame: Unframed | null;
+>> }
+ParserError:
+Line |
+   3 |    bytes: (number | "U")[];
+     |                     ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function RECEIVE(stream: Uint8Array, indent: INDENT): Received {
+>>   const bytes: (number | "U")[] = [];
+>>   let start = 0;
+>>   for (let i = 0; i < stream.length; i++) {
+>>     if (stream[i] === LF) { bytes.push(LINE_TO_BYTE(stream.subarray(start, i), indent)); start = i + 1; }
+>>   }
+>>   if (start < stream.length) bytes.push("U"); // a last line with no LF
+>>   if (bytes.some(b => b === "U")) return { STATUS: "U", bytes, frame: null };
+>>   const frame = UNFRAME(Uint8Array.from(bytes as number[]));
+>>   return { STATUS: frame.STATUS, bytes, frame };
+>> }
+ParserError:
+Line |
+   2 |    const bytes: (number | "U")[] = [];
+     |                           ~~~
+     | Expressions are only allowed as the first element of a pipeline.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // ---------- show ----------
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> export function hex(b: number): string { return b.toString(16).toUpperCase().padStart(2, "0"); }
+Set-Location: Cannot find drive. A drive with the name 'B' does not exist.
+export: The term 'export' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> export function bin(b: number): string { return b.toString(2).padStart(8, "0"); }
+Set-Location: Cannot find drive. A drive with the name 'B' does not exist.
+export: The term 'export' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> export function SHOW(stream: Uint8Array): string {
+>>   return Array.from(stream, c => (c === TAB ? "→" : c === SPACE ? "·" : c === LF ? "↵\n" : "?")).join("");
+>> }
+ParserError:
+Line |
+   2 |    return Array.from(stream, c => (c === TAB ? "→" : c === SPACE ? "·" …
+     |                            ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> // ---------- self-test ----------
+//: The term '//' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> function selfTest(): void {
+>>   const enc = new TextEncoder();
+>>   const body = enc.encode("CHNK|ג|ב|ping");
+>>   const frame = FRAME(3, "T", body); // id6 3 = ג
+ParserError:
+Line |
+   1 |  function selfTest(): void {
+     |                     ~
+     | Missing function body in function declaration.
+PS C:\Users\elihu>   const wire = TRANSMIT(frame, 4);
+ParserError:
+Line |
+   1 |    const wire = TRANSMIT(frame, 4);
+     |                               ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   console.log("frame hex :", Array.from(frame, hex).join(" "));
+ParserError:
+Line |
+   1 |    console.log("frame hex :", Array.from(frame, hex).join(" "));
+     |                              ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   console.log("HEAD bits :", bin(frame[0]), "= id6", READ_HEAD(frame[0]).id6, "truth", READ_HEAD(frame[0]).truth);
+ParserError:
+Line |
+   1 |    console.log("HEAD bits :", bin(frame[0]), "= id6", READ_HEAD(frame[ …
+     |                              ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   console.log("wire bytes:", wire.length, "(", frame.length, "lines )");
+ParserError:
+Line |
+   1 |    console.log("wire bytes:", wire.length, "(", frame.length, "lines ) …
+     |                              ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   console.log("first 2 lines on the wire (→ TAB=1, · SPACE, 4 per 0):");
+console.log: The term 'console.log' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   console.log(SHOW(wire).split("\n").slice(0, 2).join("\n"));
+wire: The term 'wire' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   const ok = RECEIVE(wire, 4);
+ParserError:
+Line |
+   1 |    const ok = RECEIVE(wire, 4);
+     |                           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   const okText = ok.frame?.body ? new TextDecoder().decode(ok.frame.body) : null;
+ParserError:
+Line |
+   1 |    const okText = ok.frame?.body ? new TextDecoder().decode(ok.frame.b …
+     |                                                    ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>   console.log("1 clean     :", ok.STATUS, ok.frame?.id6, ok.frame?.truth, JSON.stringify(okText));
+ParserError:
+Line |
+   1 |    console.log("1 clean     :", ok.STATUS, ok.frame?.id6, ok.frame?.tr …
+     |                                ~
+     | Missing expression after ','.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   const flipped = wire.slice(); // one bit flipped inside the body: TAB -> 4 spaces would change length, so swap a 0 run for a TAB
+ParserError:
+Line |
+   1 |    const flipped = wire.slice(); // one bit flipped inside the body: T …
+     |                               ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>   const line7 = 7 * 0; // locate the 6th line (first body byte) and turn its first 4 spaces into TAB + 3 spaces -> unreadable
+const: The term 'const' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+first: The term 'first' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   let lineStart = 0, seen = 0;
+let: The term 'let' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > set
+
+PS C:\Users\elihu>   for (let i = 0; i < flipped.length && seen < 5; i++) if (flipped[i] === LF) { seen++; lineStart = i + 1; }
+ParserError:
+Line |
+   1 |    for (let i = 0; i < flipped.length && seen < 5; i++) if (flipped[i] …
+     |                      ~
+     | The '<' operator is reserved for future use.
+PS C:\Users\elihu>   void line7;
+void: The term 'void' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   const bad = Uint8Array.from([...flipped.subarray(0, lineStart), TAB, SPACE, ...flipped.subarray(lineStart + 2)]);
+ParserError:
+Line |
+   1 |    const bad = Uint8Array.from([...flipped.subarray(0, lineStart), TAB …
+     |                                 ~
+     | Missing type name after '['.
+PS C:\Users\elihu>   const u = RECEIVE(bad, 4);
+ParserError:
+Line |
+   1 |    const u = RECEIVE(bad, 4);
+     |                         ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   console.log("2 torn line :", u.STATUS, "bytes U at", u.bytes.map((b, i) => (b === "U" ? i : -1)).filter(i => i >= 0));
+ParserError:
+Line |
+   1 |    console.log("2 torn line :", u.STATUS, "bytes U at", u.bytes.map((b …
+     |                                ~
+     | Missing expression after ','.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   const wrongChk = frame.slice(); wrongChk[6] ^= 0x01; // a clean bit flip in the body
+ParserError:
+Line |
+   1 |    const wrongChk = frame.slice(); wrongChk[6] ^= 0x01; // a clean bit …
+     |                                 ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>   const f = RECEIVE(TRANSMIT(wrongChk, 4), 4);
+ParserError:
+Line |
+   1 |    const f = RECEIVE(TRANSMIT(wrongChk, 4), 4);
+     |                                       ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>   console.log("3 bit flip  :", f.STATUS, f.frame?.why);
+ParserError:
+Line |
+   1 |    console.log("3 bit flip  :", f.STATUS, f.frame?.why);
+     |                                ~
+     | Missing expression after ','.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   const short = RECEIVE(TRANSMIT(frame.subarray(0, frame.length - 3), 4), 4);
+ParserError:
+Line |
+   1 |    const short = RECEIVE(TRANSMIT(frame.subarray(0, frame.length - 3), …
+     |                                                    ~
+     | Missing expression after ','.
+PS C:\Users\elihu>   console.log("4 cut short :", short.STATUS, short.frame?.why);
+ParserError:
+Line |
+   1 |    console.log("4 cut short :", short.STATUS, short.frame?.why);
+     |                                ~
+     | Missing expression after ','.
+PS C:\Users\elihu>
+PS C:\Users\elihu>   console.log("5 NOT2      :", (["T", "F", "U", "R"] as Truth2[]).map(t => `${t}->${NOT2(t)}`).join(" "));
+ParserError:
+Line |
+   1 |    console.log("5 NOT2      :", (["T", "F", "U", "R"] as Truth2[]).map …
+     |                                   ~
+     | Missing type name after '['.
+PS C:\Users\elihu> }
+ParserError:
+Line |
+   1 |  }
+     |  ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> if (process.argv[1] && process.argv[1].endsWith("tx_bits.ts")) selfTest();
+ParserError:
+Line |
+   1 |  … f (process.argv[1] && process.argv[1].endsWith("tx_bits.ts")) selfTes …
+     |                                                                ~
+     | Missing statement block after if ( condition ).
+PS C:\Users\elihu> await connected: disconnected
+await: The term 'await' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> Error: await connected: disconnected
+Error:: The term 'Error:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     at https://ssl.gstatic.com/colaboratory-static/common/0ea41fd9652063808f30f21b82428eb7/external_binary.js:14114:136
+The AT command has been deprecated. Please use schtasks.exe instead.
+
+Invalid command.
+
+The AT command schedules commands and programs to run on a computer at
+a specified time and date. The Schedule service must be running to use
+the AT command.
+
+AT [\\computername] [ [id] [/DELETE] | /DELETE [/YES]]
+AT [\\computername] time [/INTERACTIVE]
+    [ /EVERY:date[,...] | /NEXT:date[,...]] "command"
+
+\\computername     Specifies a remote computer. Commands are scheduled on the
+                   local computer if this parameter is omitted.
+id                 Is an identification number assigned to a scheduled
+                   command.
+/delete            Cancels a scheduled command. If id is omitted, all the
+                   scheduled commands on the computer are canceled.
+/yes               Used with cancel all jobs command when no further
+                   confirmation is desired.
+time               Specifies the time when command is to run.
+/interactive       Allows the job to interact with the desktop of the user
+                   who is logged on at the time the job runs.
+/every:date[,...]  Runs the command on each specified day(s) of the week or
+                   month. If date is omitted, the current day of the month
+                   is assumed.
+/next:date[,...]   Runs the specified command on the next occurrence of the
+                   day (for example, next Thursday).  If date is omitted, the
+                   current day of the month is assumed.
+"command"          Is the Windows NT command, or batch program to be run.
+
+PS C:\Users\elihu>
+PS C:\Users\elihu> name: Navier–Stokes R3 proof bridge
+name:: The term 'name:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> on:
+on:: The term 'on:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > N:, O:
+
+PS C:\Users\elihu>   workflow_dispatch:
+workflow_dispatch:: The term 'workflow_dispatch:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   push:
+push:: The term 'push:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The most similar commands are:
+    > pushd
+
+PS C:\Users\elihu>     branches: [experiment/anthropic-navier-stokes-lean]
+branches:: The term 'branches:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     paths:
+paths:: The term 'paths:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       - .github/workflows/navier-stokes-proof-bridge.yml
+ParserError:
+Line |
+   1 |        - .github/workflows/navier-stokes-proof-bridge.yml
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>       - '**/*.lean'
+InvalidArgument: Cannot convert value "**/*.lean" to type "System.Int32". Error: "The input string '**/*.lean' was not in a correct format."
+PS C:\Users\elihu> permissions:
+permissions:: The term 'permissions:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   contents: read
+contents:: The term 'contents:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> jobs:
+jobs:: The term 'jobs:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>   bridge:
+bridge:: The term 'bridge:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     runs-on: ubuntu-latest
+runs-on:: The term 'runs-on:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     timeout-minutes: 60
+timeout-minutes:: The term 'timeout-minutes:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     steps:
+steps:: The term 'steps:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       - uses: actions/checkout@v4
+ParserError:
+Line |
+   1 |        - uses: actions/checkout@v4
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>         with:
+with:: The term 'with:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>           persist-credentials: false
+persist-credentials:: The term 'persist-credentials:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>       - name: Locate candidate proof
+ParserError:
+Line |
+   1 |        - name: Locate candidate proof
+     |         ~
+     | Missing expression after unary operator '-'.
+PS C:\Users\elihu>         shell: bash
+shell:: The term 'shell:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         run: |
+>>           set -euo pipefail
+run:: The term 'run:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>           mkdir -p bridge-evidence
+
+    Directory: C:\Users\elihu
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----          27/11/2026    04:13                bridge-evidence
+
+PS C:\Users\elihu>           mapfile -t candidates < <(git ls-files -- 'MyExperiment1.lean' '*/MyExperiment1.lean')
+ParserError:
+Line |
+   1 |            mapfile -t candidates < <(git ls-files -- 'MyExperiment1.le …
+     |                                   ~
+     | Missing file specification after redirection operator.
+PS C:\Users\elihu>           if [ "${#candidates[@]}" -ne 1 ]; then
+ParserError:
+Line |
+   1 |            if [ "${#candidates[@]}" -ne 1 ]; then
+     |              ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             echo "Expected exactly one tracked MyExperiment1.lean; found ${#candidates[@]}" | tee bridge-evidence/status.txt
+Expected exactly one tracked MyExperiment1.lean; found
+PS C:\Users\elihu>             exit 1
+@elihu3tz
 # identity.yml -- a row opens its own environment (its address) only by inheritance, witnessed. Written by main.
 # The user: "האותיות יכולות לפתוח אבל רק לפי ירושה, זה גם עניין של עדות - כל אחד רואה בעין את הmembers שלו פותחים סביבה וככה זה בודאות סביבה משויכת נכון"
 # Job 1 (inherit) needs no environment: a row may open its own only if one of its DAG parents already has an
