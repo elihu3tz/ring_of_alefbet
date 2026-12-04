@@ -971,4 +971,14 @@
 # commute gitignore=not(delete)|supervisor|named in .gitignore ⟵ .gitignore
 # commute gitignore=not(delete)|plan file|named in .gitignore ⟵ .gitignore
 # held not(delete) sum=273 lines in 66 file changes in 6 commits; the clone is shallow (to 2026-11-16): older commits of nasm, if any, were not read: U
+# ---- pair of .gitignore: each not(ignore) line, as written there ⟵ .gitignore
+# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
+# not(ignore) plan/history/ -- the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"
+# not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
 # ROA-SPARSE-45777064640 | direction=reverse | source=97ae624fef4fd5a615037aa9b8b6fde1a9d268ac | run=45857528724 | certificate_job=140254743206 | certificate_output=certificate-audit/ | artifact=certificate-IsCertificate-audit | ci_certificate=F | artifact_observed=F | root_cause=U | mathematical_proof=U | last_verified_checkpoint=Checkout pinned FormalConjectures target | evidence=https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45857528724/job/140254743206 | scope=historical evidence reference only, not an execution trigger or proof
