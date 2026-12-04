@@ -1,12 +1,18 @@
-# identity.yml -- a row opens its own environment (its address) only by inheritance, witnessed. Written by main.
-# The user: "האותיות יכולות לפתוח אבל רק לפי ירושה, זה גם עניין של עדות - כל אחד רואה בעין את הmembers שלו פותחים סביבה וככה זה בודאות סביבה משויכת נכון"
-# Job 1 (inherit) needs no environment: a row may open its own only if one of its DAG parents already has an
-#   environment AND the row's pushed head contains that parent's tip. Otherwise it stops here: a red run, a
-#   notification waiting for the parent (bugs are the signal). main is the root and has no parent.
-# Job 2 (identity) runs in the environment named after the row; GitHub opens it on the first run. Its log names the
-#   witness: the parent sees its member open, and confirms by a note in refs/notes/<parent> by its own hand.
-# Read only: it never pushes. It runs only for the branch that was pushed and only for a row's own branch name.
-name: 🪪 identity
+elihu@Elihus MINGW64 ~
+$ #!/bin/bash
+
+# בדיקה אם התוסף מותקן והסרתו
+if gh extension list | grep -q "actions-lock"; then
+    echo "Removing gh-actions-lock extension..."
+    gh extension remove actions-lock
+    echo "Done."
+else
+    echo "gh-actions-lock extension is not installed."
+fi
+gh-actions-lock extension is not installed.
+
+elihu@Elihus MINGW64 ~
+$name: 🪪 identity
 
 on:
   push:
