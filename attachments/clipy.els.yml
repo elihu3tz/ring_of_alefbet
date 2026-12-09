@@ -1,0 +1,528 @@
+clipy: |
+  BITS 64
+
+  section .rodata
+
+  SOURCE   equ 0x7B
+  RELATION equ 0x40
+  STATUS   equ 0x03
+
+  ; SOURCE | RELATION | STATUS | LETTER
+  ; u8[4] — raw bytes, not UTF-8
+
+  commit_dialogue:
+
+      db SOURCE, RELATION, STATUS, 0xE0 ; א
+      db SOURCE, RELATION, STATUS, 0xE1 ; ב
+      db SOURCE, RELATION, STATUS, 0xE2 ; ג
+      db SOURCE, RELATION, STATUS, 0xE3 ; ד
+      db SOURCE, RELATION, STATUS, 0xE4 ; ה
+      db SOURCE, RELATION, STATUS, 0xE5 ; ו
+      db SOURCE, RELATION, STATUS, 0xE6 ; ז
+      db SOURCE, RELATION, STATUS, 0xE7 ; ח
+      db SOURCE, RELATION, STATUS, 0xE8 ; ט
+      db SOURCE, RELATION, STATUS, 0xE9 ; י
+      db SOURCE, RELATION, STATUS, 0xEA ; ך
+      db SOURCE, RELATION, STATUS, 0xEB ; כ
+      db SOURCE, RELATION, STATUS, 0xEC ; ל
+      db SOURCE, RELATION, STATUS, 0xED ; ם
+      db SOURCE, RELATION, STATUS, 0xEE ; מ
+      db SOURCE, RELATION, STATUS, 0xEF ; ן
+      db SOURCE, RELATION, STATUS, 0xF0 ; נ
+      db SOURCE, RELATION, STATUS, 0xF1 ; ס
+      db SOURCE, RELATION, STATUS, 0xF2 ; ע
+      db SOURCE, RELATION, STATUS, 0xF3 ; ף
+      db SOURCE, RELATION, STATUS, 0xF4 ; פ
+      db SOURCE, RELATION, STATUS, 0xF5 ; ץ
+      db SOURCE, RELATION, STATUS, 0xF6 ; צ
+      db SOURCE, RELATION, STATUS, 0xF7 ; ק
+      db SOURCE, RELATION, STATUS, 0xF8 ; ר
+      db SOURCE, RELATION, STATUS, 0xF9 ; ש
+      db SOURCE, RELATION, STATUS, 0xFA ; ת
+
+  commit_dialogue_end:
+
+  record_size  equ 4
+  record_count equ (commit_dialogue_end - commit_dialogue) / record_size
+
+  offset_source   equ 0
+  offset_relation equ 1
+  offset_status   equ 2
+  offset_letter   equ 3
+
+  letter_min equ 0xE0
+  letter_max equ 0xFA
+
+  letter_count equ 27
+  dialogue_size equ record_count * record_size
+  BITS 64
+
+  section .rodata
+
+  branch:
+      db "talk/main", 0
+
+  head:
+      db ".git/HEAD", 0
+
+  ; FINAL LETTER IDENTIFIERS — u8[]
+
+  FINAL_KAF   equ 0xEA
+  FINAL_MEM   equ 0xED
+  FINAL_NUN   equ 0xEF
+  FINAL_PE    equ 0xF3
+  FINAL_TSADI equ 0xF5
+
+  ; SOURCE | RELATION | STATUS | FINAL LETTER
+  ; u8[4]
+
+  commit_dialogue:
+
+      db 0b1111011, 0b1000000, 0b0000010, 0b11101010
+      db 0b1111011, 0b1000000, 0b0000010, 0b11101101
+      db 0b1111011, 0b1000000, 0b0000011, 0b11101111
+      db 0b1111011, 0b1000000, 0b0000011, 0b11110011
+      db 0b1111011, 0b1000000, 0b0000011, 0b11110101
+
+  commit_dialogue_end:
+
+  record_size  equ 4
+  record_count equ (commit_dialogue_end - commit_dialogue) / record_size
+
+  ; HEX — u8[4]
+
+  dialogue_hex:
+
+      db 0x7B, 0x40, 0x02, 0xEA
+      db 0x7B, 0x40, 0x02, 0xED
+      db 0x7B, 0x40, 0x03, 0xEF
+      db 0x7B, 0x40, 0x03, 0xF3
+      db 0x7B, 0x40, 0x03, 0xF5
+
+  ; BIT15 | STATUS | EXIT CODE | FINAL LETTER
+  ; Little Endian u8[3]
+  ; EXIT_CODE = 0
+
+  dialogue_bit15:
+
+      db 0x00, 0x82, 0xEA
+      db 0x00, 0x82, 0xED
+      db 0x00, 0x83, 0xEF
+      db 0x00, 0x83, 0xF3
+      db 0x00, 0x83, 0xF5
+
+  ; FINAL LETTER LUT
+
+  final_letters:
+      db 0xEA, 0xED, 0xEF, 0xF3, 0xF5
+
+  final_letters_end:
+
+  final_count equ final_letters_end - final_letters
+
+  ; FIELD OFFSETS
+
+  offset_source   equ 0
+  offset_relation equ 1
+  offset_status   equ 2
+  offset_letter   equ 3
+
+  ; BIT15 MASKS
+
+  bit15_mask  equ 0x8000
+  status_mask equ 0x0F00
+  exit_mask   equ 0x00FF
+
+  ; Raw u8[] — not UTF-8.
+  ; STATUS sequence extended by convention: 2,2,3,3,3.
+  ; No compilation or commit execution performed.
+  BITS 64
+  default rel
+
+  SOURCE       equ 0x7B
+  RELATION     equ 0x40
+  STATUS_2     equ 0x02
+  STATUS_3     equ 0x03
+  EXIT_CODE    equ 0x00
+
+  BIT15_MASK   equ 0x8000
+  STATUS_MASK  equ 0x0F00
+  EXIT_MASK    equ 0x00FF
+
+  section .rodata
+
+  branch: db "talk/main", 0
+  head:   db ".git/HEAD", 0
+
+  ; RECORD FORMAT — u8[4]
+  ; SOURCE | RELATION | STATUS | LETTER
+  record_size     equ 4
+
+  offset_source   equ 0
+  offset_relation equ 1
+  offset_status   equ 2
+  offset_letter   equ 3
+
+  ; REGULAR LETTERS — 22
+  regular_dialogue:
+
+      db SOURCE, RELATION, STATUS_3, 0xE0 ; א
+      db SOURCE, RELATION, STATUS_3, 0xE1 ; ב
+      db SOURCE, RELATION, STATUS_3, 0xE2 ; ג
+      db SOURCE, RELATION, STATUS_3, 0xE3 ; ד
+      db SOURCE, RELATION, STATUS_3, 0xE4 ; ה
+      db SOURCE, RELATION, STATUS_3, 0xE5 ; ו
+      db SOURCE, RELATION, STATUS_3, 0xE6 ; ז
+      db SOURCE, RELATION, STATUS_3, 0xE7 ; ח
+      db SOURCE, RELATION, STATUS_3, 0xE8 ; ט
+      db SOURCE, RELATION, STATUS_3, 0xE9 ; י
+      db SOURCE, RELATION, STATUS_3, 0xEB ; כ
+      db SOURCE, RELATION, STATUS_3, 0xEC ; ל
+      db SOURCE, RELATION, STATUS_3, 0xEE ; מ
+      db SOURCE, RELATION, STATUS_3, 0xF0 ; נ
+      db SOURCE, RELATION, STATUS_3, 0xF1 ; ס
+      db SOURCE, RELATION, STATUS_3, 0xF2 ; ע
+      db SOURCE, RELATION, STATUS_3, 0xF4 ; פ
+      db SOURCE, RELATION, STATUS_3, 0xF6 ; צ
+      db SOURCE, RELATION, STATUS_3, 0xF7 ; ק
+      db SOURCE, RELATION, STATUS_3, 0xF8 ; ר
+      db SOURCE, RELATION, STATUS_3, 0xF9 ; ש
+      db SOURCE, RELATION, STATUS_3, 0xFA ; ת
+
+  regular_dialogue_end:
+  regular_count equ (regular_dialogue_end - regular_dialogue) / record_size
+
+  ; FINAL LETTERS — 5
+  FINAL_KAF   equ 0xEA
+  FINAL_MEM   equ 0xED
+  FINAL_NUN   equ 0xEF
+  FINAL_PE    equ 0xF3
+  FINAL_TSADI equ 0xF5
+
+  final_dialogue:
+      db SOURCE, RELATION, STATUS_2, FINAL_KAF
+      db SOURCE, RELATION, STATUS_2, FINAL_MEM
+      db SOURCE, RELATION, STATUS_3, FINAL_NUN
+      db SOURCE, RELATION, STATUS_3, FINAL_PE
+      db SOURCE, RELATION, STATUS_3, FINAL_TSADI
+
+  final_dialogue_end:
+  final_count equ (final_dialogue_end - final_dialogue) / record_size
+
+  ; FINAL LETTERS — BINARY REPRESENTATION
+  final_binary:
+      db 0b1111011, 0b1000000, 0b0000010, 0b11101010
+      db 0b1111011, 0b1000000, 0b0000010, 0b11101101
+      db 0b1111011, 0b1000000, 0b0000011, 0b11101111
+      db 0b1111011, 0b1000000, 0b0000011, 0b11110011
+      db 0b1111011, 0b1000000, 0b0000011, 0b11110101
+
+  ; FINAL LETTERS — BIT15 / u8[3]
+  final_bit15:
+      db 0x00, 0x82, 0xEA
+      db 0x00, 0x82, 0xED
+      db 0x00, 0x83, 0xEF
+      db 0x00, 0x83, 0xF3
+      db 0x00, 0x83, 0xF5
+  final_bit15_end:
+  bit15_record_size equ 3
+
+  ; REGULAR / FINAL / STATUS
+  final_mirror:
+      db 0xEB, 0xEA, STATUS_2
+      db 0xEE, 0xED, STATUS_2
+      db 0xF0, 0xEF, STATUS_3
+      db 0xF4, 0xF3, STATUS_3
+      db 0xF6, 0xF5, STATUS_3
+
+  ; COMPLETE LETTER DOMAIN — u8[27]
+  letter_lut:
+      db 0xE0, 0xE1, 0xE2, 0xE3
+      db 0xE4, 0xE5, 0xE6, 0xE7
+      db 0xE8, 0xE9, 0xEA, 0xEB
+      db 0xEC, 0xED, 0xEE, 0xEF
+      db 0xF0, 0xF1, 0xF2, 0xF3
+      db 0xF4, 0xF5, 0xF6, 0xF7
+      db 0xF8, 0xF9, 0xFA
+  letter_lut_end:
+  letter_min equ 0xE0
+  letter_max equ 0xFA
+  letter_count equ letter_lut_end - letter_lut
+  total_count equ regular_count + final_count
+  dialogue_size equ total_count * record_size
+  section .note.GNU-stack noalloc noexec nowrite progbits
+  BITS 64
+  default rel
+
+  SOURCE       equ 0x7B
+  RELATION     equ 0x40
+  STATUS_2     equ 0x02
+  STATUS_3     equ 0x03
+  EXIT_CODE    equ 0x00
+
+  BIT15_MASK   equ 0x8000
+  STATUS_MASK  equ 0x0F00
+  EXIT_MASK    equ 0x00FF
+
+  section .rodata
+  branch: db "talk/main", 0
+  head:   db ".git/HEAD", 0
+
+  commit_dialogue:
+      db SOURCE, RELATION, STATUS_3, 0xE0 ; א
+      db SOURCE, RELATION, STATUS_3, 0xE1 ; ב
+      db SOURCE, RELATION, STATUS_3, 0xE2 ; ג
+      db SOURCE, RELATION, STATUS_3, 0xE3 ; ד
+      db SOURCE, RELATION, STATUS_3, 0xE4 ; ה
+      db SOURCE, RELATION, STATUS_3, 0xE5 ; ו
+      db SOURCE, RELATION, STATUS_3, 0xE6 ; ז
+      db SOURCE, RELATION, STATUS_3, 0xE7 ; ח
+      db SOURCE, RELATION, STATUS_3, 0xE8 ; ט
+      db SOURCE, RELATION, STATUS_3, 0xE9 ; י
+      db SOURCE, RELATION, STATUS_2, 0xEA ; ך
+      db SOURCE, RELATION, STATUS_3, 0xEB ; כ
+      db SOURCE, RELATION, STATUS_3, 0xEC ; ל
+      db SOURCE, RELATION, STATUS_2, 0xED ; ם
+      db SOURCE, RELATION, STATUS_3, 0xEE ; מ
+      db SOURCE, RELATION, STATUS_3, 0xEF ; ן
+      db SOURCE, RELATION, STATUS_3, 0xF0 ; נ
+      db SOURCE, RELATION, STATUS_3, 0xF1 ; ס
+      db SOURCE, RELATION, STATUS_3, 0xF2 ; ע
+      db SOURCE, RELATION, STATUS_3, 0xF3 ; ף
+      db SOURCE, RELATION, STATUS_3, 0xF4 ; פ
+      db SOURCE, RELATION, STATUS_3, 0xF5 ; ץ
+      db SOURCE, RELATION, STATUS_3, 0xF6 ; צ
+      db SOURCE, RELATION, STATUS_3, 0xF7 ; ק
+      db SOURCE, RELATION, STATUS_3, 0xF8 ; ר
+      db SOURCE, RELATION, STATUS_3, 0xF9 ; ש
+      db SOURCE, RELATION, STATUS_3, 0xFA ; ת
+  commit_dialogue_end:
+  record_size equ 4
+  dialogue_size equ commit_dialogue_end - commit_dialogue
+  record_count equ dialogue_size / record_size
+  offset_source   equ 0
+  offset_relation equ 1
+  offset_status   equ 2
+  offset_letter   equ 3
+
+  final_letters:
+      db 0xEA, 0xED, 0xEF, 0xF3, 0xF5
+  final_letters_end:
+  final_count equ final_letters_end - final_letters
+  regular_count equ record_count - final_count
+  final_mirror:
+      db 0xEB, 0xEA, STATUS_2
+      db 0xEE, 0xED, STATUS_2
+      db 0xF0, 0xEF, STATUS_3
+      db 0xF4, 0xF3, STATUS_3
+      db 0xF6, 0xF5, STATUS_3
+
+  %macro bit15_record 3
+      dw BIT15_MASK | ((%1) << 8) | (%2)
+      db %3
+  %endmacro
+  final_bit15:
+      bit15_record STATUS_2, EXIT_CODE, 0xEA
+      bit15_record STATUS_2, EXIT_CODE, 0xED
+      bit15_record STATUS_3, EXIT_CODE, 0xEF
+      bit15_record STATUS_3, EXIT_CODE, 0xF3
+      bit15_record STATUS_3, EXIT_CODE, 0xF5
+  final_bit15_end:
+  bit15_record_size equ 3
+  letter_min equ 0xE0
+  letter_max equ 0xFA
+  letter_lut:
+  %assign letter_id letter_min
+  %rep 27
+      db letter_id
+  %assign letter_id letter_id + 1
+  %endrep
+  letter_lut_end:
+  letter_count equ letter_lut_end - letter_lut
+  truth_lut:
+      db 0,0,0,0,0,0,0,0
+      db 1,1,1,1,1,0,0,0
+
+  not_bool_lut:
+      db 1,1,1,1,1,1,1,1
+      db 0,0,0,0,0,1,1,1
+  truth_mask equ 0x1F00
+  not_bool_mask equ 0xE0FF
+  section .note.GNU-stack noalloc noexec nowrite progbits
+  SOURCE       equ 0x7B
+  RELATION     equ 0x40
+  STATUS_2     equ 0x02
+  STATUS_3     equ 0x03
+
+  BIT15_MASK   equ 0x8000
+  STATUS_MASK  equ 0x0F00
+  EXIT_MASK    equ 0x00FF
+
+  TRUTH_MASK   equ 0x1F00
+  NOT_MASK     equ 0xE0FF
+
+  LETTER_MIN   equ 0xE0
+  LETTER_MAX   equ 0xFA
+
+  RECORD_SIZE  equ 4
+  RECORD_COUNT equ 27
+
+  RAW_SIZE     equ 222
+  BITS 64
+  default rel
+
+  SOURCE       equ 0x7B
+  RELATION     equ 0x40
+  STATUS_2     equ 0x02
+  STATUS_3     equ 0x03
+  EXIT_CODE    equ 0x00
+
+  BIT15_MASK   equ 0x8000
+  STATUS_MASK  equ 0x0F00
+  EXIT_MASK    equ 0x00FF
+
+  TRUTH_MASK   equ 0x1F00
+  NOT_MASK     equ 0xE0FF
+
+  LETTER_MIN   equ 0xE0
+  LETTER_MAX   equ 0xFA
+
+  RECORD_SIZE  equ 4
+  RECORD_COUNT equ 27
+
+  section .rodata
+
+  chunkic_start:
+
+  branch:
+      db "talk/main", 0
+
+  head:
+      db ".git/HEAD", 0
+
+  commit_dialogue:
+
+  %assign letter_id LETTER_MIN
+
+  %rep RECORD_COUNT
+
+      %if letter_id = 0xEA || letter_id = 0xED
+          db SOURCE, RELATION, STATUS_2, letter_id
+      %else
+          db SOURCE, RELATION, STATUS_3, letter_id
+      %endif
+
+  %assign letter_id letter_id + 1
+
+  %endrep
+
+  commit_dialogue_end:
+
+  final_letters:
+      db 0xEA, 0xED, 0xEF, 0xF3, 0xF5
+
+  final_mirror:
+      db 0xEB, 0xEA, STATUS_2
+      db 0xEE, 0xED, STATUS_2
+      db 0xF0, 0xEF, STATUS_3
+      db 0xF4, 0xF3, STATUS_3
+      db 0xF6, 0xF5, STATUS_3
+
+  final_bit15:
+      db 0x00, 0x82, 0xEA
+      db 0x00, 0x82, 0xED
+      db 0x00, 0x83, 0xEF
+      db 0x00, 0x83, 0xF3
+      db 0x00, 0x83, 0xF5
+
+  letter_lut:
+
+  %assign letter_id LETTER_MIN
+  %rep RECORD_COUNT
+      db letter_id
+  %assign letter_id letter_id + 1
+  %endrep
+
+  truth_lut:
+      db 0,0,0,0,0,0,0,0
+      db 1,1,1,1,1,0,0,0
+
+  not_bool_lut:
+      db 1,1,1,1,1,1,1,1
+      db 0,0,0,0,0,1,1,1
+
+  chunkic_end:
+
+  RAW_SIZE equ chunkic_end - chunkic_start
+
+  ; RAW_SIZE     = 222
+  ; HEX7         = 00000DE
+  ; TOTAL_BITS   = 1776
+  ; TYPE         = u8[222]
+  ; BYTE_ORDER   = LITTLE_ENDIAN
+  ; LETTERS      = 27
+  ; REGULAR      = 22
+  ; FINAL        = 5
+
+  section .note.GNU-stack noalloc noexec nowrite progbits
+  ROOT_OFFSET      equ 0x0000000
+
+  BRANCH_OFFSET    equ branch - chunkic_start
+  HEAD_OFFSET      equ head - chunkic_start
+  DIALOGUE_OFFSET  equ commit_dialogue - chunkic_start
+  FINAL_OFFSET     equ final_letters - chunkic_start
+  MIRROR_OFFSET    equ final_mirror - chunkic_start
+  BIT15_OFFSET     equ final_bit15 - chunkic_start
+  LETTER_OFFSET    equ letter_lut - chunkic_start
+  TRUTH_OFFSET     equ truth_lut - chunkic_start
+  NOT_BOOL_OFFSET  equ not_bool_lut - chunkic_start
+
+  RAW_SIZE         equ chunkic_end - chunkic_start
+  TOTAL_BITS       equ RAW_SIZE * 8
+
+  ; RAW_SIZE       = 222
+  ; TOTAL_BITS     = 1776
+  ; HEX7           = 00000DE
+  ; TYPE           = u8[222]
+  ROOT_OFFSET      equ 0x0000000
+  BRANCH_OFFSET    equ 0x0000000
+  HEAD_OFFSET      equ 0x000000A
+  DIALOGUE_OFFSET  equ 0x0000014
+  FINAL_OFFSET     equ 0x0000080
+  MIRROR_OFFSET    equ 0x0000085
+  BIT15_OFFSET     equ 0x0000094
+  LETTER_OFFSET    equ 0x00000A3
+  TRUTH_OFFSET     equ 0x00000BE
+  NOT_BOOL_OFFSET  equ 0x00000CE
+  END_OFFSET       equ 0x00000DE
+
+  RAW_SIZE         equ END_OFFSET - ROOT_OFFSET
+  TOTAL_BITS       equ RAW_SIZE * 8
+
+  RECORD_SIZE      equ 4
+  RECORD_COUNT     equ 27
+
+  REGULAR_COUNT    equ 22
+  FINAL_COUNT      equ 5
+
+  BYTE_MASK        equ 0xFF
+  BIT15_MASK       equ 0x8000
+  STATUS_MASK      equ 0x0F00
+  EXIT_MASK        equ 0x00FF
+
+  TRUTH_MASK       equ 0x1F00
+  NOT_MASK         equ 0xE0FF
+  NAME          = chunkic
+  ROOT          = /mnt/elihu3tz
+  BRANCH        = talk/main
+  HEAD          = .git/HEAD
+  FORMAT        = u8[222]
+  RAW_SIZE      = 222
+  TOTAL_BITS    = 1776
+  HEX7          = 00000DE
+  ARCH          = x86_64
+  BYTE_ORDER    = LITTLE_ENDIAN
+  STATUS_RANGE  = 0..15
+  EXIT_RANGE    = 0..255
+  LETTER_RANGE  = E0..FA
+  RUNS_ON       = UNRESOLVED
