@@ -45,7 +45,7 @@ default rel
 ; outer dashed ring counterclockwise. The permutation is unchanged
 ; (1 -> 2 -> 3 -> 4 -> 5 -> 6 -> 1); only the direction on the form is set.
 
-%define ROOT_RING_COUNTERCLOCKWISE  1
+%define ROOT_DIRECTION       -1  ; CCW
 
 ; ============================================================
 ; 2. READ-ONLY FORM DATA
