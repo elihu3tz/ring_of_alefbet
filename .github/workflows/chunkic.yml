@@ -1,0 +1,39 @@
+# chunkic — the environment: the owner's logic runs in busybox (sh) and python:alpine, not in an Ubuntu userland and not in Claude Code.
+# The GitHub host that starts the containers is GitHub's; the logic itself only sees busybox / alpine.
+name: chunkic
+on:
+        push:
+                branches: [chunkic]
+        workflow_dispatch:
+permissions:
+        contents: read
+jobs:
+        chunkic:
+                runs-on: ubuntu-latest
+                steps:
+                        - uses: actions/checkout@v4
+                          with:
+                                  persist-credentials: false
+                        - name: observer in busybox, inputs 0..15
+                          run: |
+                                  docker run --rm -v "$PWD:/c" -w /c busybox:1.36 sh -c '
+                                          ok=0; bits=""
+                                          for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+                                                  out=$(sh chunkic.sh $i) && ok=$((ok+1))
+                                                  bits="$bits$(echo "$out" | sed -n "s/^BOOL=//p")"
+                                          done
+                                          echo "BOOL[0..15]=$bits"; echo "VERIFIED=$ok/16"
+                                          sh chunkic.sh 8
+                                          [ "$ok" -eq 16 ]'
+                        - name: masks and partition in python:alpine
+                          run: |
+                                  docker run --rm -v "$PWD:/c" -w /c python:3.13-alpine python -I -c '
+                                  import sys; sys.path.insert(0, "/c")
+                                  import chunkic as k
+                                  t = "".join(str(k.boolean(i)) for i in range(16))
+                                  n = "".join(str(k.not_boolean(i)) for i in range(16))
+                                  print("TRUTH_LUT=" + t); print("NOT_BOOL_LUT=" + n)
+                                  assert t == "0000000011111000" and all(a != b for a, b in zip(t, n))
+                                  data = open("chunkic.asm", "rb").read()
+                                  parts = k.partition(data)
+                                  print("chunks=%d bytes_in=%d" % (len(parts), len(data)))'
