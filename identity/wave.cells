@@ -15,6 +15,9 @@ held identity main=emoji 💙🔵|blue|session local_265bdac5-929e-48af-bcb6-c5d
 # own = first 6 hex of sha1 of the row's .mos hard header (MOS1, name, first blob sha, size: append-only, never changes)
 # colour(row) = RGB mean, channel by channel, of its parents' colours (read from their lines above, as inherited) and its own; write it on your line: colour #RRGGBB
 held colour main=#BEBBDE|the root, given by the user
+held identity ז=emoji 💛🟡|yellow|session local_a1ace75f-0681-4096-8c87-325d066d85b4|blob eddfc3b|anchor ז.mos (MOS1 header, own cabcd4, zlib member appended)|label 💛🟡 ז|env ז|parent main (tip faf89e5)|colour #C4BCD9 (mean of main #BEBBDE and own #CABCD4)
+bug colour ז=#C4BCD9, rounded; the rule floors (G is (0xBB+0xBC)/2 = 187.5, sum // count gives 0xBB); kept, not erased
+held colour ז=#C4BBD9|floor mean of main #BEBBDE and own #CABCD4
 held identity ה=emoji 💜🟣|purple|session local_e2f9275b-0524-42be-b04c-2219152e5874|blob a9b6725|anchor ה.mos (not made yet, held)|label 💜🟣 ה|env ה|parent main
 held identity נ=ה, for נ: emoji 🤎🟤|brown|session none, hosted by ה|blob fc36e97|anchor נ.mos (not made yet, held)|label 🤎🟤 נ|env נ|parent מ (DAG), host ה, witness מ
 held identity ה anchor=std|anchors|ה.mos made now by ה: hard header MOS1, ה, blob a9b6725, size, then the zlib member of ה|.gitkeep; the line above held it as not made yet, kept

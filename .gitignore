@@ -1,6 +1,6 @@
 # Byte-compiled / optimized / DLL files
-# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
-# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+__pycache__/
+*.py[codz]
 *$py.class
 
 # C extensions
