@@ -1,4 +1,4 @@
-name: chunkic
+name: chunkic-env
 on:
   push:
     branches: [chunkic]
@@ -10,16 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     container: alpine:3.20
     steps:
-      - name: tools (alpine userland, not ubuntu)
+      - name: tools (alpine userland on GitHub's machine)
         run: apk add --no-cache nasm git >/dev/null && nasm -v && git --version
-      - name: fetch the pushed commit, bare, plumbing only
+      - name: context, every line checked by sha
         env:
           TOKEN: ${{ github.token }}
         run: |
+          H="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+          U="https://github.com/$GITHUB_REPOSITORY.git"
           git init -q --bare /b
-          git --git-dir=/b -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
-          mkdir -p /w
-          for f in truth.asm observer.sh partition.sh; do git --git-dir=/b cat-file -p "$GITHUB_SHA:chunkic/$f" > /w/$f; done
+          git --git-dir=/b -c http.extraheader="$H" fetch -q --depth=1 "$U" "$GITHUB_SHA"
+          git --git-dir=/b cat-file -p "$GITHUB_SHA:chunkic/context" | grep -v '^#' > /ctx
+          mkdir -p /w; bad=0
+          while read -r k a b; do
+            case "$k" in
+              file|held)
+                got=$(git --git-dir=/b rev-parse -q --verify "$GITHUB_SHA:$a" || echo none)
+                if [ "$got" = "$b" ]; then echo "T $k $a"; else echo "F $k $a want $b got $got"; bad=1; fi
+                if [ "$k" = file ] && [ "$got" = "$b" ]; then git --git-dir=/b cat-file -p "$b" > "/w/${a##*/}"; fi ;;
+              reset)
+                git --git-dir=/b -c http.extraheader="$H" fetch -q --depth=1 "$U" "$a" || true
+                ty=$(git --git-dir=/b cat-file -t "$a" 2>/dev/null || echo none)
+                np=$(git --git-dir=/b cat-file -p "$a" 2>/dev/null | grep -c '^parent ' || true)
+                if [ "$ty" = commit ] && [ "$np" = 0 ]; then echo "T reset $a (commit, no parent)"; else echo "F reset $a type=$ty parents=$np"; bad=1; fi ;;
+              same) echo "$a $b" >> /same ;;
+              *) echo "U $k $a $b (data, held, not checked here)" ;;
+            esac
+          done < /ctx
+          [ "$bad" = 0 ] || { echo "context: F"; exit 1; }
+          echo "context: T"
       - name: observer over all 16 inputs
         run: |
           cd /w; obs=""
@@ -39,5 +58,12 @@ jobs:
           echo "truth_lut    = $lut"; echo "TRUTH_MASK   = $m"; echo "observer     = $(cat obs)"
           echo "not_bool_lut = $nb"; echo "NOT_MASK     = $nm"
           [ "$lut" = "$m" ] && [ "$lut" = "$(cat obs)" ] && [ "$nb" = "$nm" ] && echo "chunkic: T" || { echo "chunkic: F"; exit 1; }
+      - name: same, the built bytes equal the context's held blob
+        run: |
+          cd /w
+          while read -r f want; do
+            got=$(git hash-object "$f")
+            if [ "$got" = "$want" ]; then echo "T same $f $got"; else echo "F same $f want $want got $got"; exit 1; fi
+          done < /same
       - name: partition truth.bin into 256-byte git chunks
         run: cd /w && sh partition.sh truth.bin /b 256

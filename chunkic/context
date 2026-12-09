@@ -1,0 +1,19 @@
+# chunkic · context: a machine that reads this commit and finds every line T is chunkic
+# the machine is replaceable (GitHub's today); the context is what is held here, by sha
+# key   what                               sha
+reset   a2b14344676bb86fc44dc9d7634d6e4be0b7f010
+cwd     @elihu3tz@882f76d620a00b2e868a1b4a08897140579531c5
+rule    GitHub-only
+form    7bit 11|id5 10|id5 0000|ccc
+file    chunkic/truth.asm                  4e3216ec682603c11992fa34d92828143ce00d33
+file    chunkic/observer.sh                a7e3a5c6eccbec84b0702ad51c3c7f6c932fb157
+file    chunkic/partition.sh               c31bb8f3ed22a562deff40eea6ac61a2ecd34125
+held    BIT15.md                           2d4d3a2cdbe8415610450a0aecb089e39e39b8df
+held    chunkic.asm                        3118e2e9e9bf2a5173c5702fba286287e07a343f
+held    chunkic.asmc                       d856d47d6a4b9a3ec6eaf5412a420bc180b39f37
+held    chunkic.ghc                        ea511bfa9f805904cbdbe2cf7d437c105dda3173
+held    chunkic.py                         6e8a1ca3f7074b74039a68486b02a2d98963b87b
+held    chunkic.pyc                        b8a5125a5bbdcb6bb06d05b1e4cc6f7b969bcfae
+held    chunkic.sh                         c1679837e7c2ecc67d8aa58f2734afa03ac80245
+held    chunkic.shc                        120cad2cc24666d967a438cbb8c86bfbcccfd09a
+same    truth.bin                          d856d47d6a4b9a3ec6eaf5412a420bc180b39f37
