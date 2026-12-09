@@ -243,3 +243,12 @@ function selfTest(): void {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("tx_bits.ts")) selfTest();
+from pathlib import Path
+import json
+p=Path('/mnt/data/Pasted text(20261209-213201).txt')
+s=p.read_text()
+print(s[:400]); print(len(s))
+i=s.find('{'); d,end=json.JSONDecoder().raw_decode(s[i:]); print(len(d['tree']),d['sha'],d['truncated'])
+print([x for x in d['tree'] if x['mode']=='160000'])
+import importlib.util
+print(importlib.util.find_spec('fastapi'))
