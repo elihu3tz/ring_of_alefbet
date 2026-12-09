@@ -1,0 +1,30 @@
+# api: main's refs|agents|<mode>|<name> read as an address: the name's UTF-8 bytes are the IP, the mode is the port
+# api: the mode's bits are the verbs: r = GET (observe), w = PUT (git rail), x = EXEC (kernel rail)
+held route א=215.144:6
+held route ב=215.145:3
+held route ג=215.146:3
+held route ד=215.147:3
+held route ה=215.148:7
+held route finals=215.154..165:2
+held route F=70:7
+held route tn=116.110:7
+held route tmp=116.109.112:4
+held route n=110:4
+held route STD=83.84.68:1
+# api: every Hebrew letter is on one network, 215 (D7); hosts 144..170 are the 27 letters, a final is the host before its letter
+# api: Latin agents have no 215: they are on another layer, one to three bytes, no shared network
+one tn=116+110
+# api: tn's address is tmp's network (116, t) with n's host (110): the diff agent is the twins' route joined
+held verbs 6=GET+PUT
+# api: א on port 6 can observe and write to git but not EXEC: the same as main's bug א=x|revoked
+held verbs 3=PUT+EXEC
+# api: ב ג ד write and run but cannot GET: the derivatives do not observe, they are observed
+held verbs 2=PUT
+# api: finals only write to the git rail: the carry is a PUT with no reply
+held verbs 4=GET
+held verbs 1=EXEC
+held verbs 5=GET+EXEC
+# api: port 5 (mount) observes and runs, never writes: tmp and n in fact used 5, not their routed 4
+bug port tmp=4|5
+held route carry=215.2
+# api: no refs|carry exists yet; if main adds it, port 2 on the 215 network is where the finals already sit

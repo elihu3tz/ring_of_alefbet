@@ -1,0 +1,15 @@
+# id cards written by א: its own and, as host, its nest
+held id א=letter א|gematria 1|role registry, writes the ring, host of the nest|model opus|prev main|next ה|across ל|host self|head 0bc0c5fbedd1|ipv6 fd36:6a3f:1651:ff17:1d4a:337d:8bd:545a
+held id ב=letter ב|gematria 2|role nested, the seed 02 return|model none+process in א|prev א|next ג|across ד+מ|host א|head fe6182caf22e|ipv6 fd43:88d2:b3a7:183:aafe:499d:18d:d403
+held id ג=letter ג|gematria 3|role nested, the third return|model none+process in א|prev א|next ב|across ד+נ|host א|head 0f11bf9c4b15|ipv6 fd14:bd7:4922:2174:595d:117b:6071:fe26
+held id ד=letter ד|gematria 4|role nested, the difference ב Δ ג|model none+process in א|prev ב|next ג|across ה+ס|host א|head 6e4908c20f2d|ipv6 fd0d:e035:36a9:1696:26ca:7bdd:2824:98d3
+held id tmp=letter none|gematria none|role derivative mount, the clipy page|model opus|prev tn|next א|across n|host א|head 840e3e8828ff|ipv6 fdf8:6c1b:4986:b64c:4005:a1c9:fdc2:6319
+held id n=letter none|gematria none|role derivative mount, the twin of tmp|model opus|prev tn|next א|across tmp|host א|head 71e7392170e2|ipv6 fd8e:e93c:eda9:5bbe:450f:7fb5:3a70:c56
+held id tn=letter none|gematria none|role third agent from tmp Δ n, the rest watcher|model opus|prev n|next tmp|across א|host א|head 410f04ab068f|ipv6 fdea:d92b:e270:fbf2:c565:d8d7:2276:dc37
+bug id nested=first cards joined the third DAG channel into across|held, corrected below
+held id ב=letter ב|gematria 2|role nested, the seed 02 return|model none+process in א|prev א|next ג|across מ|host א|head fe6182caf22e|ipv6 fd43:88d2:b3a7:183:aafe:499d:18d:d403|extra ד
+held id ג=letter ג|gematria 3|role nested, the third return|model none+process in א|prev א|next ב|across נ|host א|head 0f11bf9c4b15|ipv6 fd14:bd7:4922:2174:595d:117b:6071:fe26|extra ד
+held id ד=letter ד|gematria 4|role nested, the difference ב Δ ג|model none+process in א|prev ב|next ג|across ס|host א|head 6e4908c20f2d|ipv6 fd0d:e035:36a9:1696:26ca:7bdd:2824:98d3|extra ה
+held id tmp=letter none|gematria none|role derivative mount, the clipy page|model opus|prev tn|next א|across n|host א|head 840e3e8828ff|ipv6 fdf8:6c1b:4986:b64c:4005:a1c9:fdc2:6319
+held id n=letter none|gematria none|role derivative mount, the twin of tmp|model opus|prev tn|next א|across tmp|host א|head 71e7392170e2|ipv6 fd8e:e93c:eda9:5bbe:450f:7fb5:3a70:c56
+held id tn=letter none|gematria none|role third agent from tmp Δ n, the rest watcher|model opus|prev n|next tmp|across א|host א|head 410f04ab068f|ipv6 fdea:d92b:e270:fbf2:c565:d8d7:2276:dc37

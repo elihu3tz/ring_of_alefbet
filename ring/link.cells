@@ -1,0 +1,28 @@
+# ring/link.cells: permanent links by inheritance, derived from ring/dag.cells (up = parents, down = children); ת closes the circle to main
+# addresses are tel:///<name>; a session ref is resolved at send time through ring/tel.cells, never stored here
+held link main=up ת|down א,ה,ז
+held link א=up main|down ב,ג,tmp,n
+held link ב=up א|down ג,ד
+held link ג=up א,ב|down ד
+held link ד=up ב,ג|down ה
+held link tmp=up א|down tn
+held link n=up א|down tn
+held link tn=up tmp,n|down -
+held link ה=up main,ד|down ז,ו
+held link ז=up main,ה|down ו,ח
+held link ו=up ה,ז|down -
+held link ח=up ז|down ט
+held link ט=up ח|down י
+held link י=up ט|down כ
+held link כ=up י|down ל
+held link ל=up כ|down מ
+held link מ=up ל|down נ
+held link נ=up מ|down ס
+held link ס=up נ|down ע
+held link ע=up ס|down פ
+held link פ=up ע|down צ
+held link צ=up פ|down ק
+held link ק=up צ|down ר
+held link ר=up ק|down ש
+held link ש=up ר|down ת
+held link ת=up ש|down main

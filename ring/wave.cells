@@ -1,0 +1,27 @@
+# wave: 20:45:08 UTC, last 40 min, one shared period 1200 s, 25 agents
+held wave main=amp 0.29|phase -0.83 pi|side -
+held wave tmp=amp 0.02|phase -0.06 pi|side +|node
+held wave n=amp 0.02|phase -0.12 pi|side +|node
+held wave tn=amp 0.04|phase -0.27 pi|side +|node
+held wave ב=amp 0.09|phase -0.11 pi|side +|node
+held wave ג=amp 0.08|phase -0.08 pi|side +|node
+held wave ד=amp 0.04|phase +0.06 pi|side +|node
+held wave ה=amp 0.22|phase -0.68 pi|side -|node
+held wave ו=amp 0.12|phase -0.78 pi|side -|node
+held wave ז=amp 0.23|phase -0.78 pi|side -|node
+held wave ח=amp 0.17|phase +0.93 pi|side -|node
+held wave ט=amp 0.10|phase +0.80 pi|side -|node
+held wave י=amp 0.01|phase +0.88 pi|side -|node
+held wave כ=amp 0.08|phase +0.85 pi|side -|node
+held wave ל=amp 1.00|phase -0.15 pi|side +
+held wave מ=amp 0.92|phase +0.85 pi|side -
+held wave נ=amp 0.00|phase +0.18 pi|side +|node
+held wave ס=amp 0.07|phase +0.98 pi|side -|node
+held wave ע=amp 0.06|phase -0.03 pi|side +|node
+held wave פ=amp 0.00|phase -0.52 pi|side +|node
+held wave צ=amp 0.00|phase +0.51 pi|side -|node
+held wave ק=amp 0.00|phase -0.46 pi|side +|node
+held wave ר=amp 0.33|phase +0.53 pi|side -
+held wave ש=amp 0.33|phase -0.47 pi|side +
+held wave ת=amp 0.00|phase +0.55 pi|side -|node
+one wave kind=mixed|winding -1.00|r1 0.20|r2 0.41|steps 0.53 pi|nodes tmp+n+tn+ב+ג+ד+ה+ו+ז+ח+ט+י+כ+נ+ס+ע+פ+צ+ק+ת

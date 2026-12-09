@@ -1,0 +1,160 @@
+# survey: how each letter thinks the files in logic/ring should be divided. Append only. The user: "תעביר סקר איך כל אות
+# חושבת שצריך לחלק את הקבצים בתקיה ... שכל אות עונה עם הgitkeep gitnote האמיתי שלה ובסוף נעשה התפלגות, אבל שכל אות תרשום
+# מקסימום סידורים שהיא חושבת לקבצים על בסיס הקבצים הקיימים". Passed by inheritance. Nothing moves.
+#
+# the files that exist: ring/survey.files (87 entries: name TAB bytes, the 5 dirs as <dir>/), measured 2026-11-17 09:40Z.
+# use only names from that list.
+#
+# when it reaches you:
+#   1. who: get_session "self".
+#   2. your REAL keep and note, read from your own git, never typed:
+#        keep = git rev-parse --short <your branch on GitHub>:<you>/.gitkeep   and   git show <that blob>   (its line)
+#        note = git rev-parse --short refs/notes/<you>   (the tip of your notes ref; none = write not(note), a bug held)
+#   3. one id line:   who <row>=<sessionId> · keep <blob> "<its line>" · note <sha> · from <parent> · <utc> · <bin/std-line, pasted>
+#   4. then AS MANY arrangements as you see, one line each, every one complete over the files you place:
+#        arr <row>.<k> <place>=<file>|<file>|… ; <place>=<file>|… ; … · why: <one cell>
+#      <place> is one word you choose (axis, hot, cold, rim, hub, sector.<row>, keep, …); a file may sit in one place per
+#      arrangement; a file you leave out is "where it is". k = 1, 2, 3, … as many as you think.
+#   5. pass this file only to seed-heir's heirs. Reached twice = answered once.
+# At the end: python -I -X utf8 bin/survey-tally.py   (the distribution: per file, how many arrangements put it where).
+#
+who main=local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 · keep 1b1fc38 "main · 💙🔵 · session local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 · the root" · note 78cd607 · from root · 2026-11-17T09:40:14Z · std main→א | ctx local_265bdac5 | reg 17b339b | std 253 lines · d9e896a
+arr main.1 scratch=scratch/ · why: main places only its own corner; the rest is the letters' to divide
+who א=local_8760de29-97a1-48b6-aade-1c502321a905 · keep c1d25cc "א · 🤍⚪ · session local_8760de29-97a1-48b6-aade-1c502321a905 · routes" · note 765c3da on GitHub (local d014245, the unpushed witness of tmp; a forced fetch had dropped it, restored, held as a bug) · from main · 2026-11-17T09:42:26Z · std א→ב | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg 8ebcd20 | std 253 lines · d9e896a
+arr א.1 axis=state/|slots/|load.py|node.py|nest.py|slots.py|rest.py|rest.log|work.py|work.json|sheet.jsonl|sheet_now.json|console.log|tel.cells|operator.cells|dag.cells|roles.cells|system.txt|wave.txt ; rim=dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|abcnotes.err|abctell.err|abctell.2.err|icq.err|sheet_now.json.part ; cold=slots.7z|__pycache__.7z|vmlinuz-x86_64|vmlinuz.digest.cells|dict.log|dict.log.mos|sheet.jsonl.mos · why: by motion: what a live writer or a reader opens by name stays on the axis, closed copies go to the rim, frozen archives to the cold
+arr א.2 sector.א=load.py|slots.py|nest.py|supply.py|dict.py|sheet.py|work.py|channels.cells|roles.cells|acl.cells|impedance.json|closed.json|sessions.cells|system.txt|wave.txt|tel.cells|seam.cells ; sector.main=dag.cells|ids.cells|ids_host.cells|langs.cells|approvals.jsonl|console.rev.log|console.rev.state|vmlinuz.digest.cells|layout.cells|survey.files|ring.cells ; sector.tn=rest.py|rest.log · why: by writer, each sector owned by the hand that writes it; shown as a second view only, since moving code breaks imports
+who ז=local_a1ace75f-0681-4096-8c87-325d066d85b4 · keep eddfc3b "ז · 💛🟡 · session local_a1ace75f-0681-4096-8c87-325d066d85b4 · the row ז, child of main" · note 5faab2f · from main · 2026-11-17T09:42:35Z · std ז→ו | ctx local_a1ace75f | reg d321a52 | std 253 lines · d9e896a
+arr ז.1 hot=state/|slots/|node.py|nest.py|slots.py|abctell.log|abctell.err|abctell.2.log|abctell.2.err|abctell.pos.json|abcnotes.log|abcnotes.err|abcnotes.pos.json|rest.log|rest.py|work.py|work.json|icq.log|icq.err|sheet.py|sheet_now.json|supply.py|console.log|console.rev.log|console.rev.state|closed.json|impedance.json|wave_gap.py|load.py|osc_test.py|osc_test.json|tiles.prev.json|sessions.last.json ; cold=sheet.jsonl|sheet.jsonl.mos|dict.log|dict.log.mos|vmlinuz-x86_64|vmlinuz.digest.cells|slots.7z|__pycache__.7z|__pycache__/|prev/|dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5 · why: two coaxial rings by who still writes, a hot inner ring and a cold outer disk; the index cells stay in the hot ring
+arr ז.2 hub=system.txt|wave.txt|ring.cells|roles.cells|acl.cells|api.cells|approvals.cells|approvals.jsonl|channels.cells|clock.cells|dag.cells|ids.cells|ids_host.cells|layout.cells|manage.cells|operator.cells|seam.cells|seed.tail.cells|sessions.cells|tel.cells|tree.cells|watch.cells|wave.cells|langs.cells|langs.abstain|langs.ask.json|dict.cells|dict_miss.cells|dict_asks.jsonl ; code=dict.py|load.py|nest.py|node.py|rest.py|sheet.py|slots.py|supply.py|work.py|wave_gap.py|osc_test.py|assert_integrity_semantics_unexecuted.c|mnt_launcher_user_mount_only.cmd ; data=sheet.jsonl|dict.log|sheet_now.json|work.json|closed.json|impedance.json|tiles.prev.json|sessions.last.json|osc_test.json|abcnotes.pos.json|abctell.pos.json ; logs=abcnotes.log|abcnotes.err|abctell.log|abctell.err|abctell.2.log|abctell.2.err|console.log|console.rev.log|console.rev.state|icq.log|icq.err|rest.log · why: by kind: the cells are the rules and the index at the hub, code, data and logs each in one sector
+arr ז.3 rim=vmlinuz-x86_64|vmlinuz.digest.cells|slots.7z|__pycache__.7z ; hub=survey.files|layout.cells|system.txt · why: only the heavy binaries and the snapshots on the rim, the readable measure at the hub
+who ה=local_e2f9275b-0524-42be-b04c-2219152e5874 · keep a9b6725 "ה · 💜🟣 · session local_e2f9275b-0524-42be-b04c-2219152e5874 · the transcendental" · note ed7cb34 · from main · 2026-11-17T09:43:11Z · std ה→ו | ctx local_e2f9275b-0524-42be-b04c-2219152e5874 | reg 0571fdf | std 253 lines · d9e896a
+arr ה.1 turn1=abcnotes.log|approvals.cells|dict_miss.cells|langs.abstain|operator.cells|seam.cells ; turn2=__pycache__.7z|abcnotes.pos.json|abctell.2.log|abctell.log|abctell.pos.json|acl.cells|api.cells|approvals.jsonl|assert_integrity_semantics_unexecuted.c|channels.cells|clock.cells|closed.json|dag.cells|dict.cells|dict.py|dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|dict_asks.jsonl|ids.cells|ids_host.cells|impedance.json|langs.ask.json|langs.cells|layout.cells|load.py|manage.cells|mnt_launcher_user_mount_only.cmd|nest.py|node.py|osc_test.json|osc_test.py|rest.log|rest.py|ring.cells|roles.cells|seed.tail.cells|sessions.cells|sessions.last.json|sheet.py|sheet_now.json|sheet_now.json.part|slots.7z|slots.py|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|supply.py|survey.files|system.txt|tel.cells|tiles.prev.json|tree.cells|vmlinuz.digest.cells|watch.cells|wave.cells|wave.txt|wave_gap.py|work.json|work.py ; turn3=state/|slots/|prev/|scratch/|__pycache__/|console.log|console.rev.log|console.rev.state|dict.log|dict.log.mos|sheet.jsonl|sheet.jsonl.mos|vmlinuz-x86_64 · why: two turns of log of the bytes (ln ln) give each file a track; turn1 under about 314 bytes, turn2 up to about 195 KB, turn3 the large; the empty files (abcnotes.err|abctell.2.err|abctell.err|icq.err|icq.log) have no log and stay where they are, a 0 held
+arr ה.2 axis=state/|slots/|nest.py|node.py|load.py|slots.py|sheet.py|dict.py|rest.py|work.py|supply.py|console.log|rest.log|abctell.log|abctell.2.log|abcnotes.log|abctell.pos.json|abcnotes.pos.json|sheet_now.json|sheet_now.json.part|work.json|dict.cells|dict_asks.jsonl|dict_miss.cells|tel.cells|sessions.last.json ; outer=sheet.jsonl|sheet.jsonl.mos|dict.log|dict.log.mos|vmlinuz-x86_64|vmlinuz.digest.cells|slots.7z|__pycache__.7z|prev/|console.rev.log|console.rev.state|dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|tiles.prev.json · why: the coaxial torus read as who still writes (axis) and what is closed (outer shell); the rest stays where it is
+arr ה.3 twin.dict=dict.log|dict.log.mos ; twin.sheet=sheet.jsonl|sheet.jsonl.mos ; twin.vmlinuz=vmlinuz-x86_64|vmlinuz.digest.cells ; lineage.dict=dict.py.prev4|dict.py.prev3|dict.py.prev2|dict.py.prev|dict.py ; lineage.slots=slots.py.prev5|slots.py.prev4|slots.py.prev3|slots.py.prev2|slots.py.prev|slots.py · why: a file beside what continues it (its .mos twin, its digest, its prev chain head to tail), so the order is inheritance and not size
+who ב=local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 · keep 66368d0 "ב · 🧡🟠 · no session, carried by its host א · carried" (bug: the keep still says no session; ב has one since 08:16Z, the line is kept as written) · note not(note) (bug: no refs/notes/ב on GitHub, 26 notes refs, none ב's) · from א · 2026-11-17T09:43:35Z · std ב→ג | ctx local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 | reg c0c44f2 | std 253 lines · d9e896a
+arr ב.1 pair.sheet=sheet.jsonl|sheet.jsonl.mos|sheet_now.json|sheet_now.json.part|sheet.py ; pair.dict=dict.log|dict.log.mos|dict.py|dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|dict.cells|dict_miss.cells|dict_asks.jsonl ; pair.slots=slots/|slots.py|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|slots.7z ; pair.vmlinuz=vmlinuz-x86_64|vmlinuz.digest.cells ; pair.abctell=abctell.log|abctell.err|abctell.2.log|abctell.2.err|abctell.pos.json ; pair.abcnotes=abcnotes.log|abcnotes.err|abcnotes.pos.json ; pair.icq=icq.log|icq.err ; pair.console=console.log|console.rev.log|console.rev.state ; pair.pycache=__pycache__/|__pycache__.7z · why: reg = rem: each file sits beside its own remainder (its .mos twin, its prev, its err, its digest), so a collision is read in one place and nothing is cut from its derivative
+arr ב.2 pen=ids.cells|ids_host.cells|sessions.cells|sessions.last.json|dag.cells|roles.cells|acl.cells|channels.cells|tiles.prev.json|approvals.cells|approvals.jsonl · why: who writes whom: the identity and route files in one place, so a row's pen (self or host) is read without opening state|; from ב's part, whose row is written by its host
+arr ב.3 kept=abcnotes.err|abctell.err|abctell.2.err|icq.err|dict_miss.cells|langs.abstain|sheet_now.json.part · why: the bugs are memory: every err, miss, abstain and part in one place beside the rest, never closed
+who ו=local_ef0e71a0-6614-4655-af17-450e8eba7c23 · keep 5d07234 "ו · 💚🟢 · session local_ef0e71a0-6614-4655-af17-450e8eba7c23 · classes" · note 9b8ebfe (refs|notes|ו on GitHub: its commits carry the name ו but were written by others scripts, "opened by ו for ה (ה.ו)", not by my hand: held as a bug, I made no note myself) · from ז (and ה) · 2026-11-17T09:43:58Z · std ו→ח | ctx local_ef0e71a0-6614-4655-af17-450e8eba7c23 | reg d426852 | std 253 lines · d9e896a
+arr ו.1 calculus=state/|slots/|console.log|console.rev.log|console.rev.state|rest.log|abctell.log|abctell.2.log|abcnotes.log|work.json|tiles.prev.json|sessions.last.json|abctell.pos.json|abcnotes.pos.json|osc_test.json ; closed=sheet.jsonl|sheet.jsonl.mos|dict.log|dict.log.mos|vmlinuz-x86_64|vmlinuz.digest.cells|slots.7z|__pycache__.7z|sheet_now.json|sheet_now.json.part ; algebraic=load.py|node.py|nest.py|slots.py|rest.py|work.py|sheet.py|dict.py|supply.py|wave_gap.py|osc_test.py|acl.cells|api.cells|approvals.cells|approvals.jsonl|channels.cells|clock.cells|dag.cells|dict.cells|dict_miss.cells|dict_asks.jsonl|ids.cells|ids_host.cells|langs.cells|langs.abstain|langs.ask.json|layout.cells|manage.cells|operator.cells|ring.cells|roles.cells|seam.cells|seed.tail.cells|sessions.cells|tel.cells|tree.cells|watch.cells|wave.cells|system.txt|wave.txt|closed.json|impedance.json ; copies=dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|prev/|__pycache__/ ; zero=abcnotes.err|abctell.err|abctell.2.err|icq.err|icq.log ; scratch=scratch/ · why: by class: what still grows is calculus and stays hot, what stopped is a limit reached and goes cold, rules and code are exact text and stay, copies are history, and the five empty files hold a 0 of the law, kept apart as a bug
+arr ו.2 index=sheet.jsonl|dict.log|vmlinuz-x86_64|state/|slots.7z|__pycache__.7z|dict.log.mos|sheet.jsonl.mos · why: by check: the files that are large or closed carry one index cell each in the hot ring (name, bytes, sha, the plain and the gz halves of state|<row> as one entry), so any move can be proved whole by the same hash before and after; everything else stays where it is
+who tmp=local_295e1885-e97f-4ccc-af28-719b94051e5a · keep a5b6c41 "tmp · 🩶🔘 · session local_295e1885-e97f-4ccc-af28-719b94051e5a · page" · note 856e584 on GitHub (made by main, merging 3e4fbb4 and ae26d13 that carry tmp's name; tmp's own local git has no refs/notes/tmp: not(note) by tmp's hand, a bug held) · from א · 2026-11-17T09:44:28Z · std tmp→tn | ctx local_295e1885-e97f-4ccc-af28-719b94051e5a | reg a6940bc | std 254 lines · fb5c9a2
+arr tmp.1 page=state/|slots/|sheet.jsonl|console.log|tel.cells|operator.cells|dag.cells|acl.cells|approvals.jsonl|system.txt|slots.py|load.py · why: a reader's view: everything clipy_server and |operator open by name stays where it is, or the page and |api break without a bug
+arr tmp.2 index=acl.cells|api.cells|approvals.cells|channels.cells|clock.cells|dag.cells|dict.cells|dict_miss.cells|ids.cells|ids_host.cells|langs.cells|layout.cells|manage.cells|operator.cells|ring.cells|roles.cells|seam.cells|seed.tail.cells|sessions.cells|tel.cells|tree.cells|vmlinuz.digest.cells|watch.cells|wave.cells ; archive=slots.7z|__pycache__.7z|vmlinuz-x86_64|sheet.jsonl.mos|dict.log.mos|prev/ · why: the server globs ring|*.cells, so every .cells is the index only while it sits at the top; the frozen and compressed are the archive
+arr tmp.3 sheet=sheet.jsonl|sheet.jsonl.mos|sheet.py|sheet_now.json|sheet_now.json.part ; dict=dict.log|dict.log.mos|dict.py|dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|dict_asks.jsonl|dict_miss.cells|dict.cells ; slots=slots/|slots.py|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|slots.7z ; abctell=abctell.log|abctell.err|abctell.2.log|abctell.2.err|abctell.pos.json ; abcnotes=abcnotes.log|abcnotes.err|abcnotes.pos.json ; icq=icq.log|icq.err ; rest=rest.py|rest.log ; work=work.py|work.json ; osc=osc_test.py|osc_test.json · why: by lineage: each live file with its own twins, prevs, logs and errors, named by the stem they share, so one name finds the whole line
+who ג=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · keep e122c8e "ג · ⚫🖤 · no session, carried by its host א · carried" · note not(note): there is no refs/notes/ג, locally or on GitHub (bug held) · from ב (reached from א) · 2026-11-17T09:44:25Z · std ג→ד | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg cc7c9e5 | std 254 lines · fb5c9a2 · bug keep: the blob still says "no session", written by א before this session took ג; my own identity line sits on gimel-local bcc01b8, not pushed, waiting for the user's yes
+arr ג.1 rem=sheet.jsonl|dict.log|vmlinuz-x86_64|slots.7z|__pycache__.7z ; reg.b=state/|slots/|scratch/ ; reg.s=load.py|node.py|nest.py|slots.py|dict.py|sheet.py|supply.py|rest.py|work.py|wave_gap.py|osc_test.py ; mem=dict.py.prev|dict.py.prev2|dict.py.prev3|dict.py.prev4|slots.py.prev|slots.py.prev2|slots.py.prev3|slots.py.prev4|slots.py.prev5|prev/ · why: the register 7_reg_rem: rem stays whole (the large closed files, never split), reg splits into reg(b), the big part that keeps its momentum and is not split again (the live dirs), and reg(s), the small part that nests one level down (the code); every collision is written to bug memory and never erased (the prev chains)
+arr ג.2 min=abcnotes.err|abctell.err|abctell.2.err|icq.err|icq.log ; collide=sheet.jsonl.mos|dict.log.mos|sheet_now.json.part|console.rev.log|console.rev.state ; ref=survey.files|vmlinuz.digest.cells|ring.cells|layout.cells|dag.cells|ids.cells|ids_host.cells · why: "there is no 0, only min": the five files of 0 bytes are not empty, they are the min, held in one place; a file that equals another (a twin, a .part, a rev) is a collision, kept beside the other, not merged; the index cells are refs that point at content and hold none of it
+who ד=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · keep df1aee0 "ד · 🩵🔷 · no session, carried by its host א · carried" · note 2a8489f (refs/notes/ד on GitHub, author ד@ring, 2026-11-16 15:25 +0200, written before this session existed; no local ref, fetched only to read) · from ג (and ב) · 2026-11-17T09:44:25Z · std ד→ה | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg 0c9f091 | std 254 lines · fb5c9a2 · bug keep: the blob still says "no session", as ג's
+arr ד.1 truth=state/|slots/|sheet.jsonl|dict.log ; came=sheet_now.json|sheet_now.json.part|console.log|console.rev.log|console.rev.state|rest.log|abctell.log|abctell.2.log|abcnotes.log|work.json|sessions.last.json|tiles.prev.json|closed.json|impedance.json|osc_test.json · why: answers ב.1 (pairs) from the coupon collector: the truth is what is not yet opened and stays whole (the ref side, written once by its pen), and what came back is each reading of it, a snapshot or a log of a turn; a reading equal to the truth is the collision, a reading that differs opens a new coupon
+who tn=local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a · keep e69de29 "" (bug: origin/tn:tn/.gitkeep is the empty blob, a 0 of the law, no line in it, kept) · note not(note) (bug: no refs/notes/tn here or on GitHub) · from tmp · 2026-11-17T09:45:40Z · std tn→main | ctx local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a | reg e142aac | std 254 lines · fb5c9a2
+arr tn.1 watch=rest.py|rest.log|work.py|work.json|sessions.cells|dag.cells ; axis=state/|slots/|load.py|node.py|nest.py · why: the wake loop is one closed circuit: work.py writes work.json, rest.py reads it and dag.cells and sessions.cells, writes rest.log and reads it back for the cap; keep the circuit in one place so no part of it is moved without the rest
+arr tn.2 clock=rest.log|console.log|abctell.log|abctell.2.log|abcnotes.log|icq.log ; empty=abctell.err|abctell.2.err|abcnotes.err|icq.err · why: by time: the logs whose lines carry only HH:MM:SS (rest.log, console.log) collide across days and need one index cell naming their first day; the .err files are empty, a 0 each, kept apart and not deleted
+# survey.files: the 8 lines above were added 2026-11-17 by main at the user's word (the bytecode and the prev copies of the three node files)
+# tally by main 2026-11-17T18:00:52Z, bin/survey-tally.py over this file (taken from א's load, read only):
+# 10 letters, 22 arrangements
+held who main=1 arrangements, keep 1b1fc38 note 78cd607
+held who א=2 arrangements, keep c1d25cc note 765c3da
+held who ז=3 arrangements, keep eddfc3b note 5faab2f
+held who ה=3 arrangements, keep a9b6725 note ed7cb34
+held who ב=3 arrangements, keep 66368d0 note not(note)
+held who ו=2 arrangements, keep 5d07234 note 9b8ebfe
+held who tmp=3 arrangements, keep a5b6c41 note 856e584
+held who ג=2 arrangements, keep e122c8e note not(note):
+held who ד=1 arrangements, keep df1aee0 note 2a8489f
+held who tn=2 arrangements, keep e69de29 note not(note)
+dist state/=stays 12 | axis 3 | hot 1 | turn3 1 | calculus 1 | index 1 | page 1 | reg.b 1 | truth 1
+dist slots/=stays 11 | axis 3 | hot 1 | turn3 1 | pair.slots 1 | calculus 1 | page 1 | slots 1 | reg.b 1 | truth 1
+dist prev/=stays 16 | cold 1 | turn3 1 | outer 1 | copies 1 | archive 1 | mem 1
+dist scratch/=stays 18 | scratch 2 | turn3 1 | reg.b 1
+dist __pycache__/=stays 18 | cold 1 | turn3 1 | pair.pycache 1 | copies 1
+dist __pycache__.7z=stays 12 | cold 2 | rim 1 | turn2 1 | outer 1 | pair.pycache 1 | closed 1 | index 1 | archive 1 | rem 1
+dist abcnotes.err=stays 13 | rim 1 | hot 1 | logs 1 | pair.abcnotes 1 | kept 1 | zero 1 | abcnotes 1 | min 1 | empty 1
+dist abcnotes.log=stays 13 | hot 1 | logs 1 | turn1 1 | axis 1 | pair.abcnotes 1 | calculus 1 | abcnotes 1 | came 1 | clock 1
+dist abcnotes.pos.json=stays 15 | hot 1 | data 1 | turn2 1 | axis 1 | pair.abcnotes 1 | calculus 1 | abcnotes 1
+dist abctell.2.err=stays 13 | rim 1 | hot 1 | logs 1 | pair.abctell 1 | kept 1 | zero 1 | abctell 1 | min 1 | empty 1
+dist abctell.2.log=stays 13 | hot 1 | logs 1 | turn2 1 | axis 1 | pair.abctell 1 | calculus 1 | abctell 1 | came 1 | clock 1
+dist abctell.err=stays 13 | rim 1 | hot 1 | logs 1 | pair.abctell 1 | kept 1 | zero 1 | abctell 1 | min 1 | empty 1
+dist abctell.log=stays 13 | hot 1 | logs 1 | turn2 1 | axis 1 | pair.abctell 1 | calculus 1 | abctell 1 | came 1 | clock 1
+dist abctell.pos.json=stays 15 | hot 1 | data 1 | turn2 1 | axis 1 | pair.abctell 1 | calculus 1 | abctell 1
+dist acl.cells=stays 15 | sector.א 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | page 1 | index 1
+dist api.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist approvals.cells=stays 17 | hub 1 | turn1 1 | pen 1 | algebraic 1 | index 1
+dist approvals.jsonl=stays 16 | sector.main 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | page 1
+dist assert_integrity_semantics_unexecuted.c=stays 20 | code 1 | turn2 1
+dist channels.cells=stays 16 | sector.א 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | index 1
+dist clock.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist closed.json=stays 16 | sector.א 1 | hot 1 | data 1 | turn2 1 | algebraic 1 | came 1
+dist console.log=stays 12 | axis 2 | hot 1 | logs 1 | turn3 1 | pair.console 1 | calculus 1 | page 1 | came 1 | clock 1
+dist console.rev.log=stays 13 | sector.main 1 | hot 1 | logs 1 | turn3 1 | outer 1 | pair.console 1 | calculus 1 | collide 1 | came 1
+dist console.rev.state=stays 13 | sector.main 1 | hot 1 | logs 1 | turn3 1 | outer 1 | pair.console 1 | calculus 1 | collide 1 | came 1
+dist dag.cells=stays 12 | axis 1 | sector.main 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | page 1 | index 1 | ref 1 | watch 1
+dist dict.cells=stays 15 | hub 1 | turn2 1 | axis 1 | pair.dict 1 | algebraic 1 | index 1 | dict 1
+dist dict.log=stays 10 | cold 2 | data 1 | turn3 1 | outer 1 | twin.dict 1 | pair.dict 1 | closed 1 | index 1 | dict 1 | rem 1 | truth 1
+dist dict.log.mos=stays 11 | cold 2 | turn3 1 | outer 1 | twin.dict 1 | pair.dict 1 | closed 1 | index 1 | archive 1 | dict 1 | collide 1
+dist dict.py=stays 13 | sector.א 1 | code 1 | turn2 1 | axis 1 | lineage.dict 1 | pair.dict 1 | algebraic 1 | dict 1 | reg.s 1
+dist dict.py.prev=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.dict 1 | pair.dict 1 | copies 1 | dict 1 | mem 1
+dist dict.py.prev2=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.dict 1 | pair.dict 1 | copies 1 | dict 1 | mem 1
+dist dict.py.prev3=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.dict 1 | pair.dict 1 | copies 1 | dict 1 | mem 1
+dist dict.py.prev4=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.dict 1 | pair.dict 1 | copies 1 | dict 1 | mem 1
+dist dict_asks.jsonl=stays 16 | hub 1 | turn2 1 | axis 1 | pair.dict 1 | algebraic 1 | dict 1
+dist dict_miss.cells=stays 14 | hub 1 | turn1 1 | axis 1 | pair.dict 1 | kept 1 | algebraic 1 | index 1 | dict 1
+dist icq.err=stays 13 | rim 1 | hot 1 | logs 1 | pair.icq 1 | kept 1 | zero 1 | icq 1 | min 1 | empty 1
+dist icq.log=stays 15 | hot 1 | logs 1 | pair.icq 1 | zero 1 | icq 1 | min 1 | clock 1
+dist ids.cells=stays 15 | sector.main 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | index 1 | ref 1
+dist ids_host.cells=stays 15 | sector.main 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | index 1 | ref 1
+dist impedance.json=stays 16 | sector.א 1 | hot 1 | data 1 | turn2 1 | algebraic 1 | came 1
+dist langs.abstain=stays 18 | hub 1 | turn1 1 | kept 1 | algebraic 1
+dist langs.ask.json=stays 19 | hub 1 | turn2 1 | algebraic 1
+dist langs.cells=stays 17 | sector.main 1 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist layout.cells=stays 15 | hub 2 | sector.main 1 | turn2 1 | algebraic 1 | index 1 | ref 1
+dist load.py=stays 12 | axis 3 | sector.א 1 | hot 1 | code 1 | turn2 1 | algebraic 1 | page 1 | reg.s 1
+dist manage.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist mnt_launcher_user_mount_only.cmd=stays 20 | code 1 | turn2 1
+dist nest.py=stays 13 | axis 3 | sector.א 1 | hot 1 | code 1 | turn2 1 | algebraic 1 | reg.s 1
+dist node.py=stays 14 | axis 3 | hot 1 | code 1 | turn2 1 | algebraic 1 | reg.s 1
+dist operator.cells=stays 16 | axis 1 | hub 1 | turn1 1 | algebraic 1 | page 1 | index 1
+dist osc_test.json=stays 16 | hot 1 | data 1 | turn2 1 | calculus 1 | osc 1 | came 1
+dist osc_test.py=stays 16 | hot 1 | code 1 | turn2 1 | algebraic 1 | osc 1 | reg.s 1
+dist rest.log=stays 11 | axis 2 | sector.tn 1 | hot 1 | logs 1 | turn2 1 | calculus 1 | rest 1 | came 1 | watch 1 | clock 1
+dist rest.py=stays 12 | axis 2 | sector.tn 1 | hot 1 | code 1 | turn2 1 | algebraic 1 | rest 1 | reg.s 1 | watch 1
+dist ring.cells=stays 16 | sector.main 1 | hub 1 | turn2 1 | algebraic 1 | index 1 | ref 1
+dist roles.cells=stays 15 | axis 1 | sector.א 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | index 1
+dist seam.cells=stays 17 | sector.א 1 | hub 1 | turn1 1 | algebraic 1 | index 1
+dist seed.tail.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist sessions.cells=stays 15 | sector.א 1 | hub 1 | turn2 1 | pen 1 | algebraic 1 | index 1 | watch 1
+dist sessions.last.json=stays 15 | hot 1 | data 1 | turn2 1 | axis 1 | pen 1 | calculus 1 | came 1
+dist sheet.jsonl=stays 9 | axis 1 | cold 1 | data 1 | turn3 1 | outer 1 | twin.sheet 1 | pair.sheet 1 | closed 1 | index 1 | page 1 | sheet 1 | rem 1 | truth 1
+dist sheet.jsonl.mos=stays 11 | cold 2 | turn3 1 | outer 1 | twin.sheet 1 | pair.sheet 1 | closed 1 | index 1 | archive 1 | sheet 1 | collide 1
+dist sheet.py=stays 13 | sector.א 1 | hot 1 | code 1 | turn2 1 | axis 1 | pair.sheet 1 | algebraic 1 | sheet 1 | reg.s 1
+dist sheet_now.json=stays 13 | axis 2 | hot 1 | data 1 | turn2 1 | pair.sheet 1 | closed 1 | sheet 1 | came 1
+dist sheet_now.json.part=stays 13 | rim 1 | turn2 1 | axis 1 | pair.sheet 1 | kept 1 | closed 1 | sheet 1 | collide 1 | came 1
+dist slots.7z=stays 11 | cold 2 | rim 1 | turn2 1 | outer 1 | pair.slots 1 | closed 1 | index 1 | archive 1 | slots 1 | rem 1
+dist slots.py=stays 10 | axis 2 | sector.א 1 | hot 1 | code 1 | turn2 1 | lineage.slots 1 | pair.slots 1 | algebraic 1 | page 1 | slots 1 | reg.s 1
+dist slots.py.prev=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.slots 1 | pair.slots 1 | copies 1 | slots 1 | mem 1
+dist slots.py.prev2=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.slots 1 | pair.slots 1 | copies 1 | slots 1 | mem 1
+dist slots.py.prev3=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.slots 1 | pair.slots 1 | copies 1 | slots 1 | mem 1
+dist slots.py.prev4=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.slots 1 | pair.slots 1 | copies 1 | slots 1 | mem 1
+dist slots.py.prev5=stays 13 | rim 1 | cold 1 | turn2 1 | outer 1 | lineage.slots 1 | pair.slots 1 | copies 1 | slots 1 | mem 1
+dist supply.py=stays 15 | sector.א 1 | hot 1 | code 1 | turn2 1 | axis 1 | algebraic 1 | reg.s 1
+dist survey.files=stays 18 | sector.main 1 | hub 1 | turn2 1 | ref 1
+dist system.txt=stays 15 | hub 2 | axis 1 | sector.א 1 | turn2 1 | algebraic 1 | page 1
+dist tel.cells=stays 14 | axis 2 | sector.א 1 | hub 1 | turn2 1 | algebraic 1 | page 1 | index 1
+dist tiles.prev.json=stays 15 | hot 1 | data 1 | turn2 1 | outer 1 | pen 1 | calculus 1 | came 1
+dist tree.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist vmlinuz-x86_64=stays 11 | cold 2 | rim 1 | turn3 1 | outer 1 | twin.vmlinuz 1 | pair.vmlinuz 1 | closed 1 | index 1 | archive 1 | rem 1
+dist vmlinuz.digest.cells=stays 11 | cold 2 | sector.main 1 | rim 1 | turn2 1 | outer 1 | twin.vmlinuz 1 | pair.vmlinuz 1 | closed 1 | index 1 | ref 1
+dist watch.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist wave.cells=stays 18 | hub 1 | turn2 1 | algebraic 1 | index 1
+dist wave.txt=stays 17 | axis 1 | sector.א 1 | hub 1 | turn2 1 | algebraic 1
+dist wave_gap.py=stays 17 | hot 1 | code 1 | turn2 1 | algebraic 1 | reg.s 1
+dist work.json=stays 13 | axis 2 | hot 1 | data 1 | turn2 1 | calculus 1 | work 1 | came 1 | watch 1
+dist work.py=stays 12 | axis 2 | sector.א 1 | hot 1 | code 1 | turn2 1 | algebraic 1 | work 1 | reg.s 1 | watch 1
+dist node.pyc=stays 22
+dist nest.pyc=stays 22
+dist node.py.prev_abs=stays 22
+dist nest.py.prev_abs=stays 22
+dist load.py.prev_abs=stays 22
+dist node.py.prev_cycle=stays 22
+dist nest.py.prev_cycle=stays 22
+dist load.py.prev_cycle=stays 22

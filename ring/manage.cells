@@ -1,0 +1,36 @@
+# manage: approved by the user at 17:09:00 UTC: א takes management off main; goal: converge on an efficient computer, the user talks through one interface
+held role main=K
+# manage: main is the kernel: the only one who runs core, owns core.jl observe std, builds the CPU; it sends tasks to א as one message
+held role א=router
+# manage: א accepts every instruction from main, splits it, collects, answers main with one message; only sender to main
+held rail tmp=x
+# manage: tmp reads the kernel rail on "look": core logs, CPU output -> logic|tmp|rail_x.cells
+held rail n=w
+# manage: n reads the git rail on "look": seeds, refs|carry, refs|agents, std -> logic|n|rail_w.cells
+held role tn=x⊕w
+# manage: tn on "xor": what one rail holds and the other does not -> logic|tn|xor.cells; shared part as one count line
+held carry x∧w=refs|carry
+held role ה=#F on call
+held role ו=verify on call
+held interface user=one
+# manage: interface not chosen yet: main's session, or one page both write to; main decides
+bug start session=user words
+# manage: the app starts a new session only from the user's own words; a new agent needs a card or main
+held load hebrew=4×
+# manage: the user's messages are Hebrew and weigh about 4x the tokens; agents talk to each other in English
+held route task=lowest context
+# manage: new work goes to the agent with the lowest context that can do it; main (61%) gets only kernel and CPU work
+held load main=high
+# manage: high from 50%, the auto-compact is at 97%; א snapshots on each main idle into ring|console.log
+held rule twice=ref
+# manage: anything that repeats another file (a carry, a verify) goes beside it as a ref, never into the kernel with it
+held flow ds|dt=log(s)-s
+held sync fp=e^s=log(s)
+bug amp fp=1|2
+# manage: ring|sheet.py runs without rest, 1 tick per second: every agent on one clock flows to fp; at fp the logistic amp is 1|2, kept as a bug
+held load sum L=sum L0
+# manage: an action takes a quantum from neighbours, between actions L diffuses on the tree; the total never changes (ring|load.py)
+held hash own=md5,sha1,sha3
+held hash edge=sha256 halves
+bug edge sha2=whole|missing
+# manage: each node holds its own md5 sha1 sha3 whole; sha256 lives only on an edge, lower name holds the first half, the other end the second; a whole one or a missing half is the break
