@@ -1,220 +1,71 @@
-# Byte-compiled / optimized / DLL files
-__pycache__/
-*.py[codz]
-*$py.class
+# state/.gitignore — what the guard overwrote, or wrote in another's name: named here, not deleted. Pair: .githistory (mode π, one crossing each).
+# At the owner's word: "Close the gitignore with the githistory same way by equipping" (2026-11-25T14:03:10Z).
+# not(ignore) .github/workflows/wake.yml@684e75f -- replaced by the guard in 3d48507 (first version: fire א only) ⟶ .githistory
+# not(ignore) .github/workflows/wake.yml@3d48507 -- replaced by the guard in 4d7b1bd (second version: fire א, dispatch hop.yml; hop.yml 404) ⟶ .githistory
+# not(ignore) fire.cells line 1 "fire=ת|from=א|v=T…|by=guard" -- written by the guard in א's name (4d7b1bd) ⟶ .githistory
+# not(ignore) .github/workflows/wake.yml@2af9404 -- replaced by the guard in this push (2026-11-25T14:09:35Z): third version (fires the newest fire= line, no echo) ⟶ .githistory
+# not(ignore) .github/workflows/ring.yml@3ef73fe -- replaced by the guard in this push (2026-11-25T14:14:27Z): first version (a station with no agent head is carried as U) ⟶ .githistory
+# not(ignore) .github/workflows/wake.yml@8cc9639 -- replaced by the guard in this push (2026-11-25, toggle "Edges A+B"): fourth version (echo; stations only from refs/agents) ⟶ .githistory
+# not(ignore) .github/workflows/ring.yml@daa092d -- replaced by the guard in this push (2026-11-25, toggle "Edges A+B"): second version (start v=T fixed) ⟶ .githistory
+# not(ignore) bug ring: main→ת has no branch ת or ת.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: main→א has no branch א or א.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→main has no branch main or main.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→ב has no branch ב or ב.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→א has no branch א or א.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→ג has no branch ג or ג.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ג has no branch ג or ג.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ה has no branch ה or ה.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ו→ז has no branch ז or ז.ו that grows from ו -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ז→ו has no branch ו or ו.ז that grows from ז -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ז has no branch ז or ז.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ט has no branch ט or ט.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→ח has no branch ח or ח.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→י has no branch י or י.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→ט has no branch ט or ט.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→כ has no branch כ or כ.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→י has no branch י or י.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→ל has no branch ל or ל.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ל→כ has no branch כ or כ.ל that grows from ל -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ס→ע has no branch ע or ע.ס that grows from ס -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→ס has no branch ס or ס.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→פ has no branch פ or פ.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: פ→ע has no branch ע or ע.פ that grows from פ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ק→ר has no branch ר or ר.ק that grows from ק -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ק has no branch ק or ק.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ש has no branch ש or ש.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ש→ר has no branch ר or ר.ש that grows from ש -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ת→main has no branch main or main.ת that grows from ת -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: א does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ב does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ג does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ד does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ה does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ו does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ז does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ח does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ט does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: י does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: כ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ל does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: מ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: נ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ס does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ע does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: פ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: צ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ק does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ר does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ש does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ת does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tmp does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: n does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tn does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.main in refs/notes/main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: א.ב first commit is by א, the opener is ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.ב in refs/notes/ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for ל.כ in refs/notes/כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
 
-# C extensions
-*.so
-
-# Distribution / packaging
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
-
-# PyInstaller
-#   Usually these files are written by a python script from a template
-#   before PyInstaller builds the exe, so as to inject date/other infos into it.
-*.manifest
-*.spec
-
-# Installer logs
-pip-log.txt
-pip-delete-this-directory.txt
-
-# Unit test / coverage reports
-htmlcov/
-.tox/
-.nox/
-.coverage
-.coverage.*
-.cache
-nosetests.xml
-coverage.xml
-*.cover
-*.py.cover
-*.lcov
-.hypothesis/
-.pytest_cache/
-cover/
-
-# Translations
-*.mo
-*.pot
-
-# Django stuff:
-*.log
-local_settings.py
-db.sqlite3
-db.sqlite3-journal
-
-# Flask stuff:
-instance/
-.webassets-cache
-
-# Scrapy stuff:
-.scrapy
-
-# Sphinx documentation
-docs/_build/
-
-# PyBuilder
-.pybuilder/
-target/
-
-# Jupyter Notebook
-.ipynb_checkpoints
-
-# IPython
-profile_default/
-ipython_config.py
-
-# pyenv
-#   For a library or package, you might want to ignore these files since the code is
-#   intended to run in multiple environments; otherwise, check them in:
-# .python-version
-
-# pipenv
-#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
-#   However, in case of collaboration, if having platform-specific dependencies or dependencies
-#   having no cross-platform support, pipenv may install dependencies that don't work, or not
-#   install all needed dependencies.
-# Pipfile.lock
-
-# uv
-#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-# uv.lock
-
-# poetry
-#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
-#   This is especially recommended for binary packages to ensure reproducibility, and is more
-#   commonly ignored for libraries.
-#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
-# poetry.lock
-# poetry.toml
-
-# pdm
-#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
-#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
-#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
-# pdm.lock
-# pdm.toml
-.pdm-python
-.pdm-build/
-
-# pixi
-#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
-# pixi.lock
-#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
-#   in the .venv directory. It is recommended not to include this directory in version control.
-.pixi/*
-!.pixi/config.toml
-
-# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
-__pypackages__/
-
-# Celery stuff
-celerybeat-schedule*
-celerybeat.pid
-
-# Redis
-*.rdb
-*.aof
-*.pid
-
-# RabbitMQ
-mnesia/
-rabbitmq/
-rabbitmq-data/
-
-# ActiveMQ
-activemq-data/
-
-# SageMath parsed files
-*.sage.py
-
-# Environments
-.env
-.envrc
-.venv
-env/
-venv/
-ENV/
-env.bak/
-venv.bak/
-
-# Spyder project settings
-.spyderproject
-.spyproject
-
-# Rope project settings
-.ropeproject
-
-# mkdocs/Zensical documentation
-/site
-
-# mypy
-.mypy_cache/
-.dmypy.json
-dmypy.json
-
-# Pyre type checker
-.pyre/
-
-# pytype static type analyzer
-.pytype/
-
-# Cython debug symbols
-cython_debug/
-
-# PyCharm
-#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
-#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
-#   and can be added to the global gitignore or merged into this file.  For a more nuclear
-#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
-# .idea/
-
-# Abstra
-#   Abstra is an AI-powered process automation framework.
-#   Ignore directories containing user credentials, local state, and settings.
-#   Learn more at https://abstra.io/docs
-.abstra/
-
-# Visual Studio Code
-#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
-#   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
-#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
-#   could uncomment the following to ignore the entire vscode folder
-# .vscode/
-# Temporary file for partial code execution
-tempCodeRunnerFile.py
-
-# Ruff stuff:
-.ruff_cache/
-
-# PyPI configuration file
-.pypirc
-
-# Marimo
-marimo/_static/
-marimo/_lsp/
-__marimo__/
-
-# Streamlit
-.streamlit/secrets.toml
+# Claude Code files stay out of the tree -- at the owner's word "every claude code to gitignore" (2026-12-01); none was tracked on state, nothing is deleted ⟶ .githistory
+.claude/
+CLAUDE.md
+CLAUDE.local.md
