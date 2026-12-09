@@ -1,0 +1,6 @@
+final=ף|binary=11110011|id=10011
+base=פ|binary=11110100|id=10100
+xor=00000111
+pairing=same cycle, final to regular letter (cycles 0 and 1)
+adjacency=111,1000|adjacency_reverse=111,1000
+source=hebrew_final_letters.bson sha256 e343e8de0af68c51…
