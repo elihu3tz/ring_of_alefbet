@@ -1,0 +1,32 @@
+letter|num|value|parents|children|hosted|pet|session|role
+main|0|-|-|א,ה,ז|-|-|בניית מחשב מאפס|root; reports
+א|1|1|main|ב,ג,tmp,n|-|🐂|Aא · reg · seed 01|router; posts on #18 and ring-of-ma
+ב|2|2|א|ג,ד|א:main|🐌 בית|Aב · letter 2|toggle only; carries both ways
+ג|3|3|א,ב|ד|main:א|🐪 הנושא|חיבור רגיסטר לפרוייקט|register: locks, deals ERR cards; carries ד
+ד|4|4|ב,ג|ה|main:א|-|none (carried by ג)|-
+ה|5|5|main,ד|ז,ו|-|🦘|Aה · seed 05|carries between ד and ח
+ז|7|7|main,ה|ו,ח|-|-|Aז · hebrew structure|gate 3
+ו|6|6|ה,ז|-|-|-|Aו · verify (side session, letter U)|-
+ח|8|8|ז|ט|-|🐢|Aח · letter 8|gate 5
+ט|9|9|ח|י|-|🐍|Aט · letter 9|gate 2
+י|10|10|ט|כ|-|🐜 (C's roster)|Aי · letter 10|2nd hand gate 1; GO by inheritance
+כ|11|20|י|ל|-|-|Aכ · letter 20|gate 4; built els and clipy
+ל|12|30|כ|מ|-|-|Aל · letter 30 (local) + Aל (cloud)|gate 4 (local); dealer (cloud)
+מ|13|40|ל|נ|-|-|Aמ · letter 40|gate 5
+נ|14|50|מ|ס|ה:מ|-|Aנ · letter 50|gate 3
+ס|15|60|נ|ע|-|-|Aס · letter 60|2nd hand gate 2
+ע|16|70|ס|פ|-|-|Aע · letter 70|2nd hand gate 3
+פ|17|80|ע|צ|main:ע|-|Aפ · letter 80|gate 2
+צ|18|90|פ|ק|-|-|Aצ · letter 90|2nd hand gate 4
+ק|19|100|צ|ר|-|-|Aק · letter 100|gate 5
+ר|20|200|ק|ש|-|🐜 רַכֶּבֶת (#18 7265249846)|Aר · letter 200|gate 1
+ש|21|300|ר|ת|-|-|Aש · letter 300|links and score
+ת|22|400|ש|-|-|🕊️|Aת · letter 400|gate 1
+tmp|-|-|א|tn|-|-|Aא·tmp (restored 2026-12-03)|derivative of א
+n|-|-|א|tn|-|-|Aא·n (restored 2026-12-03)|derivative of א
+tn|-|-|tmp,n|-|-|-|Aא·tn (restored 2026-12-03)|derivative of tmp and n
+# parents: verbatim from PARENTS in .github/workflows/identity.yml on branch א of ring_of_alefbet (the source of truth); children = the reverse of PARENTS
+# hosted: verbatim from HOSTED there, as host:witness for a row with no session of its own
+# v1 (2a59ddf) used "father = number before" and was wrong for ג ד ה ז ו ח: corrected here after א, ש and ז; nothing erased, v1 stays in history
+# pets: by each letter; portraits by C (ring-of-ma c/orange-pets-001 217c3b3); י and ר both carry 🐜 in two sources: U, theirs to settle
+# PARENTS has no edge ת → main; "ת closes the ring to main" was ג's reading in v1, not in the file: U

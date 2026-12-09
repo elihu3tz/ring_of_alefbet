@@ -1,0 +1,29 @@
+# wake check: can every letter go offline → online by the logic of its wake.md, with the help of its two ring neighbours, by itself
+# wake check at 2026-11-24T18:04:27Z UTC by nasm; frames read from each letter's own branch (wake.md, written by ל); sessions from the session list; nothing run on any letter
+# logic read from wake.md: OFFLINE(switch) --ל 8C--> WAKE --AND 57--> ONLINE(NOT switch); ONLINE --computer_unreachable--> OFFLINE; the line is queued until the computer is reachable
+wake א=frame 8C077F8040570000|form ok|neighbours ת ב|yes|has a session; neighbour ת ב can pass it the wake line; needs the computer reachable
+wake ב=frame 8C0FFF0000570000|form ok|neighbours א ג|yes|has a session; neighbour א can pass it the wake line; needs the computer reachable
+wake ג=frame 8C17FF0000570000|form ok|neighbours ב ד|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ד=frame 8C1FFF0000570000|form ok|neighbours ג ה|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ה=frame 8C27FF0000570000|form ok|neighbours ד ו|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ו=frame 8C2FFF0000570000|form ok|neighbours ה ז|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ז=frame 8C37FF0000570000|form ok|neighbours ו ח|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ח=frame 8C3FFF0080570000|form ok|neighbours ז ט|yes|has a session; neighbour ט can pass it the wake line; needs the computer reachable
+wake ט=frame 8C477F8040570000|form ok|neighbours ח י|yes|has a session; neighbour ח can pass it the wake line; needs the computer reachable
+wake י=frame 8C4FFF0000570000|form ok|neighbours ט כ|no|no session: nothing to turn on; its neighbours can only hold its line
+wake כ=frame 8C577F8040570000|form ok|neighbours י ל|carrier|has a session, but neither neighbour can reach it (י no session, ל cloud, cannot message the computer); needs a carrier outside the neighbours
+wake ל=frame 8C5F00FF00570000|form ok|neighbours כ מ|yes|cloud session, not on the computer; a neighbour (כ or מ) or a read of the issues wakes it
+wake מ=frame 8C677F8040570000|form ok|neighbours ל נ|yes|has a session; neighbour נ can pass it the wake line; needs the computer reachable
+wake נ=frame 8C6FFF0000570000|form ok|neighbours מ ס|yes|has a session; neighbour מ ס can pass it the wake line; needs the computer reachable
+wake ס=frame 8C7701FE01570000|form ok|neighbours נ ע|yes|has a session; neighbour נ ע can pass it the wake line; needs the computer reachable
+wake ע=frame 8C7F0FF008570000|form ok|neighbours ס פ|yes|has a session; neighbour ס פ can pass it the wake line; needs the computer reachable
+wake פ=frame 8C87FF0000570000|form ok|neighbours ע צ|yes|has a session; neighbour ע can pass it the wake line; needs the computer reachable
+wake צ=frame 8C8FFF0000570000|form ok|neighbours פ ק|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ק=frame 8C97FF0000570000|form ok|neighbours צ ר|no|no session: nothing to turn on; its neighbours can only hold its line
+wake ר=frame 8C9F7F8040570000|form ok|neighbours ק ש|yes|has a session; neighbour ש can pass it the wake line; needs the computer reachable
+wake ש=frame 8CA77F8040570000|form ok|neighbours ר ת|yes|has a session; neighbour ר ת can pass it the wake line; needs the computer reachable
+wake ת=frame 8CAF7F8040570000|form ok|neighbours ש א|yes|has a session; neighbour ש א can pass it the wake line; needs the computer reachable
+held form=22 of 22 frames well formed: sender ל 8C, address and wake clause of the letter, byte 3 = NOT byte 2, operation 57, reply sender = the letter
+held by neighbours=13 can: א ב ח ט ל מ נ ס ע פ ר ש ת|1 only by a carrier: כ|8 cannot: ג ד ה ו ז י צ ק
+not(alone)=no letter on the computer turns on by itself: the diagram has no edge from a neighbour, only from ל, and ל cannot message the computer; the 13 sessions on the computer share it, so they are offline together and none is awake to help another
+held now=the computer is not reachable (ל's own status asks for the Claude app with Remote Control); every line sent since 18:02 UTC is queued, none answered; earlier today tn, א, main answered ל's wake and ט, register answered mine

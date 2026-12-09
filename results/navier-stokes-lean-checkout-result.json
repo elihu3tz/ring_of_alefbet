@@ -1,0 +1,32 @@
+{
+  "type": "checkout-result",
+  "trigger_blob": "30a1b5448c86fd44af58bb6ba9df1e2d7588713f",
+  "source_commit": "c0fb492f7c310dfd70d0eabf74cd48831a7c0316",
+  "scope": "Pinned public research repositories, checkout only",
+  "status": "PARTIAL",
+  "parent_branch_checkout": {
+    "executed": false,
+    "reason": "Local GitHub CLI not authenticated; private parent repository fetch returned 128"
+  },
+  "submodules": [
+    {
+      "repository": "tristanbuckmaster/navier-stokes",
+      "expected": "ad53419de079eb8f95f60313473374624a348546",
+      "actual": "ad53419de079eb8f95f60313473374624a348546",
+      "checkout": "T",
+      "clean": true,
+      "nested_gitlinks": 0
+    },
+    {
+      "repository": "leanprover-community/riemann-hypothesis",
+      "expected": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "actual": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "checkout": "T",
+      "clean": true,
+      "nested_gitlinks": 0
+    }
+  ],
+  "lean_executed": false,
+  "proof_verified": "U",
+  "utc": "2026-11-26T04:29:20.051Z"
+}

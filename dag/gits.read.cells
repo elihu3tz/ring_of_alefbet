@@ -1,0 +1,8 @@
+# dag/gits.read.cells — what nasm reads in dag/gits.dag.cells (2026-11-25T03:5xZ). The DAG itself is in gits.dag.cells and gits.dot.
+held all=1233 refs in 13 namespaces (1120 on a commit, 113 on a blob)|2813 commits, 742 merges|990 tips, 680 edges|acyclic, as git is
+held not one tree=356 roots: the refs do not hang from one commit; they form 359 root sets
+held the ring's trunk=the seam a2b1434 (the repository's first commit) lies under 84 of the 990 tips: 140 of 163 branch refs, all 19 pull refs, 2 of 3 tags
+held outside the trunk=every ref of refs/dag (601), refs/hive (244), refs/agents (29), refs/notes (26), refs/sectors (21), refs/seeds (9), refs/std, refs/join, refs/worktree: none descends from the seam; each family stands on its own roots
+held letters=all 22 letter branches, main and room descend from the seam, but not from the same roots: א ג ד ה ו ז ח main room share {0b56e7f, 6ba6d9a, 94a7b04, a2b1434, debb21b}|ב lacks debb21b|י כ ל נ ס ע פ צ ק ר ש ת have only {6ba6d9a, 94a7b04, a2b1434}|ט adds 354a489 and 6659817|מ adds 3e0cea1
+held law of numbers against the gits=the heirs by number (א→ב→…→ת) are not the gits' ancestry: ring-check on room says the same (no branch grows from its sender; no row holds main's tip)
+held room moved=room's tip is bad0468 now; plan/attest.cells pinned 51533af at 03:17Z: the attestation does not cover what came after

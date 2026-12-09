@@ -1,0 +1,25 @@
+
+>       - name: "not(stop) over plan/stop.cells"
+Error: object 'name' not found
+>         shell: pwsh
+Error: object 'pwsh' not found
+>         env:
++           PYTHONUTF8: "1"
+Error: object 'env' not found
+>         run: |
+Error: unexpected '|' in "        run: |"
+>           [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Error: unexpected '[' in "          ["
+>           python "plan/not(stop).py" "plan/stop.cells" | Tee-Object -FilePath not-stop.out
+Error: unexpected string constant in "          python "plan/not(stop).py""
+>           $code = $LASTEXITCODE
+Error: unexpected '$' in "          $"
+>           "## not(stop)" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+Error: unexpected symbol in "          "## not(stop)" | Out-File -Append -Encoding utf8"
+>           Get-Content -Encoding utf8 not-stop.out | ForEach-Object { "    $_" } | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+Error: unexpected symbol in "          Get-Content -Encoding utf8"
+>           exit $code
+Error: object 'exit' not found
+> 
+> 
+> 

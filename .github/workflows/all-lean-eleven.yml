@@ -1,0 +1,1061 @@
+name: All Lean experiments — FormalConjectures Navier–Stokes — twelve lanes
+on:
+  push:
+    branches: [main, room, experiment/elihu3tz-sparse-audit]
+    paths: [.github/workflows/all-lean-eleven.yml]
+permissions:
+  contents: read
+env:
+  FORMAL_CONJECTURES_REPO: google-deepmind/formal-conjectures
+  FORMAL_CONJECTURES_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+  FORMAL_CONJECTURES_FILE: FormalConjectures/Millennium/NavierStokes.lean
+  FORMAL_CONJECTURES_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lean: ["3", "4"]
+        direction: [forward, reverse]
+    env:
+      PINNED_EXPERIMENT_COMMIT: 6248bea000ab023fe34322ab225630bc4020aa99
+      ROOM_INPUT_COMMIT: ee0251398be044edf93ec0f45ed03a43a3b53c86
+      ENGINE: ${{ matrix.lean }}
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6248bea000ab023fe34322ab225630bc4020aa99
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: room-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: python -m pip install numpy==2.3.5
+      - name: Install pinned Lean engine
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/lean-engine"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-3.51.1-linux/bin" >> "$GITHUB_PATH"
+          else
+            curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Run numerical benchmark and Lean certificate
+        shell: bash
+        run: |
+          set -eu
+          lean --version
+          mkdir -p lane
+          lean --version > lane/engine.txt
+          input=room-input/research/flow/canonical-flow-input.json
+          if [ "$DIRECTION" = forward ]; then
+            python research/flow/canonical_flows_room.py "$input"
+            cp results/canonical-flow-room-results.jsonl lane/results.jsonl
+            cp results/canonical-flow-room-summary.json lane/summary.json
+          else
+            python research/flow/canonical_flows_reverse.py "$input"
+            cp results/canonical-flow-reverse-results.jsonl lane/results.jsonl
+            cp results/canonical-flow-reverse-summary.json lane/summary.json
+          fi
+          python research/flow/lean_residual_certificate.py "$ENGINE" "$DIRECTION" lane/results.jsonl lane/Certificate.lean
+          set +e
+          lean lane/Certificate.lean > lane/lean.log 2>&1
+          code=$?
+          set -e
+          cat lane/lean.log
+          printf '%s\n' "$code" > lane/lean-exit.txt
+          {
+            echo "Engine: $ENGINE / direction: $DIRECTION"
+            echo "Lean integer-certificate exit: $code"
+            cat lane/summary.json
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p lane
+          python3 - <<'PYC'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "flow",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "finite flow diagnostic; not a proof of the Millennium statements",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PYC
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-${{ matrix.lean }}-${{ matrix.direction }}
+          path: lane/
+          if-no-files-found: warn
+
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lean: ["3", "4"]
+        direction: [forward, reverse]
+    env:
+      ENGINE: ${{ matrix.lean }}
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --only-binary=:all: python-sat==1.8.dev30
+      - name: Install pinned Lean engine
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/lean-engine"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-3.51.1-linux/bin" >> "$GITHUB_PATH"
+          else
+            curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Solve SATLIB and check Lean witnesses
+        shell: bash
+        run: |
+          python - <<'PYC'
+          import hashlib, io, json, os, random, subprocess, tarfile, time, urllib.request
+          from pathlib import Path
+          from pysat.solvers import Solver
+          from pysat.formula import CNF
+          
+          engine, direction = os.environ['ENGINE'], os.environ['DIRECTION']
+          root=Path('sat-lane'); root.mkdir(exist_ok=True)
+          base='https://www.cs.ubc.ca/~hoos/SATLIB/Benchmarks/SAT/RND3SAT/'
+          dataset=[]
+          for group, expected in [('uf20-91','SAT'),('uf50-218','SAT'),('uuf50-218','UNSAT')]:
+              with urllib.request.urlopen(base+group+'.tar.gz', timeout=60) as response:
+                  data=response.read(30_000_001)
+              assert len(data)<=30_000_000
+              with tarfile.open(fileobj=io.BytesIO(data),mode='r:gz') as archive:
+                  members=sorted((m for m in archive.getmembers() if m.isfile() and m.name.endswith('.cnf')),key=lambda m:m.name)
+                  assert len(members)>=10
+                  for member in members[:10]:
+                      assert member.size<100_000
+                      raw=archive.extractfile(member).read()
+                      formula=CNF(from_string=raw.decode('ascii').split('%',1)[0])
+                      assert len(formula.clauses)==int(group.split('-')[1]) and all(len(c)==3 for c in formula.clauses), member.name
+                      dataset.append((group+'/'+Path(member.name).name,expected,formula.nv,formula.clauses,hashlib.sha256(raw).hexdigest()))
+          assert len(dataset)==30
+          manifest=[{'id':x[0],'expected':x[1],'variables':x[2],'clauses':len(x[3]),'sha256':x[4]} for x in dataset]
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          if direction=='reverse': dataset.reverse()
+          
+          solvers=['cadical103','cadical153','cadical195','gluecard3','gluecard4','glucose3','glucose4','glucose42','lingeling','maplechrono','maplecm','maplesat','mergesat3','minicard','minisat22','minisatgh']
+          available=[]
+          for name in solvers:
+              try:
+                  with Solver(name=name, bootstrap_with=[[1]]) as s:
+                      assert s.solve()
+                  available.append(name)
+              except Exception as e:
+                  print('Unavailable:',name,type(e).__name__)
+          assert 'glucose3' in available and 'minisat22' in available
+          def valid(clauses,model):
+              m=set(model)
+              return all(-l not in m for l in m) and all(any(l in m for l in c) for c in clauses)
+          
+          def local_search(clauses,n,seed,mode):
+              rng=random.Random(seed)
+              # Incremental clause truth counts and per-variable occurrence lists.
+              occ=[[] for _ in range(n+1)]
+              for j,c in enumerate(clauses):
+                  for l in c: occ[abs(l)].append((j,l>0))
+              for restart in range(2):
+                  a=[False]+[bool(rng.getrandbits(1)) for _ in range(n)]
+                  counts=[sum(a[abs(l)]==(l>0) for l in c) for c in clauses]
+                  bad={i for i,k in enumerate(counts) if not k}
+                  for step in range(2001):
+                      if not bad: return [i if a[i] else -i for i in range(1,n+1)],restart*2000+step
+                      if step==2000: break
+                      def score(v):
+                          breaks=sum(counts[j]==1 and a[v]==sign for j,sign in occ[v])
+                          makes=sum(counts[j]==0 and a[v]!=sign for j,sign in occ[v])
+                          return breaks if mode=='walksat' else breaks-makes
+                      choices=sorted(set(abs(l) for l in clauses[rng.choice(sorted(bad))])) if mode=='walksat' else list(range(1,n+1))
+                      best=min(map(score,choices))
+                      if rng.random()<0.5: v=rng.choice(choices)
+                      else: v=rng.choice([v for v in choices if score(v)==best])
+                      for j,sign in occ[v]:
+                          counts[j]+=(-1 if a[v]==sign else 1)
+                          if counts[j]==0: bad.add(j)
+                          else: bad.discard(j)
+                      a[v]=not a[v]
+              return None,4000
+          
+          # Independent reverse-unit-propagation validator for proof-producing Glucose.
+          # Deletions are ignored (keeping already proved clauses is sound).
+          def rup_check(clauses,proof):
+              known=[tuple(c) for c in clauses]
+              def conflict(assumptions):
+                  a={}
+                  for l in assumptions:
+                      v=abs(l); b=l>0
+                      if v in a and a[v]!=b: return True
+                      a[v]=b
+                  while True:
+                      changed=False
+                      for c in known:
+                          if any(a.get(abs(l))==(l>0) for l in c): continue
+                          pending=[l for l in c if abs(l) not in a]
+                          if not pending: return True
+                          if len(pending)==1:
+                              l=pending[0]; a[abs(l)]=l>0; changed=True
+                      if not changed: return False
+              for line in proof or []:
+                  if line.startswith('d '): continue
+                  toks=[int(x) for x in line.split()]
+                  if not toks or toks[-1]!=0: return False
+                  c=tuple(dict.fromkeys(toks[:-1]))
+                  if not conflict([-l for l in c]): return False
+                  if not c: return True
+                  known.append(c)
+              return False
+          
+          B='bool' if engine=='3' else 'Bool'
+          T='tt' if engine=='3' else 'true'
+          F='ff' if engine=='3' else 'false'
+          neg='bnot' if engine=='3' else 'Bool.not'
+          lean=[]
+          rows=[]
+          count=0
+          def balanced(xs,op,identity):
+              if not xs: return identity
+              if len(xs)==1: return xs[0]
+              k=len(xs)//2
+              return '('+balanced(xs[:k],op,identity)+' '+op+' '+balanced(xs[k:],op,identity)+')'
+          for idx,(id_,expected,n,clauses,sha) in enumerate(dataset,1):
+              # Every returned SAT model is checked against the original CNF, not a constant.
+              args=' '.join('x'+str(i) for i in range(1,n+1))
+              expr=balanced([balanced([('x'+str(l) if l>0 else '('+neg+' x'+str(-l)+')') for l in c],'||',F) for c in clauses],'&&',T)
+              fn='formula_'+str(idx)
+              lean.append('def '+fn+' ('+args+' : '+B+') : '+B+' := '+expr)
+              record={'id':id_,'expected':expected,'sha256':sha,'solvers':{}}
+              for name in ['walksat','gsat']+available:
+                  started=time.perf_counter()
+                  proof_ok=None
+                  if name in ('walksat','gsat'):
+                      seed=int(sha[:16],16)
+                      model,flips=local_search(clauses,n,seed,name)
+                      status='SAT' if model else 'U'
+                  else:
+                      flips=None
+                      with Solver(name=name,bootstrap_with=clauses,with_proof=(name=='glucose3')) as s:
+                          sat=s.solve()
+                          model=s.get_model() if sat else None
+                          status='SAT' if sat else 'UNSAT'
+                          if not sat and name=='glucose3':
+                              proof=s.get_proof()
+                              proof_ok=rup_check(clauses,proof)
+                              (root/('proof_'+str(idx)+'.drup')).write_text('\n'.join(proof or [])+'\n')
+                  elapsed=time.perf_counter()-started
+                  if status=='SAT':
+                      assert expected=='SAT' and valid(clauses,model), (name,id_,status)
+                      assignment=set(model)
+                      lean.append('example : '+fn+' '+' '.join(T if i in assignment else F for i in range(1,n+1))+' = '+T+' := rfl')
+                      count+=1
+                  elif status=='UNSAT':
+                      assert expected=='UNSAT', (name,id_,status)
+                  record['solvers'][name]={'status':status,'model':model,'flips':flips,'seconds':elapsed,'rup_verified':proof_ok}
+              rows.append(record)
+              print(idx,id_,expected,'WalkSAT',record['solvers']['walksat']['status'],flush=True)
+          (root/'results.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+          (root/'Certificate.lean').write_text('\n'.join(lean)+'\n')
+          with (root/'lean.log').open('w') as f:
+              code=subprocess.run(['lean',str(root/'Certificate.lean')],stdout=f,stderr=subprocess.STDOUT).returncode
+          stats={name:{status:sum(r['solvers'][name]['status']==status for r in rows) for status in ['SAT','UNSAT','U']} for name in ['walksat','gsat']+available}
+          summary={'engine':engine,'direction':direction,'version':subprocess.check_output(['lean','--version'],text=True).strip(),'cases':len(rows),'order':[r['id'] for r in rows],'manifest_sha256':hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),'solvers':stats,'lean_sat_witnesses':count,'lean_exit':code,'rup_unsat_verified':sum(r['solvers']['glucose3']['rup_verified'] is True for r in rows),'scope':'Lean SAT model checks against CNF; Python RUP UNSAT proof checks separately, not Lean UNSAT proofs; U means search budget exhausted.'}
+          (root/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
+          print(json.dumps(summary,indent=2))
+          if code: print((root/'lean.log').read_text()[:20000])
+          raise SystemExit(code)
+          
+          PYC
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p sat-lane
+          python3 - <<'PYC'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "sat",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "independent SAT benchmark; no reduction from Navier-Stokes established",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("sat-lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PYC
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sat-lean-${{ matrix.lean }}-${{ matrix.direction }}
+          path: sat-lane/
+          if-no-files-found: warn
+
+  riemann:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        direction: [forward, reverse]
+    env:
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 912f0ef490de2964e7fc2518fad48d0885e7ad88
+          sparse-checkout: research/riemann/finite_benchmark.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependency
+        run: python -m pip install mpmath==1.3.0
+      - name: Install pinned Lean 4 engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/riemann-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/riemann-lean"
+          echo "$RUNNER_TEMP/riemann-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Run finite numerical checks and integer certificate
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          mkdir -p lane
+          lean --version > lane/engine.txt
+          python research/riemann/finite_benchmark.py "$DIRECTION" lane
+          numeric=$?
+          printf '%s\n' "$numeric" > lane/numeric-exit.txt
+          if [ -f lane/Certificate.lean ]; then
+            lean lane/Certificate.lean > lane/lean.log 2>&1
+            code=$?
+            cat lane/lean.log
+            printf '%s\n' "$code" > lane/lean-exit.txt
+          else
+            code=1
+            printf 'U\n' > lane/lean-exit.txt
+          fi
+          test "$numeric" -eq 0 && test "$code" -eq 0
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p lane
+          python3 - <<'PYC'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "riemann",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "independent Riemann benchmark; no implication for Navier-Stokes established",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("lane/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PYC
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: riemann-${{ matrix.direction }}
+          path: lane/
+          if-no-files-found: warn
+
+  certificate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout pinned reverse certificate entry
+        uses: actions/checkout@v4
+        with:
+          ref: 423cf9501a3eda6386d7ef4efec5cc752aea40eb
+          path: reverse-entry
+          sparse-checkout: .githistory
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Bind reverse certificate entry to pinned inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p certificate-audit
+          test "$(git -C reverse-entry rev-parse HEAD)" = "423cf9501a3eda6386d7ef4efec5cc752aea40eb"
+          python3 - <<'PYC'
+          import hashlib,json
+          from pathlib import Path
+          source=Path('reverse-entry/.githistory')
+          raw=source.read_bytes()
+          prefix='# ROA-SPARSE-45777064640 | '
+          rows=[line for line in raw.decode('utf-8').splitlines() if line.startswith(prefix)]
+          assert len(rows)==1, 'Expected exactly one pinned reverse entry'
+          entry=dict(field.split('=',1) for field in rows[0][len(prefix):].split(' | '))
+          expected={'direction':'reverse','source':'97ae624fef4fd5a615037aa9b8b6fde1a9d268ac','run':'45857528724','certificate_job':'140254743206','certificate_output':'certificate-audit/','artifact':'certificate-IsCertificate-audit'}
+          assert all(entry.get(key)==value for key,value in expected.items()), 'Reverse entry mismatch'
+          record={'coordination_id':'ROA-SPARSE-45777064640','history_commit':'423cf9501a3eda6386d7ef4efec5cc752aea40eb','history_sha256':hashlib.sha256(raw).hexdigest(),'historical_entry':entry,'certificate_source_commit':'ad53419de079eb8f95f60313473374624a348546','room_plan_commit':'12e83039104a97354800f0405e281064f613621c','candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','canonical_input_commit':'ee0251398be044edf93ec0f45ed03a43a3b53c86','binding_status':'T','scope':'Provenance binding only; no proof or witness inferred from historical status.'}
+          Path('certificate-audit/entry-point.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record,indent=2))
+          PYC
+      - name: Checkout immutable certificate source
+        uses: actions/checkout@v4
+        with:
+          repository: tristanbuckmaster/navier-stokes
+          ref: ad53419de079eb8f95f60313473374624a348546
+          path: upstream
+          persist-credentials: false
+      - name: Checkout pinned room plan
+        uses: actions/checkout@v4
+        with:
+          ref: 12e83039104a97354800f0405e281064f613621c
+          path: room-input
+          sparse-checkout: research/lean
+          persist-credentials: false
+      - name: Inspect candidate and original obligations
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p certificate-audit
+          test "$(git -C upstream rev-parse HEAD)" = "ad53419de079eb8f95f60313473374624a348546"
+          test "$(git -C room-input rev-parse HEAD)" = "12e83039104a97354800f0405e281064f613621c"
+          cp room-input/research/lean/certificate-experiment-plan.md certificate-audit/room-plan.md
+          python3 - <<'PYC'
+          import re,json
+          from pathlib import Path
+          s=Path('upstream/lean/CertificateChallenge.lean').read_text()
+          block=s.split('structure IsCertificate',1)[1].split('def CertificateHypothesis',1)[0]
+          names=re.findall(r'^  ([A-Za-z_][A-Za-z_0-9]*)\s*:',block,re.M)
+          assert names and 'nontrivial' in names and 'coercive' in names
+          root=Path('certificate-audit')
+          files=sorted(str(p.relative_to('room-input')) for p in Path('room-input/research/lean').rglob('*') if p.is_file())
+          report={'original_commit':'ad53419de079eb8f95f60313473374624a348546','room_commit':'12e83039104a97354800f0405e281064f613621c','declaration':'Breakdown.IsCertificate','room_files':files,'complete_certificate_data_supplied':False,'partial_candidate_probe_commit':'5c91f0fdc6a88cd019cded74541c9085f163c306','obligations':[{'name':n,'status':'U','reason':'No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately.'} for n in names],'forward_order':names,'reverse_order':names[::-1],'certificate_existence':'U','scope':'Inspection of formal obligations; no full CertificateData witness invented; not a proof of CertificateHypothesis.'}
+          (root/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PYC
+      - name: Checkout newly supplied candidate probe at immutable commit
+        uses: actions/checkout@v4
+        with:
+          ref: 5c91f0fdc6a88cd019cded74541c9085f163c306
+          path: probe
+          sparse-checkout: research/flow
+          persist-credentials: false
+      - name: Checkout canonical room input
+        uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: canonical-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Execute supplied 3D candidate diagnostic
+        run: |
+          python -m pip install numpy==2.3.5 sympy==1.14.0 python-sat==1.8.dev24
+          mkdir -p probe/results
+          cd probe
+          python research/flow/canonical_flows_room.py ../canonical-input/research/flow/canonical-flow-input.json
+          python research/flow/sat_certificate_probe.py results/canonical-flow-room-results.jsonl ../certificate-audit/candidate-probe.json
+      - name: Install pinned Lean 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/certificate-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/certificate-lean"
+          echo "$RUNNER_TEMP/certificate-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Elaborate certificate declaration with pinned Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/certificate-audit"
+          cd upstream/lean
+          lean --version > "$out/engine.txt"
+          time lake exe cache get 2>&1 | tee "$out/cache.log"
+          time lake build CertificateChallenge 2>&1 | tee "$out/build.log"
+          cat > Audit.lean <<'LEAN'
+          import CertificateChallenge
+          #check Breakdown.CertificateData
+          #check Breakdown.IsCertificate
+          #check Breakdown.CertificateHypothesis
+          #check Breakdown.certificate_orbit
+          #print axioms Breakdown.certificate_orbit
+          LEAN
+          cp Audit.lean "$out/Audit.lean"
+          cp lean-toolchain "$out/certificate-lean-toolchain.txt"
+          cp lake-manifest.json "$out/certificate-lake-manifest.json"
+          lake env lean Audit.lean | tee "$out/lean.log"
+          printf '0\n' > "$out/lean-exit.txt"
+      - name: Preserve certificate checkpoint before releasing build storage
+        uses: actions/upload-artifact@v4
+        with:
+          name: certificate-elaboration-checkpoint
+          path: certificate-audit/
+          if-no-files-found: error
+      - name: Release completed certificate build storage
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/certificate-audit"
+          test "$(cat "$out/lean-exit.txt")" = 0
+          df -h | tee "$out/disk-before-release.txt"
+          # Only disposable generated build data in this runner, after the audit.
+          test -z "$(git -C upstream ls-files -- lean/.lake)"
+          python3 - <<'PYC'
+          import os, shutil
+          from pathlib import Path
+          build = Path(os.environ["GITHUB_WORKSPACE"]) / "upstream/lean/.lake"
+          if build.is_dir():
+              shutil.rmtree(build)
+          cache = Path.home() / ".cache/mathlib"
+          if cache.is_dir():
+              for archive in cache.glob("*.ltar"):
+                  if archive.is_file() and not archive.is_symlink():
+                      archive.unlink()
+          PYC
+          df -h | tee "$out/disk-after-release.txt"
+      - name: Checkout pinned FormalConjectures target
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Build and audit the exact Millennium NavierStokes declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/certificate-audit"
+          cd formal-conjectures
+          test "$(git rev-parse HEAD)" = "$FORMAL_CONJECTURES_COMMIT"
+          test "$(git hash-object "$FORMAL_CONJECTURES_FILE")" = "$FORMAL_CONJECTURES_BLOB"
+          cat lean-toolchain | tee "$out/formal-conjectures-toolchain.txt"
+          cp lake-manifest.json "$out/formal-conjectures-lake-manifest.json"
+          lean --version | tee "$out/formal-conjectures-engine.txt"
+          df -h | tee "$out/formal-conjectures-disk-before.txt"
+          time lake exe cache get |& tee "$out/formal-conjectures-cache.log"
+          time lake build +FormalConjectures.Millennium.NavierStokes |& tee "$out/formal-conjectures-build.log"
+          df -h | tee "$out/formal-conjectures-disk-after.txt"
+          cat > ExperimentTargetAudit.lean <<'LEAN'
+          import FormalConjectures.Millennium.NavierStokes
+          #check NavierStokes.NavierStokesExistenceAndSmoothness
+          #check NavierStokes.navier_stokes_existence_and_smoothness_R3
+          #check NavierStokes.navier_stokes_existence_and_smoothness_periodic
+          #check NavierStokes.navier_stokes_breakdown_R3
+          #check NavierStokes.navier_stokes_breakdown_periodic
+          #print axioms NavierStokes.navier_stokes_existence_and_smoothness_R3
+          #print axioms NavierStokes.navier_stokes_existence_and_smoothness_periodic
+          #print axioms NavierStokes.navier_stokes_breakdown_R3
+          #print axioms NavierStokes.navier_stokes_breakdown_periodic
+          LEAN
+          lake env lean ExperimentTargetAudit.lean | tee "$out/formal-conjectures-lean.log"
+          printf '0\n' > "$out/formal-conjectures-lean-exit.txt"
+          python3 - <<'PYC'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["GITHUB_WORKSPACE"]) / "certificate-audit"
+          log = (root / "formal-conjectures-lean.log").read_text()
+          record = {"declaration_audit": "T", "sorryAx_detected_in_target_audit": "sorryAx" in log, "certificate_existence": "U", "bridge_to_formal_conjectures": "U", "scope": "Lean declaration and axiom audit only; upstream research metadata is not a proof by this experiment."}
+          (root / "formal-conjectures-audit.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PYC
+      - name: Record pinned FormalConjectures target and lane scope
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p certificate-audit
+          python3 - <<'PYC'
+          import json, os
+          from pathlib import Path
+          record = {
+              "repository": os.environ["FORMAL_CONJECTURES_REPO"],
+              "commit": os.environ["FORMAL_CONJECTURES_COMMIT"],
+              "path": os.environ["FORMAL_CONJECTURES_FILE"],
+              "blob": os.environ["FORMAL_CONJECTURES_BLOB"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "lane": "certificate",
+              "engine": os.environ.get("ENGINE", "4"),
+              "direction": os.environ.get("DIRECTION", "both"),
+              "scope": "original IsCertificate audit and independent target declaration audit; bridge theorem remains U",
+              "millennium_proof_from_this_lane": "U"
+          }
+          Path("certificate-audit/formal-conjectures-target.json").write_text(json.dumps(record, indent=2) + "\n")
+          print(json.dumps(record))
+          PYC
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certificate-IsCertificate-audit
+          path: certificate-audit/
+          if-no-files-found: warn
+      - name: Archive certificate receipts in configured private Supabase bucket
+        if: ${{ always() && vars.ROA_SUPABASE_ENABLED == 'true' }}
+        shell: bash
+        env:
+          ROA_SUPABASE_URL: ${{ vars.ROA_SUPABASE_URL }}
+          ROA_SUPABASE_BUCKET: ${{ vars.ROA_SUPABASE_BUCKET }}
+          ROA_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.ROA_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PYC'
+          import hashlib, json, os, re, urllib.request, urllib.error
+          from pathlib import Path
+          from urllib.parse import quote
+          url = os.environ["ROA_SUPABASE_URL"].rstrip("/")
+          bucket = os.environ["ROA_SUPABASE_BUCKET"]
+          key = os.environ["ROA_SUPABASE_SERVICE_ROLE_KEY"]
+          if not re.fullmatch(r"https://[a-z0-9]+\.supabase\.co", url):
+              raise SystemExit("Configure a hosted Supabase project URL")
+          if not re.fullmatch(r"[A-Za-z0-9_-]+", bucket) or not key:
+              raise SystemExit("Supabase bucket or credential not configured")
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener = urllib.request.build_opener(NoRedirect())
+          headers = {"apikey": key, "Authorization": "Bearer " + key}
+          def request(path, data=None, content_type="application/json"):
+              h = dict(headers)
+              if data is not None:
+                  h.update({"Content-Type": content_type, "x-upsert": "false"})
+              try:
+                  with opener.open(urllib.request.Request(url + path, data=data, headers=h), timeout=30) as response:
+                      return response.read()
+              except urllib.error.HTTPError as error:
+                  raise SystemExit(f"Supabase request failed: HTTP {error.code}") from None
+              except urllib.error.URLError:
+                  raise SystemExit("Supabase connection failed") from None
+          meta = json.loads(request("/storage/v1/bucket/" + quote(bucket, safe="")))
+          if meta.get("public") is not False:
+              raise SystemExit("Refusing upload to a non-private bucket")
+          root = Path("certificate-audit")
+          # Explicit research evidence allowlist; no full runner environment or credentials.
+          names = ("summary.json", "candidate-probe.json", "entry-point.json",
+                   "formal-conjectures-audit.json", "formal-conjectures-target.json",
+                   "engine.txt", "cache.log", "build.log", "lean.log", "lean-exit.txt",
+                   "Audit.lean", "certificate-lean-toolchain.txt",
+                   "certificate-lake-manifest.json",
+                   "formal-conjectures-toolchain.txt", "formal-conjectures-engine.txt",
+                   "formal-conjectures-lake-manifest.json", "formal-conjectures-cache.log",
+                   "formal-conjectures-build.log", "formal-conjectures-lean.log",
+                   "formal-conjectures-lean-exit.txt", "ExperimentTargetAudit.lean",
+                   "disk-before-release.txt", "disk-after-release.txt",
+                   "formal-conjectures-disk-before.txt", "formal-conjectures-disk-after.txt")
+          files = {}
+          for name in names:
+              file = root / name
+              if file.is_file() and not file.is_symlink():
+                  raw = file.read_bytes()
+                  if name.endswith(".json"):
+                      json.loads(raw)
+                  files[name] = raw
+          if not files:
+              raise SystemExit("No certificate receipts available")
+          prefix = "/".join((os.environ["GITHUB_RUN_ID"],
+                             os.environ["GITHUB_RUN_ATTEMPT"], os.environ["GITHUB_SHA"]))
+          manifest = {"run_id": os.environ["GITHUB_RUN_ID"],
+                      "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                      "commit": os.environ["GITHUB_SHA"],
+                      "job_status": "${{ job.status }}",
+                      "mathematical_proof": "U",
+                      "files": {name: hashlib.sha256(raw).hexdigest() for name, raw in files.items()},
+                      "missing": [name for name in names if name not in files],
+                      "scope": "Evidence archive only; no theorem established"}
+          for name, raw in files.items():
+              mime = "application/json" if name.endswith(".json") else "text/plain"
+              request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/" + name, raw, mime)
+          raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+          request("/storage/v1/object/" + quote(bucket, safe="") + "/" + prefix + "/manifest.json", raw)
+          print("Certificate receipt archive uploaded; manifest SHA-256:", hashlib.sha256(raw).hexdigest())
+          PYC
+
+  r3-proof:
+    env:
+      IDENT: '8'
+      CANDIDATE_OWNER: elihu3tz
+      CANDIDATE_REF: ${{ github.ref }}
+      CANDIDATE_SHA: ${{ github.sha }}
+      TARGET_COMMIT: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+      TARGET_BLOB: c21ccbfb73a85a930970d3b93ad23bd4c97d082a
+      TARGET_PATH: FormalConjectures/Millennium/NavierStokes.lean
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout experiment branch
+        uses: actions/checkout@v4
+        with:
+          path: experiment
+          persist-credentials: false
+      - name: Checkout pinned FormalConjectures
+        uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Prepare audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p proof-audit
+          cd formal-conjectures
+          test "$(git rev-parse HEAD)" = "$TARGET_COMMIT"
+          test "$(git hash-object "$TARGET_PATH")" = "$TARGET_BLOB"
+          cat lean-toolchain | tee ../proof-audit/toolchain.txt
+          df -h | tee ../proof-audit/disk-before.txt
+      - name: Install Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/r3-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/r3-lean"
+          echo "$RUNNER_TEMP/r3-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build pinned target and dependencies
+        shell: bash
+        working-directory: formal-conjectures
+        run: |
+          set -euo pipefail
+          lean --version | tee ../proof-audit/lean-version.txt
+          lake exe cache get |& tee ../proof-audit/cache.log
+          lake build +FormalConjectures.Millennium.NavierStokes |& tee ../proof-audit/build.log
+      - name: Check exact target proposition and experiment proof
+        shell: bash
+        working-directory: formal-conjectures
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/proof-audit"
+          cat > TargetAudit.lean <<'LEAN'
+          import FormalConjectures.Millennium.NavierStokes
+
+          def R3Target : Prop :=
+            ∀ (nu : ℝ), nu > 0 →
+              ∀ (u₀ : EuclideanSpace ℝ (Fin 3) → EuclideanSpace ℝ (Fin 3)),
+                NavierStokes.InitialVelocityConditionDecay u₀ →
+                ∃ v p, NavierStokes.NavierStokesExistenceAndSmoothnessRn nu u₀ (f := 0) v p
+
+          #check (@NavierStokes.navier_stokes_existence_and_smoothness_R3 : R3Target)
+          #print axioms NavierStokes.navier_stokes_existence_and_smoothness_R3
+          LEAN
+          cp TargetAudit.lean "$out/"
+          lake env lean -o TargetAudit.olean TargetAudit.lean |& tee "$out/target.log"
+          source="$GITHUB_WORKSPACE/experiment/research/lean/MyExperiment1.lean"
+          supplied=0
+          result=U
+          if [ -f "$source" ]; then
+            supplied=1
+            cp "$source" MyExperiment1.lean
+            cat > CandidateAudit.lean <<'LEAN'
+          import MyExperiment1
+          import TargetAudit
+
+          theorem experiment_checked : R3Target :=
+            MyExperiment1.my_proof_theorem
+
+          #print axioms experiment_checked
+          LEAN
+            cp CandidateAudit.lean "$out/"
+            set +e
+            lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean -o MyExperiment1.olean MyExperiment1.lean' |& tee "$out/candidate-build.log"
+            result=${PIPESTATUS[0]}
+            if [ "$result" -eq 0 ]; then
+              lake env bash -c 'export LEAN_PATH="$PWD${LEAN_PATH:+:$LEAN_PATH}"; lean CandidateAudit.lean' |& tee "$out/candidate-lean.log"
+              result=${PIPESTATUS[0]}
+            else
+              cp "$out/candidate-build.log" "$out/candidate-lean.log"
+            fi
+            set -e
+          else
+            printf '%s\n' 'No MyExperiment1.lean supplied; candidate check not executed.' | tee "$out/candidate-lean.log"
+          fi
+          export CANDIDATE_SUPPLIED="$supplied" CANDIDATE_EXIT="$result"
+          python3 - <<'PYC'
+          import json, os, re
+          from pathlib import Path
+          out = Path(os.environ["GITHUB_WORKSPACE"]) / "proof-audit"
+          log = (out / "candidate-lean.log").read_text()
+          target_log = (out / "target.log").read_text()
+          supplied = os.environ["CANDIDATE_SUPPLIED"] == "1"
+          code = int(os.environ["CANDIDATE_EXIT"]) if supplied else None
+          axioms = None
+          if code == 0:
+              match = re.search(r"'experiment_checked' depends on axioms:\s*\[([^\]]*)\]", log, re.S)
+              if match:
+                  axioms = [x.strip() for x in match.group(1).split(",") if x.strip()]
+              elif "'experiment_checked' does not depend on any axioms" in log:
+                  axioms = []
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          valid = supplied and code == 0 and axioms is not None and set(axioms) <= allowed
+          status = "T" if valid else "U"
+          reason = ("Kernel checked candidate with allowed axioms" if valid else
+                    "No MyExperiment1.lean supplied" if not supplied else
+                    "Candidate failed type or axiom validation")
+          report = {
+              "target": "NavierStokes.navier_stokes_existence_and_smoothness_R3",
+              "target_commit": os.environ["TARGET_COMMIT"],
+              "target_blob": os.environ["TARGET_BLOB"],
+              "experiment_commit": os.environ["GITHUB_SHA"],
+              "target_type_check": "T",
+              "upstream_sorryAx_detected": "sorryAx" in target_log,
+              "candidate_owner": os.environ["CANDIDATE_OWNER"],
+              "candidate_ref": os.environ["CANDIDATE_REF"],
+              "candidate_sha": os.environ["CANDIDATE_SHA"],
+              "ident": int(os.environ["IDENT"]),
+              "rebase_status": "UNKNOWN",
+              "candidate": "MyExperiment1.my_proof_theorem",
+              "candidate_supplied": supplied,
+              "candidate_lean_exit": code,
+              "candidate_axioms": axioms,
+              "proof_status": status,
+              "reason": reason
+          }
+          (out / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          if not valid:
+              print("::warning::" + reason + "; no proof of the R3 theorem established.")
+          if supplied and not valid:
+              raise SystemExit(1)
+          PYC
+      - name: Upload proof audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: navier-stokes-r3-proof-audit
+          path: proof-audit/
+          if-no-files-found: warn
+
+  runtime-r:
+    name: Runtime R — reversible evidence audit
+    needs: [flow, sat, riemann, certificate, r3-proof]
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download available Lean evidence
+        id: download
+        uses: actions/download-artifact@v4
+        with:
+          path: runtime-input
+        continue-on-error: true
+      - name: Verify reversible Git object evidence
+        id: verify
+        shell: bash
+        env:
+          FLOW: ${{ needs.flow.result }}
+          SAT: ${{ needs.sat.result }}
+          RIEMANN: ${{ needs.riemann.result }}
+          CERTIFICATE: ${{ needs.certificate.result }}
+          R3: ${{ needs.r3-proof.result }}
+          DOWNLOAD: ${{ steps.download.outcome }}
+        run: |
+          set -euo pipefail
+          mkdir -p runtime-r
+          python3 - <<'PYC'
+          import hashlib, json, os, subprocess, tempfile
+          from pathlib import Path
+          root = Path("runtime-input")
+          out = Path("runtime-r")
+          groups = {name: os.environ[name] for name in ("FLOW","SAT","RIEMANN","CERTIFICATE","R3")}
+          files = []
+          for path in sorted(root.rglob("*")):
+              if path.is_symlink() or not path.is_file():
+                  continue
+              with path.open("rb") as stream:
+                  digest = hashlib.file_digest(stream, "sha256").hexdigest()
+              files.append({"path": path.relative_to(root).as_posix(), "sha256": digest, "size": path.stat().st_size})
+          expected = ["lean-3-forward","lean-3-reverse","lean-4-forward","lean-4-reverse","sat-lean-3-forward","sat-lean-3-reverse","sat-lean-4-forward","sat-lean-4-reverse","riemann-forward","riemann-reverse","certificate-IsCertificate-audit","navier-stokes-r3-proof-audit"]
+          present = {item["path"].split("/")[0] for item in files}
+          missing = sorted(set(expected) - present)
+          receipt = {"schema":"roa-runtime-r-v1", "run_id":os.environ["GITHUB_RUN_ID"],
+                     "attempt":os.environ["GITHUB_RUN_ATTEMPT"], "source_commit":os.environ["GITHUB_SHA"],
+                     "jobs":groups, "download":os.environ["DOWNLOAD"], "files":files, "missing_artifacts":missing,
+                     "mathematical_proof":"U", "scope":"Reversible encoding of an evidence manifest, not inverse Lean computation"}
+          raw = json.dumps(receipt,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+          (out/"receipt.json").write_bytes(raw)
+          def git(repo,*args,input=None):
+              return subprocess.run(["git","--git-dir",str(repo),*args],input=input,stdout=subprocess.PIPE,check=True).stdout
+          with tempfile.TemporaryDirectory() as tmp:
+              a,b = Path(tmp)/"forward.git",Path(tmp)/"reverse.git"
+              for repo in (a,b):
+                  subprocess.run(["git","init","--bare","--quiet",str(repo)],check=True)
+              oid = git(a,"hash-object","-w","--stdin",input=raw).decode().strip()
+              pack = git(a,"pack-objects","--stdout",input=(oid+"\n").encode())
+              (out/"receipt.pack").write_bytes(pack)
+              git(b,"unpack-objects",input=pack)
+              restored = git(b,"cat-file","blob",oid)
+              reverse = "T" if restored == raw else "F"
+          states = ["T" if v=="success" else "F" if v=="failure" else "U" for v in groups.values()]
+          states += [reverse,"T" if not missing and files and os.environ["DOWNLOAD"]=="success" else "U"]
+          # Verify the operators independently from their output values.
+          from itertools import product
+          truth = ("T","F","U")
+          neg = {"T":"F","F":"T","U":"U"}
+          def NOT(a): return neg[a]
+          def AND(*values):
+              return "U" if "U" in values else "F" if "F" in values else "T"
+          def XOR(a,b):
+              return "U" if "U" in (a,b) else "F" if a==b else "T"
+          def NAND(*values): return NOT(AND(*values))
+          expected_and = (("T","F","U"),("F","F","U"),("U","U","U"))
+          expected_xor = (("F","T","U"),("T","F","U"),("U","U","U"))
+          tests = []
+          def check(name, inputs, output, expected):
+              tests.append({"gate":name,"inputs":list(inputs),"output":output,
+                            "expected":expected,"verified":"T" if output==expected else "F"})
+          for a in truth:
+              check("NOT",(a,),NOT(a),neg[a])
+              check("NOT_INVERSE",(a,),NOT(NOT(a)),a)
+          for i,a in enumerate(truth):
+              for j,b in enumerate(truth):
+                  check("AND",(a,b),AND(a,b),expected_and[i][j])
+                  check("XOR",(a,b),XOR(a,b),expected_xor[i][j])
+                  check("NOT_XOR",(a,b),NOT(XOR(a,b)),neg[expected_xor[i][j]])
+                  check("NAND",(a,b),NAND(a,b),neg[expected_and[i][j]])
+          for values in product(truth,repeat=3):
+              expected = neg["U" if "U" in values else "F" if "F" in values else "T"]
+              check("NAND3",values,NAND(*values),expected)
+          for a,b,e in product(truth,repeat=3):
+              inputs = (a,b,e,NOT(XOR(a,b)))
+              expected = "U" if "U" in (a,b,e) else "F" if (a,b,e)==("T","T","T") else "T"
+              check("GIT_LINK_NAND",(a,b,e),NAND(*inputs),expected)
+          gate_state = "T" if all(row["verified"]=="T" for row in tests) else "F"
+          (out/"gate-tests.json").write_text(json.dumps({"tests":tests,"verification":gate_state},indent=2)+"\n")
+          states.append(gate_state)
+          nand = NAND(*states)
+          result = {"receipt_sha256":hashlib.sha256(raw).hexdigest(),"pack_sha256":hashlib.sha256(pack).hexdigest(),
+                    "blob_oid":oid,"roundtrip":reverse,"nand":nand,
+                    "route":"FIX" if nand=="F" else "fix" if nand=="T" else "HOLD",
+                    "pre_zlib_nand":nand,"zlib_verification":"U","git_note_binding":"U","gate_verification":gate_state,"gate_cases":len(tests),"mathematical_proof":"U"}
+          result["nand"], result["route"] = "U", "HOLD"
+          (out/"verification.json").write_text(json.dumps(result,indent=2)+"\n")
+          print(json.dumps(result,indent=2))
+          if reverse != "T" or gate_state != "T":
+              raise SystemExit(1)
+          PYC
+      - name: Checkout pinned MOS reference for zlib audit
+        uses: actions/checkout@v4
+        with:
+          ref: 1962a2e8b29058074078cce5e44a353c85d3d7e4
+          path: runtime-mos-reference
+          sparse-checkout: main/main.mos
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify zlib inverse and Git loose-object identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C runtime-mos-reference rev-parse HEAD)" = "1962a2e8b29058074078cce5e44a353c85d3d7e4"
+          python3 - <<'PYC'
+          import hashlib, json, zlib
+          from pathlib import Path
+          out = Path("runtime-r")
+          existing = json.loads((out/"verification.json").read_text())
+          files = [
+              ("receipt", out/"receipt.json", existing["blob_oid"]),
+              ("mos-reference", Path("runtime-mos-reference/main/main.mos"), "87ca9d6c5ac5674ba0351e97002ca8a0e60171c2")
+          ]
+          results = []
+          for name, path, expected in files:
+              raw = path.read_bytes()
+              obj = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+              oid = hashlib.sha1(obj).hexdigest()
+              compressed = zlib.compress(obj)
+              recovered = zlib.decompress(compressed)
+              exact = recovered == obj
+              identity = expected is None or oid == expected
+              (out/(name+".git-object.zlib")).write_bytes(compressed)
+              results.append({"name":name,"bytes":len(raw),"compressed_bytes":len(compressed),
+                              "blob_oid":oid,"expected_blob_oid":expected,
+                              "sha256":hashlib.sha256(raw).hexdigest(),
+                              "compressed_sha256":hashlib.sha256(compressed).hexdigest(),
+                              "roundtrip":"T" if exact else "F","identity":"T" if identity else "F"})
+          gate = "T" if all(r["roundtrip"]=="T" and r["identity"]=="T" for r in results) else "F"
+          report = {"zlib_verification":gate,"reference":"main/main.mos (not fet.mos)",
+                    "source_commit":"1962a2e8b29058074078cce5e44a353c85d3d7e4","results":results}
+          (out/"zlib-verification.json").write_text(json.dumps(report,indent=2)+"\n")
+          # #F is the outside endpoint; F# is the guard-side orientation.
+          # The marker is a validity label, not logical negation.
+          endpoints = []
+          for row in results:
+              endpoints.append({"entry":"#F","return":"F#","name":row["name"],
+                                "blob_oid":row["blob_oid"],"sha256":row["sha256"],
+                                "validity":"T" if row["roundtrip"]==row["identity"]=="T" else "F"})
+          (out/"endpoint-closure.json").write_text(json.dumps({
+              "schema":"roa-endpoint-closure-v1","entry":"#F","return":"F#",
+              "validity":gate,"endpoints":endpoints,
+              "scope":"Local byte roundtrip; no remote delivery or mathematical proof claimed"
+          },indent=2)+"\n")
+
+          existing = json.loads((out/"verification.json").read_text())
+          existing["zlib_verification"] = gate
+          existing["endpoint_validity"] = gate
+          existing["entry_endpoint"] = "#F"
+          existing["return_endpoint"] = "F#"
+          prior = existing["pre_zlib_nand"]
+          combined = "U" if prior == "U" else "T" if gate == "F" else prior
+          existing["nand"] = combined
+          existing["route"] = "FIX" if combined == "F" else "fix" if combined == "T" else "HOLD"
+          (out/"verification.json").write_text(json.dumps(existing,indent=2)+"\n")
+          print(json.dumps(report,indent=2))
+          if gate != "T":
+              raise SystemExit(1)
+          PYC
+      - name: Preserve Runtime R receipt and pack
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: runtime-r-evidence
+          path: runtime-r/
+          if-no-files-found: error

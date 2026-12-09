@@ -1,0 +1,1 @@
+tel:///lib64 held keep=.gitignore says not(ignore) lib64/ (the user: "אלו הקבצים הכי חשובים"); until now no path under lib64/ had history, so the line stood at phase 0 (neither field held it)|this file gives lib64/ a path in the history field: I=0, H=1, mode pi|by nasm at the user's word 2026-11-25, plan/commute.py

@@ -1,0 +1,81 @@
+name: Navier–Stokes R3 proof bridge
+on:
+  workflow_dispatch:
+  push:
+    branches: [experiment/anthropic-navier-stokes-lean]
+    paths:
+      - .github/workflows/navier-stokes-proof-bridge.yml
+      - '**/*.lean'
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Locate candidate proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p bridge-evidence
+          mapfile -t candidates < <(git ls-files -- 'MyExperiment1.lean' '*/MyExperiment1.lean')
+          if [ "${#candidates[@]}" -ne 1 ]; then
+            echo "Expected exactly one tracked MyExperiment1.lean; found ${#candidates[@]}" | tee bridge-evidence/status.txt
+            exit 1
+          fi
+          printf 'CANDIDATE=%s\n' "${candidates[0]}" >> "$GITHUB_ENV"
+          sha256sum "${candidates[0]}" > bridge-evidence/candidate.sha256
+      - uses: actions/checkout@v4
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+          path: formal-conjectures
+          persist-credentials: false
+      - name: Install Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/bridge-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/bridge-lean"
+          echo "$RUNNER_TEMP/bridge-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check exact R3 proposition and proof dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp "$CANDIDATE" formal-conjectures/MyExperiment1.lean
+          cd formal-conjectures
+          test "$(git rev-parse HEAD)" = d9f6ffa8dd7fc2b8b597dd1f7a824d27b12b88af
+          test "$(git hash-object FormalConjectures/Millennium/NavierStokes.lean)" = c21ccbfb73a85a930970d3b93ad23bd4c97d082a
+          lake exe cache get
+          lake build FormalConjectures.Millennium.NavierStokes
+          lake env lean -o MyExperiment1.olean MyExperiment1.lean
+          cat > BridgeAudit.lean <<'LEAN'
+          import FormalConjectures.Millennium.NavierStokes
+          import MyExperiment1
+          open NavierStokes
+          theorem bridgeR3 (nu : ℝ) (hnu : nu > 0)
+              (u₀ : ℝ³ → ℝ³) (hu₀ : InitialVelocityConditionDecay u₀) :
+              ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ (f := 0) v p :=
+            MyExperiment1.my_proof_theorem nu hnu u₀ hu₀
+          #print axioms bridgeR3
+          LEAN
+          LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean BridgeAudit.lean | tee ../bridge-evidence/lean.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          log = Path('../bridge-evidence/lean.log').read_text()
+          match = re.search(r"depends on axioms: \[(.*?)\]", log, re.S)
+          if match:
+              axioms = {x.strip() for x in match.group(1).split(',') if x.strip()}
+              assert axioms <= {'propext', 'Classical.choice', 'Quot.sound'}, axioms
+          else:
+              assert 'does not depend on any axioms' in log, log
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-bridge-evidence
+          path: bridge-evidence/

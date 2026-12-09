@@ -1,0 +1,77 @@
+# wake.yml — one hop per push, and its echo back. A push to state that appends a new "fire=" line to fire.cells
+# pulses that line's target, with the sender's head as second parent (the way back is in the DAG), then appends
+# one "echo=" line to echo.cells on state and pushes it with GitHub's token. That push starts no new run,
+# so the pulse goes out once and the echo comes back once: pulse → station → echo.
+# NOT in K3 at each hop: NOT(T)=F, NOT(F)=T, NOT(U)=U. A station is refs/agents/<x>/head, else its branch refs/heads/<x>;
+# a target with neither is carried, silent: U. (Edge A, owner's toggle "Edges A+B": ל has only refs/heads/ל.)
+# At the owner's words: "העבר את הפולס מא׳ לב׳ עד ת׳"; "יש דרך בה הפולס יעשה את הכיוון ההפוך?"; "Yes";
+# "אפשר איכשהו לסגור למעגל את pulse וecho?" → "Close the loop".
+# Fast-forward only on the target; nothing is deleted; no content changes. Previous version: blob 8cc9639 (see .githistory).
+name: wake · fire one neuron
+on:
+  push:
+    branches: [state]
+permissions:
+  contents: write
+concurrency:
+  group: ring-state-writer
+  cancel-in-progress: false
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    steps:
+      - name: fire the newest line of fire.cells, then echo it back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          git init -q p && cd p
+          git config user.name "ring-wake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+
+          echo_back() {   # append one line to echo.cells on state; GitHub's token push starts no new run
+            for try in 1 2 3; do
+              git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state"
+              s=$(git rev-parse refs/heads/state)
+              { git show "$s:echo.cells" 2>/dev/null || echo "# echo.cells — one line per pulse, written back by wake.yml (append only)"; echo "$1"; } > ../echo.cells
+              b=$(git hash-object -w ../echo.cells)
+              t=$( { git ls-tree "$s" | grep -v $'\techo.cells$' || true; printf '100644 blob %s\techo.cells\n' "$b"; } | git mktree )
+              c=$(git commit-tree "$t" -p "$s" -m "echo: $1")
+              if git push -q "$url" "$c:refs/heads/state"; then echo "CHNK|echo|guard|back|T|${c:0:7}"; return 0; fi
+              sleep 2
+            done
+            echo "CHNK|echo|guard|back|U|push failed three times"
+          }
+
+          git fetch -q --depth=1 "$url" "$GITHUB_SHA"
+          line=$( (git show "$GITHUB_SHA:fire.cells" 2>/dev/null || true) | grep '^fire=' | tail -1 || true)
+          if [ -z "$line" ]; then echo "CHNK|wake|state|idle|U|no fire line"; exit 0; fi
+          prev=""
+          if git fetch -q --depth=1 "$url" "$BEFORE" 2>/dev/null; then
+            prev=$( (git show "$BEFORE:fire.cells" 2>/dev/null || true) | grep '^fire=' | tail -1 || true)
+          fi
+          if [ "$line" = "$prev" ]; then echo "CHNK|wake|state|idle|U|fire line unchanged"; exit 0; fi
+          field() { echo "$line" | tr '|' '\n' | sed -n "s/^$1=//p" | head -1; }
+          t=$(field fire); f=$(field from); vin=$(field v)
+          case "$vin" in T) v=F;; F) v=T;; *) v=U;; esac
+          station() {   # the ref that holds letter $1: its agent head, else its branch, else nothing
+            for ref in "refs/agents/$1/head" "refs/heads/$1"; do
+              if git fetch -q --depth=1 "$url" "+$ref:$ref" 2>/dev/null; then echo "$ref"; return 0; fi
+            done
+            return 1
+          }
+          if ! tref=$(station "$t"); then
+            echo "CHNK|$t|$f|hop|in=$vin|out=U|no agent head and no branch: carried, silent"
+            echo_back "echo=$t|from=$f|in=$vin|out=U|carried|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
+            exit 0
+          fi
+          head=$(git rev-parse "$tref"); tree=$(git rev-parse "$tref^{tree}")
+          par=(-p "$head")
+          if fref=$(station "$f"); then par+=(-p "$(git rev-parse "$fref")"); fi
+          out=$(GIT_AUTHOR_NAME="$t" git commit-tree "$tree" "${par[@]}" -m "pulse: $f → $t, in=$vin out=$v, by push ${GITHUB_SHA:0:7}")
+          git push -q "$url" "$out:$tref"
+          echo "CHNK|$t|$f|hop|in=$vin|out=$v|$tref|${head:0:7} -> ${out:0:7}"
+          echo_back "echo=$t|from=$f|in=$vin|out=$v|pulse=${out:0:7}|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"

@@ -1,0 +1,171 @@
+name: ROA MOS FET — Lean fuse evidence audit
+on:
+  push:
+    branches: [experiment/elihu3tz-sparse-audit]
+    paths: [.github/workflows/roa-mos-fet-fuses.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fuse-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        direction: [forward, reverse]
+    env:
+      SOURCE_COMMIT: 9cd3674e6756a511e65508b1722581e61989027b
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - name: Checkout pinned MOS FET evidence
+        uses: actions/checkout@v4
+        with:
+          ref: 9cd3674e6756a511e65508b1722581e61989027b
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            main/RadixMount_Node.fet.i.mos.shc.ghc
+            main/main.mos
+            main/mos.fet.c.stdout.txt
+            main/mos.fet.cpp.stdout.txt
+            register/RadixMount_Node.fet.i.mos.shc.ghc
+            register/mos.fet.c.stdout.txt
+            register/mos.fet.cpp.stdout.txt
+            tn/RadixMount_Node.fet.i.mos.shc.ghc
+            tn/mos.fet.c.stdout.txt
+            tn/mos.fet.cpp.stdout.txt
+            א/RadixMount_Node.fet.i.mos.shc.ghc
+            א/mos.fet.c.stdout.txt
+            א/mos.fet.cpp.stdout.txt
+            א/א.mos
+            א/ב.mos
+            ב/RadixMount_Node.fet.i.mos.shc.ghc
+            ב/mos.fet.c.stdout.txt
+            ב/mos.fet.cpp.stdout.txt
+            ג/ג.mos
+            ד/ד.mos
+            ח/RadixMount_Node.fet.i.mos.shc.ghc
+            ח/mos.fet.c.stdout.txt
+            ח/mos.fet.cpp.stdout.txt
+            ט/RadixMount_Node.fet.i.mos.shc.ghc
+            ט/mos.fet.c.stdout.txt
+            ט/mos.fet.cpp.stdout.txt
+            כ/RadixMount_Node.fet.i.mos.shc.ghc
+            כ/mos.fet.c.stdout.txt
+            כ/mos.fet.cpp.stdout.txt
+            ל/RadixMount_Node.fet.i.mos.shc.ghc
+            ל/mos.fet.c.stdout.txt
+            ל/mos.fet.cpp.stdout.txt
+            מ/RadixMount_Node.fet.i.mos.shc.ghc
+            מ/mos.fet.c.stdout.txt
+            מ/mos.fet.cpp.stdout.txt
+            נ/RadixMount_Node.fet.i.mos.shc.ghc
+            נ/mos.fet.c.stdout.txt
+            נ/mos.fet.cpp.stdout.txt
+            ס/RadixMount_Node.fet.i.mos.shc.ghc
+            ס/mos.fet.c.stdout.txt
+            ס/mos.fet.cpp.stdout.txt
+            ע/RadixMount_Node.fet.i.mos.shc.ghc
+            ע/mos.fet.c.stdout.txt
+            ע/mos.fet.cpp.stdout.txt
+            פ/RadixMount_Node.fet.i.mos.shc.ghc
+            פ/mos.fet.c.stdout.txt
+            פ/mos.fet.cpp.stdout.txt
+            ר/RadixMount_Node.fet.i.mos.shc.ghc
+            ר/mos.fet.c.stdout.txt
+            ר/mos.fet.cpp.stdout.txt
+            ש/RadixMount_Node.fet.i.mos.shc.ghc
+            ש/mos.fet.c.stdout.txt
+            ש/mos.fet.cpp.stdout.txt
+            ת/RadixMount_Node.fet.i.mos.shc.ghc
+            ת/mos.fet.c.stdout.txt
+            ת/mos.fet.cpp.stdout.txt
+          persist-credentials: false
+      - name: Verify fuse observations and generate bounded Lean certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fuse-audit
+          python3 - <<'PY'
+          import hashlib, json, os, re, subprocess, zlib
+          from pathlib import Path
+          source = os.environ["SOURCE_COMMIT"]
+          direction = os.environ["DIRECTION"]
+          assert subprocess.check_output(["git","rev-parse","HEAD"]).decode().strip() == source
+          tree = subprocess.check_output(["git","ls-tree","-r","-z",source])
+          sizes = {"aa51f61d8a4153c2312c1437a1eb42ee7b20eb52":7364910,"87ca9d6c5ac5674ba0351e97002ca8a0e60171c2":225,"26b4559a4daaaa947d51ea38f8ca27924ec8e0f8":2010,"4401108b23b22f1099b7d55dd17823272a150e0c":2569,"d116606244d48fcf995a622249ffa941b920bca7":122,"8fb05f1a627fb06c9fe1f8d52abc17fa51e37b57":103,"1572394f78bcead3503e753f3e4d5a05dd8f4cb0":102,"6ddfb74b4c0fd94c0d9984f634d22c7db2f619aa":103}
+          rows = []
+          for record in tree.split(b"\0"):
+              if not record:
+                  continue
+              meta, path = record.split(b"\t",1)
+              mode, kind, oid = meta.split()
+              if kind != b"blob":
+                  continue
+              path = path.decode("utf-8")
+              if re.search(r"fet.*mos|mos.*fet|\.mos$",path,re.I):
+                  rows.append((path,oid.decode(),sizes[oid.decode()]))
+          rows.sort()
+          assert len(rows) == 56 and len({r[1] for r in rows}) == 8, "Pinned inventory differs"
+          ordered = list(enumerate(rows))
+          if direction == "reverse":
+              ordered.reverse()
+          observations = []
+          for index,(name,expected,size) in ordered:
+              row = {"index":index,"path":name,"expected_blob":expected,"expected_size":size}
+              try:
+                  path = Path(name)
+                  if path.is_symlink() or not path.is_file():
+                      raise OSError("Not an accessible regular file")
+                  raw = path.read_bytes()
+                  obj = b"blob "+str(len(raw)).encode()+b"\0"+raw
+                  oid = hashlib.sha1(obj).hexdigest()
+                  row.update({"actual_blob":oid,"sha256":hashlib.sha256(raw).hexdigest(),
+                              "bytes":len(raw),"identity":oid==expected,"size_match":len(raw)==size,
+                              "zlib_roundtrip":zlib.decompress(zlib.compress(obj))==obj})
+                  row["fuse"] = "T" if all(row[k] for k in ("identity","size_match","zlib_roundtrip")) else "F"
+              except OSError:
+                  row["fuse"] = "U"
+              observations.append(row)
+          canonical = sorted(observations,key=lambda x:x["index"])
+          digest = hashlib.sha256(json.dumps(canonical,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
+          receipt = {"source_commit":source,"direction":direction,"run_id":os.environ["GITHUB_RUN_ID"],
+                     "attempt":os.environ["GITHUB_RUN_ATTEMPT"],"path_count":len(rows),"unique_blobs":len({r[1] for r in rows}),
+                     "canonical_sha256":digest,"observations":observations,
+                     "scope":"Byte identity and reversible Git-object evidence only; no binary execution or mathematical proof"}
+          out = Path("fuse-audit")
+          (out/"receipt.json").write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n")
+          vals = ", ".join("true" if r["fuse"]=="T" else "false" for r in observations)
+          indices = ", ".join(str(r["index"]) for r in observations)
+          expected_order = list(range(len(rows)))
+          if direction == "reverse":
+              expected_order.reverse()
+          expected = ", ".join(map(str,expected_order))
+          code = (f"def observations : List Bool := [{vals}]\n"
+                  f"def order : List Nat := [{indices}]\n"
+                  f"example : observations.length = 56 := by decide\n"
+                  f"example : observations.all id = true := by decide\n"
+                  f"example : order = [{expected}] := by decide\n")
+          (out/"Certificate.lean").write_text(code)
+          print(json.dumps({"direction":direction,"pass":sum(x["fuse"]=="T" for x in observations),"fail":sum(x["fuse"]=="F" for x in observations),"unknown":sum(x["fuse"]=="U" for x in observations),"canonical_sha256":digest}))
+          PY
+      - name: Install pinned Lean 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/roa-fuse-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/roa-fuse-lean"
+          echo "$RUNNER_TEMP/roa-fuse-lean/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check bounded certificate with Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean --version | tee fuse-audit/engine.txt
+          lean fuse-audit/Certificate.lean 2>&1 | tee fuse-audit/lean.log
+      - name: Preserve fuse evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mos-fet-fuses-${{ matrix.direction }}
+          path: fuse-audit/
+          if-no-files-found: warn
