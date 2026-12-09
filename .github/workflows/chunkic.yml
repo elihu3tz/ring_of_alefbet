@@ -1,5 +1,5 @@
 # chunkic — compiled: chunkic.shc (shc), chunkic.asmc (nasm -f bin), chunkic.pyc (py_compile, CPython 3.13).
-# Runs in busybox (glibc) and python:3.13-alpine, not in an Ubuntu userland and not in Claude Code.
+# Runs in debian:stable-slim (dash; busybox dispatches by argv[0] and refuses shc) and python:3.13-alpine, not in an Ubuntu userland and not in Claude Code.
 name: chunkic
 on:
         push:
@@ -14,9 +14,9 @@ jobs:
                         - uses: actions/checkout@v4
                           with:
                                   persist-credentials: false
-                        - name: chunkic.shc and chunkic.asmc in busybox
+                        - name: chunkic.shc and chunkic.asmc in debian:stable-slim
                           run: |
-                                  docker run --rm -v "$PWD:/c" -w /c busybox:1.36-glibc sh -c '
+                                  docker run --rm -v "$PWD:/c" -w /c debian:stable-slim sh -c '
                                           ok=0; bits=""
                                           for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
                                                   out=$(./chunkic.shc $i) && ok=$((ok+1))
