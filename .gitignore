@@ -1,0 +1,20 @@
+# ROOT - ignore file
+# Owner: elihu3tz@gmail.com
+# Root:  elihu3tz@gmail.com
+#
+# Ring order of the form, counterclockwise:
+#   0 ROOT (center)
+#   1 DECLARATION
+#   2 SECURITY
+#   3 COMPARISON
+#   4 INTEGRATION
+#   5 AUTHORITY
+#   6 VALIDATION
+#   then back to 1
+
+# Build outputs
+*.o
+*.so
+*.a
+/root
+/root_acl
