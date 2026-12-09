@@ -1,0 +1,63 @@
+# rust.yml — runs launcher/rust.go (Go launcher of the Julia FTU/CTX relay) from branch guard, as it is, on GitHub,
+# then echoes one line back to echo.cells on state: its exit code and its first output line.
+# At the owner's toggle "Run rust.go on GitHub". rust.go is not changed; its Julia inputs are taken from the
+# branch named in rust.cells (src=…), if they exist there; if not, rust.go itself reports FTU=U.
+name: rust.go · launcher run
+on:
+  push:
+    branches: [state]
+    paths: [rust.cells, .github/workflows/rust.yml]
+permissions:
+  contents: write
+concurrency:
+  group: ring-state-writer
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: go run rust.go, then echo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set +e   # GitHub runs bash -e; rust.go is expected to exit non-zero, and its exit code is the measurement
+          set -uo pipefail
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git init -q r && cd r
+          git config user.name "ring-wake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state" "+refs/heads/guard:refs/heads/guard"
+          src=$(git show refs/heads/state:rust.cells 2>/dev/null | grep '^run=' | tail -1 | tr '|' '\n' | sed -n 's/^src=//p' | head -1)
+          src=${src:-guard}
+          git fetch -q --depth=1 "$url" "+refs/heads/$src:refs/heads/src" 2>/dev/null || true
+          mkdir -p ../w
+          git show refs/heads/guard:launcher/rust.go > ../w/rust.go
+          for f in corrected_ctx_re.jl ftu_ctx_relay_append.jl ctx_frame.jl; do
+            p=$(git ls-tree -r --name-only refs/heads/src 2>/dev/null | grep -m1 "/\?$f$" || true)
+            [ -n "$p" ] && git show "refs/heads/src:$p" > "../w/$f" && echo "input $f <- $src:$p"
+          done
+          frame=""; [ -f ../w/ctx_frame.jl ] && frame="-frame ctx_frame.jl"
+          ( cd ../w && go run rust.go $frame ) > ../rust.out 2>&1
+          code=$?
+          cat ../rust.out
+          first=$(head -1 ../rust.out | tr '|' '/' | cut -c1-160)
+          line="echo=rust.go|exit=$code|out=$first|src=$src|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
+          echo "CHNK|rust.go|guard|$line"
+          for try in 1 2 3; do
+            git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state"
+            s=$(git rev-parse refs/heads/state)
+            { git show "$s:echo.cells" 2>/dev/null || echo "# echo.cells (append only)"; echo "$line"; } > ../echo.cells.new
+            b=$(git hash-object -w ../echo.cells.new)
+            t=$( { git ls-tree "$s" | grep -v $'\techo.cells$' || true; printf '100644 blob %s\techo.cells\n' "$b"; } | git mktree )
+            c=$(git commit-tree "$t" -p "$s" -m "echo: $line")
+            if git push -q "$url" "$c:refs/heads/state"; then echo "CHNK|echo|guard|back|T|${c:0:7}"; exit 0; fi
+            sleep 2
+          done
+          echo "CHNK|echo|guard|back|U|push failed three times"

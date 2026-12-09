@@ -1,0 +1,132 @@
+[MERGE]
+AT_UTC = 2026-11-24T21:29:43Z
+CLOCK = guard container, date -u
+SOURCE = claude/hebrew-gematria-nasm-8d7m9a@ff581c5 launcher/FRAME.jl + chat
+FRAMES = 4
+CODE_INCLUDED = F
+RAW_MUTATION = F
+WRITTEN = F
+
+[1/4 · FRAME.jl 180-212 · same as frame.ts FRAME_A]
+[ONLY]
+[CTX
+    [REG
+        #N = 27
+        #BYTE = exp(3)
+        #CG = exp(exp(3))
+    ]
+    [STREAM
+        A = SQUARE(n)
+        B = CONST(cg)
+        C = FACTORIAL(n)
+    ]
+    [AXIS
+        X = UNIT
+        Y = SHA
+        Z = GITHISTORY
+    ]
+    [LEAF
+        A = relay1.html
+        B = relay2.html
+        C = relay3.html
+    ]
+    [INVARIANT
+        RAW_MUTATION = F
+        RENDER = F
+        REENCODE = F
+        REMOTE_WRITE = F
+        AUTO_APPROVAL = F
+    ]
+]
+[RETURN]
+-@CTX(LEAF[STREAM[n²][cg][n!]])
+[fi]
+
+[2/4 · FRAME.jl 490-515]
+APPEND[ONLY]
+
+@ [IMPORT RE]
+
+[REG
+    #ENGINE = JULIA_REGEX
+    #MODE = REWIRE_ONLY
+    #SOURCE = OPAQUE
+]
+
+[ASSERT
+    INFORMATION != FEEDBACK
+    U != F
+    RAW_MUTATION = F
+    RENDER = F
+    REENCODE = F
+    REMOTE_WRITE = F
+    AUTO_APPROVAL = F
+    SELF_APPROVAL = F
+    CONFIDENCE_DELTA = 0
+]
+
+[RETURN]
+-@CTX(LEAF[STREAM[n²][cg][n!]])
+
+% [fi]
+
+[3/4 · FRAME.jl 586-615 · same as frame.ts FRAME_B]
+APPEND[ONLY]
+
+@ [IMPORT RE]
+
+[ARTIFACT
+    RETURN = https://claude.ai/artifact/RsWoknCJk7jhczTvRECvPv
+    ELSE   = https://claude.ai/artifact/TkTHaRCCwvcquD1W1mWfA3
+]
+
+[REG
+    T = RETURN
+    F = ELSE
+    U = ELSE
+]
+
+[ASSERT
+    U != F
+    INFORMATION != FEEDBACK
+    REFERENCE_ONLY = T
+    ARTIFACT_VERIFIED = U
+    RAW_MUTATION = F
+    RENDER = F
+    NETWORK_ACCESS = F
+    AUTO_APPROVAL = F
+]
+
+[RETURN]
+-@CTX(LEAF[STREAM[n²][cg][n!]])
+
+% [fi]
+
+[4/4 · chat · CHNK/GIF/LAUNCH]
+[CHNK/GIF/LAUNCH]
+SOURCE = CHNK85/CHNK15
+FRAME = CHNK64
+PAYLOAD = 8C7F000080400057
+CRC32 = 135A1092
+BASE_COLOR = #BEBBDE
+
+[TARGET]
+SESSION = session_01Hk3NryLeZeBZQWDoTs7ECW
+TITLE = guard · launcher ring
+REPOSITORY = elihu3tz/ring_of_alefbet
+REVISION = room
+CONNECTION = disconnected
+
+[RETURN]
+STREAM_READY = T
+SESSION_CONNECTED = F
+DIRECT_SESSION_ACCESS = F
+GIF_SENT = F
+LAUNCH_EXECUTED = F
+REWIRE = U
+ARRIVED = U
+ACTION = HOLD
+RAW_MUTATION = F
+AUTO_APPROVAL = F
+
+[fi]

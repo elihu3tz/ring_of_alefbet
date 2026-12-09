@@ -1,3 +1,71 @@
+# state/.githistory — the same three, as memory every branch can read. Pair: .gitignore (mode π, one crossing each).
+# At the owner's word: "Close the gitignore with the githistory same way by equipping" (2026-11-25T14:03:10Z).
+# wake.yml, first version (a push to state fires א only) ⟵ 684e75f; overwritten by the guard in 3d48507
+# wake.yml, second version (fires א, then dispatches hop.yml; the dispatch failed with 404, not on the default branch) ⟵ 3d48507; overwritten by the guard in 4d7b1bd
+# fire.cells "fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53|by=guard" ⟵ 4d7b1bd; the sender was the guard, not א
+# wake.yml, third version (fires the newest fire= line; no echo) ⟵ blob 2af9404 (4d7b1bd); replaced by the guard on 2026-11-25T14:09:35Z with the echo version
+# ring.yml, first version (stations only from refs/agents; silent stations carried as U; no echo) ⟵ blob 3ef73fe (cbdcca4); replaced by the guard on 2026-11-25T14:14:27Z with the branches version
+# wake.yml, fourth version (fires the newest fire= line and echoes; a target with no refs/agents head is carried U) ⟵ blob 8cc9639 (f874397); replaced by the guard at the owner's toggle "Edges A+B" with the branch fallback
+# ring.yml, second version (branches fallback; start v=T fixed) ⟵ blob daa092d (6569555); replaced by the guard at the owner's toggle "Edges A+B" with the start read from the line's v= or א's last out
+# not(ignore) bug ring: main→ת has no branch ת or ת.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: main→א has no branch א or א.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→main has no branch main or main.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→ב has no branch ב or ב.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→א has no branch א or א.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→ג has no branch ג or ג.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ג has no branch ג or ג.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ה has no branch ה or ה.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ו→ז has no branch ז or ז.ו that grows from ו -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ז→ו has no branch ו or ו.ז that grows from ז -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ז has no branch ז or ז.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ט has no branch ט or ט.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→ח has no branch ח or ח.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→י has no branch י or י.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→ט has no branch ט or ט.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→כ has no branch כ or כ.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→י has no branch י or י.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→ל has no branch ל or ל.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ל→כ has no branch כ or כ.ל that grows from ל -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ס→ע has no branch ע or ע.ס that grows from ס -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→ס has no branch ס or ס.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→פ has no branch פ or פ.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: פ→ע has no branch ע or ע.פ that grows from פ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ק→ר has no branch ר or ר.ק that grows from ק -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ק has no branch ק or ק.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ש has no branch ש or ש.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ש→ר has no branch ר or ר.ש that grows from ש -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ת→main has no branch main or main.ת that grows from ת -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: א does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ב does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ג does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ד does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ה does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ו does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ז does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ח does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ט does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: י does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: כ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ל does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: מ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: נ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ס does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ע does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: פ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: צ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ק does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ר does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ש does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ת does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tmp does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: n does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tn does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.main in refs/notes/main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: א.ב first commit is by א, the opener is ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.ב in refs/notes/ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for ל.כ in refs/notes/כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+
+# Claude Code files (.claude/, CLAUDE.md, CLAUDE.local.md) added to .gitignore ⟵ the owner's word "every claude code to gitignore" (2026-12-01); none was tracked on state at 39b3b2e, so nothing left the tree
 # .githistory -- the ring's bugs, turned from ignore into history (the user: "שנה כיוון זרם והgitignore יהפוך לgithistory").
 # They came up from every letter into main's .gitignore (commits 08216a5, 6bfb466, kept); now they flow the other way, as
 # history every branch inherits from main. Append only; bin/bugs-ignore.py writes here from now on.
@@ -855,3 +923,130 @@
 
 # ---- the ring's bugs: every bug line of every letter, kept as a comment (memory, not hidden); append only
 # bug crlf main=main's turn of the flow wrote .gitignore and .githistory with CRLF (python text mode on Windows); fixed in 3a1b965, the slip kept in history; bugs-ignore.py now appends with LF ⟵ std/grammar.cells
+
+# ---- the gitignore itself as history: a pointer to it, then every turn of .gitignore on main, oldest first; append only
+# pointer gitignore=.gitignore on main|blob 308723af0557|231 lines, 5853 bytes|the same bytes came back from the user as git_config_core.excludesFile_axisZaxis.gitignore, compared byte for byte, nothing to write|core.excludesFile is a setting of one machine and is not kept in a repository ⟵ .gitignore@5519034
+# history gitignore 00=a2b1434|2026-11-16|elihu3tz|blob 6f596e179174|4664 bytes|held now by no row|Initial commit ⟵ .gitignore@a2b1434
+# history gitignore 01=737094d|2026-11-16|main|blob 7725111e54cd|4961 bytes|held now by ז ח י כ ל נ ס ע פ צ ק ר ש ת|gitignore: keep binaries and static (*.so, lib/, lib64/), held as not(ignore), not erased ⟵ .gitignore@737094d
+# history gitignore 02=7dd4384|2026-11-16|main|blob 0a8afe4d986d|5199 bytes|held now by א ג ד ה ו tmp|gitignore: keep marshal (__pycache__/, *.py[codz]), held as not(ignore), not erased ⟵ .gitignore@7dd4384
+# history gitignore 03=2cb1e3e|2026-11-17|main|blob b1d2fe9fa8a4|78287 bytes|held now by no row|gitignore: every bug of the ring kept as a comment line, shared by every branch; append only, ignores no file ⟵ .gitignore@2cb1e3e
+# history gitignore 04=6bfb466|2026-11-17|main|blob 99f3f953d945|78465 bytes|held now by no row|gitignore: the bugs since 08216a5, the missing train lines of ח י כ ל מ among them ⟵ .gitignore@6bfb466
+# history gitignore 05=92892f5|2026-11-17|main|blob c4ed03a5d3ca|5419 bytes|held now by no row|the flow turns: the bugs leave .gitignore and become .githistory, inherited by every branch; the ignore commits stay in history ⟵ .gitignore@92892f5
+# history gitignore 06=3a1b965|2026-11-17|main|blob 0a8afe4d986d|5199 bytes|back to the bytes of 7dd4384|held now by א ג ד ה ו tmp|bug crlf=main's turn wrote .gitignore and .githistory with CRLF (python text mode on Windows); .gitignore back to the bytes of 17b339b, .githistory to ⟵ .gitignore@3a1b965
+# history gitignore 07=7c62f4b|2026-11-22|elihu3tz|blob 42a60f8adab3|5546 bytes|held now by no row|Document requested Claude contributor removal in gitignore ⟵ .gitignore@7c62f4b
+# history gitignore 08=5519034|2026-11-22|elihu3tz|blob 308723af0557|5853 bytes|held now by main room|Document two pointers to Claude contributor attribution in gitignore ⟵ .gitignore@5519034
+# held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows on a blob that is no turn of main: origin/ב:.gi ב; origin/ט:.gi ט; origin/מ:.gi מ; origin/n:.gi n; origin/tn:.g tn ⟵ git ls-tree of every row
+# bug githistory nasm=the line "held gitignore rows" above names five rows by a failed lookup ("origin/ב:.gi ב; ..."): the script printed the name it could not resolve as if it were a blob; kept, not erased ⟵ .githistory@e962e84
+# held gitignore rows=turns on main 9|distinct blobs 8|rows read 27|rows with no .gitignore at all: ב ט מ n tn|rows on a blob that is no turn of main: none ⟵ git cat-file -e of every row
+
+# ---- 2026-11-25 commute: .gitignore and .githistory as complementary fields, append only (by nasm at the user's word)
+# user="חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# held commute fields=I: what .gitignore's rules leave out|H: what git holds, with history|complementary when no path is in both|[I,H] = I ∩ H; the fields commute when it is empty ⟵ plan/commute.py
+# bug commute nasm=before this block [I,H] held 2 paths: console.log, dag/chnkstream.log (tracked and ignored by "*.log"); and none of the 8 not() lines of .gitignore had a line here ⟵ plan/commute.py, first run
+# commute gitignore=__pycache__/|.gitignore line 2|.pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי" ⟵ .gitignore:2
+# commute gitignore=*.py[codz]|.gitignore line 3|.pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי" ⟵ .gitignore:3
+# commute gitignore=*.so|.gitignore line 7|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:7
+# commute gitignore=lib/|.gitignore line 17|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:17
+# commute gitignore=lib64/|.gitignore line 18|binaries and static are kept, the user: "אלו הקבצים הכי חשובים" ⟵ .gitignore:18
+# commute gitignore=plan/|.gitignore line 233|the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה" ⟵ .gitignore:233
+# commute gitignore=not(delete)|.gitignore line 237|the user: "אתה לא מוחק אף שורה אלא שולח לgitignore". A line that would have been dropped is named here and kept. ⟵ .gitignore:237
+# commute gitignore=plan/history/|.gitignore line 238|the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan" ⟵ .gitignore:238
+# commute gitignore=console.log|.gitignore line 245|a path with history may not also be ignored: it stood in both fields under "*.log" ⟵ .gitignore:245
+# commute gitignore=dag/chnkstream.log|.gitignore line 247|the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since ⟵ .gitignore:247
+# held commute mode=one exchange of the two fields is a NOT: H(x) = NOT I(x)|mode pi: every path has I != H|mode 2pi: some path has I == H, and a there-and-back check cannot see it|the mode is read from one hop, per path ⟵ plan/commute.py
+# bug commute nasm=the first check (344438a) went gitignore → githistory → gitignore only: a 2pi round trip; it said T while two not(ignore) lines, lib/ and lib64/, stood at phase 0 (not ignored, and no path with history under them) ⟵ plan/commute.py, mode lines
+# held commute mode fix=lib/.gitkeep and lib64/.gitkeep added: each gives its pattern one path in the history field; nothing else under them ⟵ lib/.gitkeep, lib64/.gitkeep
+
+# ---- 2026-11-25 not(delete): what nasm deleted and had not named, append only (by nasm at the user's word)
+# user="מה שפתוח שאל האם מה שנמחק נכנס לgitignore githistory? אם לא אז וודא בplan"
+# bug not(delete) nasm=the law "אתה לא מוחק אף שורה אלא שולח לgitignore" was said 2026-11-25T00:44Z; after it nasm deleted 3 lines in 2 commits (1f7a77c at 01:19Z, 4165ca1 at 03:30Z) and named none of them; before it, 270 lines in 4 commits that regenerated the DAG files; total 273 lines in 66 file changes, none named until now ⟵ git log --first-parent --author=Claude --numstat
+# commute gitignore=not(delete)|commit 4165ca1|1 line(s) in 1 file(s)|after the law|commute: mode measured from one hop per path (pi), not from the round trip (2pi); lib/ and ⟵ git show 4165ca1^:<file>
+# commute gitignore=not(delete)|commit 4165ca1|plan/commute.py|verbatim:     ok = not both and not miss_h and not miss_g ⟵ .gitignore
+# held not(delete) 4165ca1=1|plan/commute.py
+# commute gitignore=not(delete)|commit 1f7a77c|2 line(s) in 1 file(s)|after the law|plan: the law of descent by letter number (gematria.cells), heirs.cells rebuilt from it, c ⟵ git show 1f7a77c^:<file>
+# commute gitignore=not(delete)|commit 1f7a77c|plan/heirs.cells|verbatim: # <author>=<heir>. Only what a member said itself is written here; nasm adds no heir of its own. ⟵ .gitignore
+# commute gitignore=not(delete)|commit 1f7a77c|plan/heirs.cells|verbatim: # said by main at the user's word, 2026-11-24: "main's plans go to א" ⟵ .gitignore
+# held not(delete) 1f7a77c=2|plan/heirs.cells
+# commute gitignore=not(delete)|commit 0e258c0|104 line(s) in 30 file(s)|before the law|dag: the letters' DAG on GitHub by fork and branch only: 32 new branches under nasm/dag/,  ⟵ git show 0e258c0^:<file>
+# held not(delete) 0e258c0=10|dag/letters.dag.cells
+# held not(delete) 0e258c0=6|dag/letters.dot
+# held not(delete) 0e258c0=28|dag/terminals.cells
+# held not(delete) 0e258c0=2|"dag/terminals/\327\220.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\221.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\222.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\223.eps"
+# held not(delete) 0e258c0=6|"dag/terminals/\327\224.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\225.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\226.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\227.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\230.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\231.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\232.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\233.eps"
+# held not(delete) 0e258c0=4|"dag/terminals/\327\234.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\235.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\236.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\237.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\240.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\241.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\242.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\243.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\244.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\245.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\246.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\247.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\250.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\251.eps"
+# held not(delete) 0e258c0=2|"dag/terminals/\327\252.eps"
+# commute gitignore=not(delete)|commit 074868b|31 line(s) in 29 file(s)|before the law|dag: the letters connect to each other through the eps; every terminal names its 2 neighbo ⟵ git show 074868b^:<file>
+# held not(delete) 074868b=2|dag/make_terminals.py
+# held not(delete) 074868b=2|dag/terminals.cells
+# held not(delete) 074868b=1|"dag/terminals/\327\220.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\221.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\222.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\223.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\224.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\225.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\226.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\227.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\230.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\231.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\232.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\233.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\234.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\235.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\236.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\237.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\240.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\241.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\242.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\243.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\244.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\245.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\246.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\247.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\250.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\251.eps"
+# held not(delete) 074868b=1|"dag/terminals/\327\252.eps"
+# commute gitignore=not(delete)|commit 351c145|100 line(s) in 3 file(s)|before the law|dag: the pair א,ת compared with the rest; its lag is closed by the final letters ת→ך→ם→ן→ף ⟵ git show 351c145^:<file>
+# held not(delete) 351c145=49|dag/letters.dag.cells
+# held not(delete) 351c145=23|dag/letters.dot
+# held not(delete) 351c145=28|dag/make_dag.py
+# commute gitignore=not(delete)|commit 9e222ef|35 line(s) in 2 file(s)|before the law|dag: every two adjacent letters joined, the pair א,ת included; each letter has 2 edges to  ⟵ git show 9e222ef^:<file>
+# held not(delete) 9e222ef=26|dag/letters.dag.cells
+# held not(delete) 9e222ef=9|dag/make_dag.py
+# commute gitignore=not(delete)|local|named in .gitignore ⟵ .gitignore
+# commute gitignore=not(delete)|supervisor|named in .gitignore ⟵ .gitignore
+# commute gitignore=not(delete)|plan file|named in .gitignore ⟵ .gitignore
+# held not(delete) sum=273 lines in 66 file changes in 6 commits; the clone is shallow (to 2026-11-16): older commits of nasm, if any, were not read: U
+# ---- pair of .gitignore: each not(ignore) line, as written there ⟵ .gitignore
+# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
+# not(ignore) plan/history/ -- the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"
+# not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
+# ROA-SPARSE-45777064640 | direction=reverse | source=97ae624fef4fd5a615037aa9b8b6fde1a9d268ac | run=45857528724 | certificate_job=140254743206 | certificate_output=certificate-audit/ | artifact=certificate-IsCertificate-audit | ci_certificate=F | artifact_observed=F | root_cause=U | mathematical_proof=U | last_verified_checkpoint=Checkout pinned FormalConjectures target | evidence=https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45857528724/job/140254743206 | scope=historical evidence reference only, not an execution trigger or proof
