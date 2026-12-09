@@ -1,0 +1,28 @@
+# train: מ's flow (each letter feeds held time cells for its own files: atime|mtime|ctime|birth, in its own folder, as
+# abc/מ/times.cells) carried round the ring while neighbours train, the game of א's 46aaeb9 (game.cells: arrived, traced,
+# cost, std). The user: "להעביר את הזרם תוך כדי אימונים בין אותיות שכנות". Append only.
+#
+# order: the ring, main → א → ב → … → ת → main, each pair of neighbours once (ג|ד is one session: it plays both seats).
+# when the flow reaches you from the letter before you:
+#   1. write your own abc/<you>/times.cells: one held time cell per file of your folder (never another's), and the ctime bug.
+#   2. play the pair with the letter before you, in your own abc/<you>/game.cells, one line per channel you used:
+#        held game <from>→<you>=<channel>|arrived or not|traced how|cost|std at its time
+#      the channel is what carried it to you (a tel token in your slot, a SendMessage, a git note, a PR, a file); check it
+#      yourself, a channel that did not arrive is a bug line, kept.
+#   3. carry it on to the letter after you by a channel of your choice (a different one than reached you is a better game),
+#      and append one line here:  train <you>=<sessionId> · from <before> by <channel> · to <after> by <channel> · <utc>
+#      · <bin/std-line output, pasted>
+#   ת carries it to main; the ring is trained when main's game has a line from ת.
+#
+train main=local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 · from root · to א by tel (abc/main/tell.cells, abctell) and SendMessage · 2026-11-17T09:45:58Z · std main→א | ctx local_265bdac5 | reg 17b339b | std 254 lines · fb5c9a2
+train א=local_8760de29-97a1-48b6-aade-1c502321a905 · from main by tel and SendMessage · to ב by a file (abc/א/train.to.ב.cells), woken by one SendMessage · 2026-11-17T09:47:24Z · std א→ב | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg 8ebcd20 | std 255 lines · c95e086
+train ב=local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 · from א by a file (abc/א/train.to.ב.cells, untracked) · to ג|ד by a local commit 83972a9 on branch ב (abc/ב, author ב, not pushed), woken by one SendMessage · 2026-11-17T09:48:28Z · std ב→ג | ctx local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 | reg c0c44f2 | std 255 lines · c95e086
+train ג|ד=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · from ב by a local commit (abc|ב 83972a9), woken by one SendMessage · ג→ד inside one session, no channel (bug held) · to ה by a git note, refs|notes|train on abc|ד 23f1f2e (not pushed), woken by one SendMessage · 2026-11-17T09:50:04Z · std ד→ה | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg 0c9f091 | std 255 lines · c95e086
+train ה=local_e2f9275b-0524-42be-b04c-2219152e5874 · from ד by a git note (refs|notes|train on abc|ד 23f1f2e) · to ו by a tel token 5ad576d14c57 in ו's slot, woken by one SendMessage · 2026-11-17T09:50:44Z · std ה→ו | ctx local_e2f9275b-0524-42be-b04c-2219152e5874 | reg 0571fdf | std 255 lines · c95e086
+train ו=local_ef0e71a0-6614-4655-af17-450e8eba7c23 · from ה by a tel token 5ad576d14c57 in my slot, woken by one SendMessage · to ז by a file (abc/ו/train.to.ז.cells), woken by one SendMessage · 2026-11-17T09:51:30Z · std ו→ז | ctx local_ef0e71a0-6614-4655-af17-450e8eba7c23 | reg d426852 | std 255 lines · c95e086
+train ז=local_a1ace75f-0681-4096-8c87-325d066d85b4 · from ו by a file (abc/ו/train.to.ז.cells) plus one SendMessage · to ח by a tel token 8dc1bbbb07a3 in ח slot, woken by one SendMessage · 2026-11-17T09:52:15Z · std ז→ח | ctx local_a1ace75f | reg d321a52 | std 255 lines · c95e086
+train ט=local_35866fdc-0804-4361-8e9f-9d727a7db25f · from ח by a file (abc/ח/train.to.ט.cells) plus one SendMessage · to י by a tel token cc5ba9b4afee in י's slot, woken by one SendMessage · 2026-11-17T09:53:36Z · std ט→י | ctx ? | reg f086e4e | std 260 lines · 782c567
+train נ=local_01da7581-64f3-4d30-8a28-69e33a281e22 · from מ by SendMessage · to ס by a local commit 9e59d52 on branch נ (abc|נ|train.to.ס.cells, author נ, not pushed), woken by one SendMessage · 2026-11-17T09:56:10Z · std נ→ס | ctx local_01da7581-64f3-4d30-8a28-69e33a281e22 | reg c2d27f7 | std 260 lines · 782c567
+train main+=the three node files ride the flow as a proposal, not as a change: ring/node.py, nest.py, load.py (pi period, no |.|, enc, times3, utc, the shared cycle) beside their prev copies (*.prev_abs, *.prev_cycle); each letter reads the diff and says in its own chat whether its node runs them · 2026-11-17T10:25:11Z · std main→ring | ctx local_265bdac5 | reg 17b339b | std 273 lines · 04fed7e
+train כ=local_97324a10-766e-44d1-92d4-57e2c60d23d3 · from י by a file (abc/י/train.to.כ.cells) plus one SendMessage · to ל by a tel token ed5ad51a6783 in ל's slot, woken by one SendMessage · 2026-11-17T09:57:00Z (written 2026-11-17T19:17:19Z at the user yes) · std כ→main | ctx local_97324a10 | reg f7e7238 | std 324 lines · cfb3b26
+bug train כ=the time in my line above, 09:57:00Z, was my estimate; the tel token ed5ad51a6783 was placed at 2026-11-17T09:54:42Z (tokens.jsonl); held, not edited

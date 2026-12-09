@@ -1,0 +1,2 @@
+{"event": "request", "id": "44f58152f855", "t": 1794686368.917568, "utc": "19:59:28", "who": "main", "what": "test request: write one line to ring/approvals.jsonl", "where": "ring/approvals.jsonl", "why": "checking the queue works"}
+{"event": "decision", "id": "44f58152f855", "t": 1794686408.136904, "utc": "20:00:08", "decision": "approve", "by": "user"}

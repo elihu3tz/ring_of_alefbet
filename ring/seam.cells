@@ -1,0 +1,6 @@
+held seam main|ת=slot|token
+# seam: down token 496ae3b898b5 crossed the seam from main to ת
+held seam main|ת=slot|token
+# seam: down token 130583c2a070 crossed the seam from main to ת
+held seam ב|main=slot|token
+# seam: up token 7b461f266909 crossed the seam from ב to main

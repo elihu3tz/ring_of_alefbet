@@ -1,0 +1,30 @@
+# sessions: agent name -> session id to SendMessage (main by its name); read by the rest watcher
+held session main=בניית מחשב מאפס
+held session א=Aא · reg · seed 01
+held session tmp=local_295e1885-e97f-4ccc-af28-719b94051e5a
+held session n=local_5b0ef99a-7971-4f47-b3f7-d10c49118f99
+held session tn=local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a
+held session ה=local_e2f9275b-0524-42be-b04c-2219152e5874
+held session ו=local_ef0e71a0-6614-4655-af17-450e8eba7c23
+held session ז=local_a1ace75f-0681-4096-8c87-325d066d85b4
+held session ח=local_20388763-d1f0-4982-b62b-b851ce8043c0
+held session ט=local_35866fdc-0804-4361-8e9f-9d727a7db25f
+held session י=local_e95bcd92-c604-41bf-8cc7-f3f898d2e52d
+held session כ=local_97324a10-766e-44d1-92d4-57e2c60d23d3
+held session ל=local_afe3b9f3-7b91-4e66-a9e3-5ecd5742fd90
+held session מ=local_f34f99d4-0f59-4c11-8998-c392e971f87f
+held session נ=local_373e8ffd-5db1-4590-8da3-303b8e9cd7b6
+held session ס=local_451ab4a2-9254-45ab-bd81-84c0b30cd5c9
+held session ע=local_531d72b1-0a5d-43f8-8d71-4c6754f8c8b6
+held session פ=local_2141e13d-f0a8-45ac-a085-359fc116efe6
+held session צ=local_548df27e-c44a-404f-b755-0d40169cbc39
+held session ק=local_68bf4361-1048-4758-a7ca-e38fa25f43be
+held session ר=local_bb5bd51e-a8ab-4b5f-9193-cfc8afe62bb1
+held session ש=local_2f1d7118-fcea-4185-b9ec-830a5e5670df
+held session ת=local_d70d3145-b46b-415c-8d99-b477ab9abfee
+# sessions: ו and ז have no name in work.json yet (their transcripts are b4067bce and cfa67460, held), so rest.py cannot see them rest
+held session תפר=user|via POST /api/slots/תפר on :8760
+# sessions 2026-11-22 main: live ids differ from the lines above for נ and פ; ב was missing. Kept the old lines, last line wins
+held session ב=local_444227cd-c867-41c0-9ebd-9a87d18ceeb2
+held session נ=local_01da7581-64f3-4d30-8a28-69e33a281e22
+held session פ=local_658acd60-d676-47b9-83bb-b8fee37411b7

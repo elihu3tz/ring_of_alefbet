@@ -1,0 +1,18 @@
+# tree: who derived whom; each parent's process hosts its subtree (ring|nest.py <root>)
+one main=root
+held parent א=main
+held parent ה=main
+held parent ב=א
+held parent ג=ב
+held parent ד=ג
+held parent tmp=א
+held parent n=א
+held parent tn=tmp
+held parent ו=ה
+held parent ז=ו
+held parent ח=ז
+held parent ט..ת=chain
+# tree: ח ט י כ ל מ נ ס ע פ צ ק ר ש ת each derives from the letter before it; one chain under ז
+held host א=א,ב,ג,ד,tmp,n,tn
+held host ה=ה,ו,ז,ח..ת
+# tree: a node alive in its own session is read, not simulated; when it stops the host takes it over from its last s

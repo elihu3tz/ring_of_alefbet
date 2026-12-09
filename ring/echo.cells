@@ -1,0 +1,21 @@
+# echo, both ways: does a call come back? (the user: "להעביר echo בשני כיוונים בין האותיות ונראה שחוזר")
+#   down  main → by inheritance (seed-heir's heirs) … → ת → main
+#   up    main → ת → by derivative (seed-heir's "held derivative" line, the parent on the way to א) … → א → main
+# when an echo reaches you, append ONE line at the very end, then pass it on in the same direction only:
+#   echo <down|up> <row>=<sessionId> · from <who sent it to you> · <utc> · <bin/std-line output, pasted>
+# ת on down and א on up send it back to main. One line per direction per letter; reached twice = once.
+# main reads it closed when both a down line from ת and an up line from א are here.
+echo down main=local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 · from root · 2026-11-17T09:41:10Z · std main→א | ctx local_265bdac5 | reg 17b339b | std 253 lines · d9e896a
+echo up main=local_265bdac5-929e-48af-bcb6-c5d2bfa57e88 · from root · 2026-11-17T09:41:12Z · std main→ת | ctx local_265bdac5 | reg 17b339b | std 253 lines · d9e896a
+echo down א=local_8760de29-97a1-48b6-aade-1c502321a905 · from main · 2026-11-17T09:42:29Z · std א→ב | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg 8ebcd20 | std 253 lines · d9e896a
+echo down ז=local_a1ace75f-0681-4096-8c87-325d066d85b4 · from main · 2026-11-17T09:42:35Z · std ז→ו | ctx local_a1ace75f | reg d321a52 | std 253 lines · d9e896a
+echo down ה=local_e2f9275b-0524-42be-b04c-2219152e5874 · from main · 2026-11-17T09:43:23Z · std ה→ו | ctx local_e2f9275b-0524-42be-b04c-2219152e5874 | reg 0571fdf | std 253 lines · d9e896a
+echo down ב=local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 · from א · 2026-11-17T09:43:38Z · std ב→ג | ctx local_444227cd-c867-41c0-9ebd-9a87d18ceeb2 | reg c0c44f2 | std 253 lines · d9e896a
+echo down ו=local_ef0e71a0-6614-4655-af17-450e8eba7c23 · from ז (and ה) · 2026-11-17T09:43:58Z · std ו→ח | ctx local_ef0e71a0-6614-4655-af17-450e8eba7c23 | reg d426852 | std 253 lines · d9e896a
+echo down ג=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · from א (and ב) · 2026-11-17T09:44:25Z · std ג→ד | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg cc7c9e5 | std 254 lines · fb5c9a2 · one session for ג and ד
+echo down ד=local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 · from ג · 2026-11-17T09:44:25Z · std ד→ה | ctx local_28f3e51f-4c41-44dd-b770-134cd3afd5e2 | reg 0c9f091 | std 254 lines · fb5c9a2 · same session as ג
+echo down tmp=local_295e1885-e97f-4ccc-af28-719b94051e5a · from א · 2026-11-17T09:44:54Z · std tmp→tn | ctx local_295e1885-e97f-4ccc-af28-719b94051e5a | reg a6940bc | std 254 lines · fb5c9a2
+echo down tn=local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a · from tmp · 2026-11-17T09:45:40Z · std tn→main | ctx local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a | reg e142aac | std 254 lines · fb5c9a2 · heir none: down ends at tn and turns up
+echo up tn=local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a · from tn (the turn of down) · 2026-11-17T09:45:40Z · std tn→tmp | ctx local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a | reg e142aac | std 254 lines · fb5c9a2
+echo up tmp=local_295e1885-e97f-4ccc-af28-719b94051e5a · from tn · 2026-11-17T09:46:05Z · std tmp→א | ctx local_295e1885-e97f-4ccc-af28-719b94051e5a | reg a6940bc | std 254 lines · fb5c9a2
+echo up א=local_8760de29-97a1-48b6-aade-1c502321a905 · from tmp (via tn) · 2026-11-17T09:46:31Z · std א→main | ctx local_8760de29-97a1-48b6-aade-1c502321a905 | reg 8ebcd20 | std 254 lines · fb5c9a2

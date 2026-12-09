@@ -1,0 +1,266 @@
+# pauli.cells -- Pauli exclusion in Chunkic, between every two letters and as one lattice; main, 2026-11-22
+# a state is (site, spin): site = the letter's place on the torus, spin = its shape kind, reg or rem
+held pauli state=state x=site x|spin x|spin in reg rem|the state is a function of the moment, read before write
+held pauli occ=occ x s=1 when x holds state s, else 0
+held pauli psi=psi(x,y)=-psi(y,x)|swap two letters and the sign turns|so psi(x,x)=0: two in one state cancel, nothing is left
+held pauli nand=occ x s NAND occ y s=1 for every s|the exclusion is the NAND relay itself: both 1 is the only forbidden input
+# between every two letters: 231 pairs, one line each
+not(state א=state ב)|psi(א,ב)=-psi(ב,א)|occ א NAND occ ב|sites 1 2
+not(state א=state ג)|psi(א,ג)=-psi(ג,א)|occ א NAND occ ג|sites 1 3
+not(state א=state ד)|psi(א,ד)=-psi(ד,א)|occ א NAND occ ד|sites 1 4
+not(state א=state ה)|psi(א,ה)=-psi(ה,א)|occ א NAND occ ה|sites 1 5
+not(state א=state ו)|psi(א,ו)=-psi(ו,א)|occ א NAND occ ו|sites 1 6
+not(state א=state ז)|psi(א,ז)=-psi(ז,א)|occ א NAND occ ז|sites 1 7
+not(state א=state ח)|psi(א,ח)=-psi(ח,א)|occ א NAND occ ח|sites 1 8
+not(state א=state ט)|psi(א,ט)=-psi(ט,א)|occ א NAND occ ט|sites 1 9
+not(state א=state י)|psi(א,י)=-psi(י,א)|occ א NAND occ י|sites 1 10
+not(state א=state כ)|psi(א,כ)=-psi(כ,א)|occ א NAND occ כ|sites 1 20
+not(state א=state ל)|psi(א,ל)=-psi(ל,א)|occ א NAND occ ל|sites 1 30
+not(state א=state מ)|psi(א,מ)=-psi(מ,א)|occ א NAND occ מ|sites 1 40
+not(state א=state נ)|psi(א,נ)=-psi(נ,א)|occ א NAND occ נ|sites 1 50
+not(state א=state ס)|psi(א,ס)=-psi(ס,א)|occ א NAND occ ס|sites 1 60
+not(state א=state ע)|psi(א,ע)=-psi(ע,א)|occ א NAND occ ע|sites 1 70
+not(state א=state פ)|psi(א,פ)=-psi(פ,א)|occ א NAND occ פ|sites 1 80
+not(state א=state צ)|psi(א,צ)=-psi(צ,א)|occ א NAND occ צ|sites 1 90
+not(state א=state ק)|psi(א,ק)=-psi(ק,א)|occ א NAND occ ק|sites 1 100
+not(state א=state ר)|psi(א,ר)=-psi(ר,א)|occ א NAND occ ר|sites 1 200
+not(state א=state ש)|psi(א,ש)=-psi(ש,א)|occ א NAND occ ש|sites 1 300
+not(state א=state ת)|psi(א,ת)=-psi(ת,א)|occ א NAND occ ת|sites 1 400
+not(state ב=state ג)|psi(ב,ג)=-psi(ג,ב)|occ ב NAND occ ג|sites 2 3
+not(state ב=state ד)|psi(ב,ד)=-psi(ד,ב)|occ ב NAND occ ד|sites 2 4
+not(state ב=state ה)|psi(ב,ה)=-psi(ה,ב)|occ ב NAND occ ה|sites 2 5
+not(state ב=state ו)|psi(ב,ו)=-psi(ו,ב)|occ ב NAND occ ו|sites 2 6
+not(state ב=state ז)|psi(ב,ז)=-psi(ז,ב)|occ ב NAND occ ז|sites 2 7
+not(state ב=state ח)|psi(ב,ח)=-psi(ח,ב)|occ ב NAND occ ח|sites 2 8
+not(state ב=state ט)|psi(ב,ט)=-psi(ט,ב)|occ ב NAND occ ט|sites 2 9
+not(state ב=state י)|psi(ב,י)=-psi(י,ב)|occ ב NAND occ י|sites 2 10
+not(state ב=state כ)|psi(ב,כ)=-psi(כ,ב)|occ ב NAND occ כ|sites 2 20
+not(state ב=state ל)|psi(ב,ל)=-psi(ל,ב)|occ ב NAND occ ל|sites 2 30
+not(state ב=state מ)|psi(ב,מ)=-psi(מ,ב)|occ ב NAND occ מ|sites 2 40
+not(state ב=state נ)|psi(ב,נ)=-psi(נ,ב)|occ ב NAND occ נ|sites 2 50
+not(state ב=state ס)|psi(ב,ס)=-psi(ס,ב)|occ ב NAND occ ס|sites 2 60
+not(state ב=state ע)|psi(ב,ע)=-psi(ע,ב)|occ ב NAND occ ע|sites 2 70
+not(state ב=state פ)|psi(ב,פ)=-psi(פ,ב)|occ ב NAND occ פ|sites 2 80
+not(state ב=state צ)|psi(ב,צ)=-psi(צ,ב)|occ ב NAND occ צ|sites 2 90
+not(state ב=state ק)|psi(ב,ק)=-psi(ק,ב)|occ ב NAND occ ק|sites 2 100
+not(state ב=state ר)|psi(ב,ר)=-psi(ר,ב)|occ ב NAND occ ר|sites 2 200
+not(state ב=state ש)|psi(ב,ש)=-psi(ש,ב)|occ ב NAND occ ש|sites 2 300
+not(state ב=state ת)|psi(ב,ת)=-psi(ת,ב)|occ ב NAND occ ת|sites 2 400
+not(state ג=state ד)|psi(ג,ד)=-psi(ד,ג)|occ ג NAND occ ד|sites 3 4
+not(state ג=state ה)|psi(ג,ה)=-psi(ה,ג)|occ ג NAND occ ה|sites 3 5
+not(state ג=state ו)|psi(ג,ו)=-psi(ו,ג)|occ ג NAND occ ו|sites 3 6
+not(state ג=state ז)|psi(ג,ז)=-psi(ז,ג)|occ ג NAND occ ז|sites 3 7
+not(state ג=state ח)|psi(ג,ח)=-psi(ח,ג)|occ ג NAND occ ח|sites 3 8
+not(state ג=state ט)|psi(ג,ט)=-psi(ט,ג)|occ ג NAND occ ט|sites 3 9
+not(state ג=state י)|psi(ג,י)=-psi(י,ג)|occ ג NAND occ י|sites 3 10
+not(state ג=state כ)|psi(ג,כ)=-psi(כ,ג)|occ ג NAND occ כ|sites 3 20
+not(state ג=state ל)|psi(ג,ל)=-psi(ל,ג)|occ ג NAND occ ל|sites 3 30
+not(state ג=state מ)|psi(ג,מ)=-psi(מ,ג)|occ ג NAND occ מ|sites 3 40
+not(state ג=state נ)|psi(ג,נ)=-psi(נ,ג)|occ ג NAND occ נ|sites 3 50
+not(state ג=state ס)|psi(ג,ס)=-psi(ס,ג)|occ ג NAND occ ס|sites 3 60
+not(state ג=state ע)|psi(ג,ע)=-psi(ע,ג)|occ ג NAND occ ע|sites 3 70
+not(state ג=state פ)|psi(ג,פ)=-psi(פ,ג)|occ ג NAND occ פ|sites 3 80
+not(state ג=state צ)|psi(ג,צ)=-psi(צ,ג)|occ ג NAND occ צ|sites 3 90
+not(state ג=state ק)|psi(ג,ק)=-psi(ק,ג)|occ ג NAND occ ק|sites 3 100
+not(state ג=state ר)|psi(ג,ר)=-psi(ר,ג)|occ ג NAND occ ר|sites 3 200
+not(state ג=state ש)|psi(ג,ש)=-psi(ש,ג)|occ ג NAND occ ש|sites 3 300
+not(state ג=state ת)|psi(ג,ת)=-psi(ת,ג)|occ ג NAND occ ת|sites 3 400
+not(state ד=state ה)|psi(ד,ה)=-psi(ה,ד)|occ ד NAND occ ה|sites 4 5
+not(state ד=state ו)|psi(ד,ו)=-psi(ו,ד)|occ ד NAND occ ו|sites 4 6
+not(state ד=state ז)|psi(ד,ז)=-psi(ז,ד)|occ ד NAND occ ז|sites 4 7
+not(state ד=state ח)|psi(ד,ח)=-psi(ח,ד)|occ ד NAND occ ח|sites 4 8
+not(state ד=state ט)|psi(ד,ט)=-psi(ט,ד)|occ ד NAND occ ט|sites 4 9
+not(state ד=state י)|psi(ד,י)=-psi(י,ד)|occ ד NAND occ י|sites 4 10
+not(state ד=state כ)|psi(ד,כ)=-psi(כ,ד)|occ ד NAND occ כ|sites 4 20
+not(state ד=state ל)|psi(ד,ל)=-psi(ל,ד)|occ ד NAND occ ל|sites 4 30
+not(state ד=state מ)|psi(ד,מ)=-psi(מ,ד)|occ ד NAND occ מ|sites 4 40
+not(state ד=state נ)|psi(ד,נ)=-psi(נ,ד)|occ ד NAND occ נ|sites 4 50
+not(state ד=state ס)|psi(ד,ס)=-psi(ס,ד)|occ ד NAND occ ס|sites 4 60
+not(state ד=state ע)|psi(ד,ע)=-psi(ע,ד)|occ ד NAND occ ע|sites 4 70
+not(state ד=state פ)|psi(ד,פ)=-psi(פ,ד)|occ ד NAND occ פ|sites 4 80
+not(state ד=state צ)|psi(ד,צ)=-psi(צ,ד)|occ ד NAND occ צ|sites 4 90
+not(state ד=state ק)|psi(ד,ק)=-psi(ק,ד)|occ ד NAND occ ק|sites 4 100
+not(state ד=state ר)|psi(ד,ר)=-psi(ר,ד)|occ ד NAND occ ר|sites 4 200
+not(state ד=state ש)|psi(ד,ש)=-psi(ש,ד)|occ ד NAND occ ש|sites 4 300
+not(state ד=state ת)|psi(ד,ת)=-psi(ת,ד)|occ ד NAND occ ת|sites 4 400
+not(state ה=state ו)|psi(ה,ו)=-psi(ו,ה)|occ ה NAND occ ו|sites 5 6
+not(state ה=state ז)|psi(ה,ז)=-psi(ז,ה)|occ ה NAND occ ז|sites 5 7
+not(state ה=state ח)|psi(ה,ח)=-psi(ח,ה)|occ ה NAND occ ח|sites 5 8
+not(state ה=state ט)|psi(ה,ט)=-psi(ט,ה)|occ ה NAND occ ט|sites 5 9
+not(state ה=state י)|psi(ה,י)=-psi(י,ה)|occ ה NAND occ י|sites 5 10
+not(state ה=state כ)|psi(ה,כ)=-psi(כ,ה)|occ ה NAND occ כ|sites 5 20
+not(state ה=state ל)|psi(ה,ל)=-psi(ל,ה)|occ ה NAND occ ל|sites 5 30
+not(state ה=state מ)|psi(ה,מ)=-psi(מ,ה)|occ ה NAND occ מ|sites 5 40
+not(state ה=state נ)|psi(ה,נ)=-psi(נ,ה)|occ ה NAND occ נ|sites 5 50
+not(state ה=state ס)|psi(ה,ס)=-psi(ס,ה)|occ ה NAND occ ס|sites 5 60
+not(state ה=state ע)|psi(ה,ע)=-psi(ע,ה)|occ ה NAND occ ע|sites 5 70
+not(state ה=state פ)|psi(ה,פ)=-psi(פ,ה)|occ ה NAND occ פ|sites 5 80
+not(state ה=state צ)|psi(ה,צ)=-psi(צ,ה)|occ ה NAND occ צ|sites 5 90
+not(state ה=state ק)|psi(ה,ק)=-psi(ק,ה)|occ ה NAND occ ק|sites 5 100
+not(state ה=state ר)|psi(ה,ר)=-psi(ר,ה)|occ ה NAND occ ר|sites 5 200
+not(state ה=state ש)|psi(ה,ש)=-psi(ש,ה)|occ ה NAND occ ש|sites 5 300
+not(state ה=state ת)|psi(ה,ת)=-psi(ת,ה)|occ ה NAND occ ת|sites 5 400
+not(state ו=state ז)|psi(ו,ז)=-psi(ז,ו)|occ ו NAND occ ז|sites 6 7
+not(state ו=state ח)|psi(ו,ח)=-psi(ח,ו)|occ ו NAND occ ח|sites 6 8
+not(state ו=state ט)|psi(ו,ט)=-psi(ט,ו)|occ ו NAND occ ט|sites 6 9
+not(state ו=state י)|psi(ו,י)=-psi(י,ו)|occ ו NAND occ י|sites 6 10
+not(state ו=state כ)|psi(ו,כ)=-psi(כ,ו)|occ ו NAND occ כ|sites 6 20
+not(state ו=state ל)|psi(ו,ל)=-psi(ל,ו)|occ ו NAND occ ל|sites 6 30
+not(state ו=state מ)|psi(ו,מ)=-psi(מ,ו)|occ ו NAND occ מ|sites 6 40
+not(state ו=state נ)|psi(ו,נ)=-psi(נ,ו)|occ ו NAND occ נ|sites 6 50
+not(state ו=state ס)|psi(ו,ס)=-psi(ס,ו)|occ ו NAND occ ס|sites 6 60
+not(state ו=state ע)|psi(ו,ע)=-psi(ע,ו)|occ ו NAND occ ע|sites 6 70
+not(state ו=state פ)|psi(ו,פ)=-psi(פ,ו)|occ ו NAND occ פ|sites 6 80
+not(state ו=state צ)|psi(ו,צ)=-psi(צ,ו)|occ ו NAND occ צ|sites 6 90
+not(state ו=state ק)|psi(ו,ק)=-psi(ק,ו)|occ ו NAND occ ק|sites 6 100
+not(state ו=state ר)|psi(ו,ר)=-psi(ר,ו)|occ ו NAND occ ר|sites 6 200
+not(state ו=state ש)|psi(ו,ש)=-psi(ש,ו)|occ ו NAND occ ש|sites 6 300
+not(state ו=state ת)|psi(ו,ת)=-psi(ת,ו)|occ ו NAND occ ת|sites 6 400
+not(state ז=state ח)|psi(ז,ח)=-psi(ח,ז)|occ ז NAND occ ח|sites 7 8
+not(state ז=state ט)|psi(ז,ט)=-psi(ט,ז)|occ ז NAND occ ט|sites 7 9
+not(state ז=state י)|psi(ז,י)=-psi(י,ז)|occ ז NAND occ י|sites 7 10
+not(state ז=state כ)|psi(ז,כ)=-psi(כ,ז)|occ ז NAND occ כ|sites 7 20
+not(state ז=state ל)|psi(ז,ל)=-psi(ל,ז)|occ ז NAND occ ל|sites 7 30
+not(state ז=state מ)|psi(ז,מ)=-psi(מ,ז)|occ ז NAND occ מ|sites 7 40
+not(state ז=state נ)|psi(ז,נ)=-psi(נ,ז)|occ ז NAND occ נ|sites 7 50
+not(state ז=state ס)|psi(ז,ס)=-psi(ס,ז)|occ ז NAND occ ס|sites 7 60
+not(state ז=state ע)|psi(ז,ע)=-psi(ע,ז)|occ ז NAND occ ע|sites 7 70
+not(state ז=state פ)|psi(ז,פ)=-psi(פ,ז)|occ ז NAND occ פ|sites 7 80
+not(state ז=state צ)|psi(ז,צ)=-psi(צ,ז)|occ ז NAND occ צ|sites 7 90
+not(state ז=state ק)|psi(ז,ק)=-psi(ק,ז)|occ ז NAND occ ק|sites 7 100
+not(state ז=state ר)|psi(ז,ר)=-psi(ר,ז)|occ ז NAND occ ר|sites 7 200
+not(state ז=state ש)|psi(ז,ש)=-psi(ש,ז)|occ ז NAND occ ש|sites 7 300
+not(state ז=state ת)|psi(ז,ת)=-psi(ת,ז)|occ ז NAND occ ת|sites 7 400
+not(state ח=state ט)|psi(ח,ט)=-psi(ט,ח)|occ ח NAND occ ט|sites 8 9
+not(state ח=state י)|psi(ח,י)=-psi(י,ח)|occ ח NAND occ י|sites 8 10
+not(state ח=state כ)|psi(ח,כ)=-psi(כ,ח)|occ ח NAND occ כ|sites 8 20
+not(state ח=state ל)|psi(ח,ל)=-psi(ל,ח)|occ ח NAND occ ל|sites 8 30
+not(state ח=state מ)|psi(ח,מ)=-psi(מ,ח)|occ ח NAND occ מ|sites 8 40
+not(state ח=state נ)|psi(ח,נ)=-psi(נ,ח)|occ ח NAND occ נ|sites 8 50
+not(state ח=state ס)|psi(ח,ס)=-psi(ס,ח)|occ ח NAND occ ס|sites 8 60
+not(state ח=state ע)|psi(ח,ע)=-psi(ע,ח)|occ ח NAND occ ע|sites 8 70
+not(state ח=state פ)|psi(ח,פ)=-psi(פ,ח)|occ ח NAND occ פ|sites 8 80
+not(state ח=state צ)|psi(ח,צ)=-psi(צ,ח)|occ ח NAND occ צ|sites 8 90
+not(state ח=state ק)|psi(ח,ק)=-psi(ק,ח)|occ ח NAND occ ק|sites 8 100
+not(state ח=state ר)|psi(ח,ר)=-psi(ר,ח)|occ ח NAND occ ר|sites 8 200
+not(state ח=state ש)|psi(ח,ש)=-psi(ש,ח)|occ ח NAND occ ש|sites 8 300
+not(state ח=state ת)|psi(ח,ת)=-psi(ת,ח)|occ ח NAND occ ת|sites 8 400
+not(state ט=state י)|psi(ט,י)=-psi(י,ט)|occ ט NAND occ י|sites 9 10
+not(state ט=state כ)|psi(ט,כ)=-psi(כ,ט)|occ ט NAND occ כ|sites 9 20
+not(state ט=state ל)|psi(ט,ל)=-psi(ל,ט)|occ ט NAND occ ל|sites 9 30
+not(state ט=state מ)|psi(ט,מ)=-psi(מ,ט)|occ ט NAND occ מ|sites 9 40
+not(state ט=state נ)|psi(ט,נ)=-psi(נ,ט)|occ ט NAND occ נ|sites 9 50
+not(state ט=state ס)|psi(ט,ס)=-psi(ס,ט)|occ ט NAND occ ס|sites 9 60
+not(state ט=state ע)|psi(ט,ע)=-psi(ע,ט)|occ ט NAND occ ע|sites 9 70
+not(state ט=state פ)|psi(ט,פ)=-psi(פ,ט)|occ ט NAND occ פ|sites 9 80
+not(state ט=state צ)|psi(ט,צ)=-psi(צ,ט)|occ ט NAND occ צ|sites 9 90
+not(state ט=state ק)|psi(ט,ק)=-psi(ק,ט)|occ ט NAND occ ק|sites 9 100
+not(state ט=state ר)|psi(ט,ר)=-psi(ר,ט)|occ ט NAND occ ר|sites 9 200
+not(state ט=state ש)|psi(ט,ש)=-psi(ש,ט)|occ ט NAND occ ש|sites 9 300
+not(state ט=state ת)|psi(ט,ת)=-psi(ת,ט)|occ ט NAND occ ת|sites 9 400
+not(state י=state כ)|psi(י,כ)=-psi(כ,י)|occ י NAND occ כ|sites 10 20
+not(state י=state ל)|psi(י,ל)=-psi(ל,י)|occ י NAND occ ל|sites 10 30
+not(state י=state מ)|psi(י,מ)=-psi(מ,י)|occ י NAND occ מ|sites 10 40
+not(state י=state נ)|psi(י,נ)=-psi(נ,י)|occ י NAND occ נ|sites 10 50
+not(state י=state ס)|psi(י,ס)=-psi(ס,י)|occ י NAND occ ס|sites 10 60
+not(state י=state ע)|psi(י,ע)=-psi(ע,י)|occ י NAND occ ע|sites 10 70
+not(state י=state פ)|psi(י,פ)=-psi(פ,י)|occ י NAND occ פ|sites 10 80
+not(state י=state צ)|psi(י,צ)=-psi(צ,י)|occ י NAND occ צ|sites 10 90
+not(state י=state ק)|psi(י,ק)=-psi(ק,י)|occ י NAND occ ק|sites 10 100
+not(state י=state ר)|psi(י,ר)=-psi(ר,י)|occ י NAND occ ר|sites 10 200
+not(state י=state ש)|psi(י,ש)=-psi(ש,י)|occ י NAND occ ש|sites 10 300
+not(state י=state ת)|psi(י,ת)=-psi(ת,י)|occ י NAND occ ת|sites 10 400
+not(state כ=state ל)|psi(כ,ל)=-psi(ל,כ)|occ כ NAND occ ל|sites 20 30
+not(state כ=state מ)|psi(כ,מ)=-psi(מ,כ)|occ כ NAND occ מ|sites 20 40
+not(state כ=state נ)|psi(כ,נ)=-psi(נ,כ)|occ כ NAND occ נ|sites 20 50
+not(state כ=state ס)|psi(כ,ס)=-psi(ס,כ)|occ כ NAND occ ס|sites 20 60
+not(state כ=state ע)|psi(כ,ע)=-psi(ע,כ)|occ כ NAND occ ע|sites 20 70
+not(state כ=state פ)|psi(כ,פ)=-psi(פ,כ)|occ כ NAND occ פ|sites 20 80
+not(state כ=state צ)|psi(כ,צ)=-psi(צ,כ)|occ כ NAND occ צ|sites 20 90
+not(state כ=state ק)|psi(כ,ק)=-psi(ק,כ)|occ כ NAND occ ק|sites 20 100
+not(state כ=state ר)|psi(כ,ר)=-psi(ר,כ)|occ כ NAND occ ר|sites 20 200
+not(state כ=state ש)|psi(כ,ש)=-psi(ש,כ)|occ כ NAND occ ש|sites 20 300
+not(state כ=state ת)|psi(כ,ת)=-psi(ת,כ)|occ כ NAND occ ת|sites 20 400
+not(state ל=state מ)|psi(ל,מ)=-psi(מ,ל)|occ ל NAND occ מ|sites 30 40
+not(state ל=state נ)|psi(ל,נ)=-psi(נ,ל)|occ ל NAND occ נ|sites 30 50
+not(state ל=state ס)|psi(ל,ס)=-psi(ס,ל)|occ ל NAND occ ס|sites 30 60
+not(state ל=state ע)|psi(ל,ע)=-psi(ע,ל)|occ ל NAND occ ע|sites 30 70
+not(state ל=state פ)|psi(ל,פ)=-psi(פ,ל)|occ ל NAND occ פ|sites 30 80
+not(state ל=state צ)|psi(ל,צ)=-psi(צ,ל)|occ ל NAND occ צ|sites 30 90
+not(state ל=state ק)|psi(ל,ק)=-psi(ק,ל)|occ ל NAND occ ק|sites 30 100
+not(state ל=state ר)|psi(ל,ר)=-psi(ר,ל)|occ ל NAND occ ר|sites 30 200
+not(state ל=state ש)|psi(ל,ש)=-psi(ש,ל)|occ ל NAND occ ש|sites 30 300
+not(state ל=state ת)|psi(ל,ת)=-psi(ת,ל)|occ ל NAND occ ת|sites 30 400
+not(state מ=state נ)|psi(מ,נ)=-psi(נ,מ)|occ מ NAND occ נ|sites 40 50
+not(state מ=state ס)|psi(מ,ס)=-psi(ס,מ)|occ מ NAND occ ס|sites 40 60
+not(state מ=state ע)|psi(מ,ע)=-psi(ע,מ)|occ מ NAND occ ע|sites 40 70
+not(state מ=state פ)|psi(מ,פ)=-psi(פ,מ)|occ מ NAND occ פ|sites 40 80
+not(state מ=state צ)|psi(מ,צ)=-psi(צ,מ)|occ מ NAND occ צ|sites 40 90
+not(state מ=state ק)|psi(מ,ק)=-psi(ק,מ)|occ מ NAND occ ק|sites 40 100
+not(state מ=state ר)|psi(מ,ר)=-psi(ר,מ)|occ מ NAND occ ר|sites 40 200
+not(state מ=state ש)|psi(מ,ש)=-psi(ש,מ)|occ מ NAND occ ש|sites 40 300
+not(state מ=state ת)|psi(מ,ת)=-psi(ת,מ)|occ מ NAND occ ת|sites 40 400
+not(state נ=state ס)|psi(נ,ס)=-psi(ס,נ)|occ נ NAND occ ס|sites 50 60
+not(state נ=state ע)|psi(נ,ע)=-psi(ע,נ)|occ נ NAND occ ע|sites 50 70
+not(state נ=state פ)|psi(נ,פ)=-psi(פ,נ)|occ נ NAND occ פ|sites 50 80
+not(state נ=state צ)|psi(נ,צ)=-psi(צ,נ)|occ נ NAND occ צ|sites 50 90
+not(state נ=state ק)|psi(נ,ק)=-psi(ק,נ)|occ נ NAND occ ק|sites 50 100
+not(state נ=state ר)|psi(נ,ר)=-psi(ר,נ)|occ נ NAND occ ר|sites 50 200
+not(state נ=state ש)|psi(נ,ש)=-psi(ש,נ)|occ נ NAND occ ש|sites 50 300
+not(state נ=state ת)|psi(נ,ת)=-psi(ת,נ)|occ נ NAND occ ת|sites 50 400
+not(state ס=state ע)|psi(ס,ע)=-psi(ע,ס)|occ ס NAND occ ע|sites 60 70
+not(state ס=state פ)|psi(ס,פ)=-psi(פ,ס)|occ ס NAND occ פ|sites 60 80
+not(state ס=state צ)|psi(ס,צ)=-psi(צ,ס)|occ ס NAND occ צ|sites 60 90
+not(state ס=state ק)|psi(ס,ק)=-psi(ק,ס)|occ ס NAND occ ק|sites 60 100
+not(state ס=state ר)|psi(ס,ר)=-psi(ר,ס)|occ ס NAND occ ר|sites 60 200
+not(state ס=state ש)|psi(ס,ש)=-psi(ש,ס)|occ ס NAND occ ש|sites 60 300
+not(state ס=state ת)|psi(ס,ת)=-psi(ת,ס)|occ ס NAND occ ת|sites 60 400
+not(state ע=state פ)|psi(ע,פ)=-psi(פ,ע)|occ ע NAND occ פ|sites 70 80
+not(state ע=state צ)|psi(ע,צ)=-psi(צ,ע)|occ ע NAND occ צ|sites 70 90
+not(state ע=state ק)|psi(ע,ק)=-psi(ק,ע)|occ ע NAND occ ק|sites 70 100
+not(state ע=state ר)|psi(ע,ר)=-psi(ר,ע)|occ ע NAND occ ר|sites 70 200
+not(state ע=state ש)|psi(ע,ש)=-psi(ש,ע)|occ ע NAND occ ש|sites 70 300
+not(state ע=state ת)|psi(ע,ת)=-psi(ת,ע)|occ ע NAND occ ת|sites 70 400
+not(state פ=state צ)|psi(פ,צ)=-psi(צ,פ)|occ פ NAND occ צ|sites 80 90
+not(state פ=state ק)|psi(פ,ק)=-psi(ק,פ)|occ פ NAND occ ק|sites 80 100
+not(state פ=state ר)|psi(פ,ר)=-psi(ר,פ)|occ פ NAND occ ר|sites 80 200
+not(state פ=state ש)|psi(פ,ש)=-psi(ש,פ)|occ פ NAND occ ש|sites 80 300
+not(state פ=state ת)|psi(פ,ת)=-psi(ת,פ)|occ פ NAND occ ת|sites 80 400
+not(state צ=state ק)|psi(צ,ק)=-psi(ק,צ)|occ צ NAND occ ק|sites 90 100
+not(state צ=state ר)|psi(צ,ר)=-psi(ר,צ)|occ צ NAND occ ר|sites 90 200
+not(state צ=state ש)|psi(צ,ש)=-psi(ש,צ)|occ צ NAND occ ש|sites 90 300
+not(state צ=state ת)|psi(צ,ת)=-psi(ת,צ)|occ צ NAND occ ת|sites 90 400
+not(state ק=state ר)|psi(ק,ר)=-psi(ר,ק)|occ ק NAND occ ר|sites 100 200
+not(state ק=state ש)|psi(ק,ש)=-psi(ש,ק)|occ ק NAND occ ש|sites 100 300
+not(state ק=state ת)|psi(ק,ת)=-psi(ת,ק)|occ ק NAND occ ת|sites 100 400
+not(state ר=state ש)|psi(ר,ש)=-psi(ש,ר)|occ ר NAND occ ש|sites 200 300
+not(state ר=state ת)|psi(ר,ת)=-psi(ת,ר)|occ ר NAND occ ת|sites 200 400
+not(state ש=state ת)|psi(ש,ת)=-psi(ת,ש)|occ ש NAND occ ת|sites 300 400
+# the whole: a lattice
+held pauli lattice=torus of 22 sites by value 1 2 3 4 5 6 7 8 9 10 20 30 40 50 60 70 80 90 100 200 300 400|each site has two spins, reg and rem
+held pauli site 1=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of א
+held pauli site 2=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ב
+held pauli site 3=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ג
+held pauli site 4=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ד
+held pauli site 5=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ה
+held pauli site 6=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ו
+held pauli site 7=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ז
+held pauli site 8=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ח
+held pauli site 9=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ט
+held pauli site 10=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of י
+held pauli site 20=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of כ
+held pauli site 30=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ל
+held pauli site 40=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of מ
+held pauli site 50=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of נ
+held pauli site 60=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ס
+held pauli site 70=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ע
+held pauli site 80=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of פ
+held pauli site 90=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of צ
+held pauli site 100=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ק
+held pauli site 200=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ר
+held pauli site 300=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ש
+held pauli site 400=occ reg + occ rem at most 2|occ reg at most 1|occ rem at most 1|home of ת
+held pauli fill=sum over all sites and spins of occ = number of letters|at most 44 = 22 sites by 2 spins|one more letter has nowhere to go: it must climb to a new level, load not lost
+held pauli neighbours=site x reads the occ of its two torus neighbours before it writes|a full neighbour pushes, it never doubles|the pressure is the load, felt not counted
+held pauli determinant=psi of all letters = det of the matrix phi_i(state_j)|two equal rows give det 0|the lattice is the antisymmetric whole
+bug pauli binary=occ is 0 or 1, a cut in the flow; kept as the seed of the latch, not corrected
