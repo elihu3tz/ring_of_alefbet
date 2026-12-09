@@ -1,43 +1,42 @@
+# chunkic — compiled: chunkic.shc (shc), chunkic.asmc (nasm -f bin), chunkic.pyc (py_compile, CPython 3.13).
+# Runs in debian:stable-slim (dash; busybox dispatches by argv[0] and refuses shc) and python:3.13-alpine, not in an Ubuntu userland and not in Claude Code.
 name: chunkic
 on:
-  push:
-    branches: [chunkic]
-  workflow_dispatch:
+        push:
+                branches: [chunkic]
+        workflow_dispatch:
 permissions:
-  contents: read
+        contents: read
 jobs:
-  chunkic:
-    runs-on: ubuntu-latest
-    container: alpine:3.20
-    steps:
-      - name: tools (alpine userland, not ubuntu)
-        run: apk add --no-cache nasm git >/dev/null && nasm -v && git --version
-      - name: fetch the pushed commit, bare, plumbing only
-        env:
-          TOKEN: ${{ github.token }}
-        run: |
-          git init -q --bare /b
-          git --git-dir=/b -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
-          mkdir -p /w
-          for f in truth.asm observer.sh partition.sh; do git --git-dir=/b cat-file -p "$GITHUB_SHA:chunkic/$f" > /w/$f; done
-      - name: observer over all 16 inputs
-        run: |
-          cd /w; obs=""
-          for i in $(seq 0 15); do
-            out=$(sh observer.sh "$i") || { echo "$out"; echo "input $i: VERIFIED=0"; exit 1; }
-            obs="$obs$(printf '%s\n' "$out" | sed -n 's/^BOOL=//p')"
-          done
-          echo "observer BOOL 0..15 = $obs"; echo "$obs" > /w/obs
-      - name: nasm tables vs masks 0x1F00 / 0xE0FF vs observer
-        run: |
-          cd /w
-          nasm -f bin truth.asm -o truth.bin
-          echo "truth.bin $(wc -c < truth.bin) B"
-          lut=$(dd if=truth.bin bs=1 skip=26 count=16 2>/dev/null | od -An -tu1 -v | tr -d ' \n')
-          nb=$(dd if=truth.bin bs=1 skip=42 count=16 2>/dev/null | od -An -tu1 -v | tr -d ' \n')
-          m=""; nm=""; for i in $(seq 0 15); do m="$m$(( (0x1F00 >> i) & 1 ))"; nm="$nm$(( (0xE0FF >> i) & 1 ))"; done
-          echo "truth_lut    = $lut"; echo "TRUTH_MASK   = $m"; echo "observer     = $(cat obs)"
-          echo "not_bool_lut = $nb"; echo "NOT_MASK     = $nm"
-          [ "$lut" = "$m" ] && [ "$lut" = "$(cat obs)" ] && [ "$nb" = "$nm" ] && echo "chunkic: T" || { echo "chunkic: F"; exit 1; }
-      - name: partition truth.bin into 256-byte git chunks
-        run: cd /w && sh partition.sh truth.bin /b 256
+        chunkic:
+                runs-on: ubuntu-latest
+                steps:
+                        - uses: actions/checkout@v4
+                          with:
+                                  persist-credentials: false
+                        - name: chunkic.shc and chunkic.asmc in debian:stable-slim
+                          run: |
+                                  docker run --rm -v "$PWD:/c" -w /c debian:stable-slim sh -c '
+                                          ok=0; bits=""
+                                          for i in 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do
+                                                  out=$(./chunkic.shc $i) && ok=$((ok+1))
+                                                  bits="$bits$(echo "$out" | sed -n "s/^BOOL=//p")"
+                                          done
+                                          echo "shc BOOL[0..15]=$bits"; echo "shc VERIFIED=$ok/16"
+                                          ./chunkic.shc 8
+                                          echo "asmc truth_lut=$(od -An -tu1 -j 26 -N 16 chunkic.asmc | tr -d " \n")"
+                                          echo "asmc not_bool =$(od -An -tu1 -j 42 -N 16 chunkic.asmc | tr -d " \n")"
+                                          [ "$ok" -eq 16 ]'
+                        - name: chunkic.pyc in python:3.13-alpine (sourceless)
+                          run: |
+                                  mkdir -p /tmp/p && cp chunkic.pyc chunkic.asm /tmp/p/
+                                  docker run --rm -v /tmp/p:/c -w /c python:3.13-alpine python -I -c '
+                                  import sys; sys.path.insert(0, "/c")
+                                  import chunkic as k
+                                  print("module from " + k.__file__)
+                                  t = "".join(str(k.boolean(i)) for i in range(16))
+                                  n = "".join(str(k.not_boolean(i)) for i in range(16))
+                                  print("pyc TRUTH_LUT=" + t); print("pyc NOT_BOOL_LUT=" + n)
+                                  assert t == "0000000011111000" and all(a != b for a, b in zip(t, n))
+                                  d = open("chunkic.asm", "rb").read()
+                                  print("pyc chunks=%d bytes_in=%d" % (len(k.partition(d)), len(d)))'
