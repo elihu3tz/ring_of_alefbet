@@ -1,0 +1,36 @@
+; SSEM / Manchester Baby
+; decoded from the 32-bit words: function = bits 13-15, line = bits 0-4
+; 26 = A (kit = 1), 27 = B (KIT = 0), 28 = -1
+
+00 NUM  0
+01 LDN  26    ; A = kit
+02 STO  23
+03 LDN  23
+04 STO  30    ; copy of A
+05 LDN  27    ; B = KIT
+06 STO  23
+07 LDN  23
+08 STO  31    ; copy of B
+09 LDN  30
+10 SUB  28
+11 STO  24    ; NOT_A = 1 - A
+12 LDN  31
+13 SUB  28
+14 STO  25    ; NOT_B = 1 - B
+15 LDN  30
+16 SUB  31
+17 SUB  28
+18 STO  23
+19 LDN  23
+20 SUB  28
+21 STO  29    ; A + B
+22 HALT
+23 NUM  0
+24 NUM  0
+25 NUM  0
+26 NUM  1
+27 NUM  0
+28 NUM  -1
+29 NUM  0
+30 NUM  0
+31 NUM  0

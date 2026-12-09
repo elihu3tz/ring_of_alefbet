@@ -1,0 +1,50 @@
+{
+  "experiment_owner": "elihu3tz",
+  "run_id": "45764322780",
+  "attempt": "2",
+  "source_commit": "912f0ef490de2964e7fc2518fad48d0885e7ad88",
+  "lanes": [
+    {
+      "direction": "forward",
+      "status": "T",
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "elapsed_seconds": 0.817138,
+      "max_residual": "1.1110609869976436401002102706979099368357640678508e-59",
+      "precision_decimal_digits": 60,
+      "mpmath_version": "1.3.0",
+      "canonical_results_sha256": "5714c64b952bcabcaba4249d47d5b73e1cd13594287af9832253cd31f0c4e2e3",
+      "source_commit": "912f0ef490de2964e7fc2518fad48d0885e7ad88",
+      "run_id": "45764322780",
+      "reference_riemann_commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "scope": "Finite numerical sign-change and residual checks for selected known zeros; no proof of RH, no rigorous interval certificate, no verification of the published Lean proof.",
+      "numeric_exit": 0,
+      "lean_exit": 0,
+      "engine": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    },
+    {
+      "direction": "reverse",
+      "status": "T",
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "elapsed_seconds": 0.854265,
+      "max_residual": "1.1110609869976436401002102706979099368357640678508e-59",
+      "precision_decimal_digits": 60,
+      "mpmath_version": "1.3.0",
+      "canonical_results_sha256": "5714c64b952bcabcaba4249d47d5b73e1cd13594287af9832253cd31f0c4e2e3",
+      "source_commit": "912f0ef490de2964e7fc2518fad48d0885e7ad88",
+      "run_id": "45764322780",
+      "reference_riemann_commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+      "scope": "Finite numerical sign-change and residual checks for selected known zeros; no proof of RH, no rigorous interval certificate, no verification of the published Lean proof.",
+      "numeric_exit": 0,
+      "lean_exit": 0,
+      "engine": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+    }
+  ],
+  "numeric_total_pass": 60,
+  "lean_certificate_pass": 2,
+  "canonical_results_match": true,
+  "scope": "Finite numerical checks on selected known zeros and Lean integer assertions on reported measurements. No RH proof, rigorous interval verification, or verification of the published proof."
+}

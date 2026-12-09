@@ -1,0 +1,35 @@
+# branches: the letters' DAG on GitHub by fork and branch only; every line is one new branch at a commit already on the remote
+# branches at 2026-11-24T15:10:50Z UTC; no commit, no merge, no force, no delete; all under nasm/dag/
+branch nasm/dag/500=f7e723877962|node ך 500: fork of כ 20|added
+branch nasm/dag/600=9c6e6b1fe112|node ם 600: fork of מ 40|added
+branch nasm/dag/700=c2d27f70fb21|node ן 700: fork of נ 50|added
+branch nasm/dag/800=2049d679553d|node ף 800: fork of פ 80|added
+branch nasm/dag/900=12d13e99970d|node ץ 900: fork of צ 90|added
+branch nasm/dag/1+2=8ebcd208ed25|edge א→ב: fork of א, 1+2=3|added
+branch nasm/dag/2+3=83972a972126|edge ב→ג: fork of ב, 2+3=5|added
+branch nasm/dag/3+4=97449c6c1a35|edge ג→ד: fork of ג, 3+4=7|added
+branch nasm/dag/4+5=23f1f2e93246|edge ד→ה: fork of ד, 4+5=9|added
+branch nasm/dag/5+6=bbd24c64a932|edge ה→ו: fork of ה, 5+6=11|added
+branch nasm/dag/6+7=742cc9f32681|edge ו→ז: fork of ו, 6+7=13|added
+branch nasm/dag/7+8=a627f1bdc2ac|edge ז→ח: fork of ז, 7+8=15|added
+branch nasm/dag/8+9=c312e0f0169a|edge ח→ט: fork of ח, 8+9=17|added
+branch nasm/dag/9+10=67a55e25ff90|edge ט→י: fork of ט, 9+10=19|added
+branch nasm/dag/10+20=57df3712e418|edge י→כ: fork of י, 10+20=30|added
+branch nasm/dag/20+30=f7e723877962|edge כ→ל: fork of כ, 20+30=50|added
+branch nasm/dag/30+40=8a88f09c7250|edge ל→מ: fork of ל, 30+40=70|added
+branch nasm/dag/40+50=9c6e6b1fe112|edge מ→נ: fork of מ, 40+50=90|added
+branch nasm/dag/50+60=c2d27f70fb21|edge נ→ס: fork of נ, 50+60=110|added
+branch nasm/dag/60+70=274766d0d9f9|edge ס→ע: fork of ס, 60+70=130|added
+branch nasm/dag/70+80=a77da68917b6|edge ע→פ: fork of ע, 70+80=150|added
+branch nasm/dag/80+90=2049d679553d|edge פ→צ: fork of פ, 80+90=170|added
+branch nasm/dag/90+100=12d13e99970d|edge צ→ק: fork of צ, 90+100=190|added
+branch nasm/dag/100+200=10fc35b5cba1|edge ק→ר: fork of ק, 100+200=300|added
+branch nasm/dag/200+300=02b348dfd788|edge ר→ש: fork of ר, 200+300=500|added
+branch nasm/dag/300+400=472002bf77e6|edge ש→ת: fork of ש, 300+400=700|added
+branch nasm/dag/400+500=39e4d7fceeca|edge ת→ך: fork of ת, 400+500=900|added
+branch nasm/dag/500+600=f7e723877962|edge ך→ם: fork of ך, 500+600=1100|added
+branch nasm/dag/600+700=9c6e6b1fe112|edge ם→ן: fork of ם, 600+700=1300|added
+branch nasm/dag/700+800=c2d27f70fb21|edge ן→ף: fork of ן, 700+800=1500|added
+branch nasm/dag/800+900=2049d679553d|edge ף→ץ: fork of ף, 800+900=1700|added
+branch nasm/dag/900+1000=8ebcd208ed25|edge א→ץ: fork of א (as 1000), 900+1000=1900|added
+held branches=32 planned|32 on the remote|faults 0

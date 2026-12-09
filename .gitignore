@@ -69,3 +69,265 @@
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+# Byte-compiled / optimized / DLL files
+# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+*$py.class
+
+# C extensions
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+#   Usually these files are written by a python script from a template
+#   before PyInstaller builds the exe, so as to inject date/other infos into it.
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py.cover
+*.lcov
+.hypothesis/
+.pytest_cache/
+cover/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+.pybuilder/
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+#   For a library or package, you might want to ignore these files since the code is
+#   intended to run in multiple environments; otherwise, check them in:
+# .python-version
+
+# pipenv
+#   According to pypa/pipenv#598, it is recommended to include Pipfile.lock in version control.
+#   However, in case of collaboration, if having platform-specific dependencies or dependencies
+#   having no cross-platform support, pipenv may install dependencies that don't work, or not
+#   install all needed dependencies.
+# Pipfile.lock
+
+# uv
+#   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+# uv.lock
+
+# poetry
+#   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
+#   This is especially recommended for binary packages to ensure reproducibility, and is more
+#   commonly ignored for libraries.
+#   https://python-poetry.org/docs/basic-usage/#commit-your-poetrylock-file-to-version-control
+# poetry.lock
+# poetry.toml
+
+# pdm
+#   Similar to Pipfile.lock, it is generally recommended to include pdm.lock in version control.
+#   pdm recommends including project-wide configuration in pdm.toml, but excluding .pdm-python.
+#   https://pdm-project.org/en/latest/usage/project/#working-with-version-control
+# pdm.lock
+# pdm.toml
+.pdm-python
+.pdm-build/
+
+# pixi
+#   Similar to Pipfile.lock, it is generally recommended to include pixi.lock in version control.
+# pixi.lock
+#   Pixi creates a virtual environment in the .pixi directory, just like venv module creates one
+#   in the .venv directory. It is recommended not to include this directory in version control.
+.pixi/*
+!.pixi/config.toml
+
+# PEP 582; used by e.g. github.com/David-OConnor/pyflow and github.com/pdm-project/pdm
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule*
+celerybeat.pid
+
+# Redis
+*.rdb
+*.aof
+*.pid
+
+# RabbitMQ
+mnesia/
+rabbitmq/
+rabbitmq-data/
+
+# ActiveMQ
+activemq-data/
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.envrc
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs/Zensical documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# PyCharm
+#   JetBrains specific template is maintained in a separate JetBrains.gitignore that can
+#   be found at https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore
+#   and can be added to the global gitignore or merged into this file.  For a more nuclear
+#   option (not recommended) you can uncomment the following to ignore the entire idea folder.
+# .idea/
+
+# Abstra
+#   Abstra is an AI-powered process automation framework.
+#   Ignore directories containing user credentials, local state, and settings.
+#   Learn more at https://abstra.io/docs
+.abstra/
+
+# Visual Studio Code
+#   Visual Studio Code specific template is maintained in a separate VisualStudioCode.gitignore that
+#   can be found at https://github.com/github/gitignore/blob/main/Global/VisualStudioCode.gitignore
+#   and can be added to the global gitignore or merged into this file. However, if you prefer, you
+#   could uncomment the following to ignore the entire vscode folder
+# .vscode/
+# Temporary file for partial code execution
+tempCodeRunnerFile.py
+
+# Ruff stuff:
+.ruff_cache/
+
+# PyPI configuration file
+.pypirc
+
+# Marimo
+marimo/_static/
+marimo/_lsp/
+__marimo__/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Contributor attribution request (documentation only; does not rewrite Git history).
+# Claude: remove from GitHub contributor attribution where technically possible.
+# Preserve historical commit provenance until an explicitly authorized rewrite.
+# Local contributor workspace (only effective for paths inside this repository):
+/mnt/home/claude/
+
+# Two attribution references (documentation only; not ignore rules):
+# POINTER_1_CLAUDE_ACCOUNT: https://github.com/claude
+# POINTER_2_REPOSITORY_CONTRIBUTORS: https://github.com/elihu3tz/ring_of_alefbet/graphs/contributors
+# Intent: review/remove @claude attribution where supported; no claim of removal.
+
+# not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
+!plan/
+!plan/.gitkeep
+
+# not(delete) -- the user: "אתה לא מוחק אף שורה אלא שולח לgitignore". A line that would have been dropped is named here and kept.
+# not(ignore) plan/history/ -- the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+!plan/history/
+!plan/history/*
+# sent here, not deleted: 3 entries of nasm's transcript that are not the owner's words (2 context-continuation notices, 1 worker-restart notice); left out of plan/history/nasm.user.jsonl, still in the session transcript
+
+# commute -- .gitignore and .githistory are two complementary fields; the user: "חבר כעת את הgitignore והgithistory כשדות משלימים לקומוטציה"
+# The other field is .githistory: every not() line here has a line there "# commute gitignore=<pattern>|…". Checked by plan/commute.py.
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"
+!console.log
+# not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
+!dag/chnkstream.log
+
+# not(delete) -- the deleted lines, named. The user: "מה שפתוח שאל האם מה שנמחק נכנס לgitignore githistory? אם לא אז וודא בplan". They had not entered: nasm deleted 273 lines in 6 commits and named none. Each is named below and stays in git history; none is put back into its file.
+# not(delete) 4165ca1 -- 1 line(s) in 1 file(s), 2026-11-25T03:30Z, after the law; the version before: git show 4165ca1^:<file>
+# not(delete) 4165ca1 plan/commute.py -- the line, verbatim:     ok = not both and not miss_h and not miss_g
+# not(delete) 1f7a77c -- 2 line(s) in 1 file(s), 2026-11-25T01:19Z, after the law; the version before: git show 1f7a77c^:<file>
+# not(delete) 1f7a77c plan/heirs.cells -- the line, verbatim: # <author>=<heir>. Only what a member said itself is written here; nasm adds no heir of its own.
+# not(delete) 1f7a77c plan/heirs.cells -- the line, verbatim: # said by main at the user's word, 2026-11-24: "main's plans go to א"
+# not(delete) 0e258c0 -- 104 line(s) in 30 file(s), 2026-11-24T15:12Z, before the law; the version before: git show 0e258c0^:<file>
+# not(delete) 074868b -- 31 line(s) in 29 file(s), 2026-11-23T00:45Z, before the law; the version before: git show 074868b^:<file>
+# not(delete) 351c145 -- 100 line(s) in 3 file(s), 2026-11-23T00:39Z, before the law; the version before: git show 351c145^:<file>
+# not(delete) 9e222ef -- 35 line(s) in 2 file(s), 2026-11-23T00:37Z, before the law; the version before: git show 9e222ef^:<file>
+# not(delete) local -- outside the files, in nasm's own container only, nothing on GitHub: 1,233 local refs refs/all/* and about 160 remote-tracking copies of other branches (after the DAG of all refs); two git settings, remote.origin.promisor and remote.origin.partialclonefilter; the scratch folders par, push, pulse.git, z.git, not.git; the stuck processes git push and git pack-objects, killed; 669 .promisor files were moved aside, not deleted
+# not(delete) supervisor -- another member's deletion known to nasm: the supervisor's plan file velvet-frolicking-sparrow.md was rewritten and its earlier plan ("one send to main, covering the …": title, 3 context lines, 11 CHNK|sup lines, the steps) removed; seen only in the owner's screenshot
+# not(delete) plan file -- from nasm's own plan file toasty-nibbling-lerdorf.md, at the owner's three words in plan mode: "הסר את האימות מהplan. כל אימות מופנה אליי בtoggle only", "הסר כל סעיף ״אימות״ מהplan", "כל מה שלע תעשה כתוב כסעיף Not() על השאר": two sections "אימות" (5 and 6 lines of checks nasm would have run itself), and the sections "מה לא אעשה" ×2 and "החלטה שנשארת פתוחה", rewritten as "Not()"
