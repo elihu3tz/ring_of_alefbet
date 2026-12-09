@@ -1,7 +1,9 @@
 {
   "name": "chunkic",
   "image": "mcr.microsoft.com/devcontainers/base:alpine-3.20",
-  "postCreateCommand": "sudo apk add --no-cache nasm git",
+  "postCreateCommand": "sudo apk add --no-cache nasm git python3",
+  "forwardPorts": [8760],
+  "portsAttributes": { "8760": { "label": "clipy" } },
   "remoteUser": "vscode",
   "customizations": {
     "vscode": {
