@@ -1,0 +1,57 @@
+# hop.yml — pass the pulse one station: hop i goes from station i-1 to station i, then dispatches hop i+1.
+# Ring order א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת, and hop 22 is ת → א (the close).
+# Each station passes NOT(value) in K3: NOT(T)=F, NOT(F)=T, NOT(U)=U. A station with no refs/agents/<x>/head
+# is carried, silent: it leaves U, and U stays U to the end.
+# The pulse at a station has the station's head as first parent (fast-forward) and the previous pulse as second parent,
+# so the "from" of every hop is written in the DAG. Nothing is deleted; no content changes.
+name: hop · pass the pulse
+on:
+  workflow_dispatch:
+    inputs:
+      i: {required: true, type: string}
+      prev: {required: true, type: string}
+      v: {required: true, type: string}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ring-hop
+  cancel-in-progress: false
+jobs:
+  hop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hop
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          I: ${{ inputs.i }}
+          PREV: ${{ inputs.prev }}
+          VIN: ${{ inputs.v }}
+        run: |
+          set -euo pipefail
+          L=(א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת)
+          n=${#L[@]}
+          if [ "$I" -gt "$n" ]; then exit 0; fi
+          s=${L[$((I % n))]}; from=${L[$((I-1))]}
+          git init -q h && cd h
+          git config user.name "ring-wake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          ref="refs/agents/$s/head"
+          git fetch -q --depth=1 "$url" "$PREV"
+          if git fetch -q --depth=1 "$url" "+$ref:$ref" 2>/dev/null; then
+            case "$VIN" in T) v=F;; F) v=T;; *) v=U;; esac
+            head=$(git rev-parse "$ref"); tree=$(git rev-parse "$ref^{tree}")
+            out=$(GIT_AUTHOR_NAME="$s" git commit-tree "$tree" -p "$head" -p "$PREV" -m "pulse: $from → $s, hop $I, in=$VIN out=$v")
+            git push -q "$url" "$out:$ref"
+            echo "CHNK|$s|$from|hop|$I|in=$VIN|out=$v|${head:0:7} -> ${out:0:7}"
+          else
+            v=U; out="$PREV"
+            echo "CHNK|$s|$from|hop|$I|in=$VIN|out=U|no refs/agents/$s/head: carried, silent"
+          fi
+          if [ "$I" -lt "$n" ]; then
+            gh workflow run hop.yml -R "$REPO" --ref state -f i=$((I+1)) -f prev="$out" -f v="$v"
+          else
+            echo "CHNK|א|ת|close|$I|out=$v|the pulse returned to א"
+          fi

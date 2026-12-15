@@ -1,0 +1,26 @@
+{
+ "$template": "understanding.v1",
+ "order": [
+  "snap",
+  "side",
+  "by",
+  "reg",
+  "value",
+  "validity",
+  "unknown",
+  "and_weak",
+  "and_strong",
+  "items",
+  "evidence"
+ ],
+ "reg": "6 trits, item 1 = bit 5 … item 6 = bit 0; T=value 1 validity 1 · F=value 0 validity 1 · U=value 0 validity 0",
+ "items": [
+  "NOT/parity",
+  "toggles/state",
+  "carried/#F",
+  "BUCKET",
+  "C01",
+  "FONT"
+ ],
+ "rule": "append only: a new snapshot is a new file; a line is never edited; U counts as unknown, not F"
+}
