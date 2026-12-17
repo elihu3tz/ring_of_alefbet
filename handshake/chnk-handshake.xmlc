@@ -2,7 +2,7 @@
 <!-- chnk-handshake.xmlc · a packfile in XML. Unpack: sh unpack.sh chnk-handshake.xmlc DIR -->
 <xmlc format="xmlc/1" name="chnk-handshake" mode="AUDIT_ONLY" auto_activate="false">
   <run>/bin/bash chnk-handshake send weights_accum.chnk | /bin/bash chnk-handshake check</run>
-  <file path="chnk-handshake" section="run" bytes="5428"><![CDATA[
+  <file path="chnk-handshake" section="run" bytes="6175"><![CDATA[
 #!/bin/bash
 # chnk-handshake: a handshake helper for the checker, around chnk_accum.sh.
 #
@@ -18,7 +18,7 @@
 #   CHNK|...                       <bytes> bytes of records
 #
 # Checker answers with one line, and the Linux exit status carries the result:
-#   ACK chnk/1 <bytes> <records> <status> <K3> <SPECTRAL> <SUCCESS>
+#   ACK chnk/1 <bytes> <records> <status> <K3> <SPECTRAL> <NAND> <NAND(NAND)> <NAND(XOR)>
 #   NAK chnk/1 <bytes said> <bytes got>        (transfer cut or padded: law not run)
 #
 #   status  0  -> T   every accumulation law holds
@@ -31,10 +31,14 @@
 # CHNK_FORMAT=yml  the same YAML with lower-case keys: lc = ${k,,}, LC = ${k^^}.
 # CHNK_FORMAT=wrapup prints one JSON object in the WrapUp shape:
 #   {"recap": "...", "ask": "...", "actions": [{"label": "..."}], "blocked": true}
-#   SUCCESS=T -> recap only (nothing pending); F or U, and NAK -> recap + ask + 2 labels, blocked.
+#   NAND(NAND)=T -> recap only (nothing pending); F or U, and NAK -> recap + ask + 2 labels, blocked.
 #
 # SPECTRAL (bytes against SPECTRAL_MIN=300): UNKNOWN -> U, >= 300 -> T, < 300 -> F.
-# GATE: SUCCESS = KAND(RESULT, SPECTRAL), Kleene AND. K3 bits: T=0b10 F=0b01 U=0b00.
+# GATE (the owner: an agent works in XOR/AND; the checker adds NOT, so it works in NAND):
+#   SUCCESS    = NAND(RESULT, SPECTRAL)
+#   NAND(NAND) = NOT(SUCCESS)               the checker's NOT over the NAND
+#   NAND(XOR)  = NOT(XOR(RESULT, SPECTRAL)) the checker's NOT over the XOR
+# Kleene: NOT(U)=U; AND: F wins, then U; XOR: U if any U. K3 bits: T=0b10 F=0b01 U=0b00.
 #
 # The checker does not read, hash or compare record contents itself: it counts
 # bytes (wc -c), and leaves every rule to chnk_accum.sh, unchanged, beside it.
@@ -52,6 +56,12 @@ kand() {                # Kleene AND
   if [[ $1 == F || $2 == F ]]; then echo F
   elif [[ $1 == T && $2 == T ]]; then echo T
   else echo U; fi
+}
+knot() { case $1 in T) echo F;; F) echo T;; *) echo U;; esac; }
+kxor() {                # Kleene XOR
+  if [[ $1 == U || $2 == U ]]; then echo U
+  elif [[ $1 != "$2" ]]; then echo T
+  else echo F; fi
 }
 bits() { case $1 in T) echo 0b10;; F) echo 0b01;; *) echo 0b00;; esac; }
 
@@ -85,24 +95,26 @@ check)
   sp=$(spectral "$got")
   ratio=$(awk -v b="$got" -v m="$SPECTRAL_MIN" 'BEGIN{printf "%.7f", b/m}')
   delta=$((got - SPECTRAL_MIN))
-  ok=$(kand "$k" "$sp")
+  ok=$(knot "$(kand "$k" "$sp")")
+  nn=$(knot "$ok")
+  nx=$(knot "$(kxor "$k" "$sp")")
   case ${CHNK_FORMAT:-} in
   mlc)
-    printf '.CHNK\n\n        PROTO           = "chnk/1"\n        BYTES           = %s\n        RECORDS         = %s\n        STATUS          = %s\n\n        RESULT          = %s\n        SPECTRAL        = %s\n        SPECTRAL_RATIO  = %s\n        SPECTRAL_DELTA  = %s\n\n        LIVE_OPERATIONS = 0\n\n.END\n\n.GATE\n\n        SUCCESS = %s\n\n.END\n' \
-      "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" ;;
+    printf '.CHNK\n\n        PROTO           = "chnk/1"\n        BYTES           = %s\n        RECORDS         = %s\n        STATUS          = %s\n\n        RESULT          = %s\n        SPECTRAL        = %s\n        SPECTRAL_RATIO  = %s\n        SPECTRAL_DELTA  = %s\n\n        LIVE_OPERATIONS = 0\n\n.END\n\n.GATE\n\n        SUCCESS         = %s\n        NAND(NAND)      = %s\n        NAND(XOR)       = %s\n\n.END\n' \
+      "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" "$nn" "$nx" ;;
   YAML|yml)
-    printf 'CHNK:\n  PROTO: "chnk/1"\n  BYTES: %s\n  RECORDS: %s\n  STATUS: %s\n  RESULT: %s\n  SPECTRAL: %s\n  SPECTRAL_RATIO: %s\n  SPECTRAL_DELTA: %s\n  LIVE_OPERATIONS: 0\nGATE:\n  SUCCESS: %s\n  SUCCESS_BITS: %s\n' \
-      "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" "$(bits "$ok")" |
+    printf 'CHNK:\n  PROTO: "chnk/1"\n  BYTES: %s\n  RECORDS: %s\n  STATUS: %s\n  RESULT: %s\n  SPECTRAL: %s\n  SPECTRAL_RATIO: %s\n  SPECTRAL_DELTA: %s\n  LIVE_OPERATIONS: 0\nGATE:\n  SUCCESS: %s\n  SUCCESS_BITS: %s\n  NAND_NAND: %s\n  NAND_XOR: %s\n' \
+      "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" "$(bits "$ok")" "$nn" "$nx" |
     while IFS= read -r l; do [[ $CHNK_FORMAT == yml && $l =~ ^(\ *)([A-Z_]+): ]] && l="${BASH_REMATCH[1]}${BASH_REMATCH[2],,}:${l#*:}"; printf '%s\n' "$l"; done ;;
   wrapup)
-    r="CHNK chnk/1: $got בתים, $recs רשומות, status $st. RESULT $k, SPECTRAL $sp (יחס $ratio, הפרש $delta). SUCCESS $ok."
-    if [[ $ok == T ]]; then
+    r="CHNK chnk/1: $got בתים, $recs רשומות, status $st. RESULT $k, SPECTRAL $sp (יחס $ratio, הפרש $delta). SUCCESS(NAND) $ok, NAND(NAND) $nn, NAND(XOR) $nx."
+    if [[ $nn == T ]]; then
       printf '{"recap": "%s"}\n' "$r"
     else
-      printf '{"recap": "%s", "ask": "SUCCESS=%s. לשלוח שוב את הבלוק?", "actions": [{"label": "לשלוח שוב"}, {"label": "לעצור"}], "blocked": true}\n' "$r" "$ok"
+      printf '{"recap": "%s", "ask": "NAND(NAND)=%s. לשלוח שוב את הבלוק?", "actions": [{"label": "לשלוח שוב"}, {"label": "לעצור"}], "blocked": true}\n' "$r" "$nn"
     fi ;;
   *)
-    echo "ACK chnk/1 $got $recs $st $k $sp $ok" ;;
+    echo "ACK chnk/1 $got $recs $st $k $sp $ok $nn $nx" ;;
   esac
   exit $st
   ;;
