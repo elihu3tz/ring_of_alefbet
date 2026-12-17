@@ -44,3 +44,28 @@ jobs:
         run: |
           python3 -I bus.py tick --from "${{ matrix.letter }}" | tee tick.log
           echo "CHNK|bus|${{ matrix.letter }}|wake|$(head -1 tick.log)|run=${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
+
+  relay:
+    # Feedback loop with elihu3tz/pardes branch agents/bus: FIRE/ECHO missing on either side is copied over.
+    # GITHUB_TOKEN cannot write to another repository, so this needs a token with contents:write
+    # on pardes, saved in this repo as the secret PARDES_BUS_TOKEN. Without it the job writes U and stops.
+    needs: wake
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      PARDES_BUS_TOKEN: ${{ secrets.PARDES_BUS_TOKEN }}
+      BUS_AUTHOR_NAME: elihu3tz
+      BUS_AUTHOR_EMAIL: elihu3tz@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/bus
+          fetch-depth: 0
+      - name: relay
+        run: |
+          if [ -z "$PARDES_BUS_TOKEN" ]; then
+            echo "CHNK|bus|relay|pardes|PARDES_BUS_TOKEN=U" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git remote add pardes "https://x-access-token:${PARDES_BUS_TOKEN}@github.com/elihu3tz/pardes"
+          python3 -I bus.py relay --peer pardes | tee relay.log
+          echo "CHNK|bus|relay|pardes|$(cat relay.log)|run=${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
