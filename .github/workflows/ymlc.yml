@@ -1,0 +1,26 @@
+# ymlc — runs ymlc/spec.ymlc by its own K3 tables and exports spec + run as a YMLC artifact.
+# Read-only: no git writes, no gate activation (EXECUTION: EXPLICIT_ONLY).
+name: ymlc
+on:
+  push:
+    branches: [chunkic]
+    paths: ["ymlc/**", ".github/workflows/ymlc.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ymlc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q pyyaml
+      - name: run spec.ymlc
+        run: |
+          mkdir -p out
+          cp ymlc/spec.ymlc out/spec.ymlc
+          python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ymlc
+          path: out/
