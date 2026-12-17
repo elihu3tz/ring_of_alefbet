@@ -22,6 +22,8 @@ jobs:
       - name: run ledger (ran / failed)
         id: ledger
         run: python3 ymlc/ledger.py ledger out/ledger
+      - name: SCH-K3 in the R runtime
+        run: Rscript --version && Rscript ymlc/sch_k3.R out/r
       - name: yml cache
         uses: actions/cache/save@v4
         with:
