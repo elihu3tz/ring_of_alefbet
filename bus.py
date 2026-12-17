@@ -7,6 +7,7 @@
   bus.py done  <agent> <task> [note]           close a task you hold
   bus.py fire  --from L --to M|* <line...>     a message becomes a FIRE event
   bus.py tick  --from L                        L writes ECHO only for fires addressed to L (or *)
+  bus.py relay --peer <remote>                 feedback loop: FIRE/ECHO missing on either bus is copied over
   bus.py matrix <bits> [<bits> ...]            NAND tree root of each 6- or 7-bit word, T/F/U
   bus.py selftest                              local bare repo only, never pushes to GitHub
 
@@ -26,7 +27,6 @@ import hashlib, json, os, random, re, subprocess, sys, time
 LOG = "events.jsonl"
 BRANCH = os.environ.get("BUS_BRANCH", "agents/bus")
 REMOTE = os.environ.get("BUS_REMOTE", "origin")
-TRACK = f"refs/remotes/{REMOTE}/{BRANCH}"
 TAG = "bus-event: "
 LETTERS = "אבגדהוזחטיכלמנסעפצקרשת"
 AUTHOR = (os.environ.get("BUS_AUTHOR_NAME", "elihu3tz"),
@@ -75,9 +75,14 @@ def matrix(text):
 
 
 # ---------- read ----------
-def fetch():
-    git("fetch", "-q", REMOTE, f"+refs/heads/{BRANCH}:{TRACK}")
-    return git("rev-parse", TRACK).stdout.strip()
+def track(remote):
+    return f"refs/remotes/{remote}/{BRANCH}"
+
+
+def fetch(remote=None):
+    remote = remote or REMOTE
+    git("fetch", "-q", remote, f"+refs/heads/{BRANCH}:{track(remote)}")
+    return git("rev-parse", track(remote)).stdout.strip()
 
 
 def file_events(commit):
@@ -122,14 +127,16 @@ def make_commit(base, ev, mode):
         tree_id = git("mktree", input="\n".join(rows) + "\n").stdout.strip()
     msg = f"bus: {ev['agent']} {ev['kind']} {ev['task']}\n\n{TAG}{line}\n"
     env = {"GIT_AUTHOR_NAME": AUTHOR[0], "GIT_AUTHOR_EMAIL": AUTHOR[1],
-           "GIT_COMMITTER_NAME": f"bus/{ev['agent']}", "GIT_COMMITTER_EMAIL": AUTHOR[1]}
+           "GIT_COMMITTER_NAME": "bus/relay" if "via" in ev else f"bus/{ev['agent']}",
+           "GIT_COMMITTER_EMAIL": AUTHOR[1]}
     return git("commit-tree", tree_id, "-p", base, input=msg, env=env).stdout.strip()
 
 
-def append(ev_fn, mode, guard=None, tries=int(os.environ.get("BUS_TRIES", "25"))):
+def append(ev_fn, mode, guard=None, tries=int(os.environ.get("BUS_TRIES", "25")), remote=None):
     """ev_fn(events) -> event, or None when there is nothing to write."""
+    remote = remote or REMOTE
     for n in range(tries):
-        base = fetch()
+        base = fetch(remote)
         evs = read(base)
         ev = ev_fn(evs)
         if ev is None:
@@ -139,8 +146,8 @@ def append(ev_fn, mode, guard=None, tries=int(os.environ.get("BUS_TRIES", "25"))
         if guard and (why := guard(evs)):
             return why
         c = make_commit(base, ev, mode)
-        if git("push", "-q", REMOTE, f"{c}:refs/heads/{BRANCH}", check=False).returncode == 0:
-            git("update-ref", TRACK, c)
+        if git("push", "-q", remote, f"{c}:refs/heads/{BRANCH}", check=False).returncode == 0:
+            git("update-ref", track(remote), c)
             return "ok"
         time.sleep(random.uniform(0.2, 1.0) * min(n + 1, 5))
     return "gave-up"
@@ -170,6 +177,25 @@ def echo_for(fire, letter):
     roots = "".join(r for _, r in matrix(fire["note"])) or "U"
     return event(letter, "echo", fire["id"],
                  f"echo={fire['task']}|from={letter}|to={fire['agent']}|root={roots}")
+
+
+RELAY_KINDS = ("fire", "echo")
+
+
+def relay(peer, mode):
+    """Feedback loop between two buses: copy every FIRE/ECHO the other side lacks, both ways.
+    The event id is kept, so a copied event is a duplicate on its way back and the loop stops."""
+    moved = {}
+    for src, dst in ((REMOTE, peer), (peer, REMOTE)):
+        have = {e["id"] for e in read(fetch(dst))}
+        todo = [e for e in read(fetch(src)) if e["kind"] in RELAY_KINDS and e["id"] not in have]
+        n = 0
+        for e in todo:
+            ev = {**e, "via": e.get("via", src)}
+            if append(lambda evs, ev=ev: ev, mode, remote=dst) == "ok":
+                n += 1
+        moved[f"{src}->{dst}"] = n
+    return moved
 
 
 def opt(argv, name, default=None):
@@ -204,6 +230,13 @@ def main(argv):
         return 0
     if cmd == "selftest":
         return selftest()
+    if cmd == "relay":
+        peer = opt(argv, "--peer")
+        if not peer:
+            print("relay needs --peer <git remote name>"); return 2
+        moved = relay(peer, mode)
+        print(" ".join(f"{k}={v}" for k, v in moved.items()))
+        return 0
     if cmd == "fire":
         frm, to = opt(argv, "--from"), opt(argv, "--to", "*")
         line = " ".join(argv).strip()
