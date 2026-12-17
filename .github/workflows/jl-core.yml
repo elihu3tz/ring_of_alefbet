@@ -1,0 +1,31 @@
+# jl-core — every SCH-K3 run (qasm/MOS-FET, pyq, pyc, cache chain, the handshake in bash/reglang/Brainfuck/Zig/Elixir),
+# then the verdict by the Julia core: launcher/FRAME.jl from main, included as it is (CTX_FRAME.AND).
+name: jl-core
+on:
+  push:
+    branches: [chunkic]
+    paths: ["sch-k3/**", "handshake/**", ".github/workflows/jl-core.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  jl-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: the Julia core, FRAME.jl from main
+        run: |
+          mkdir -p sch-k3/out
+          git fetch -q --depth=1 origin main
+          git show FETCH_HEAD:launcher/FRAME.jl > sch-k3/out/FRAME.jl
+          echo "FRAME.jl $(wc -l < sch-k3/out/FRAME.jl) lines, blob $(git rev-parse FETCH_HEAD:launcher/FRAME.jl)"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - uses: mlugg/setup-zig@v1
+        with:
+          version: 0.14.1
+      - name: all runs (CPython 3.12, 3.13, PyPy and Elixir in docker)
+        run: bash sch-k3/run-all.sh
+      - name: verdict by FRAME.jl
+        run: julia sch-k3/core.jl sch-k3/out/FRAME.jl sch-k3/out/k3.txt
