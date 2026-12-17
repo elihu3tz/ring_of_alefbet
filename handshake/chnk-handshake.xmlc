@@ -2,7 +2,7 @@
 <!-- chnk-handshake.xmlc · a packfile in XML. Unpack: sh unpack.sh chnk-handshake.xmlc DIR -->
 <xmlc format="xmlc/1" name="chnk-handshake" mode="AUDIT_ONLY" auto_activate="false">
   <run>sh chnk-handshake send weights_accum.chnk | sh chnk-handshake check</run>
-  <file path="chnk-handshake" section="run" bytes="2039"><![CDATA[
+  <file path="chnk-handshake" section="run" bytes="2643"><![CDATA[
 #!/bin/sh
 # chnk-handshake: a handshake helper for the checker, around chnk_accum.sh.
 #
@@ -23,6 +23,8 @@
 #   status  2  -> U   a bad record: nothing decided
 #   status  3  -> U   NAK: the byte count in HELLO does not match what arrived
 #
+# CHNK_FORMAT=mlc prints the answer as an MLC/1 frame: .CHNK on ACK, .NOT_CHNK on NAK.
+#
 # The checker does not read, hash or compare record contents itself: it counts
 # bytes (wc -c), and leaves every rule to chnk_accum.sh, unchanged, beside it.
 set -u
@@ -42,12 +44,23 @@ check)
   body=$(mktemp); out=$(mktemp); trap 'rm -f "$body" "$out"' EXIT
   cat > "$body"
   got=$(wc -c < "$body" | tr -d ' ')
-  if [ "$got" != "$said" ]; then echo "NAK chnk/1 $said $got"; exit 3; fi
+  if [ "$got" != "$said" ]; then
+    if [ "${CHNK_FORMAT:-}" = mlc ]; then
+      printf '.NOT_CHNK\n        PROTO = "chnk/1"\n        BYTES_SAID = %s\n        BYTES_GOT = %s\n        RESULT = T\n        EXECUTION = "NOT_RUN"\n        AUTO_ACTIVATE = 0\n.END\n' "$said" "$got"
+    else
+      echo "NAK chnk/1 $said $got"
+    fi
+    exit 3
+  fi
   sh "$law" < "$body" > "$out"; st=$?
   [ -n "${CHNK_VERBOSE:-}" ] && cat "$out" >&2
   recs=$(sed -n 's/^LAW [A-Z]* records=\([0-9]*\)$/\1/p' "$out"); recs=${recs:--}
   case $st in 0) k=T;; 125) k=F;; *) k=U;; esac
-  echo "ACK chnk/1 $got $recs $st $k"
+  if [ "${CHNK_FORMAT:-}" = mlc ]; then
+    printf '.CHNK\n        PROTO = "chnk/1"\n        BYTES = %s\n        RECORDS = %s\n        STATUS = %s\n        RESULT = %s\n        LIVE_OPERATIONS = 0\n.END\n' "$got" "$recs" "$st" "$k"
+  else
+    echo "ACK chnk/1 $got $recs $st $k"
+  fi
   exit $st
   ;;
 *)
