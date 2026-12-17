@@ -4,7 +4,7 @@ name: ymlc
 on:
   push:
     branches: [chunkic]
-    paths: ["ymlc/**", ".github/workflows/ymlc.yml"]
+    paths: ["ymlc/**", "ledger/**", ".github/workflows/ymlc.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,9 +19,17 @@ jobs:
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: run ledger (ran / failed)
+        id: ledger
+        run: python3 ymlc/ledger.py ledger out/ledger
+      - name: yml cache
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.ledger.outputs.key }}
+          path: out/
       - name: pack as ymlc.pack (git packfile of the run tree)
         run: |
-          P="$RUNNER_TEMP/pk"; git init -q "$P"; cp out/* "$P"/
+          P="$RUNNER_TEMP/pk"; git init -q "$P"; cp -a out/. "$P"/
           git -C "$P" add -A
           git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "ymlc ${GITHUB_SHA::7}"
           git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects --stdout > ymlc.pack
