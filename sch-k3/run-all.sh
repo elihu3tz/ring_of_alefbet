@@ -53,7 +53,7 @@ k3 cache.sha256 "${1:-U}"; k3 cache.holds_2 "${2:-U}"; k3 cache.matches.sch_k3.p
 H=handshake/langs; S=handshake/src
 [ -d $S ] || { mkdir -p $S; t=$(mktemp -d); sh handshake/unpack.sh handshake/chnk-handshake.xmlc "$t" >/dev/null && cp "$t"/* $S/; }
 w=$(/bin/bash $S/chnk-handshake send $S/weights_accum.chnk; echo x); w=${w%x}
-want="ACK chnk/1 536 11 0 T T T"
+want="ACK chnk/1 536 11 0 T T F T T"   # RESULT SPECTRAL NAND NAND(NAND) NAND(XOR)
 [ "$(printf %s "$w" | /bin/bash $S/chnk-handshake check)" = "$want" ] && k3 handshake.bash T || k3 handshake.bash F
 [[ $(printf %s "$w" | bash $H/check-reg.sh) == "REG chnk/1 HEAD=T LINES=T SPECTRAL=T BYTES=U LAW=U" ]] && k3 handshake.reglang T || k3 handshake.reglang F
 gcc -O2 -o $O/bf $H/bf.c 2>/dev/null && { [ "$(printf %s "$w" | tail -n +2 | $O/bf $H/spectral.bf)" = T ] && k3 handshake.brainfuck T || k3 handshake.brainfuck F; } || k3 handshake.brainfuck U

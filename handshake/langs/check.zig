@@ -3,6 +3,19 @@
 const std = @import("std");
 const SPECTRAL_MIN: usize = 300;
 
+fn knot(a: u8) u8 {
+        return switch (a) {
+                'T' => 'F',
+                'F' => 'T',
+                else => 'U',
+        };
+}
+
+fn kxor(a: u8, b: u8) u8 {
+        if (a == 'U' or b == 'U') return 'U';
+        return if (a != b) 'T' else 'F';
+}
+
 fn kand(a: u8, b: u8) u8 {
         if (a == 'F' or b == 'F') return 'F';
         if (a == 'T' and b == 'T') return 'T';
@@ -61,6 +74,7 @@ pub fn main() !u8 {
                 else => 'U',
         };
         const sp: u8 = if (got >= SPECTRAL_MIN) 'T' else 'F';
-        try out.print("ACK chnk/1 {d} {s} {d} {c} {c} {c}\n", .{ got, recs, st, k, sp, kand(k, sp) });
+        const nand = knot(kand(k, sp)); // SUCCESS = NAND(RESULT, SPECTRAL)
+        try out.print("ACK chnk/1 {d} {s} {d} {c} {c} {c} {c} {c}\n", .{ got, recs, st, k, sp, nand, knot(nand), knot(kxor(k, sp)) });
         return st;
 }

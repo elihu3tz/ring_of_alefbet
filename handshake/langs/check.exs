@@ -6,6 +6,16 @@ kand = fn
   "T", "T" -> "T"
   _, _ -> "U"
 end
+knot = fn
+  "T" -> "F"
+  "F" -> "T"
+  _ -> "U"
+end
+kxor = fn
+  a, b when a == "U" or b == "U" -> "U"
+  a, b when a != b -> "T"
+  _, _ -> "F"
+end
 nak = fn said, got -> IO.puts("NAK chnk/1 #{said} #{got}"); System.halt(3) end
 all = case IO.binread(:stdio, :eof) do
   d when is_binary(d) -> d
@@ -30,7 +40,8 @@ with [head, body] <- String.split(all, "\n", parts: 2),
     _ -> "U"
   end
   sp = if got >= min, do: "T", else: "F"
-  IO.puts("ACK chnk/1 #{got} #{recs} #{st} #{k} #{sp} #{kand.(k, sp)}")
+  nand = knot.(kand.(k, sp))
+  IO.puts("ACK chnk/1 #{got} #{recs} #{st} #{k} #{sp} #{nand} #{knot.(nand)} #{knot.(kxor.(k, sp))}")
   System.halt(st)
 else
   _ -> nak.("-", "-")
