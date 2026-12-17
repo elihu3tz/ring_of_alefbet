@@ -24,9 +24,11 @@ jobs:
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.11"
-      - uses: mlugg/setup-zig@v1
-        with:
-          version: 0.14.1
+      - name: Zig 0.14.1 from ziglang.org (missing Zig = U in the runs)
+        continue-on-error: true
+        run: |
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
       - name: all runs (CPython 3.12, 3.13, PyPy and Elixir in docker)
         run: bash sch-k3/run-all.sh
       - name: verdict by FRAME.jl
