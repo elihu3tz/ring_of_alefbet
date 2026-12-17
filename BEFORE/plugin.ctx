@@ -1,0 +1,21 @@
+{
+  "protocol": "SCH-K3/plugin.ctx/v1",
+  "state": "BEFORE",
+  "source": "user-provided model; not live Val Town observation",
+  "registers": {
+    "R0:plugin_enabled": "F",
+    "R1:skills_available": "F",
+    "R2:mcp_registered": "F",
+    "R3:mcp_operational": "F",
+    "R4:hooks_observed": "U",
+    "R5:authorization_granted": "U"
+  },
+  "encoded": [
+    "01",
+    "01",
+    "01",
+    "01",
+    "00",
+    "00"
+  ]
+}
