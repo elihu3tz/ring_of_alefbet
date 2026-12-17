@@ -1,0 +1,46 @@
+# Wakes each letter on a schedule: status, then tick --from <letter>.
+# Each matrix job writes ECHO only for its own letter, so no letter answers for another.
+# GitHub runs `schedule` only from workflow files on the repository's default branch,
+# so this file goes on the default branch; it reads and writes branch agents/bus.
+# The letter label is not an authenticated identity: the push is made with GITHUB_TOKEN.
+name: bus-wake
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "file or empty"
+        default: "file"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bus-wake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        letter: [א, ב, ג, ד, ה, ו, ז, ח, ט, י, כ, ל, מ, נ, ס, ע, פ, צ, ק, ר, ש, ת]
+    env:
+      BUS_MODE: ${{ inputs.mode || 'file' }}
+      BUS_AUTHOR_NAME: elihu3tz
+      BUS_AUTHOR_EMAIL: elihu3tz@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/bus
+          fetch-depth: 0
+      - name: status
+        run: python3 -I bus.py status --from "${{ matrix.letter }}" | tee status.log
+      - name: tick
+        run: |
+          python3 -I bus.py tick --from "${{ matrix.letter }}" | tee tick.log
+          echo "CHNK|bus|${{ matrix.letter }}|wake|$(head -1 tick.log)|run=${{ github.run_id }}" >> "$GITHUB_STEP_SUMMARY"
