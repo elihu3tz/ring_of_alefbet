@@ -1,0 +1,24 @@
+# encoding = "u8[]"
+# indent = 8
+# Lists which letters have a FIRE waiting on agents/bus. Reads only:
+# it answers nobody and wakes no session by itself.
+# agents/bus holds only empty-tree commits, so a push there cannot carry a
+# workflow file; this runs on a schedule from the default branch instead.
+name: agents/bus · wake list
+on:
+        schedule:
+                - cron: "*/15 * * * *"
+        workflow_dispatch:
+permissions:
+        contents: read
+jobs:
+        wake:
+                runs-on: ubuntu-latest
+                timeout-minutes: 3
+                steps:
+                        - uses: actions/checkout@v4
+                        - name: who has a pending FIRE
+                          run: |
+                                  git fetch -q origin agents/bus:refs/heads/agents/bus || echo "agents/bus not opened yet"
+                                  python3 -I tools/gitbus.py wake --remote "$PWD" | tee wake.json
+                                  { echo '### pending per letter'; echo '```'; cat wake.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
