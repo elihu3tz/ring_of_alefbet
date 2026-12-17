@@ -1,0 +1,33 @@
+{
+  "protocol": "SCH-K3/xor.reg/v1",
+  "before": [
+    "01",
+    "01",
+    "01",
+    "01",
+    "00",
+    "00"
+  ],
+  "after": [
+    "10",
+    "10",
+    "10",
+    "01",
+    "00",
+    "00"
+  ],
+  "xor": [
+    "11",
+    "11",
+    "11",
+    "00",
+    "00",
+    "00"
+  ],
+  "changed": [
+    "R0:plugin_enabled",
+    "R1:skills_available",
+    "R2:mcp_registered"
+  ],
+  "note": "11 is a bitwise change mask, not a K3 state"
+}
