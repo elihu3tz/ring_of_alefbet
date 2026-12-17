@@ -1,5 +1,5 @@
 # jl-core — every SCH-K3 run (qasm/MOS-FET, pyq, pyc, cache chain, the handshake in bash/reglang/Brainfuck/Zig/Elixir),
-# then the verdict by the Julia core: launcher/FRAME.jl from the default branch, included as it is (CTX_FRAME.AND).
+# then the verdict by the Julia core: launcher/FRAME.jl from the default branch, included as it is (CTX_FRAME.NAND).
 name: jl-core
 on:
   push:
