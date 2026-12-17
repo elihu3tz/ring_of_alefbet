@@ -1,0 +1,14 @@
+.WRITING: YMLC
+RUNTIME: [tsc, node, bash, R]
+node: 'v22.23.5'
+RUN: {T: 5, F: 1, U: 0}
+STEPS:
+  - {id: 'gram.bash', cmd: 'bash gram/gates.sh solve', ran: 1, exit: 0, k3: T, tail: 'CHNK|ל|gram|check|NOT_involution_4_codes|T / CHNK|ל|gram|check|inactive_returns_U|U / CHNK|ל|gram|solve|all|T'}
+  - {id: 'sch_k3.R', cmd: 'Rscript r/sch_k3.R out/r', ran: 1, exit: 0, k3: T, tail: 'ASSERT CIRCUIT_EXPECTED_OUTPUT T  / ASSERT NAND(NAND)=AND T  / ASSERT NAND(XOR)=NOT(XOR) T'}
+  - {id: 'gram_gates.R', cmd: 'Rscript r/gram_gates.R out', ran: 1, exit: 0, k3: T, tail: 'CHNK|ל|gram|link|SCH-K3.H4.AND|T / CHNK|ל|gram|link|SCH-K3.H4.XOR|T / CHNK|ל|gram|solve|all|T'}
+  - {id: 'diff.solution.bash', cmd: 'diff -u gram/solution.txt out/gram.bash.txt', ran: 1, exit: 0, k3: T, tail: ''}
+  - {id: 'diff.solution.R', cmd: 'diff -u gram/solution.txt out/gram.R.txt', ran: 1, exit: 0, k3: T, tail: ''}
+  - {id: 'diff.r.run.yml', cmd: 'diff -u r/run.yml out/r/run.yml', ran: 1, exit: 1, k3: F, tail: ' STATE: /    ident: 2 /    buffer: [1, 2, 1, 1, 1, 2, 1, 128, 0, 0, 4]'}
+VERDICT: F
+GIT_WRITE: F
+.END: YMLC

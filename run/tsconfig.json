@@ -1,0 +1,1 @@
+{ "compilerOptions": { "target": "ES2022", "module": "commonjs", "strict": true, "types": ["node"], "typeRoots": ["/opt/node-tools/node_modules/@types", "/opt/node22/lib/node_modules/@types"], "outDir": "." }, "files": ["run-workflow.ts"] }
