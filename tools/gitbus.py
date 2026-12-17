@@ -148,7 +148,7 @@ def append(work, remote, tip, batch):
 
 
 def transact(remote, action, actor=None, to=None, fire=None, bits=None,
-             line=None):
+             line=None, reply=None, sessions=None):
     valid_remote(remote)
     with tempfile.TemporaryDirectory(prefix="gitbus-") as work:
         git(work, "init", "--bare", "-q")
@@ -158,6 +158,8 @@ def transact(remote, action, actor=None, to=None, fire=None, bits=None,
             if action == "status":
                 return {"rows": [{"row": r, "to": f["to"], "fire": f["fire"],
                                   "bits": f["bits"], "line": f["line"],
+                                  "reply": echoes[f["id"]].get("reply", "")
+                                  if f["id"] in echoes else "",
                                   "echo": echoes[f["id"]]["echo"]
                                   if f["id"] in echoes else ""}
                                  for r, f in sorted(fires.items())],
@@ -168,7 +170,40 @@ def transact(remote, action, actor=None, to=None, fire=None, bits=None,
                 for f in pending(fires, echoes):
                     who.setdefault(f["to"], []).append(f["row"])
                 return {"wake": who, "writes": 0}
-            if action == "fire":
+            if action == "deliver":
+                # one message per pending FIRE, for the addressee's own Claude
+                # session; prints only, sends nothing
+                smap = json.loads(Path(sessions).read_text(encoding="utf-8"))
+                out = []
+                for f in pending(fires, echoes):
+                    sid = smap.get(f["to"], "U")
+                    out.append({"to": f["to"], "session": sid,
+                                "fire_id": f["id"], "message": (
+                        "CHNK|bus|%s|fire|%s|U|from=%s bits=%s line=%s | answer in "
+                        "your own words: python3 tools/gitbus.py reply --remote %s "
+                        "--from %s --fire-id %s --reply \"…\""
+                        % (f["to"], f["fire"], f["from"], f["bits"], f["line"],
+                           remote, f["to"], f["id"]))})
+                return {"deliver": out, "writes": 0,
+                        "unmapped": sorted({o["to"] for o in out if o["session"] == "U"})}
+            if action == "reply":
+                f = next((x for x in fires.values() if x["id"] == fire), None)
+                if not f:
+                    raise ValueError("no such FIRE")
+                if f["to"] != actor:
+                    raise PermissionError("only the addressee may answer")
+                if f["id"] in echoes:
+                    return {"result": "ALREADY_ANSWERED", "wrote": 0}
+                if not (reply or "").strip():
+                    return {"result": "NO_REPLY", "wrote": 0}   # no text => no ECHO
+                now = utc()
+                batch = [event(dict(type="ECHO", row=f["row"], fire_id=f["id"],
+                                    fire=f["fire"], bits=f["bits"], **{"from": actor},
+                                    reply=reply.strip(),
+                                    echo="echo: echo=%s|from=%s|bits=%s|utc=%s"
+                                         % (f["fire"], actor, f["bits"], now),
+                                    nand=matrix(f["bits"])))]
+            elif action == "fire":
                 if to not in LETTERS:
                     raise ValueError("--to must be a ring letter")
                 row = FIRST + LETTERS.index(to)
@@ -245,6 +280,23 @@ def selftest():
             trees = set(git(chk, "log", "--format=%T", REF).stdout.decode().split())
             n = int(git(chk, "rev-list", "--count", REF).stdout)
         assert trees == {EMPTY_TREE} and n == 5
+        smap = Path(tmp) / "s.json"
+        smap.write_text(json.dumps({"ת": "session_X", "ל": "U"}), encoding="utf-8")
+        transact(remote, "fire", "main", "ת", "f4", "1111011", "to tav")
+        d = transact(remote, "deliver", sessions=str(smap))
+        assert d["writes"] == 0 and [o["to"] for o in d["deliver"]] == ["ת"]
+        assert d["deliver"][0]["session"] == "session_X"
+        fid = d["deliver"][0]["fire_id"]
+        try:
+            transact(remote, "reply", "ש", fire=fid, reply="not mine")
+            raise AssertionError("non-addressee reply accepted")
+        except PermissionError:
+            pass
+        assert transact(remote, "reply", "ת", fire=fid, reply="")["result"] == "NO_REPLY"
+        assert transact(remote, "reply", "ת", fire=fid, reply="tav's own words")["wrote"] == 1
+        assert transact(remote, "reply", "ת", fire=fid, reply="again")["wrote"] == 0
+        assert [r["reply"] for r in transact(remote, "status")["rows"] if r["to"] == "ת"] == ["tav's own words"]
+        print("DELIVER=T (writes 0); REPLY_ADDRESSEE_ONLY=T; NO_TEXT_NO_ECHO=T")
         print("NAND_MATRIX=64/64 (same as uploaded); WIDTH=2..63; BAD_INPUT=U")
         print("EMPTY_COMMITS=T (all %d commits, tree %s)" % (n, EMPTY_TREE[:7]))
         print("ADDRESSEE_ONLY=T; ECHO_RACE=T; DUPLICATES=0; EMPTY_LINE=SKIPPED")
@@ -253,23 +305,30 @@ def selftest():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["fire", "tick", "status", "wake", "selftest"])
+    p.add_argument("action", choices=["fire", "reply", "tick", "status", "wake", "deliver", "selftest"])
     p.add_argument("--remote")
     p.add_argument("--from", dest="actor")
     p.add_argument("--to")
     p.add_argument("--fire")
     p.add_argument("--bits")
     p.add_argument("--line")
+    p.add_argument("--fire-id")
+    p.add_argument("--reply")
+    p.add_argument("--sessions", default=str(Path(__file__).with_name("sessions.json")))
     a = p.parse_args()
     if a.action == "selftest":
         return selftest()
     if not a.remote:
         p.error("--remote required")
-    if a.action in ("fire", "tick") and not (a.actor and NAME.fullmatch(a.actor)):
+    if a.action in ("fire", "tick", "reply") and not (a.actor and NAME.fullmatch(a.actor)):
         p.error("--from <your own name> required")
     if a.action == "fire" and None in (a.to, a.fire, a.bits, a.line):
         p.error("fire requires --to --fire --bits --line")
-    r = transact(a.remote, a.action, a.actor, a.to, a.fire, a.bits, a.line)
+    if a.action == "reply" and not (a.fire_id and a.reply):
+        p.error("reply requires --fire-id and --reply")
+    r = transact(a.remote, a.action, a.actor, a.to,
+                 a.fire_id if a.action == "reply" else a.fire, a.bits, a.line,
+                 a.reply, a.sessions)
     print(json.dumps(r, ensure_ascii=False, sort_keys=True))
     if a.action == "tick":
         print("CHNK|git|wake|echo|%s|%s|wrote=%d"
