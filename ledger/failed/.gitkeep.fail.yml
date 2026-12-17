@@ -1,0 +1,6 @@
+source: .gitignore
+gate: NAND
+path: .gitkeep
+expect: '01'
+result: F
+why: expected present, absent

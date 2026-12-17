@@ -1,0 +1,270 @@
+.WRITING: YMLC
+SOURCE:
+  file: ymlc/spec.ymlc
+  bytes: 4541
+RUN:
+  KNOT_involution: T
+  KAND_commutative: T
+  KOR_commutative: T
+  DE_MORGAN: T
+  NOT_MATRIX: T
+  IDENT_MASK: T
+  NOT_restore: T
+  TRUTH_TABLE: T
+TRUTH_TABLE_ROWS:
+- row:
+  - '2'
+  - T
+  - F
+  - F
+  - T
+  - F
+  - F
+  computed:
+  - '2'
+  - T
+  - F
+  - F
+  - T
+  - F
+  - F
+  match: T
+- row:
+  - '2'
+  - F
+  - T
+  - F
+  - F
+  - T
+  - F
+  computed:
+  - '2'
+  - F
+  - T
+  - F
+  - F
+  - T
+  - F
+  match: T
+- row:
+  - '2'
+  - F
+  - F
+  - T
+  - F
+  - T
+  - F
+  computed:
+  - '2'
+  - F
+  - F
+  - T
+  - F
+  - T
+  - F
+  match: T
+- row:
+  - '2'
+  - T
+  - T
+  - F
+  - T
+  - T
+  - T
+  computed:
+  - '2'
+  - T
+  - T
+  - F
+  - T
+  - T
+  - T
+  match: T
+- row:
+  - '2'
+  - T
+  - F
+  - T
+  - T
+  - T
+  - T
+  computed:
+  - '2'
+  - T
+  - F
+  - T
+  - T
+  - T
+  - T
+  match: T
+- row:
+  - '2'
+  - T
+  - T
+  - T
+  - T
+  - T
+  - T
+  computed:
+  - '2'
+  - T
+  - T
+  - T
+  - T
+  - T
+  - T
+  match: T
+- row:
+  - '2'
+  - F
+  - T
+  - T
+  - F
+  - T
+  - F
+  computed:
+  - '2'
+  - F
+  - T
+  - T
+  - F
+  - T
+  - F
+  match: T
+- row:
+  - '2'
+  - F
+  - F
+  - F
+  - F
+  - F
+  - F
+  computed:
+  - '2'
+  - F
+  - F
+  - F
+  - F
+  - F
+  - F
+  match: T
+- row:
+  - '2'
+  - U
+  - U
+  - U
+  - U
+  - U
+  - U
+  computed:
+  - '2'
+  - U
+  - U
+  - U
+  - U
+  - U
+  - U
+  match: T
+- row:
+  - '2'
+  - T
+  - U
+  - U
+  - T
+  - U
+  - U
+  computed:
+  - '2'
+  - T
+  - U
+  - U
+  - T
+  - U
+  - U
+  match: T
+- row:
+  - '2'
+  - U
+  - T
+  - F
+  - U
+  - T
+  - U
+  computed:
+  - '2'
+  - U
+  - T
+  - F
+  - U
+  - T
+  - U
+  match: T
+- row:
+  - '!=2'
+  - T
+  - F
+  - F
+  - T
+  - F
+  - F
+  computed:
+  - '!=2'
+  - T
+  - F
+  - F
+  - T
+  - F
+  - F
+  match: T
+- row:
+  - '!=2'
+  - F
+  - F
+  - F
+  - F
+  - F
+  - F
+  computed:
+  - '!=2'
+  - F
+  - F
+  - F
+  - F
+  - F
+  - F
+  match: T
+- row:
+  - '!=2'
+  - U
+  - F
+  - F
+  - U
+  - F
+  - F
+  computed:
+  - '!=2'
+  - U
+  - F
+  - F
+  - U
+  - F
+  - F
+  match: T
+SPEC_CONSISTENT: T
+LIVE:
+  WORKS:
+    NAND: U
+    XOR: U
+    AND: U
+    NOT: U
+  GITIGNORE: U
+  GITHISTORY: U
+  PARALLEL: U
+WRAPUP:
+  FORMAT: YMLC
+  VALIDATION: T
+  EXECUTION: NOT_RUN
+  ACTIVATION: F
+  GIT_WRITE: F
+  HEAD_MUTATION: F
+.END: YMLC

@@ -1,0 +1,26 @@
+cache:
+  key: ymlc-ledger-ad87fc5c8cc24ad1
+  restore-keys:
+  - ymlc-ledger-
+  path:
+  - out/
+  inputs:
+  - .githistory
+  - .gitignore
+  - LICENSE
+  - SCH-LEDGER.gitlink.sparse.tar.gz
+  entries:
+    ran:
+    - .githistory
+    - .gitignore
+    - LICENSE
+    - SCH-LEDGER.gitlink.sparse.tar.gz
+    failed:
+    - .gitkeep.fail.yml
+    - GITNOTE.fail.yml
+    - fet.mos.fail.yml
+    - mos.fet.fail.yml
+  counts:
+    T: 25
+    F: 4
+    U: 5

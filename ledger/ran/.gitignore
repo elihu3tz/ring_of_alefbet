@@ -1,0 +1,61 @@
+# SCH-LEDGER / META-REPOSITORY
+# STRUCTURE: SCH-LEDGER.gitlink.sparse.tar.gz
+# EVERYTHING = STACK
+# MAIN = META_COORDINATOR
+# MAIN != PAYLOAD
+#
+# ROOTS (reported): layer, layer-2, main
+# STACK: merge(layer, layer-2)
+# MAIN: independent root; proposed gitlinks (mode 160000)
+# Gitlink targets: stack, layer, layer-2, my-enviroment (unresolved)
+#
+# READ = permitted with existing access
+# REQUEST = information only
+# APPROVAL = exact user confirmation
+# WRITE = blocked until approval
+# UPDATE_REF = ref + old_oid + new_oid
+# EXISTING_REFS = preserve
+#
+# STRUCTURE / SPARSE: payloads absent; logical volume preserved
+# The tarball and its sparse pack are not excluded by this template.
+# No active ignore patterns were added before repository selection.
+# .gitkeep, GITNOTE, mos.fet and fet.mos remain unaffected.
+# Existing repository ignore rules must be preserved when connecting.
+
+# ------------------------------------------------------------
+# COMPLETED ON CONNECTION — gitignore / githistory
+# LOGIC: SCH-GITIGNORE.ymlc   NAND works -> gitignore
+#                             XOR or AND works -> githistory (.githistory)
+# ident == 2 <=> matched by a rule below. ident is declared by that rule.
+# ------------------------------------------------------------
+
+# Existing repository ignore rules, preserved (mos.gitignore).
+/COMMIT_JSON
+/COMMIT_XML
+/mos.fet
+/fet.mos
+/GITNOTE
+/404/
+/reg
+/registers/
+/refs/
+
+# Stack layers and their payload: ident = 2. MAIN != PAYLOAD.
+/layer/
+/layer-2/
+/stack/
+SCH-ISLANDS.src
+SCH-ISLANDS.src_2
+
+# ------------------------------------------------------------
+# NAND works without a rule (no pattern needed, ident != 2):
+#   01  .gitignore
+#   01  .githistory
+#   01  LICENSE
+#   01  SCH-LEDGER.gitlink.sparse.tar.gz
+#   01  .gitkeep
+#   00  SCH-LEDGER.gitlink.sparse.pack
+#   00  mos.gitignore
+#   00  SCH-LEDGER.action.yml
+#   00  layer-cache.h8 3
+# ------------------------------------------------------------

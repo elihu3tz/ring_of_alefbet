@@ -1,0 +1,214 @@
+.WRITING: YMLC
+RUN:
+  T: 25
+  F: 4
+  U: 5
+VERDICT: F
+ENTRIES:
+- source: .gitignore
+  gate: NAND
+  path: .gitignore
+  expect: '01'
+  result: T
+  why: expected present, present
+- source: .gitignore
+  gate: NAND
+  path: .githistory
+  expect: '01'
+  result: T
+  why: expected present, present
+- source: .gitignore
+  gate: NAND
+  path: LICENSE
+  expect: '01'
+  result: T
+  why: expected present, present
+- source: .gitignore
+  gate: NAND
+  path: SCH-LEDGER.gitlink.sparse.tar.gz
+  expect: '01'
+  result: T
+  why: expected present, present
+- source: .gitignore
+  gate: NAND
+  path: .gitkeep
+  expect: '01'
+  result: F
+  why: expected present, absent
+- source: .gitignore
+  gate: NAND
+  path: SCH-LEDGER.gitlink.sparse.pack
+  expect: '00'
+  result: T
+  why: expected absent, absent
+- source: .gitignore
+  gate: NAND
+  path: mos.gitignore
+  expect: '00'
+  result: T
+  why: expected absent, absent
+- source: .gitignore
+  gate: NAND
+  path: SCH-LEDGER.action.yml
+  expect: '00'
+  result: T
+  why: expected absent, absent
+- source: .gitignore
+  gate: NAND
+  path: layer-cache.h8 3
+  expect: '00'
+  result: T
+  why: expected absent, absent
+- source: .githistory
+  gate: AND
+  path: GITNOTE
+  expect: '11'
+  result: F
+  why: 'POSSIBLE: rule=1 present=0'
+- source: .githistory
+  gate: AND
+  path: mos.fet
+  expect: '11'
+  result: F
+  why: 'POSSIBLE: rule=1 present=0'
+- source: .githistory
+  gate: AND
+  path: fet.mos
+  expect: '11'
+  result: F
+  why: 'POSSIBLE: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: COMMIT_JSON
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: COMMIT_XML
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: 404/mos.fet
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: 404/fet.mos
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: reg
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: registers/R1
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: refs/incoming/merge
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: layer/SCH-ISLANDS.src
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: layer-2/SCH-ISLANDS.src_2
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: stack/SCH-ISLANDS.src
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: SCH-ISLANDS.src
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: .githistory
+  gate: XOR
+  path: SCH-ISLANDS.src_2
+  expect: '10'
+  result: T
+  why: 'PARALLEL: rule=1 present=0'
+- source: sparse.pack
+  gate: SIZE
+  path: SCH-LEDGER.gitlink.sparse.pack
+  expect: 1127142
+  result: T
+  why: size 1127142
+- source: sparse.pack
+  gate: HOLE
+  path: mos.gitignore
+  expect: 1495
+  result: T
+  why: payload absent, logical size kept
+- source: sparse.pack
+  gate: HOLE
+  path: SCH-LEDGER.action.yml
+  expect: 2597
+  result: T
+  why: payload absent, logical size kept
+- source: sparse.pack
+  gate: HOLE
+  path: layer-cache.h8 3
+  expect: 784876
+  result: T
+  why: payload absent, logical size kept
+- source: sparse.pack
+  gate: HOLE
+  path: unassigned_hole
+  expect: 334078
+  result: T
+  why: payload absent, logical size kept
+- source: sparse.pack
+  gate: GRAPH
+  path: layer
+  expect: '0407364'
+  result: U
+  why: evidence USER_REPORTED, not in this repository
+- source: sparse.pack
+  gate: GRAPH
+  path: layer-2
+  expect: 09ca6a3
+  result: U
+  why: evidence USER_REPORTED, not in this repository
+- source: sparse.pack
+  gate: GRAPH
+  path: stack
+  expect: 618eb3b
+  result: U
+  why: evidence USER_REPORTED, not in this repository
+- source: sparse.pack
+  gate: GRAPH
+  path: main
+  expect: 90a9bc2
+  result: U
+  why: evidence USER_REPORTED, not in this repository
+- source: .githistory
+  gate: NOT
+  path: '-'
+  expect: 2 repos
+  result: U
+  why: no second repository connected
+GIT_WRITE: F
+EXECUTION: READ_ONLY
+.END: YMLC
