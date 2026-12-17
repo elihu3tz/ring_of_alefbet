@@ -39,6 +39,7 @@ jobs:
         if: always()
         with:
           name: ymlc
+          include-hidden-files: true
           path: |
             out/
             ymlc.pack
