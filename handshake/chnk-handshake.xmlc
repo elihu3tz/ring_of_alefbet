@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- chnk-handshake.xmlc · a packfile in XML. Unpack: sh unpack.sh chnk-handshake.xmlc DIR -->
+<xmlc format="xmlc/1" name="chnk-handshake" mode="AUDIT_ONLY" auto_activate="false">
+  <run>sh chnk-handshake send weights_accum.chnk | sh chnk-handshake check</run>
+  <file path="chnk-handshake" section="run" bytes="2039"><![CDATA[
+#!/bin/sh
+# chnk-handshake: a handshake helper for the checker, around chnk_accum.sh.
+#
+#   sender:   sh chnk-handshake send FILE.chnk          > wire
+#   checker:  sh chnk-handshake check                   < wire
+#   both:     sh chnk-handshake send FILE.chnk | sh chnk-handshake check
+#
+# Wire (one header line, like `wc -c`, then the records as they are):
+#   HELLO chnk/1 <bytes> <name>
+#   CHNK|...                       <bytes> bytes of records
+#
+# Checker answers with one line, and the Linux exit status carries the result:
+#   ACK chnk/1 <bytes> <records> <status> <K3>
+#   NAK chnk/1 <bytes said> <bytes got>        (transfer cut or padded: law not run)
+#
+#   status  0  -> T   every accumulation law holds
+#   status 125 -> F   a law breaks (CONFLICT, CONSERVATION, RESTORE)
+#   status  2  -> U   a bad record: nothing decided
+#   status  3  -> U   NAK: the byte count in HELLO does not match what arrived
+#
+# The checker does not read, hash or compare record contents itself: it counts
+# bytes (wc -c), and leaves every rule to chnk_accum.sh, unchanged, beside it.
+set -u
+here=$(cd -- "$(dirname -- "$0")" && pwd)
+law="$here/chnk_accum.sh"
+
+case "${1:-}" in
+send)
+  f=${2:?FILE.chnk}
+  n=$(wc -c < "$f" | tr -d ' ')
+  printf 'HELLO chnk/1 %s %s\n' "$n" "$(basename -- "$f")"
+  cat -- "$f"
+  ;;
+check)
+  IFS=' ' read -r hello proto said name || { echo "NAK chnk/1 - -"; exit 3; }
+  if [ "$hello" != HELLO ] || [ "$proto" != chnk/1 ]; then echo "NAK chnk/1 - -"; exit 3; fi
+  body=$(mktemp); out=$(mktemp); trap 'rm -f "$body" "$out"' EXIT
+  cat > "$body"
+  got=$(wc -c < "$body" | tr -d ' ')
+  if [ "$got" != "$said" ]; then echo "NAK chnk/1 $said $got"; exit 3; fi
+  sh "$law" < "$body" > "$out"; st=$?
+  [ -n "${CHNK_VERBOSE:-}" ] && cat "$out" >&2
+  recs=$(sed -n 's/^LAW [A-Z]* records=\([0-9]*\)$/\1/p' "$out"); recs=${recs:--}
+  case $st in 0) k=T;; 125) k=F;; *) k=U;; esac
+  echo "ACK chnk/1 $got $recs $st $k"
+  exit $st
+  ;;
+*)
+  echo "usage: chnk-handshake send FILE.chnk | chnk-handshake check" >&2; exit 64 ;;
+esac
+]]></file>
+  <file path="chnk_accum.sh" section="src" bytes="2718"><![CDATA[
+#!/bin/sh
+# chnk_accum.sh: accumulation law for CHNK records.
+# Usage: sh chnk_accum.sh < records.chnk
+#
+# Record (7 fields, split limit 6, so the last field may itself contain |):
+#   CHNK|agent|scope|kind|key|tri|value      tri is T, F or U
+#
+# Accumulation: no record replaces an earlier one. Every record adds to the
+# state built up since the first line, and the whole history is kept.
+#
+# Ternary law, per scope.key:
+#   U -> T or F       resolve   (allowed)
+#   same -> same      confirm   (allowed)
+#   T <-> F           CONFLICT  (a decided state may not be flipped silently)
+#   T or F -> U       CONFLICT  (a decided state may not drop back to unknown)
+#
+# Numeric law, for kind=init and kind=delta (value is an integer):
+#   init sets a key's starting weight, once per key
+#   delta adds to that key: state_n = state_(n-1) + delta_n
+#   CONSERVATION: sum(init) = 100 and sum(delta) = 0, so the total stays 100
+#   RESTORE: state - sum(deltas) = init, for every key
+#
+# Exit 0 when every law holds, 125 when a law breaks, 2 on a bad record.
+awk -F'|' '
+function isint(s) { return s ~ /^-?[0-9]+$/ }
+/^[[:space:]]*(#|$)/ { next }
+{
+  if ($1 != "CHNK" || NF < 7) { printf "BAD %d: %s\n", NR, $0; bad = 1; next }
+  val = $7; for (i = 8; i <= NF; i++) val = val "|" $i      # split limit 6
+  agent = $2; scope = $3; kind = $4; key = $5; tri = $6
+  if (tri != "T" && tri != "F" && tri != "U") { printf "BAD %d tri=%s\n", NR, tri; bad = 1; next }
+  k = scope "." key; n++
+
+  # ternary accumulation
+  prev = (k in st) ? st[k] : ""
+  if (prev == "" || prev == "U" || prev == tri) {
+    if (prev == "U" && tri != "U") printf "RESOLVE %d %s U->%s\n", NR, k, tri
+    st[k] = tri
+  } else {
+    printf "CONFLICT %d %s %s->%s (kept %s)\n", NR, k, prev, tri, prev; fail = 1
+  }
+
+  # numeric accumulation
+  if (kind == "init" || kind == "delta") {
+    if (!isint(val)) { printf "BAD %d value=%s\n", NR, val; bad = 1; next }
+    if (kind == "init") {
+      if (k in init) { printf "CONFLICT %d %s second init\n", NR, k; fail = 1; next }
+      init[k] = val + 0; w[k] = val + 0; si += val
+    } else {
+      if (!(k in init)) { printf "CONFLICT %d %s delta before init\n", NR, k; fail = 1; next }
+      w[k] += val; sd[k] += val; sdt += val
+    }
+    total = 0; for (j in w) total += w[j]
+    printf "STATE %d %s=%d total=%d\n", NR, k, w[k], total
+  }
+}
+END {
+  if (bad) exit 2
+  if (length(init) > 0) {
+    cons = (si == 100 && sdt == 0)
+    printf "CONSERVATION init=%d delta=%d %s\n", si, sdt, cons ? "PASS" : "FAIL"
+    if (!cons) fail = 1
+    for (k in init) if (w[k] - sd[k] != init[k]) { printf "RESTORE FAIL %s\n", k; fail = 1 }
+  }
+  printf "LAW %s records=%d\n", fail ? "FAIL" : "PASS", n
+  exit fail ? 125 : 0
+}'
+]]></file>
+  <file path="weights_accum.chnk" section="input" bytes="536"><![CDATA[
+# CHNK|agent|scope|kind|key|tri|value
+# The option weights from Dec 17, as accumulation from the first message.
+CHNK|claude|weights|init|report|U|60
+CHNK|claude|weights|init|lawyer|U|5
+CHNK|claude|weights|init|research|U|15
+CHNK|claude|weights|init|journalist|U|8
+CHNK|claude|weights|init|public|U|10
+CHNK|claude|weights|init|leverage|U|2
+CHNK|claude|weights|delta|report|U|-15
+CHNK|claude|weights|delta|lawyer|U|20
+CHNK|claude|weights|delta|journalist|U|-1
+CHNK|claude|weights|delta|public|U|-3
+CHNK|claude|weights|delta|leverage|U|-1
+]]></file>
+</xmlc>
