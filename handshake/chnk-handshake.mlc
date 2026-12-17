@@ -8,23 +8,26 @@
 .END
 
 .RUN
-        sh chnk-handshake send weights_accum.chnk | sh chnk-handshake check
+        /bin/bash chnk-handshake send weights_accum.chnk | /bin/bash chnk-handshake check
 .END
 
-.FILE "chnk-handshake" 2643
-        #!/bin/sh
+.FILE "chnk-handshake" 5428
+        #!/bin/bash
         # chnk-handshake: a handshake helper for the checker, around chnk_accum.sh.
         #
-        #   sender:   sh chnk-handshake send FILE.chnk          > wire
-        #   checker:  sh chnk-handshake check                   < wire
-        #   both:     sh chnk-handshake send FILE.chnk | sh chnk-handshake check
+        #   sender:   /bin/bash chnk-handshake send FILE.chnk          > wire
+        #   checker:  /bin/bash chnk-handshake check                   < wire
+        #   both:     /bin/bash chnk-handshake send FILE.chnk | /bin/bash chnk-handshake check
+        #
+        # bash, from /bin. LC_ALL=C.UTF-8 is fixed here: it decides what lc/LC (,, and ^^) do
+        # to letters, and that ${#x} counts characters; bytes are counted by wc -c only.
         #
         # Wire (one header line, like `wc -c`, then the records as they are):
         #   HELLO chnk/1 <bytes> <name>
         #   CHNK|...                       <bytes> bytes of records
         #
         # Checker answers with one line, and the Linux exit status carries the result:
-        #   ACK chnk/1 <bytes> <records> <status> <K3>
+        #   ACK chnk/1 <bytes> <records> <status> <K3> <SPECTRAL> <SUCCESS>
         #   NAK chnk/1 <bytes said> <bytes got>        (transfer cut or padded: law not run)
         #
         #   status  0  -> T   every accumulation law holds
@@ -33,12 +36,33 @@
         #   status  3  -> U   NAK: the byte count in HELLO does not match what arrived
         #
         # CHNK_FORMAT=mlc prints the answer as an MLC/1 frame: .CHNK on ACK, .NOT_CHNK on NAK.
+        # CHNK_FORMAT=YAML prints the same .CHNK/.GATE as YAML with upper-case keys,
+        # CHNK_FORMAT=yml  the same YAML with lower-case keys: lc = ${k,,}, LC = ${k^^}.
+        # CHNK_FORMAT=wrapup prints one JSON object in the WrapUp shape:
+        #   {"recap": "...", "ask": "...", "actions": [{"label": "..."}], "blocked": true}
+        #   SUCCESS=T -> recap only (nothing pending); F or U, and NAK -> recap + ask + 2 labels, blocked.
+        #
+        # SPECTRAL (bytes against SPECTRAL_MIN=300): UNKNOWN -> U, >= 300 -> T, < 300 -> F.
+        # GATE: SUCCESS = KAND(RESULT, SPECTRAL), Kleene AND. K3 bits: T=0b10 F=0b01 U=0b00.
         #
         # The checker does not read, hash or compare record contents itself: it counts
         # bytes (wc -c), and leaves every rule to chnk_accum.sh, unchanged, beside it.
         set -u
+        export LC_ALL=C.UTF-8
         here=$(cd -- "$(dirname -- "$0")" && pwd)
         law="$here/chnk_accum.sh"
+        SPECTRAL_MIN=300
+        
+        spectral() {            # MATCH BYTES
+          [[ $1 =~ ^[0-9]+$ ]] || { echo U; return; }
+          (( $1 >= SPECTRAL_MIN )) && echo T || echo F
+        }
+        kand() {                # Kleene AND
+          if [[ $1 == F || $2 == F ]]; then echo F
+          elif [[ $1 == T && $2 == T ]]; then echo T
+          else echo U; fi
+        }
+        bits() { case $1 in T) echo 0b10;; F) echo 0b01;; *) echo 0b00;; esac; }
         
         case "${1:-}" in
         send)
@@ -49,12 +73,14 @@
           ;;
         check)
           IFS=' ' read -r hello proto said name || { echo "NAK chnk/1 - -"; exit 3; }
-          if [ "$hello" != HELLO ] || [ "$proto" != chnk/1 ]; then echo "NAK chnk/1 - -"; exit 3; fi
+          if [[ $hello != HELLO || $proto != chnk/1 ]]; then echo "NAK chnk/1 - -"; exit 3; fi
           body=$(mktemp); out=$(mktemp); trap 'rm -f "$body" "$out"' EXIT
           cat > "$body"
           got=$(wc -c < "$body" | tr -d ' ')
-          if [ "$got" != "$said" ]; then
-            if [ "${CHNK_FORMAT:-}" = mlc ]; then
+          if [[ $got != "$said" ]]; then
+            if [[ ${CHNK_FORMAT:-} == wrapup ]]; then
+              printf '{"recap": "NAK chnk/1: נאמרו %s בתים, הגיעו %s. החוק לא רץ.", "ask": "לשלוח שוב את הבלוק?", "actions": [{"label": "לשלוח שוב"}, {"label": "לעצור"}], "blocked": true}\n' "$said" "$got"
+            elif [[ ${CHNK_FORMAT:-} == mlc ]]; then
               printf '.NOT_CHNK\n        PROTO = "chnk/1"\n        BYTES_SAID = %s\n        BYTES_GOT = %s\n        RESULT = T\n        EXECUTION = "NOT_RUN"\n        AUTO_ACTIVATE = 0\n.END\n' "$said" "$got"
             else
               echo "NAK chnk/1 $said $got"
@@ -62,18 +88,35 @@
             exit 3
           fi
           sh "$law" < "$body" > "$out"; st=$?
-          [ -n "${CHNK_VERBOSE:-}" ] && cat "$out" >&2
+          [[ -n ${CHNK_VERBOSE:-} ]] && cat "$out" >&2
           recs=$(sed -n 's/^LAW [A-Z]* records=\([0-9]*\)$/\1/p' "$out"); recs=${recs:--}
           case $st in 0) k=T;; 125) k=F;; *) k=U;; esac
-          if [ "${CHNK_FORMAT:-}" = mlc ]; then
-            printf '.CHNK\n        PROTO = "chnk/1"\n        BYTES = %s\n        RECORDS = %s\n        STATUS = %s\n        RESULT = %s\n        LIVE_OPERATIONS = 0\n.END\n' "$got" "$recs" "$st" "$k"
-          else
-            echo "ACK chnk/1 $got $recs $st $k"
-          fi
+          sp=$(spectral "$got")
+          ratio=$(awk -v b="$got" -v m="$SPECTRAL_MIN" 'BEGIN{printf "%.7f", b/m}')
+          delta=$((got - SPECTRAL_MIN))
+          ok=$(kand "$k" "$sp")
+          case ${CHNK_FORMAT:-} in
+          mlc)
+            printf '.CHNK\n\n        PROTO           = "chnk/1"\n        BYTES           = %s\n        RECORDS         = %s\n        STATUS          = %s\n\n        RESULT          = %s\n        SPECTRAL        = %s\n        SPECTRAL_RATIO  = %s\n        SPECTRAL_DELTA  = %s\n\n        LIVE_OPERATIONS = 0\n\n.END\n\n.GATE\n\n        SUCCESS = %s\n\n.END\n' \
+              "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" ;;
+          YAML|yml)
+            printf 'CHNK:\n  PROTO: "chnk/1"\n  BYTES: %s\n  RECORDS: %s\n  STATUS: %s\n  RESULT: %s\n  SPECTRAL: %s\n  SPECTRAL_RATIO: %s\n  SPECTRAL_DELTA: %s\n  LIVE_OPERATIONS: 0\nGATE:\n  SUCCESS: %s\n  SUCCESS_BITS: %s\n' \
+              "$got" "$recs" "$st" "$k" "$sp" "$ratio" "$delta" "$ok" "$(bits "$ok")" |
+            while IFS= read -r l; do [[ $CHNK_FORMAT == yml && $l =~ ^(\ *)([A-Z_]+): ]] && l="${BASH_REMATCH[1]}${BASH_REMATCH[2],,}:${l#*:}"; printf '%s\n' "$l"; done ;;
+          wrapup)
+            r="CHNK chnk/1: $got בתים, $recs רשומות, status $st. RESULT $k, SPECTRAL $sp (יחס $ratio, הפרש $delta). SUCCESS $ok."
+            if [[ $ok == T ]]; then
+              printf '{"recap": "%s"}\n' "$r"
+            else
+              printf '{"recap": "%s", "ask": "SUCCESS=%s. לשלוח שוב את הבלוק?", "actions": [{"label": "לשלוח שוב"}, {"label": "לעצור"}], "blocked": true}\n' "$r" "$ok"
+            fi ;;
+          *)
+            echo "ACK chnk/1 $got $recs $st $k $sp $ok" ;;
+          esac
           exit $st
           ;;
         *)
-          echo "usage: chnk-handshake send FILE.chnk | chnk-handshake check" >&2; exit 64 ;;
+          echo "usage: /bin/bash chnk-handshake send FILE.chnk | /bin/bash chnk-handshake check" >&2; exit 64 ;;
         esac
 .END
 
