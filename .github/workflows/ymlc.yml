@@ -27,10 +27,29 @@ jobs:
           r-version: "4.4"
       - name: SCH-K3 in the R runtime
         run: Rscript --version && Rscript ymlc/sch_k3.R out/r
+      - name: yml cache manifest
+        id: cachemf
+        env:
+          KEY: ymlc-${{ hashFiles('ymlc/**', 'ledger/**', '.github/workflows/ymlc.yml') }}
+        run: |
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          {
+            echo ".WRITING: YMLC"
+            echo "cache:"
+            echo "  key: $KEY"
+            echo "  restore-keys: [ymlc-]"
+            echo "  path: [out/]"
+            echo "  source: {repository: $GITHUB_REPOSITORY, ref: $GITHUB_REF_NAME, sha: $GITHUB_SHA, run: $GITHUB_RUN_ID}"
+            echo "  files:"
+            (cd out && find . -type f ! -name cache.yml -printf '%P\n' | LC_ALL=C sort | while IFS= read -r f; do
+              echo "    - {path: '$f', bytes: $(stat -c %s "$f"), sha256: $(sha256sum "$f" | cut -c1-64)}"; done)
+            echo ".END: YMLC"
+          } > out/cache.yml
+          cat out/cache.yml
       - name: yml cache
         uses: actions/cache/save@v4
         with:
-          key: ${{ steps.ledger.outputs.key }}
+          key: ${{ steps.cachemf.outputs.key }}
           path: out/
       - name: pack as ymlc.pack (git packfile of the run tree)
         run: |
