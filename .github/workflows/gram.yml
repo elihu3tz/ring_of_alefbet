@@ -39,3 +39,8 @@ jobs:
                                 print("CHNK|gram|orc|all|%s" % ("T" if ok else "F"))
                                 sys.exit(0 if ok else 1)
                                 PY
+                        - name: gram-flow.csh (tcsh)
+                          run: |
+                                sudo apt-get install -y tcsh >/dev/null 2>&1 || (sudo apt-get update >/dev/null && sudo apt-get install -y tcsh >/dev/null)
+                                tcsh --version
+                                bash gram/flow-test.sh
