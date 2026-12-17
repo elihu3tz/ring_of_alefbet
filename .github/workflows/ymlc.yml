@@ -19,8 +19,19 @@ jobs:
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: pack as ymlc.pack (git packfile of the run tree)
+        run: |
+          P="$RUNNER_TEMP/pk"; git init -q "$P"; cp out/* "$P"/
+          git -C "$P" add -A
+          git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "ymlc ${GITHUB_SHA::7}"
+          git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects --stdout > ymlc.pack
+          git -C "$P" rev-parse HEAD > ymlc.pack.head
+          ls -l ymlc.pack; cat ymlc.pack.head
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ymlc
-          path: out/
+          path: |
+            out/
+            ymlc.pack
+            ymlc.pack.head
