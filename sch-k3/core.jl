@@ -1,6 +1,6 @@
 # core.jl — the verdict of all runs, by the Julia core: launcher/FRAME.jl (CTX_FRAME), included as it is.
 # usage: julia core.jl FRAME.jl k3.txt
-include(ARGS[1])
+include(abspath(ARGS[1]))
 const C = CTX_FRAME
 truth(s) = s == "T" ? C.T : s == "F" ? C.F : C.U
 rows = [split(l) for l in eachline(ARGS[2]) if !isempty(strip(l))]
