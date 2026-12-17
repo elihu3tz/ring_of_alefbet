@@ -1,0 +1,41 @@
+# gram.yml: run the gram/ folder on every push that touches it
+# indent = 8
+name: gram
+on:
+        push:
+                branches: [chunkic]
+                paths: ["gram/**", ".github/workflows/gram.yml"]
+        workflow_dispatch:
+permissions:
+        contents: read
+jobs:
+        gram:
+                runs-on: ubuntu-latest
+                steps:
+                        - uses: actions/checkout@v4
+                        - name: gates.sh solve
+                          run: bash gram/gates.sh solve | tail -8
+                        - name: sch-k3 (one machine-code file)
+                          run: |
+                                chmod +x gram/sch-k3
+                                gram/sch-k3 | tail -12
+                        - name: triggers.nhc
+                          run: |
+                                mkdir -p /tmp/nhc && tar -xf gram/triggers.nhc -C /tmp/nhc
+                                cd /tmp/nhc && sh run.sh | tail -12
+                                tail -1 words1.chnk
+                        - name: triggers.orc entries
+                          run: |
+                                python3 -I - <<'PY'
+                                import hashlib, re, sys
+                                d = open("gram/triggers.orc", "rb").read()
+                                H = int(re.search(rb"HEADER bytes=(\d+)", d).group(1))
+                                ok = d[H-3:H] == b"--\n"
+                                for m in re.finditer(rb"ENTRY (\S+) offset=(\d+) size=(\d+) sha256=(\w+)", d[:H]):
+                                    o, s = int(m.group(2)), int(m.group(3))
+                                    t = hashlib.sha256(d[H+o:H+o+s]).hexdigest() == m.group(4).decode()
+                                    ok &= t
+                                    print("CHNK|gram|orc|%s|%s" % (m.group(1).decode(), "T" if t else "F"))
+                                print("CHNK|gram|orc|all|%s" % ("T" if ok else "F"))
+                                sys.exit(0 if ok else 1)
+                                PY
