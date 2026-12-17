@@ -1,0 +1,351 @@
+.WRITING: YMLC
+
+ARCH: UINT8
+
+ROOT: {}
+
+IDENT:
+  domain: "positive integer"
+  value: U
+
+REPOSITORIES:
+  LEFT:
+    identity: GITIGNORE
+    matrix: A
+    state: U
+
+  RIGHT:
+    identity: REPOSITORY
+    matrix: B
+    state: U
+
+  relation:
+    operands: [A, B]
+    distinct_repositories: required
+    same_shape: required
+    entry_domain: [0, 1]
+
+
+HADAMARD:
+  operator: "⊙"
+
+  definition: "H[i,j] = A[i,j] * B[i,j]"
+
+  matrix: "H = A ⊙ B"
+
+  domain: "binary matrices"
+
+  payload_mutation: F
+
+
+K3:
+  domain: [T, F, U]
+
+  KNOT:
+    T: F
+    F: T
+    U: U
+
+  KAND:
+    T: [T, F, U]
+    F: [F, F, F]
+    U: [U, F, U]
+    columns: [T, F, U]
+
+  KOR:
+    T: [T, T, T]
+    F: [T, F, U]
+    U: [T, U, U]
+    columns: [T, F, U]
+
+
+GATES:
+
+  NAND:
+    family: GITIGNORE
+
+    operands: [A, B]
+
+    expression: "J - (A ⊙ B)"
+
+    J: "all-ones matrix with shape(A)"
+
+    ident_domain: ALL
+
+    enabled: T
+
+    applicable: U
+
+    result: U
+
+
+  XOR:
+    family: GITHISTORY
+
+    operands: [A, B]
+
+    expression: "A + B - 2*(A ⊙ B)"
+
+    ident_domain: [2]
+
+    enabled:
+      if: "IDENT == 2"
+      then: T
+      else: F
+
+    applicable: U
+
+    result: U
+
+
+  AND:
+    family: GITHISTORY
+
+    operands: [A, B]
+
+    expression: "A ⊙ B"
+
+    ident_domain: [2]
+
+    enabled:
+      if: "IDENT == 2"
+      then: T
+      else: F
+
+    applicable: U
+
+    result: U
+
+
+  NOT:
+    type: INTER_REPOSITORY_GATE
+
+    ident_domain: ALL
+
+    domain:
+      repositories: 2
+      single_repository: F
+
+    left_family:
+      - NAND
+
+    right_family:
+      - XOR
+      - AND
+
+    complement:
+
+      GITIGNORE: GITHISTORY
+
+      GITHISTORY: GITIGNORE
+
+    definition:
+      "NOT(A,B,GITIGNORE)": "GITHISTORY"
+      "NOT(A,B,GITHISTORY)": "GITIGNORE"
+
+    restore:
+      "NOT(A,B,NOT(A,B,FAMILY))": FAMILY
+
+    single_operand:
+      "NOT(A)": UNDEFINED
+      "NOT(B)": UNDEFINED
+
+    enabled:
+      if: "DISTINCT_REPOSITORIES(A,B)"
+      then: T
+      else: F
+
+    activation_of_target_gate: F
+
+    payload_mutation: F
+
+
+EVALUATION:
+
+  eligibility:
+    NAND: "VALID_PAIR(A,B)"
+
+    XOR: "VALID_PAIR(A,B) && IDENT == 2"
+
+    AND: "VALID_PAIR(A,B) && IDENT == 2"
+
+    NOT: "DISTINCT_REPOSITORIES(A,B)"
+
+
+  works:
+    definition:
+      "WORKS(g)": "KAND(ENABLED(g), VERIFIED(g))"
+
+    NAND: U
+    XOR: U
+    AND: U
+    NOT: U
+
+
+  classification:
+
+    GITIGNORE:
+      expression: "WORKS(NAND)"
+      state: U
+
+    GITHISTORY:
+      expression: "KOR(WORKS(XOR),WORKS(AND))"
+      state: U
+
+
+  parallel:
+
+    permitted:
+      expression: >
+        KAND(
+          WORKS(NAND),
+          KOR(WORKS(XOR),WORKS(AND))
+        )
+
+    mutually_exclusive: F
+
+    state: U
+
+
+TRUTH_TABLE:
+
+  columns:
+    - IDENT
+    - NAND
+    - XOR
+    - AND
+    - GITIGNORE
+    - GITHISTORY
+    - PARALLEL
+
+  rows:
+
+    - [2, T, F, F, T, F, F]
+    - [2, F, T, F, F, T, F]
+    - [2, F, F, T, F, T, F]
+
+    - [2, T, T, F, T, T, T]
+    - [2, T, F, T, T, T, T]
+    - [2, T, T, T, T, T, T]
+
+    - [2, F, T, T, F, T, F]
+    - [2, F, F, F, F, F, F]
+
+    - [2, U, U, U, U, U, U]
+    - [2, T, U, U, T, U, U]
+    - [2, U, T, F, U, T, U]
+
+    - ["!=2", T, F, F, T, F, F]
+    - ["!=2", F, F, F, F, F, F]
+    - ["!=2", U, F, F, U, F, F]
+
+
+ADJACENCY:
+
+  domain:
+    - NAND
+    - XOR
+    - AND
+
+  NOT_MATRIX:
+
+    - [0, 1, 1]
+    - [1, 0, 0]
+    - [1, 0, 0]
+
+  interpretation:
+    type: GATE_FAMILY_RELATION
+    single_repository: UNDEFINED
+    scalar_boolean_NOT: F
+
+  IDENT_MASK:
+
+    IDENT_2:
+      NAND: 1
+      XOR: 1
+      AND: 1
+
+    OTHER_IDENT:
+      NAND: 1
+      XOR: 0
+      AND: 0
+
+  activation: U
+
+
+PLUMBING:
+
+  MAIN:
+    role: COORDINATOR
+
+  EVERYTHING:
+    role: STACK
+
+  GITIGNORE:
+    gate: NAND
+    state: U
+
+  GITHISTORY:
+    gates: [XOR, AND]
+    state: U
+
+  INTER_REPOSITORY:
+    gate: NOT
+    state: U
+
+  EXECUTION:
+    mode: EXPLICIT_ONLY
+
+  AUTHORIZATION: U
+
+  GIT_WRITE: F
+
+  HEAD_MUTATION: F
+
+
+ASSERT:
+
+  - "NAND defined for every valid IDENT"
+
+  - "NOT defined for every valid IDENT"
+
+  - "XOR enabled iff IDENT == 2"
+
+  - "AND enabled iff IDENT == 2"
+
+  - "WORKS(NAND) == GITIGNORE"
+
+  - "KOR(WORKS(XOR),WORKS(AND)) == GITHISTORY"
+
+  - "GITIGNORE and GITHISTORY may coexist"
+
+  - "NOT requires two distinct repositories"
+
+  - "NOT on a single repository is UNDEFINED"
+
+  - "NOT does not override IDENT eligibility"
+
+  - "Gate availability is not gate verification"
+
+
+WRAPUP:
+
+  FORMAT: YMLC
+
+  MATRIX: HADAMARD
+
+  GATE_FAMILIES:
+    GITIGNORE: [NAND]
+    GITHISTORY: [XOR, AND]
+
+  COMPLEMENT: NOT
+
+  IDENTITY: PRESERVED
+
+  VALIDATION: U
+
+  EXECUTION: NOT_RUN
+
+  ACTIVATION: F
+
+.END: YMLC
