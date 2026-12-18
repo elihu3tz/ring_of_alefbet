@@ -1,0 +1,30 @@
+name: els-telemetry
+
+on:
+  push:
+    branches: [ci/els-telemetry]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  spice-otlp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ngspice
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ngspice
+          ngspice --version | head -3 || true
+      - name: Run SPICE and write OTLP telemetry
+        run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.cir out
+      - name: Upload telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: els-telemetry
+          path: out/
+          if-no-files-found: warn
