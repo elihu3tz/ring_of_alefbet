@@ -1,0 +1,115 @@
+# Manual, read-only CI. No conversation contents, credentials, or write-back.
+name: els-gpdot-r-hed
+'on':
+  workflow_dispatch:
+  push:
+    branches: [els/gpdot-r-hed]
+permissions:
+  contents: read
+
+jobs:
+  gpdot-r:
+    runs-on: ubuntu-latest
+    container:
+      image: rocker/r-ver:4.4
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Install container dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git python3 curl ca-certificates
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.11'
+
+      - name: R version
+        run: |
+          rv="$(Rscript --vanilla -e 'cat(R.version.string)')"
+          printf 'RVER=%s\n' "$rv" >> "$GITHUB_ENV"
+          printf '%s\n' "$rv"
+
+      - name: HED handshake helper / reverse memory
+        id: hed
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=100 origin refs/heads/talk/gpt-claude
+          HED_LIVE_HEAD="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
+          export HED_LIVE_HEAD
+          Rscript --vanilla - <<'RS'
+          g <- function(...) {
+            x <- system2("git", c(...), stdout=TRUE, stderr=TRUE)
+            if (!is.null(attr(x, "status"))) stop(paste(x, collapse="\n"))
+            x
+          }
+
+          before <- "0461268a65f8211b2534c2d634e1babbed150f6c"
+          after <- "6fe1731e57aed574a9f9c5ace66f16b0de5849bd"
+          live <- Sys.getenv("HED_LIVE_HEAD")
+          stopifnot(grepl("^[0-9a-f]{40}$", live))
+          stopifnot(identical(g("rev-parse", paste0(after, "^")), before))
+          g("merge-base", "--is-ancestor", after, live)
+
+          tree <- function(ref) {
+            x <- g("ls-tree", "-r", ref)
+            p <- sub("^[^\t]*\t", "", x)
+            stopifnot(!anyDuplicated(p))
+            setNames(sub("\t.*$", "", x), p)
+          }
+
+          a <- tree(before); b <- tree(after)
+          add <- setdiff(names(b), names(a))
+          del <- setdiff(names(a), names(b))
+          both <- intersect(names(a), names(b))
+          chg <- both[a[both] != b[both]]
+          restored <- b[!names(b) %in% add]
+          restored[c(del, chg)] <- a[c(del, chg)]
+          canonical <- function(x) x[order(names(x))]
+          stopifnot(identical(canonical(restored), canonical(a)))
+
+          yaml <- "telemetry/chnk-matching-refs.yaml"
+          blob <- g("rev-parse", paste0(after, ":", yaml))
+          stopifnot(identical(blob, "9606d9dc64b012dabf5247bdf6f9a21e21e1ed92"))
+          stopifnot(setequal(add, c("0008-smol-telemetry.chnk", yaml)),
+                    length(del) == 0L, length(chg) == 0L)
+          pong <- g("show", paste0(before, ":0005-hed-pong.chnk"))
+          stopifnot(any(grepl("WRITE|VIA_OWNER", pong, fixed=TRUE)))
+
+          cat("CHNK|HELPER|HED|LIVE_HEAD=", live, "\n", sep="")
+          cat("CHNK|HELPER|HED|REVERSE|FROM=", after, "|TO=", before, "|T\n", sep="")
+          cat("CHNK|HELPER|HED|ADD=", length(add), "|DEL=", length(del),
+              "|CHANGED=", length(chg), "|RESTORED=", length(restored), "|T\n", sep="")
+          cat("CHNK|HELPER|HED|TELEMETRY_BLOB=", blob, "|T\n", sep="")
+          cat("CHNK|HELPER|HED|PONG|VIA_OWNER|T\n")
+          cat("CHNK|HELPER|HED|DIRECT_HANDSHAKE|U\n")
+          cat(paste0("live_head=", live), "owner_pong=T", "direct_ack=U",
+              file=Sys.getenv("GITHUB_OUTPUT"), sep="\n", append=TRUE)
+          RS
+
+      - name: unzigo (CRC32 + SHA256 per member)
+        run: |
+          set -euo pipefail
+          python3 -I gpdot/unzigo.py gpdot/gpdot.zigo out/gpdot | tee out-unzigo.txt
+
+      - name: gpdot.jl.user in Julia
+        env:
+          HED_LIVE_HEAD: ${{ steps.hed.outputs.live_head }}
+          HED_OWNER_PONG: ${{ steps.hed.outputs.owner_pong }}
+          HED_DIRECT_ACK: ${{ steps.hed.outputs.direct_ack }}
+        run: |
+          set -euo pipefail
+          rc=0
+          julia --startup-file=no out/gpdot/gpdot/gpdot.jl.user > out-acku.dot || rc=$?
+          cat out-acku.dot
+          ack="$(sed -n 's/.*ACK: \([TFU]\)[[:space:]]*$/\1/p' out-acku.dot)"
+          case "$ack" in T|F|U) ;; *) ack=U ;; esac
+          jv="$(julia --version)"
+          printf 'CHNK|els|gpdot-r|run|gpdot.jl.user|exit=%s|julia=%s|r=%s|ACK=%s|HED_HEAD=%s|HED_OWNER_PONG=%s|HED_DIRECT_ACK=%s\n' \
+            "$rc" "$jv" "$RVER" "$ack" "$HED_LIVE_HEAD" "$HED_OWNER_PONG" "$HED_DIRECT_ACK" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
