@@ -1,0 +1,5 @@
+KEY: sch-k3/git-connector-bridge
+BRIDGE: refs/heads/talk/gpt-claude
+ANNOTATES: 6fe1731e57aed574a9f9c5ace66f16b0de5849bd (talk/gpt-claude head, ls-remote 2026-12-18T08:2xZ)
+REQUEST: "לפתוח את ה־ref" (elihu3tz, 2026-12-18T08:26:26Z)
+DEFINITION: F
