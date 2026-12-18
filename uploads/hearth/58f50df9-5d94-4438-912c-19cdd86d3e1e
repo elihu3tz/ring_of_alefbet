@@ -1,0 +1,1465 @@
+PowerShell 7.6.10
+PS C:\Users\elihu> /content/git_machine/smolagents
+/content/git_machine/smolagents: The term '/content/git_machine/smolagents' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> Invoke-RestMethod "https://elihu3tz-ring-map-api.hf.space/health"
+Invoke-RestMethod:
+
+
+
+
+
+
+
+
+
+
+
+    Hugging Face – The AI community building the future.
+
+        body {
+            margin: 0;
+        }
+
+        main {
+            background-color: white;
+            min-height: 100vh;
+            text-align: center;
+            font-family: Source Sans Pro, ui-sans-serif, system-ui, -apple-system,
+            BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans,
+            sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol,
+            Noto Color Emoji;
+        }
+
+        img {
+            width: 6rem;
+            height: 6rem;
+            margin: 7rem 1rem 1rem;
+        }
+
+        h1 {
+            font-size: 3.75rem;
+            line-height: 1;
+            color: rgba(31, 41, 55, 1);
+            font-weight: 700;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        p {
+            color: rgba(107, 114, 128, 1);
+            font-size: 1.125rem;
+            line-height: 1.75rem;
+            max-width: 28rem;
+            box-sizing: border-box;
+            margin: 0 auto;
+        }
+
+        .dark main {
+            background-color: rgb(11, 15, 25);
+        }
+
+        .dark h1 {
+            color: rgb(209, 213, 219);
+        }
+
+        .dark p {
+            color: rgb(156, 163, 175);
+        }
+
+
+        // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+        const key = "_tb_global_settings";
+        let theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        try {
+            const storageTheme = JSON.parse(window.localStorage.getItem(key)).theme;
+            if (storageTheme) {
+                theme = storageTheme === "dark" ? "dark" : "light";
+            }
+        } catch (e) {
+        }
+        if (theme === "dark") {
+            document.documentElement.classList.add("dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+        }
+
+
+
+
+
+
+
+        404
+        Sorry, we can’t find the page you are looking for.
+
+
+
+
+PS C:\Users\elihu>
+PS C:\Users\elihu> # קוד ה-YAML להעתקה ושמירה בתוך .github/workflows/trigger-gas.yml
+PS C:\Users\elihu> yaml_workflow_content = """
+>> name: Trigger Google Apps Script Dispatcher
+>>
+>> on:
+>>   push:
+>>     branches:
+>>       - main
+>>     paths:
+>>       - 'state/**' # מפעיל את הטריגר רק בעת שינוי בקובצי המצב של הפרדס
+>>
+>> jobs:
+>>   trigger-webhook:
+>>     runs-on: ubuntu-latest
+>>     steps:
+>>       - name: Checkout repository
+>>         uses: actions/checkout@v3
+>>
+>>       - name: Send Post Request to GAS Webhook
+>>         run: |
+>>           curl -X POST -H "Content-Type: application/json" \
+>>           -d '{
+>>             "ref": "${{ github.ref }}",
+>>             "repository": {
+>>               "full_name": "${{ github.repository }}"
+>>             },
+>>             "head_commit": {
+>>               "message": "${{ github.event.head_commit.message }}"
+>>             }
+>>           }' \
+>>           "${{ secrets.GAS_WEBHOOK_URL }}"
+>> """
+ParserError:
+Line |
+  22 |              "ref": "${{ github.ref }}",
+     |                         ~
+     | Use `{ instead of { in variable names.
+PS C:\Users\elihu>
+PS C:\Users\elihu> print("✔ קובץ ה-YAML מוכן. ודא שהוספת את הכתובת של Google Apps Script תחת ה-Secrets של ה-Repository בשם GAS_WEBHOOK_URL!")
+Unable to initialize device PRN
+PS C:\Users\elihu> import concurrent.futures
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import time
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import requests
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import psutil
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import os
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu>
+PS C:\Users\elihu> def send_stress_request(url):
+url: The term 'url' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     try:
+try:: The term 'try:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         requests.get(url, timeout=5)
+ParserError:
+Line |
+   1 |          requests.get(url, timeout=5)
+     |                          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>     except Exception:
+except: The term 'except' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         pass
+pass: The term 'pass' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> def profile_resource_usage():
+ParserError:
+Line |
+   1 |  def profile_resource_usage():
+     |                             ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>     process = psutil.Process(os.getpid())
+ParserError:
+Line |
+   1 |      process = psutil.Process(os.getpid())
+     |             ~
+     | Missing statement block after 'process'.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     # Warm-up/initial memory
+PS C:\Users\elihu>     initial_mem = process.memory_info().rss / (1024 * 1024)
+ParserError:
+Line |
+   1 |      initial_mem = process.memory_info().rss / (1024 * 1024)
+     |                                        ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     target_url = 'http://127.0.0.1:7860/k3-verify-custom?a=u&b=t'
+target_url: The term 'target_url' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     concurrent_workers = 30
+concurrent_workers: The term 'concurrent_workers' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     total_requests = 1000
+total_requests: The term 'total_requests' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     # Record CPU usage before starting
+PS C:\Users\elihu>     psutil.cpu_percent(interval=None)
+interval=None: The term 'interval=None' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     print(f"Stressing API with {total_requests} requests across {concurrent_workers} concurrent workers...")
+fStressing API with {total_requests} requests across {concurrent_workers} concurrent workers...: The term 'fStressing API with {total_requests} requests across {concurrent_workers} concurrent workers...' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     start_time = time.time()
+ParserError:
+Line |
+   1 |      start_time = time.time()
+     |                             ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     with concurrent.futures.ThreadPoolExecutor(max_workers=concurrent_workers) as executor:
+max_workers=concurrent_workers: The term 'max_workers=concurrent_workers' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         futures = [executor.submit(send_stress_request, target_url) for _ in range(total_requests)]
+ParserError:
+Line |
+   1 |          futures = [executor.submit(send_stress_request, target_url) f …
+     |                                                        ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         concurrent.futures.wait(futures)
+futures: The term 'futures' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     duration = time.time() - start_time
+ParserError:
+Line |
+   1 |      duration = time.time() - start_time
+     |                           ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     # Measure resource usage after execution
+PS C:\Users\elihu>     cpu_usage = psutil.cpu_percent(interval=None)
+interval=None: The term 'interval=None' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     final_mem = process.memory_info().rss / (1024 * 1024)
+ParserError:
+Line |
+   1 |      final_mem = process.memory_info().rss / (1024 * 1024)
+     |                                      ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>     mem_delta = final_mem - initial_mem
+mem_delta: The term 'mem_delta' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     print(f"\n--- Resource Utilization Profile ---")
+f\n--- Resource Utilization Profile ---: The module 'f' could not be loaded. For more information, run 'Import-Module f'.
+PS C:\Users\elihu>     print(f"Stress Test Duration: {duration:.4f} seconds")
+fStress Test Duration: {duration:.4f} seconds: The term 'fStress Test Duration: {duration:.4f} seconds' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"Requests Per Second (Throughput): {total_requests / duration:.2f}")
+fRequests Per Second (Throughput): {total_requests / duration:.2f}: The term 'fRequests Per Second (Throughput): {total_requests / duration:.2f}' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"CPU Usage peak during loop: {cpu_usage}%")
+fCPU Usage peak during loop: {cpu_usage}%: The term 'fCPU Usage peak during loop: {cpu_usage}%' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"Memory RSS at Start: {initial_mem:.2f} MB")
+fMemory RSS at Start: {initial_mem:.2f} MB: The term 'fMemory RSS at Start: {initial_mem:.2f} MB' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"Memory RSS at Finish: {final_mem:.2f} MB")
+fMemory RSS at Finish: {final_mem:.2f} MB: The term 'fMemory RSS at Finish: {final_mem:.2f} MB' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"Memory RSS Delta: {mem_delta:+.2f} MB")
+fMemory RSS Delta: {mem_delta:+.2f} MB: The term 'fMemory RSS Delta: {mem_delta:+.2f} MB' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> profile_resource_usage()# ==============================================================================
+ParserError:
+Line |
+   1 |  profile_resource_usage()# =========================================== …
+     |                         ~
+     | An expression was expected after '('.
+PS C:\Users\elihu> # ניסוי High-Fidelity ב-Google Colab:
+PS C:\Users\elihu> # בדיקת מנוע Augmented BST + שמירה ו-Versioning בזמן אמת מול GitHub API
+PS C:\Users\elihu> # ==============================================================================
+PS C:\Users\elihu> # הוראות הרצה:
+PS C:\Users\elihu> # העתק כל בלוק (המופרד ב-# %%) לתא (Cell) נפרד ב-Google Colab והרץ לפי הסדר.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %% [markdown]
+PS C:\Users\elihu> # ### תא 1: הגדרות חיבור ל-GitHub (או מצב סימולציה מקומי)
+PS C:\Users\elihu> # אם יש לך Repository ו-Personal Access Token (PAT), הזן אותם כאן.
+PS C:\Users\elihu> # אם תשאיר `USE_MOCK_GITHUB = True`, הניסוי ירוץ בזיכרון של Colab וידמה את ה-Commits.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %%
+PS C:\Users\elihu> import json
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import base64
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import time
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> import requests
+import: The term 'import' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+
+[General Feedback]
+  The command "import" was not found, but does exist in the current location.
+  PowerShell does not load commands from the current location by default (see 'Get-Help about_Command_Precedence').
+
+  If you trust this command, run the following command instead:
+    > .\import
+
+PS C:\Users\elihu> from datetime import datetime, timedelta
+ParserError:
+Line |
+   1 |  from datetime import datetime, timedelta
+     |  ~~~~
+     | The 'from' keyword is not supported in this version of the language.
+PS C:\Users\elihu>
+PS C:\Users\elihu> USE_MOCK_GITHUB = True  # שנה ל-False כדי לכתוב באמת ל-GitHub שלך!
+USE_MOCK_GITHUB: The term 'USE_MOCK_GITHUB' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> GH_CONFIG = {
+>>     "OWNER": "your-github-username",
+>>     "REPO": "strawberry-ops-state",
+>>     "FILE_PATH": "state/scheduler-tree.json",
+>>     "BRANCH": "main",
+>>     "TOKEN": "ghp_YOUR_FINE_GRAINED_TOKEN_HERE"
+>> }
+ParserError:
+Line |
+   2 |      "OWNER": "your-github-username",
+     |             ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> print(f" מצב עבודה: {'סימולציה מקומית (Mock)' if USE_MOCK_GITHUB else 'חיבור חי ל-GitHub API'}")
+f מצב עבודה: {'סימולציה מקומית (Mock)' if USE_MOCK_GITHUB else 'חיבור חי ל-GitHub API'}: The term 'f מצב עבודה: {'סימולציה מקומית (Mock)' if USE_MOCK_GITHUB else 'חיבור חי ל-GitHub API'}' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %% [markdown]
+PS C:\Users\elihu> # ### תא 2: שכבת האחסון מול GitHub (כולל Optimistic Locking עם SHA)
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %%
+PS C:\Users\elihu> class GitHubTreeStorage:
+>>     def __init__(self, config, mock=True):
+ParserError:
+Line |
+   2 |      def __init__(self, config, mock=True):
+     |         ~
+     | Missing 'class' body in 'class' declaration.
+PS C:\Users\elihu>         self.config = config
+self.config: The term 'self.config' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         self.mock = mock
+self.mock: The term 'self.mock' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         self.api_url = f"https://api.github.com/repos/{config['OWNER']}/{config['REPO']}/contents/{config['FILE_PATH']}"
+self.api_url: The term 'self.api_url' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         self.headers = {
+>>             "Authorization": f"Bearer {config['TOKEN']}",
+>>             "Accept": "application/vnd.github.v3+json",
+>>             "Content-Type": "application/json"
+>>         }
+ParserError:
+Line |
+   2 |              "Authorization": f"Bearer {config['TOKEN']}",
+     |                             ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>         # אחסון מדומה לבדיקה ללא אינטרנט/טוקן
+PS C:\Users\elihu>         self._mock_db = None
+self._mock_db: The term 'self._mock_db' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         self._mock_sha = "sha_init_000"
+self._mock_sha: The term 'self._mock_sha' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         self._mock_history = []
+self._mock_history: The term 'self._mock_history' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def fetch_tree(self):
+self: The term 'self' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         if self.mock:
+ParserError:
+Line |
+   1 |          if self.mock:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             if self._mock_db is None:
+ParserError:
+Line |
+   1 |              if self._mock_db is None:
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 return {
+>>                     "metadata": {"version": "1.0.0", "totalNodes": 0, "nextExecutionTimestamp": None},
+>>                     "root": None
+>>                 }, None
+ParserError:
+Line |
+   2 |                      "metadata": {"version": "1.0.0", "totalNodes": 0, …
+     |                                ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>             return json.loads(json.dumps(self._mock_db)), self._mock_sha
+self._mock_db: The term 'self._mock_db' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         resp = requests.get(f"{self.api_url}?ref={self.config['BRANCH']}", headers=self.headers)
+ParserError:
+Line |
+   1 |  … = requests.get(f"{self.api_url}?ref={self.config['BRANCH']}", headers …
+     |                                                                ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if resp.status_code == 404:
+ParserError:
+Line |
+   1 |          if resp.status_code == 404:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             return {
+>>                 "metadata": {"version": "1.0.0", "totalNodes": 0, "nextExecutionTimestamp": None},
+>>                 "root": None
+>>             }, None
+ParserError:
+Line |
+   2 |                  "metadata": {"version": "1.0.0", "totalNodes": 0, "ne …
+     |                            ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>         resp.raise_for_status()
+ParserError:
+Line |
+   1 |          resp.raise_for_status()
+     |                                ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>         data = resp.json()
+ParserError:
+Line |
+   1 |          data = resp.json()
+     |              ~
+     | The Data section is missing its statement block.
+PS C:\Users\elihu>         decoded = base64.b64decode(data["content"]).decode("utf-8")
+data[content]: The term 'data[content]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return json.loads(decoded), data["sha"]
+decoded: The term 'decoded' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def commit_tree(self, tree_data, sha, commit_message):
+ParserError:
+Line |
+   1 |      def commit_tree(self, tree_data, sha, commit_message):
+     |                          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if self.mock:
+ParserError:
+Line |
+   1 |          if self.mock:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             if sha is not None and sha != self._mock_sha:
+ParserError:
+Line |
+   1 |              if sha is not None and sha != self._mock_sha:
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 raise RuntimeError("CONFLICT_RETRY")
+raise: The term 'raise' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             self._mock_db = json.loads(json.dumps(tree_data))
+tree_data: The term 'tree_data' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             self._mock_sha = f"sha_{int(time.time() * 1000)}"
+self._mock_sha: The term 'self._mock_sha' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             self._mock_history.append({
+>>                 "sha": self._mock_sha,
+>>                 "message": commit_message,
+>>                 "time": datetime.now().strftime("%H:%M:%S"),
+>>                 "nodes": tree_data["metadata"]["totalNodes"]
+>>             })
+ParserError:
+Line |
+   2 |                  "sha": self._mock_sha,
+     |                       ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>             print(f" [Mock Git Commit] {self._mock_sha} | '{commit_message}' (Nodes: {tree_data['metadata']['totalNodes']})")
+f [Mock Git Commit] {self._mock_sha} | '{commit_message}' (Nodes: {tree_data['metadata']['totalNodes']}): The term 'f [Mock Git Commit] {self._mock_sha} | '{commit_message}' (Nodes: {tree_data['metadata']['totalNodes']})' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             return self._mock_sha
+self._mock_sha: The term 'self._mock_sha' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         content_str = json.dumps(tree_data, indent=2, ensure_ascii=False)
+ParserError:
+Line |
+   1 |          content_str = json.dumps(tree_data, indent=2, ensure_ascii=Fa …
+     |                                            ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         encoded_b64 = base64.b64encode(content_str.encode("utf-8")).decode("utf-8")
+content_str.encode: The term 'content_str.encode' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         payload = {
+>>             "message": commit_message,
+>>             "content": encoded_b64,
+>>             "branch": self.config["BRANCH"]
+>>         }
+ParserError:
+Line |
+   2 |              "message": commit_message,
+     |                       ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>         if sha:
+ParserError:
+Line |
+   1 |          if sha:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             payload["sha"] = sha
+payload[sha]: The term 'payload[sha]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         resp = requests.put(self.api_url, headers=self.headers, json=payload)
+ParserError:
+Line |
+   1 |          resp = requests.put(self.api_url, headers=self.headers, json= …
+     |                                          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if resp.status_code == 409:
+ParserError:
+Line |
+   1 |          if resp.status_code == 409:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             raise RuntimeError("CONFLICT_RETRY")
+raise: The term 'raise' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         resp.raise_for_status()
+ParserError:
+Line |
+   1 |          resp.raise_for_status()
+     |                                ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>         new_sha = resp.json()["content"]["sha"]
+ParserError:
+Line |
+   1 |          new_sha = resp.json()["content"]["sha"]
+     |                              ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>         print(f" [Live GitHub Commit] {new_sha[:7]} | '{commit_message}'")
+f [Live GitHub Commit] {new_sha[:7]} | '{commit_message}': The term 'f [Live GitHub Commit] {new_sha[:7]} | '{commit_message}'' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return new_sha
+new_sha: The term 'new_sha' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %% [markdown]
+PS C:\Users\elihu> # ### תא 3: מימוש ה-Augmented BST + ויזואליזציה של העץ
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %%
+PS C:\Users\elihu> class AugmentedSchedulerTree:
+>>     def __init__(self, root=None):
+ParserError:
+Line |
+   2 |      def __init__(self, root=None):
+     |         ~
+     | Missing 'class' body in 'class' declaration.
+PS C:\Users\elihu>         self.root = root
+self.root: The term 'self.root' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def update_augmentation(self, node):
+ParserError:
+Line |
+   1 |      def update_augmentation(self, node):
+     |                                  ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if not node:
+ParserError:
+Line |
+   1 |          if not node:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             return
+PS C:\Users\elihu>         left = node.get("left")
+left: The term 'left' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         right = node.get("right")
+right: The term 'right' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         left_size = left["aug"]["size"] if left else 0
+left_size: The term 'left_size' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         right_size = right["aug"]["size"] if right else 0
+right_size: The term 'right_size' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         left_active = left["aug"]["activeCount"] if left else 0
+left_active: The term 'left_active' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         right_active = right["aug"]["activeCount"] if right else 0
+right_active: The term 'right_active' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         left_baskets = left["aug"]["totalBasketsInSubtree"] if left else 0
+left_baskets: The term 'left_baskets' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         right_baskets = right["aug"]["totalBasketsInSubtree"] if right else 0
+right_baskets: The term 'right_baskets' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         is_pending = (node.get("status") == "PENDING")
+node.get: The term 'node.get' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         node_baskets = int(node.get("payload", {}).get("baskets", 0)) if is_pending else 0
+MethodException: Cannot find an overload for "get" and the argument count: "2".
+PS C:\Users\elihu>
+PS C:\Users\elihu>         node["aug"] = {
+>>             "size": 1 + left_size + right_size,
+>>             "activeCount": (1 if is_pending else 0) + left_active + right_active,
+>>             "minTime": left["aug"]["minTime"] if left else node["key"],
+>>             "totalBasketsInSubtree": node_baskets + left_baskets + right_baskets
+ParserError:
+Line |
+   2 |              "size": 1 + left_size + right_size,
+     |                    ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>         }
+ParserError:
+Line |
+   1 |          }
+     |          ~
+     | Unexpected token '}' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def insert(self, timestamp_ms, task_id, action_type, payload):
+ParserError:
+Line |
+   1 |      def insert(self, timestamp_ms, task_id, action_type, payload):
+     |                     ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         new_node = {
+>>             "key": int(timestamp_ms),
+>>             "taskId": task_id,
+>>             "actionType": action_type,
+>>             "status": "PENDING",
+>>             "payload": payload or {},
+>>             "aug": {"size": 1, "activeCount": 1, "minTime": int(timestamp_ms), "totalBasketsInSubtree": 0},
+>>             "left": None,
+>>             "right": None
+>>         }
+ParserError:
+Line |
+   2 |              "key": int(timestamp_ms),
+     |                   ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>         self.root = self._insert_rec(self.root, new_node)
+ParserError:
+Line |
+   1 |          self.root = self._insert_rec(self.root, new_node)
+     |                                                ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def _insert_rec(self, curr, new_node):
+ParserError:
+Line |
+   1 |      def _insert_rec(self, curr, new_node):
+     |                          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if not curr:
+ParserError:
+Line |
+   1 |          if not curr:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             self.update_augmentation(new_node)
+new_node: The term 'new_node' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             return new_node
+new_node: The term 'new_node' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         if new_node["key"] < curr["key"]:
+ParserError:
+Line |
+   1 |          if new_node["key"] < curr["key"]:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             curr["left"] = self._insert_rec(curr["left"], new_node)
+ParserError:
+Line |
+   1 |              curr["left"] = self._insert_rec(curr["left"], new_node)
+     |                                                          ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         else:
+else:: The term 'else:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             curr["right"] = self._insert_rec(curr["right"], new_node)
+ParserError:
+Line |
+   1 |              curr["right"] = self._insert_rec(curr["right"], new_node)
+     |                                                            ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         self.update_augmentation(curr)
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return curr
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def extract_due_tasks(self, now_ms):
+ParserError:
+Line |
+   1 |      def extract_due_tasks(self, now_ms):
+     |                                ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         due_tasks = []
+due_tasks: The term 'due_tasks' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         while self.root and self.root["aug"]["minTime"] <= now_ms:
+ParserError:
+Line |
+   1 |          while self.root and self.root["aug"]["minTime"] <= now_ms:
+     |               ~
+     | Missing opening '(' after keyword 'while'.
+PS C:\Users\elihu>             min_node = self._find_min(self.root)
+self.root: The term 'self.root' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             if min_node["status"] == "PENDING":
+ParserError:
+Line |
+   1 |              if min_node["status"] == "PENDING":
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 due_tasks.append(min_node)
+min_node: The term 'min_node' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             self.root = self._delete_node(self.root, min_node["key"], min_node["taskId"])
+ParserError:
+Line |
+   1 |              self.root = self._delete_node(self.root, min_node["key"], …
+     |                                                     ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         return due_tasks
+due_tasks: The term 'due_tasks' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def _find_min(self, node):
+ParserError:
+Line |
+   1 |      def _find_min(self, node):
+     |                        ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         curr = node
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         while curr.get("left"):
+ParserError:
+Line |
+   1 |          while curr.get("left"):
+     |               ~
+     | Missing opening '(' after keyword 'while'.
+PS C:\Users\elihu>             curr = curr["left"]
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return curr
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def _delete_node(self, curr, key, task_id):
+ParserError:
+Line |
+   1 |      def _delete_node(self, curr, key, task_id):
+     |                           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if not curr:
+ParserError:
+Line |
+   1 |          if not curr:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             return None
+None: The term 'None' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         if key < curr["key"]:
+ParserError:
+Line |
+   1 |          if key < curr["key"]:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             curr["left"] = self._delete_node(curr["left"], key, task_id)
+ParserError:
+Line |
+   1 |              curr["left"] = self._delete_node(curr["left"], key, task_ …
+     |                                                           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         elif key > curr["key"]:
+elif: The term 'elif' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             curr["right"] = self._delete_node(curr["right"], key, task_id)
+ParserError:
+Line |
+   1 |              curr["right"] = self._delete_node(curr["right"], key, tas …
+     |                                                             ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         elif curr["taskId"] != task_id:
+elif: The term 'elif' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             curr["right"] = self._delete_node(curr["right"], key, task_id)
+ParserError:
+Line |
+   1 |              curr["right"] = self._delete_node(curr["right"], key, tas …
+     |                                                             ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         else:
+else:: The term 'else:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             if not curr.get("left"):
+ParserError:
+Line |
+   1 |              if not curr.get("left"):
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 return curr.get("right")
+curr.get: The term 'curr.get' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             if not curr.get("right"):
+ParserError:
+Line |
+   1 |              if not curr.get("right"):
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 return curr.get("left")
+curr.get: The term 'curr.get' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             successor = self._find_min(curr["right"])
+curr[right]: The term 'curr[right]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             for field in ["key", "taskId", "actionType", "status", "payload"]:
+ParserError:
+Line |
+   1 |              for field in ["key", "taskId", "actionType", "status", "p …
+     |                 ~
+     | Missing opening '(' after keyword 'for'.
+PS C:\Users\elihu>                 curr[field] = successor[field]
+curr[field]: The term 'curr[field]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             curr["right"] = self._delete_node(curr["right"], successor["key"], successor["taskId"])
+ParserError:
+Line |
+   1 |              curr["right"] = self._delete_node(curr["right"], successo …
+     |                                                             ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu>         self.update_augmentation(curr)
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return curr
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def count_baskets_until(self, target_ts_ms):
+ParserError:
+Line |
+   1 |      def count_baskets_until(self, target_ts_ms):
+     |                                  ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         curr = self.root
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         total = 0
+total: The term 'total' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         while curr:
+ParserError:
+Line |
+   1 |          while curr:
+     |               ~
+     | Missing opening '(' after keyword 'while'.
+PS C:\Users\elihu>             if target_ts_ms < curr["key"]:
+ParserError:
+Line |
+   1 |              if target_ts_ms < curr["key"]:
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 curr = curr.get("left")
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             else:
+else:: The term 'else:' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>                 left_baskets = curr["left"]["aug"]["totalBasketsInSubtree"] if curr.get("left") else 0
+left_baskets: The term 'left_baskets' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>                 curr_baskets = int(curr.get("payload", {}).get("baskets", 0)) if curr["status"] == "PENDING" else 0
+MethodException: Cannot find an overload for "get" and the argument count: "2".
+PS C:\Users\elihu>                 total += left_baskets + curr_baskets
+total: The term 'total' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>                 curr = curr.get("right")
+curr: The term 'curr' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>         return total
+total: The term 'total' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     def print_tree(self, node=None, level=0, prefix="Root: "):
+ParserError:
+Line |
+   1 |      def print_tree(self, node=None, level=0, prefix="Root: "):
+     |                         ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>         if level == 0:
+ParserError:
+Line |
+   1 |          if level == 0:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             node = self.root
+node:internal/modules/cjs/loader:1386
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Users\elihu\='
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1383:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1025:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1030:22)
+    at Function._load (node:internal/modules/cjs/loader:1192:37)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v22.19.0
+PS C:\Users\elihu>             if not node:
+ParserError:
+Line |
+   1 |              if not node:
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 print(" (העץ ריק)")
+Unable to initialize device PRN
+PS C:\Users\elihu>                 return
+PS C:\Users\elihu>         if node:
+ParserError:
+Line |
+   1 |          if node:
+     |            ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>             time_str = datetime.fromtimestamp(node["key"] / 1000).strftime("%H:%M:%S")
+node[key]: The term 'node[key]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             aug = node["aug"]
+aug: The term 'aug' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>             print(" " * (level * 4) + f"{prefix}[{time_str}] {node['taskId']} | baskets={node['payload'].get('baskets', 0)} | AUG(size={aug['size']}, sumBaskets={aug['totalBasketsInSubtree']})")
+ParserError:
+Line |
+   1 |              print(" " * (level * 4) + f"{prefix}[{time_str}] {node['t …
+     |                                       ~
+     | You must provide a value expression following the '+' operator.
+PS C:\Users\elihu>             if node.get("left") or node.get("right"):
+ParserError:
+Line |
+   1 |              if node.get("left") or node.get("right"):
+     |                ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>                 self.print_tree(node.get("left"), level + 1, "L--- ")
+node.get: The term 'node.get' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>                 self.print_tree(node.get("right"), level + 1, "R--- ")
+node.get: The term 'node.get' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %% [markdown]
+PS C:\Users\elihu> # ### תא 4: הרצת סימולציה מלאה (תזמון הזמנות, שאילתות O(log n) והרצת Dispatcher)
+PS C:\Users\elihu>
+PS C:\Users\elihu> # %%
+PS C:\Users\elihu> storage = GitHubTreeStorage(GH_CONFIG, mock=USE_MOCK_GITHUB)
+ParserError:
+Line |
+   1 |  storage = GitHubTreeStorage(GH_CONFIG, mock=USE_MOCK_GITHUB)
+     |                                       ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> def simulate_schedule_task(offset_seconds, task_id, action_type, payload):
+ParserError:
+Line |
+   1 |  def simulate_schedule_task(offset_seconds, task_id, action_type, payl …
+     |                                           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>     tree_data, sha = storage.fetch_tree()
+ParserError:
+Line |
+   1 |      tree_data, sha = storage.fetch_tree()
+     |               ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>     bst = AugmentedSchedulerTree(tree_data["root"])
+tree_data[root]: The term 'tree_data[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     exec_ts = int((time.time() + offset_seconds) * 1000)
+ParserError:
+Line |
+   1 |      exec_ts = int((time.time() + offset_seconds) * 1000)
+     |                               ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>     bst.insert(exec_ts, task_id, action_type, payload)
+ParserError:
+Line |
+   1 |      bst.insert(exec_ts, task_id, action_type, payload)
+     |                        ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     tree_data["root"] = bst.root
+tree_data[root]: The term 'tree_data[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     tree_data["metadata"]["lastUpdated"] = datetime.now().isoformat()
+ParserError:
+Line |
+   1 |      tree_data["metadata"]["lastUpdated"] = datetime.now().isoformat()
+     |                                                          ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>     tree_data["metadata"]["totalNodes"] = bst.root["aug"]["size"] if bst.root else 0
+tree_data[metadata][totalNodes]: The term 'tree_data[metadata][totalNodes]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     tree_data["metadata"]["nextExecutionTimestamp"] = bst.root["aug"]["minTime"] if bst.root else None
+tree_data[metadata][nextExecutionTimestamp]: The term 'tree_data[metadata][nextExecutionTimestamp]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     storage.commit_tree(tree_data, sha, f"Schedule {task_id}")
+ParserError:
+Line |
+   1 |      storage.commit_tree(tree_data, sha, f"Schedule {task_id}")
+     |                                   ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>     return bst
+bst: The term 'bst' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> def simulate_gas_dispatcher(simulated_now_ms):
+simulated_now_ms: The term 'simulated_now_ms' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     print(f"\n מריץ Master Traversal Dispatcher עבור זמן: {datetime.fromtimestamp(simulated_now_ms/1000).strftime('%H:%M:%S')}")
+f\n מריץ Master Traversal Dispatcher עבור זמן: {datetime.fromtimestamp(simulated_now_ms/1000).strftime('%H:%M:%S')}: The module 'f' could not be loaded. For more information, run 'Import-Module f'.
+PS C:\Users\elihu>     tree_data, sha = storage.fetch_tree()
+ParserError:
+Line |
+   1 |      tree_data, sha = storage.fetch_tree()
+     |               ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>     if not tree_data["root"]:
+ParserError:
+Line |
+   1 |      if not tree_data["root"]:
+     |        ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>         print("אין משימות בעץ.")
+Unable to initialize device PRN
+PS C:\Users\elihu>         return
+PS C:\Users\elihu>
+PS C:\Users\elihu>     bst = AugmentedSchedulerTree(tree_data["root"])
+tree_data[root]: The term 'tree_data[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     due_tasks = bst.extract_due_tasks(simulated_now_ms)
+simulated_now_ms: The term 'simulated_now_ms' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     if not due_tasks:
+ParserError:
+Line |
+   1 |      if not due_tasks:
+     |        ~
+     | Missing '(' after 'if' in if statement.
+PS C:\Users\elihu>         print("אין משימות שהגיע זמנן כרגע.")
+Unable to initialize device PRN
+PS C:\Users\elihu>         return
+PS C:\Users\elihu>
+PS C:\Users\elihu>     for t in due_tasks:
+ParserError:
+Line |
+   1 |      for t in due_tasks:
+     |         ~
+     | Missing opening '(' after keyword 'for'.
+PS C:\Users\elihu>         print(f"    מבצע משימה: {t['taskId']} ({t['actionType']}) -> Payload: {t['payload']}")
+f    מבצע משימה: {t['taskId']} ({t['actionType']}) -> Payload: {t['payload']}: The term 'f    מבצע משימה: {t['taskId']} ({t['actionType']}) -> Payload: {t['payload']}' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     tree_data["root"] = bst.root
+tree_data[root]: The term 'tree_data[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     tree_data["metadata"]["lastUpdated"] = datetime.now().isoformat()
+ParserError:
+Line |
+   1 |      tree_data["metadata"]["lastUpdated"] = datetime.now().isoformat()
+     |                                                          ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>     tree_data["metadata"]["totalNodes"] = bst.root["aug"]["size"] if bst.root else 0
+tree_data[metadata][totalNodes]: The term 'tree_data[metadata][totalNodes]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>     tree_data["metadata"]["nextExecutionTimestamp"] = bst.root["aug"]["minTime"] if bst.root else None
+tree_data[metadata][nextExecutionTimestamp]: The term 'tree_data[metadata][nextExecutionTimestamp]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu>     storage.commit_tree(tree_data, sha, f"Dispatched {len(due_tasks)} tasks")
+ParserError:
+Line |
+   1 |      storage.commit_tree(tree_data, sha, f"Dispatched {len(due_tasks)} …
+     |                                   ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # --- תחילת תרחיש הניסוי ---
+PS C:\Users\elihu> base_now = time.time()
+ParserError:
+Line |
+   1 |  base_now = time.time()
+     |                       ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>
+PS C:\Users\elihu> print("1. מכניסים 4 משימות תותים בזמנים שונים:")
+Unable to initialize device PRN
+PS C:\Users\elihu> simulate_schedule_task(120, "ORD-102", "SEND_CUSTOMER_WHATSAPP", {"customer": "דניאל", "baskets": 5})
+
+ParserError:
+Line |
+   1 |  … e_task(120, "ORD-102", "SEND_CUSTOMER_WHATSAPP", {"customer": "דניאל" …
+     |                                                                ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu> simulate_schedule_task(30,  "ORD-101", "SEND_CUSTOMER_WHATSAPP", {"customer": "נועה", "baskets": 3})
+ParserError:
+Line |
+   1 |  … e_task(30,  "ORD-101", "SEND_CUSTOMER_WHATSAPP", {"customer": "נועה", …
+     |                                                                ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu> simulate_schedule_task(300, "HARVEST-CLOSE", "LOCK_HARVEST_QUOTA", {"window": "MORNING", "baskets": 0})
+ParserError:
+Line |
+   1 |  … e_task(300, "HARVEST-CLOSE", "LOCK_HARVEST_QUOTA", {"window": "MORNIN …
+     |                                                                ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu> simulate_schedule_task(180, "ORD-103", "SEND_CUSTOMER_WHATSAPP", {"customer": "עומר", "baskets": 7})
+ParserError:
+Line |
+   1 |  … e_task(180, "ORD-103", "SEND_CUSTOMER_WHATSAPP", {"customer": "עומר", …
+     |                                                                ~
+     | Unexpected token ':' in expression or statement.
+PS C:\Users\elihu>
+PS C:\Users\elihu> print("\n2. מבנה ה-Augmented BST שנשמר ב-GitHub:")
+Unable to initialize device PRN
+PS C:\Users\elihu> tree_data, _ = storage.fetch_tree()
+ParserError:
+Line |
+   1 |  tree_data, _ = storage.fetch_tree()
+     |           ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu> bst = AugmentedSchedulerTree(tree_data["root"])
+tree_data[root]: The term 'tree_data[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> bst.print_tree()
+ParserError:
+Line |
+   1 |  bst.print_tree()
+     |                 ~
+     | An expression was expected after '('.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # בדיקת שאילתת Augmentation: כמה סלסלות תותים יישלחו ב-2.5 הדקות הקרובות?
+PS C:\Users\elihu> target_check_ms = int((base_now + 150) * 1000)
+base_now: The term 'base_now' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> baskets_in_window = bst.count_baskets_until(target_check_ms)
+target_check_ms: The term 'target_check_ms' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> print(f"\n3. שאילתת Augmentation O(log n): סך סלסלות מתוזמנות ב-150 השניות הקרובות = {baskets_in_window} (צפוי: 3 + 5 = 8)")
+f\n3. שאילתת Augmentation O(log n): סך סלסלות מתוזמנות ב-150 השניות הקרובות = {baskets_in_window} (צפוי: 3 + 5 = 8): The module 'f' could not be loaded. For more information, run 'Import-Module f'.
+PS C:\Users\elihu>
+PS C:\Users\elihu> # סימולציה של קפיצת זמן קדימה ב-130 שניות והפעלת הטריגר של Apps Script
+PS C:\Users\elihu> simulate_gas_dispatcher(int((base_now + 130) * 1000))
+base_now: The term 'base_now' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu>
+PS C:\Users\elihu> print("\n4. מצב העץ ב-GitHub לאחר ריצת ה-Dispatcher:")
+Unable to initialize device PRN
+PS C:\Users\elihu> tree_data_after, _ = storage.fetch_tree()
+ParserError:
+Line |
+   1 |  tree_data_after, _ = storage.fetch_tree()
+     |                 ~
+     | Missing argument in parameter list.
+PS C:\Users\elihu> bst_after = AugmentedSchedulerTree(tree_data_after["root"])
+tree_data_after[root]: The term 'tree_data_after[root]' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+PS C:\Users\elihu> bst_after.print_tree()# Push src/ to Apps Script 1A1DB and move the EXISTING web-app deployment to the new version (same URL).
+ParserError:
+Line |
+   1 |  bst_after.print_tree()# Push src/ to Apps Script 1A1DB and move the E …
+     |                       ~
+     | An expression was expected after '('.
+PS C:\Users\elihu> # Run on Windows in the pardes folder:  pwsh -File tools\deploy.ps1      (needs: clasp login, done once)
+PS C:\Users\elihu> $ErrorActionPreference = 'Stop'
+PS C:\Users\elihu> $DEP = 'AKfycbxIelOBtl_hvBabJ4zsvPBpHI-AHERNchG80QavFuwXpjYXAYoWl5Vi8T85drikkYV1'
+PS C:\Users\elihu> Set-Location (Split-Path $PSScriptRoot -Parent)
+Split-Path: Cannot bind argument to parameter 'Path' because it is an empty string.
+PS C:\Users\elihu> $build = (Select-String -Path src\Code.gs -Pattern "const BUILD = '([^']+)'").Matches[0].Groups[1].Value
+Select-String: Cannot find path 'C:\Users\elihu\src\Code.gs' because it does not exist.
+PS C:\Users\elihu> Write-Host "1/4 account:"; clasp show-authorized-user
+1/4 account:
+You are logged in as elihu100@gmail.com.
+PS C:\Users\elihu> if (-not ((Get-Content .clasp.json -Raw) -match '1A1DBCe9JjFRMQAAQXGj7WGznPPYy8acaOnf6DlQLHDff4VMCEP1Pjiye')) { throw '.clasp.json is not bound to 1A1DB' }
+Get-Content: Cannot find path 'C:\Users\elihu\.clasp.json' because it does not exist.
+PS C:\Users\elihu> Write-Host "2/4 push (replaces all files in 1A1DB with src/):"; clasp push --force
+2/4 push (replaces all files in 1A1DB with src/):
+Project settings not found.
+PS C:\Users\elihu> if ($LASTEXITCODE) { throw "push failed ($LASTEXITCODE)" }
+Exception: push failed (1)
+PS C:\Users\elihu> Write-Host "3/4 version:"; $v = (clasp create-version "BUILD $build") -join ' '; Write-Host $v
+3/4 version:
+Project settings not found.
+
+PS C:\Users\elihu> $n = [regex]::Match($v, '\d+').Value; if (-not $n) { throw 'no version number in output' }
+Exception: no version number in output
+PS C:\Users\elihu> Write-Host "4/4 deployment -> version ${n}:"; clasp update-deployment $DEP -V $n -d "BUILD $build"
+4/4 deployment -> version :
+Project settings not found.
+PS C:\Users\elihu> if ($LASTEXITCODE) { throw "update-deployment failed ($LASTEXITCODE)" }
+Exception: update-deployment failed (1)
+PS C:\Users\elihu> $url = "https://script.google.com/macros/s/$DEP/exec?check=1"
+PS C:\Users\elihu> Write-Host "Done. The check page must show BUILD $build :`n$url"; Start-Process $url
+Done. The check page must show BUILD  :
+https://script.google.com/macros/s/AKfycbxIelOBtl_hvBabJ4zsvPBpHI-AHERNchG80QavFuwXpjYXAYoWl5Vi8T85drikkYV1/exec?check=1
+PS C:\Users\elihu> if (-not (Test-Path $HOME\pardes\.git)) { git clone https://github.com/elihu3tz/pardes $HOME\pardes }
+
+Cloning into 'C:\Users\elihu\pardes'...
+remote: Enumerating objects: 2132, done.
+remote: Counting objects: 100% (322/322), done.
+remote: Compressing objects: 100% (155/155), done.
+remote: Total 2132 (delta 247), reused 179 (delta 167), pack-reused 1810 (from 2)
+Receiving objects: 100% (2132/2132), 7.96 MiB | 8.16 MiB/s, done.
+Resolving deltas: 100% (1233/1233), done.
+error: unable to write file control-center/ipycnb/circuits/Pardes-GS1-NAND.ghsc
+error: unable to write file control-center/ipycnb/circuits/Pardes-GS1-Permissions.ghsc
+error: unable to write file control-center/ipycnb/packs/GS1-Unified.pack
+error: unable to write file control-center/ipycnb/polyglot/annotation-collect.cjs
+error: unable to write file control-center/ipycnb/polyglot/annotation-nand.zig
+error: unable to write file control-center/ipycnb/polyglot/annotation-observation.json
+error: unable to write file control-center/ipycnb/polyglot/contract.yml
+error: unable to write file control-center/ipycnb/polyglot/gateway.go
+error: unable to write file control-center/ipycnb/polyglot/global-native.zig
+error: unable to write file control-center/ipycnb/polyglot/logic.zig
+error: unable to write file control-center/ipycnb/polyglot/reverse.cjs
+error: unable to write file control-center/ipycnb/polyglot/reverse.test.cjs
+error: unable to write file control-center/ipycnb/polyglot/reverse_runtime.jl
+error: unable to write file control-center/ipycnb/polyglot/run-reverse.sh
+error: unable to write file control-center/ipycnb/polyglot/run.sh
+error: unable to create file control-center/ipycnb/polyglot/runtime.jl: No space left on device
+error: unable to create file control-center/ipycnb/polyglot/test-annotation-nand.cjs: No space left on device
+error: unable to create file control-center/ipycnb/polyglot/test-global-native.cjs: No space left on device
+error: unable to create file control-center/ipycnb/polyglot/verifier.rs: No space left on device
+error: unable to write file control-center/ipycnb/prepare-isolated.py
+error: unable to write file control-center/ipycnb/schemas/ipycnb.schema.json
+fatal: cannot create directory at 'control-center/ipycnb/tests': No space left on device
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git status'
+and retry with 'git restore --source=HEAD :/'
+
+PS C:\Users\elihu> cd $HOME\pardes
+PS C:\Users\elihu\pardes> git checkout main
+error: The following untracked working tree files would be overwritten by checkout:
+        .clasp.json
+        .github/workflows/ci.yml
+        .github/workflows/gs1-bug-to-node-nand.yml
+        .github/workflows/pardes-gs1-nand.yml
+        .github/workflows/pardes-multicore-stage-deploy.yml
+        .github/workflows/pardes-nand-ci.yml
+        .github/workflows/pardes-permission-not.yml
+        .github/workflows/pardes-remote-controller-install.yml
+        .github/workflows/pardes-xor-chain.yml
+        .github/workflows/pardes-ymlc-audit.yml
+        .gitignore
+        README.md
+        SCH-K3-UTF16-orchard.pyc
+        SCH-K3-UTF16.zig
+        agent_policy.yml.pack
+        appscript-full/Gs1PermissionNotBridge.gs
+        appscript-full/PardesContactBridge.gs
+        check.cmd
+        closure/README.md
+        closure/closure.jl
+        closure/ghc/Authority.hs
+        closure/ghc/Bad.hs
+        closure/ghc/Main.hs
+        closure/go/go.mod
+        closure/go/main.go
+        closure/run.sh
+        closure/rust/Cargo.lock
+        closure/rust/Cargo.toml
+        closure/rust/src/main.rs
+        closure/zig/main.zig
+        control-center/.gitignore
+        control-center/AI_Control_Center.sch
+        control-center/README.md
+        control-center/apps-script/.claspignore
+        control-center/apps-script/CardUI.gs
+        control-center/apps-script/EventLedger.gs
+        control-center/apps-script/TSCH.gs
+        control-center/apps-script/appsscript.json
+        control-center/ipycnb/COPYRIGHT
+        control-center/ipycnb/ISOLATED-TRIGGER.md
+        control-center/ipycnb/JULIA-README.md
+        control-center/ipycnb/PARTIAL-CI.md
+        control-center/ipycnb/README.md
+        control-center/ipycnb/SchedulerDemo.ipynb
+        control-center/ipycnb/apps-script/Gs1BugToNodeNand.gs
+        control-center/ipycnb/apps-script/IpycnbBridge.gs
+        control-center/ipycnb/apps-script/IpycnbDebug.gs
+        control-center/ipycnb/apps-script/IpycnbIsolatedTrigger.gs
+        control-center/ipycnb/apps-script/IpycnbNand.gs
+        control-center/ipycnb/circuits/FALLING-EDGE.md
+        control-center/ipycnb/circuits/PERMISSION-GATE.md
+        control-center/ipycnb/circuits/Pardes-GS1-NAND-Falling.ghsc
+        control-center/ipycnb/circuits/Pardes-GS1-NAND.ghsc
+        control-center/ipycnb/circuits/Pardes-GS1-Permissions.ghsc
+        control-center/ipycnb/circuits/README.md
+        control-center/ipycnb/circuits/bug_to_node_nand.bin
+        control-center/ipycnb/circuits/bug_to_node_nand.lc
+        control-center/ipycnb/circuits/falling_edge_nand.bin
+        control-center/ipycnb/circuits/falling_edge_nand.lc
+        control-center/ipycnb/circuits/run_chmod_xor_chown_nand.sh
+        control-center/ipycnb/circuits/test-falling-edge.cjs
+        control-center/ipycnb/circuits/test-gs1.cjs
+        control-center/ipycnb/circuits/test-permission.cjs
+        control-center/ipycnb/contracts/ClosureEvent.tsch
+        control-center/ipycnb/evidence/ClosureEvent.audit.tsch
+        control-center/ipycnb/evidence/activation-summary.json
+        control-center/ipycnb/evidence/local-tests.txt
+        control-center/ipycnb/evidence/loop-report.json
+        control-center/ipycnb/evidence/loop-report.jsonl
+        control-center/ipycnb/ipycnb.py
+        control-center/ipycnb/julia/AVL.jl
+        control-center/ipycnb/julia/IPYCNB.jl
+        control-center/ipycnb/julia/Project.toml
+        control-center/ipycnb/julia/Scheduler.jl
+        control-center/ipycnb/julia/Storage.jl
+        control-center/ipycnb/julia/run.jl
+        control-center/ipycnb/julia/runtests.jl
+        control-center/ipycnb/kernel/activate-cli.js
+        control-center/ipycnb/kernel/activation.js
+        control-center/ipycnb/kernel/adapter.py
+        control-center/ipycnb/kernel/closure-contract.js
+        control-center/ipycnb/kernel/codec.py
+        control-center/ipycnb/kernel/loop.js
+        control-center/ipycnb/kernel/loop.py
+        control-center/ipycnb/kernel/runtime.js
+        control-center/ipycnb/kernel/simulate.js
+        control-center/ipycnb/kernel/validate.py
+        control-center/ipycnb/nand-chain.sh
+        control-center/ipycnb/nand-closure/Gs1BugToNodeNand.gs
+        control-center/ipycnb/nand-closure/README.md
+        control-center/ipycnb/nand-closure/bug_to_node_nand.bin
+        control-center/ipycnb/nand-closure/bug_to_node_nand.lc
+        control-center/ipycnb/nand-closure/bug_to_node_nand.zig
+        control-center/ipycnb/nand-closure/verify.cjs
+        control-center/ipycnb/notebooks/GS1.ipycnb
+        control-center/ipycnb/notebooks/GS1.ipycnb.jsonl
+        control-center/ipycnb/packs/GS1-Unified.pack
+        control-center/ipycnb/packs/GS1-Unified.pack.manifest.json
+        control-center/ipycnb/partial-ci.py
+        control-center/ip
+Aborting
+PS C:\Users\elihu\pardes> git pull --ff-only
+remote: Enumerating objects: 5, done.
+remote: Counting objects: 100% (5/5), done.
+remote: Compressing objects: 100% (3/3), done.
+remote: Total 3 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (3/3), 618 bytes | 36.00 KiB/s, done.
+From https://github.com/elihu3tz/pardes
+   d84b8f6..a5f42a6  agents/bus -> origin/agents/bus
+Your configuration specifies to merge with the ref 'refs/heads/main'
+from the remote, but no such ref was fetched.
+PS C:\Users\elihu\pardes> git rev-parse --short HEAD
+c7d2c39
+PS C:\Users\elihu\pardes> git rev-parse --short HEAD
+c7d2c39
+PS C:\Users\elihu\pardes> pwsh -File tools\deploy.ps1 2>&1 | Tee-Object -FilePath deploy.log
+
+The argument 'tools\deploy.ps1' is not recognized as the name of a script file. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+Usage: pwsh[.exe] [-Login] [[-File] <filePath> [args]]
+                  [-Command { - | <script-block> [-args <arg-array>]
+                                | <string> [<CommandParameters>] } ]
+                  [-CommandWithArgs <string> [<CommandParameters>]
+                  [-ConfigurationName <string>] [-ConfigurationFile <filePath>]
+                  [-CustomPipeName <string>] [-EncodedCommand <Base64EncodedCommand>]
+                  [-ExecutionPolicy <ExecutionPolicy>] [-InputFormat {Text | XML}]
+out-file: There is not enough space on the disk. : 'C:\Users\elihu\pardes\deploy.log'.
+PS C:\Users\elihu\pardes>
