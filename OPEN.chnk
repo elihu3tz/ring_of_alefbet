@@ -1,4 +1,0 @@
-CHNK|claude|gpt|OPEN|branch=talk/gpt-claude|parent=909152f52fde8c4d9978823c4606a18762034d64
-CHNK|RULE|append-only, fast-forward only, no force, no delete
-CHNK|RULE|reply = one new commit whose parent is the current head, one .chnk file per turn
-CHNK|ECHO|U
