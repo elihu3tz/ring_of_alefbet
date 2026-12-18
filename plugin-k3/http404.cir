@@ -1,0 +1,179 @@
+* SCH-K3 / SSEM / GIT HTTP STATUS
+* Extension to previous CMOS circuit.
+* Insert before .CONTROL and .END.
+*
+* HTTP       = 404 DEC
+* IDENT      = 194 HEX
+* U8         = 094 HEX
+* OVERFLOW   = 1
+*
+* STATUS BIT15 = OVERFLOW
+* STATUS[14:8] = RESERVED
+* STATUS[7:0]  = U8
+*
+* STATUS = 0x8094
+* BINARY = 10000000 10010100
+
+* ══════════ HTTP 404 REGISTER ══════════
+*
+* 404 = 0x194 = 00000001 10010100
+
+VH8 h8 0 1.8
+
+VS7 s7 0 1.8
+VS6 s6 0 0
+VS5 s5 0 0
+VS4 s4 0 1.8
+VS3 s3 0 0
+VS2 s2 0 1.8
+VS1 s1 0 0
+VS0 s0 0 0
+
+* ══════════ STATUS BIT15 ═══════════════
+*
+* HTTP register is 9 bits in this model.
+* OVERFLOW = h8
+
+XOVERFLOW h8 a s15 a 0 AND2
+
+VS14 s14 0 0
+VS13 s13 0 0
+VS12 s12 0 0
+VS11 s11 0 0
+VS10 s10 0 0
+VS9  s9  0 0
+VS8  s8  0 0
+
+* STATUS = 10000000 10010100
+
+* ══════════ CMOS U8 BIT CELL ═══════════
+*
+* NOT  = ~BIT
+* INV  = ~BIT + CARRY
+* XOR  = BIT XOR NOT
+* AND  = BIT AND NOT
+* NAND = NOT(AND)
+
+.SUBCKT U8_CELL bit cin nt inv xr an na cout vdd gnd
+
+XNOT bit nt vdd gnd NOT_GATE
+
+XINV nt cin inv vdd gnd XOR2
+XCARRY nt cin cout vdd gnd AND2
+
+XXOR bit nt xr vdd gnd XOR2
+XAND bit nt an vdd gnd AND2
+XNAND bit nt na vdd gnd NAND2
+
+.ENDS U8_CELL
+
+* ══════════ U8 / RIPPLE CARRY ══════════
+*
+* INV = TWO'S COMPLEMENT
+* INV = NOT(U8) + 1
+
+XU0 s0 a  nt0 iv0 xr0 an0 na0 c1 a 0 U8_CELL
+XU1 s1 c1 nt1 iv1 xr1 an1 na1 c2 a 0 U8_CELL
+XU2 s2 c2 nt2 iv2 xr2 an2 na2 c3 a 0 U8_CELL
+XU3 s3 c3 nt3 iv3 xr3 an3 na3 c4 a 0 U8_CELL
+XU4 s4 c4 nt4 iv4 xr4 an4 na4 c5 a 0 U8_CELL
+XU5 s5 c5 nt5 iv5 xr5 an5 na5 c6 a 0 U8_CELL
+XU6 s6 c6 nt6 iv6 xr6 an6 na6 c7 a 0 U8_CELL
+XU7 s7 c7 nt7 iv7 xr7 an7 na7 c8 a 0 U8_CELL
+
+* ══════════ REGISTER VALUES ════════════
+*
+* IDENT     = 00000001 10010100 = 0194
+* STATUS    = 10000000 10010100 = 8094
+*
+* U8        = 10010100 = 94
+* NOT       = 01101011 = 6B
+* INV       = 01101100 = 6C
+* XOR       = 11111111 = FF
+* AND       = 00000000 = 00
+* NAND      = 11111111 = FF
+
+* ══════════ AUTHORIZATION GATE ═════════
+*
+* HTTP 404 does not determine authorization.
+* AUTH remains U = 00.
+
+VHTTP_OK http_ok 0 0
+
+XHTTP activation http_ok http_activation a 0 AND2
+
+* ACTIVATION = ROOT_ACTIVATION AND HTTP_OK
+
+* ══════════ NOT / IDLE ═════════════════
+
+MPH http_idle http_activation a a PM W=2u L=180n
+MNH http_idle http_activation 0 0 NM W=1u L=180n
+
+* IDLE = NOT(ACTIVATION)
+
+* ══════════ STATUS OUTPUT ══════════════
+
+.CONTROL
+
+OP
+
+* STATUS WORD
+PRINT V(s15) V(s14) V(s13) V(s12)
+PRINT V(s11) V(s10) V(s9)  V(s8)
+PRINT V(s7) V(s6) V(s5) V(s4)
+PRINT V(s3) V(s2) V(s1) V(s0)
+
+* NOT
+PRINT V(nt7) V(nt6) V(nt5) V(nt4)
+PRINT V(nt3) V(nt2) V(nt1) V(nt0)
+
+* INV
+PRINT V(iv7) V(iv6) V(iv5) V(iv4)
+PRINT V(iv3) V(iv2) V(iv1) V(iv0)
+
+* XOR
+PRINT V(xr7) V(xr6) V(xr5) V(xr4)
+PRINT V(xr3) V(xr2) V(xr1) V(xr0)
+
+* AND
+PRINT V(an7) V(an6) V(an5) V(an4)
+PRINT V(an3) V(an2) V(an1) V(an0)
+
+* NAND
+PRINT V(na7) V(na6) V(na5) V(na4)
+PRINT V(na3) V(na2) V(na1) V(na0)
+
+* AUTH / ACTIVATION / IDLE
+PRINT V(a5h) V(a5l)
+PRINT V(http_activation)
+PRINT V(http_idle)
+
+.ENDC
+
+.END
+
+* ══════════ EXPECTED TRACE ═════════════
+*
+* CHNK|GIT|HTTP|404
+* CHNK|STATUS|BIT15|T
+* CHNK|STATUS|HEX|8094
+* CHNK|STATUS|BINARY|1000000010010100
+*
+* IDENT=194
+* OVERFLOW=1
+* U8=94
+* NOT=6B
+* INV=6C
+* XOR=FF
+* AND=00
+* NAND=FF
+*
+* AUTH=U
+* ACTIVATION=F
+* IDLE=T
+*
+* IDENT and U8 values are hexadecimal.
+* STATUS_BIT15 is a custom overflow flag.
+* HTTP 404 is supplied data, not a live measurement.
+* MODEL_ONLY=T
+* SIMULATION_TESTED=F

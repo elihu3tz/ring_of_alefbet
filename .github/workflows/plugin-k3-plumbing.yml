@@ -1,0 +1,45 @@
+name: plugin-k3 plumbing
+# Runs the read-only plumbing stream of the plugin-k3 commit chain,
+# then node.py (decoded from node.b85) and the HTTP 404 CMOS extension in ngspice.
+# Model only: no plugin calls, no writes back to the repo.
+on:
+  push:
+    branches: [plugin-k3/helper]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plumbing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install tcsh and ngspice
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tcsh ngspice
+      - name: Chain
+        run: git log --format='%h %p %s' HEAD | tee chain.txt
+      - name: Plumbing stream (FETCH_BEFORE .. RETURN_IDLE)
+        run: |
+          git update-ref refs/k3/helper HEAD
+          git show refs/k3/helper:HELPER/plumbing.tcsh > /tmp/plumbing.tcsh
+          tcsh -f /tmp/plumbing.tcsh | tee plumbing.out
+      - name: node.py from node.b85
+        run: |
+          python3 -c "import base64,pathlib; pathlib.Path('/tmp/node.py').write_bytes(base64.b85decode(pathlib.Path('plugin-k3/node.b85').read_text().strip()))"
+          sha256sum /tmp/node.py
+          python3 -I /tmp/node.py | tee node.out
+      - name: HTTP 404 extension in ngspice
+        run: |
+          { sed -n '1,189p' plugin-k3/base.mos.fet
+            echo "VACTIVATION_ALIAS activation o11 0"
+            cat plugin-k3/http404.cir; } > /tmp/combined.cir
+          ngspice -b /tmp/combined.cir 2>&1 | grep -E '^v\(|Warning from checkvalid' | tee spice.out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin-k3-plumbing
+          path: |
+            chain.txt
+            plumbing.out
+            node.out
+            spice.out
