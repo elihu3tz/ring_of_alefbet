@@ -1,0 +1,9 @@
+{
+        "_source": "STACK of gram-git-continuity.ssem; slots from wire.bundle refs/wire/parallel (b2ad930), each U there: 'objects not reachable from main'",
+        "_rule": "a letter reaches the stack only through helper; a stack role may answer only to helper (gram routing)",
+        "environment": {"slot": "my-enviroment", "commit": "b82d292ee3ddb8e31d1996998f433573dd54e154", "state": "U"},
+        "inode": {"slot": "layer-2", "commit": "33554544ef1a7a21347efec91f8d81d199a8cdf6", "state": "U"},
+        "not-inode": {"slot": "U", "commit": "U", "state": "U"},
+        "helper": {"slot": "handshake-helper", "commit": "71e16acd1004f8d0255aa17df209d68af9706833", "state": "U"},
+        "main": {"slot": "main", "commit": "U", "state": "U"}
+}

@@ -21,7 +21,17 @@ REF = "refs/heads/agents/bus"
 PROTO = "gram-fire-echo/v2"
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 LETTERS = "א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת".split()
-FIRST, LAST = 2, 23            # one row per letter: row = 2 + index
+STACK = ["environment", "inode", "not-inode", "helper", "main"]
+NODES = LETTERS + STACK
+FIRST, LAST = 2, 2 + len(NODES) - 1   # one row per node: letters, then the stack
+
+
+def route_ok(src, dst):
+    # gram routing: reaching a stack role, or speaking as one, goes through
+    # helper. main is also the ring's root rail, so main -> letter stays direct.
+    if dst in STACK or (src in STACK and src != "main"):
+        return "helper" in (src, dst) and src != dst
+    return True
 NAME = re.compile(r"[\w.\-א-ת]{1,32}")
 
 
@@ -204,9 +214,11 @@ def transact(remote, action, actor=None, to=None, fire=None, bits=None,
                                          % (f["fire"], actor, f["bits"], now),
                                     nand=matrix(f["bits"])))]
             elif action == "fire":
-                if to not in LETTERS:
-                    raise ValueError("--to must be a ring letter")
-                row = FIRST + LETTERS.index(to)
+                if to not in NODES:
+                    raise ValueError("--to must be a ring letter or a stack role")
+                if not route_ok(actor, to):
+                    raise PermissionError("stack is reached only through helper")
+                row = FIRST + NODES.index(to)
                 ev = event(dict(type="FIRE", row=row, to=to, **{"from": actor},
                                 fire=fire.strip(), bits=bits, line=line.strip()))
                 batch = [ev]
@@ -296,6 +308,14 @@ def selftest():
         assert transact(remote, "reply", "ת", fire=fid, reply="tav's own words")["wrote"] == 1
         assert transact(remote, "reply", "ת", fire=fid, reply="again")["wrote"] == 0
         assert [r["reply"] for r in transact(remote, "status")["rows"] if r["to"] == "ת"] == ["tav's own words"]
+        assert transact(remote, "fire", "ל", "helper", "s1", "1100000", "to the stack")["wrote"] == 1
+        try:
+            transact(remote, "fire", "ל", "inode", "s2", "1100000", "skip helper")
+            raise AssertionError("letter reached the stack directly")
+        except PermissionError:
+            pass
+        assert transact(remote, "fire", "helper", "inode", "s3", "1100000", "relay")["wrote"] == 1
+        print("STACK_VIA_HELPER=T; DIRECT_TO_STACK=REFUSED")
         print("DELIVER=T (writes 0); REPLY_ADDRESSEE_ONLY=T; NO_TEXT_NO_ECHO=T")
         print("NAND_MATRIX=64/64 (same as uploaded); WIDTH=2..63; BAD_INPUT=U")
         print("EMPTY_COMMITS=T (all %d commits, tree %s)" % (n, EMPTY_TREE[:7]))
