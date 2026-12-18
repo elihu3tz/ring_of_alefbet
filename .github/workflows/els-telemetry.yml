@@ -19,8 +19,10 @@ jobs:
           sudo apt-get update -q
           sudo apt-get install -y -q ngspice
           ngspice --version | head -3 || true
-      - name: Run SPICE and write OTLP telemetry
-        run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.cir out
+      - name: Run SPICE (original file) and write OTLP telemetry
+        run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.cir out/original
+      - name: Run SPICE (.gt file) and write OTLP telemetry
+        run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.gt.cir out/gt
       - name: Upload telemetry
         if: always()
         uses: actions/upload-artifact@v4

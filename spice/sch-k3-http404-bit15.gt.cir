@@ -1,0 +1,191 @@
+SCH-K3 / HTTP 404 / BIT15 / CMOS REGISTER
+* Model-only fixture: HTTP=404, not a live HTTP request.
+* IDENT=0x0194; U8=0x94; STATUS=0x8094.
+* BIT15 is the custom overflow flag; bits 14:8 are reserved.
+* T=1.8V, F=0V; unknown authorization blocks activation.
+* Generic LEVEL=1 models; not validated for physical fabrication.
+* Run: ngspice -b sch-k3-http404-bit15.cir
+
+.param VHIGH=1.8
+.param VLOW=0
+VDD vdd 0 {VHIGH}
+.model NM NMOS (LEVEL=1 VTO=0.45 KP=120u)
+.model PM PMOS (LEVEL=1 VTO=-0.45 KP=60u)
+
+.subckt NOT_GATE i o vdd gnd
+MP0 o i vdd vdd PM W=2u L=180n
+MN0 o i gnd gnd NM W=1u L=180n
+.ends NOT_GATE
+
+.subckt BUFFER_GATE i o vdd gnd
+XN0 i nx vdd gnd NOT_GATE
+XN1 nx o vdd gnd NOT_GATE
+.ends BUFFER_GATE
+
+.subckt NAND2 i0 i1 o vdd gnd
+MP0 o i0 vdd vdd PM W=2u L=180n
+MP1 o i1 vdd vdd PM W=2u L=180n
+MN0 o i0 nx gnd NM W=2u L=180n
+MN1 nx i1 gnd gnd NM W=2u L=180n
+.ends NAND2
+
+.subckt AND2 i0 i1 o vdd gnd
+XN0 i0 i1 nx vdd gnd NAND2
+XN1 nx o vdd gnd NOT_GATE
+.ends AND2
+
+.subckt XOR2 i0 i1 o vdd gnd
+XN0 i0 i1 n0 vdd gnd NAND2
+XN1 i0 n0 n1 vdd gnd NAND2
+XN2 i1 n0 n2 vdd gnd NAND2
+XN3 n1 n2 o vdd gnd NAND2
+.ends XOR2
+
+* U8 cell: bitwise NOT, two's complement ripple carry,
+* XOR/AND/NAND between the input bit and its complement.
+.subckt U8_CELL bit cin nt inv xr an na cout vdd gnd
+XNT bit nt vdd gnd NOT_GATE
+XINV nt cin inv vdd gnd XOR2
+XCARRY nt cin cout vdd gnd AND2
+XXOR bit nt xr vdd gnd XOR2
+XAND bit nt an vdd gnd AND2
+XNAND bit nt na vdd gnd NAND2
+.ends U8_CELL
+
+* HTTP input register: 404 = binary 1 10010100.
+VH8 h8 0 {VHIGH}
+VS7 s7 0 {VHIGH}
+VS6 s6 0 {VLOW}
+VS5 s5 0 {VLOW}
+VS4 s4 0 {VHIGH}
+VS3 s3 0 {VLOW}
+VS2 s2 0 {VHIGH}
+VS1 s1 0 {VLOW}
+VS0 s0 0 {VLOW}
+
+* STATUS register: flag is high, reserved bits are zero.
+XOVERFLOW h8 s15 vdd 0 BUFFER_GATE
+VS14 s14 0 {VLOW}
+VS13 s13 0 {VLOW}
+VS12 s12 0 {VLOW}
+VS11 s11 0 {VLOW}
+VS10 s10 0 {VLOW}
+VS9 s9 0 {VLOW}
+VS8 s8 0 {VLOW}
+
+* Two's complement starts with carry = 1.
+VC0 c0 0 {VHIGH}
+XU0 s0 c0 nt0 iv0 xr0 an0 na0 c1 vdd 0 U8_CELL
+XU1 s1 c1 nt1 iv1 xr1 an1 na1 c2 vdd 0 U8_CELL
+XU2 s2 c2 nt2 iv2 xr2 an2 na2 c3 vdd 0 U8_CELL
+XU3 s3 c3 nt3 iv3 xr3 an3 na3 c4 vdd 0 U8_CELL
+XU4 s4 c4 nt4 iv4 xr4 an4 na4 c5 vdd 0 U8_CELL
+XU5 s5 c5 nt5 iv5 xr5 an5 na5 c6 vdd 0 U8_CELL
+XU6 s6 c6 nt6 iv6 xr6 an6 na6 c7 vdd 0 U8_CELL
+XU7 s7 c7 nt7 iv7 xr7 an7 na7 c8 vdd 0 U8_CELL
+
+* INPUT flags, supplied as test fixture data.
+* HTTP_OK=0 (404 is not a 2xx success).
+* AUTH=U (valid=0, value=0). Root request is enabled for this test.
+VHTTP_OK http_ok 0 {VLOW}
+VAUTH_VALID auth_valid 0 {VLOW}
+VAUTH_VALUE auth_value 0 {VLOW}
+VREQUEST request 0 {VHIGH}
+XAUTH auth_valid auth_value auth_pass vdd 0 AND2
+XROOT request auth_pass root vdd 0 AND2
+XACT root http_ok activation vdd 0 AND2
+XIDLE activation idle vdd 0 NOT_GATE
+
+* Report digital words in decimal; hexadecimal expectations follow.
+.control
+set numdgt=10
+op
+let threshold = 0.9
+let u8_code = 0
+let u8_code = u8_code + 1*(v(s0) gt threshold)
+let u8_code = u8_code + 2*(v(s1) gt threshold)
+let u8_code = u8_code + 4*(v(s2) gt threshold)
+let u8_code = u8_code + 8*(v(s3) gt threshold)
+let u8_code = u8_code + 16*(v(s4) gt threshold)
+let u8_code = u8_code + 32*(v(s5) gt threshold)
+let u8_code = u8_code + 64*(v(s6) gt threshold)
+let u8_code = u8_code + 128*(v(s7) gt threshold)
+let not_code = 0
+let not_code = not_code + 1*(v(nt0) gt threshold)
+let not_code = not_code + 2*(v(nt1) gt threshold)
+let not_code = not_code + 4*(v(nt2) gt threshold)
+let not_code = not_code + 8*(v(nt3) gt threshold)
+let not_code = not_code + 16*(v(nt4) gt threshold)
+let not_code = not_code + 32*(v(nt5) gt threshold)
+let not_code = not_code + 64*(v(nt6) gt threshold)
+let not_code = not_code + 128*(v(nt7) gt threshold)
+let inv_code = 0
+let inv_code = inv_code + 1*(v(iv0) gt threshold)
+let inv_code = inv_code + 2*(v(iv1) gt threshold)
+let inv_code = inv_code + 4*(v(iv2) gt threshold)
+let inv_code = inv_code + 8*(v(iv3) gt threshold)
+let inv_code = inv_code + 16*(v(iv4) gt threshold)
+let inv_code = inv_code + 32*(v(iv5) gt threshold)
+let inv_code = inv_code + 64*(v(iv6) gt threshold)
+let inv_code = inv_code + 128*(v(iv7) gt threshold)
+let xor_code = 0
+let xor_code = xor_code + 1*(v(xr0) gt threshold)
+let xor_code = xor_code + 2*(v(xr1) gt threshold)
+let xor_code = xor_code + 4*(v(xr2) gt threshold)
+let xor_code = xor_code + 8*(v(xr3) gt threshold)
+let xor_code = xor_code + 16*(v(xr4) gt threshold)
+let xor_code = xor_code + 32*(v(xr5) gt threshold)
+let xor_code = xor_code + 64*(v(xr6) gt threshold)
+let xor_code = xor_code + 128*(v(xr7) gt threshold)
+let and_code = 0
+let and_code = and_code + 1*(v(an0) gt threshold)
+let and_code = and_code + 2*(v(an1) gt threshold)
+let and_code = and_code + 4*(v(an2) gt threshold)
+let and_code = and_code + 8*(v(an3) gt threshold)
+let and_code = and_code + 16*(v(an4) gt threshold)
+let and_code = and_code + 32*(v(an5) gt threshold)
+let and_code = and_code + 64*(v(an6) gt threshold)
+let and_code = and_code + 128*(v(an7) gt threshold)
+let nand_code = 0
+let nand_code = nand_code + 1*(v(na0) gt threshold)
+let nand_code = nand_code + 2*(v(na1) gt threshold)
+let nand_code = nand_code + 4*(v(na2) gt threshold)
+let nand_code = nand_code + 8*(v(na3) gt threshold)
+let nand_code = nand_code + 16*(v(na4) gt threshold)
+let nand_code = nand_code + 32*(v(na5) gt threshold)
+let nand_code = nand_code + 64*(v(na6) gt threshold)
+let nand_code = nand_code + 128*(v(na7) gt threshold)
+let bit15_code = (v(s15) gt threshold)
+let status_code = u8_code + 32768*bit15_code
+let activation_code = (v(activation) gt threshold)
+let idle_code = (v(idle) gt threshold)
+print status_code bit15_code u8_code
+print not_code inv_code xor_code and_code nand_code
+print activation_code idle_code
+print v(activation) v(idle)
+print v(s15) v(s14) v(s13) v(s12) v(s11) v(s10) v(s9) v(s8)
+print v(s7) v(s6) v(s5) v(s4) v(s3) v(s2) v(s1) v(s0)
+let checks = (status_code = 32916) + (bit15_code = 1)
+let checks = checks + (u8_code = 148) + (not_code = 107)
+let checks = checks + (inv_code = 108) + (xor_code = 255)
+let checks = checks + (and_code = 0) + (nand_code = 255)
+let checks = checks + (activation_code = 0) + (idle_code = 1)
+print checks
+echo EXPECTED_CHECKS=10
+quit
+.endc
+
+* EXPECTED (model, not observed electrical simulation):
+* REGISTER    HEX       DECIMAL / LOGIC
+* STATUS      8094      32916 / 10000000 10010100
+* BIT15       1         1
+* U8          94        148
+* NOT         6B        107
+* INV         6C        108
+* XOR         FF        255
+* AND         00        0
+* NAND        FF        255
+* ACTIVATION  F         0 / nominal 0V
+* IDLE        T         1 / nominal 1.8V
+* BOOLEAN CHECKS EXPECTED=10/10; NGSPICE NOT RUN AT EXPORT.
+.end

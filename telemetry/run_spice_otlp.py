@@ -311,7 +311,8 @@ def main():
     with open(os.path.join(out_dir, "telemetry.yaml"), "w", encoding="utf-8") as f:
         f.write("\n".join(to_yaml(summary)) + "\n")
 
-    lines = ["CHNK|ELS|SPICE|RUN|exit=%s|%s" % (rc, run_status)]
+    lines = ["CHNK|ELS|SPICE|FILE|%s|sha256=%s" % (os.path.basename(cir), cir_sha),
+             "CHNK|ELS|SPICE|RUN|exit=%s|%s" % (rc, run_status)]
     for name, v in values.items():
         extra = ""
         if "derived_from_printed_voltages" in v:
