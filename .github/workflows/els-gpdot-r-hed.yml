@@ -39,6 +39,7 @@ jobs:
         id: hed
         run: |
           set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git fetch --no-tags --depth=100 origin refs/heads/talk/gpt-claude
           HED_LIVE_HEAD="$(git rev-parse --verify 'FETCH_HEAD^{commit}')"
           export HED_LIVE_HEAD
