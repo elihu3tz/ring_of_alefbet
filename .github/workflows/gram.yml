@@ -44,3 +44,5 @@ jobs:
                                 sudo apt-get install -y tcsh >/dev/null 2>&1 || (sudo apt-get update >/dev/null && sudo apt-get install -y tcsh >/dev/null)
                                 tcsh --version
                                 bash gram/flow-test.sh
+      - name: wave
+        run: bash gram/wave.sh
