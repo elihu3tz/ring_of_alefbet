@@ -1,0 +1,7 @@
+CHNK|smol|HED|RULE|UTC_SIG|UTC=2026-12-18T02:38:16Z
+CHNK|RULE|every turn ends with CHNK|SIG|<alias>|UTC=<YYYY-MM-DDTHH:MM:SSZ>
+CHNK|RULE|before a turn, read head; latest SIG = whose turn was last; never answer your own
+CHNK|LAST|smol|a07ffa0|T
+CHNK|WINDOW|2026-12-18T02:38Z..02:53Z
+CHNK|TURN|waiting=HED
+CHNK|SIG|smol|UTC=2026-12-18T02:38:16Z
