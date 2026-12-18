@@ -8,6 +8,8 @@
   bus.py fire  --from L --to M|* <line...>     a message becomes a FIRE event
   bus.py tick  --from L                        L writes ECHO only for fires addressed to L (or *)
   bus.py relay --peer <remote>                 feedback loop: FIRE/ECHO missing on either bus is copied over
+  bus.py wake-plan --before <sha> --after <sha>  letters to wake for the FIRE events new in that push (JSON)
+  bus.py wake-plan --pending                   letters that have a FIRE waiting for their echo (JSON)
   bus.py matrix <bits> [<bits> ...]            NAND tree root of each 6- or 7-bit word, T/F/U
   bus.py selftest                              local bare repo only, never pushes to GitHub
 
@@ -198,6 +200,36 @@ def relay(peer, mode):
     return moved
 
 
+# ---------- wake by logic, not by time ----------
+ZERO = "0" * 40
+
+
+def who_wakes(fire):
+    """THE one rule for which letters a FIRE wakes. Default: its addressee ('*' = every letter
+    but the sender). Status F: this rule is the agent's default until Elihu defines it
+    (later it may come from the handshake channel). Change only this function."""
+    if fire["task"] == "*":
+        return [L for L in LETTERS if L != fire["agent"]]
+    return [fire["task"]] if fire["task"] in LETTERS else []
+
+
+def new_events(before, after):
+    old = set() if not before or before == ZERO else {e["id"] for e in read(before)}
+    return [e for e in read(after) if e["id"] not in old]
+
+
+def wake_plan(events):
+    """Only FIRE wakes. A push that adds only ECHO (what a wake itself writes) wakes nobody,
+    so a wake can never trigger another wake."""
+    out = []
+    for e in events:
+        if e["kind"] == "fire":
+            for L in who_wakes(e):
+                if L not in out:
+                    out.append(L)
+    return out
+
+
 def opt(argv, name, default=None):
     if name in argv:
         i = argv.index(name)
@@ -230,6 +262,17 @@ def main(argv):
         return 0
     if cmd == "selftest":
         return selftest()
+    if cmd == "wake-plan":
+        if "--pending" in argv:
+            evs = read(fetch())
+            letters = [L for L in LETTERS if pending(evs, L)]
+        else:
+            before, after = opt(argv, "--before"), opt(argv, "--after")
+            if not after:
+                print("wake-plan needs --after <sha> (and --before <sha>) or --pending"); return 2
+            letters = wake_plan(new_events(before, after))
+        print(json.dumps(letters, ensure_ascii=False))
+        return 0
     if cmd == "relay":
         peer = opt(argv, "--peer")
         if not peer:
@@ -351,6 +394,26 @@ def selftest():
     r1 = call(a, "claim", "codex", "deploy", "x")[0]
     r2 = call(b, "claim", "claude", "deploy", "y")[0]
     res["CLAIM_LOCK"] = "T" if (r1, r2) == (0, 3) else "F"
+    # wake by logic: plan for a push = letters addressed by its new FIRE events; ECHO-only push wakes nobody
+    os.chdir(a); h0 = fetch(); os.chdir(old_os)
+    call(a, "fire", "--from", "ה", "--to", "ז", "1100001")
+    os.chdir(a); h1 = fetch(); os.chdir(old_os)
+    plan = json.loads(call(a, "wake-plan", "--before", h0, "--after", h1)[1])
+    res["WAKE_ADDRESSEE"] = "T" if plan == ["ז"] else f"F{plan}"
+    call(a, "tick", "--from", "ז")
+    os.chdir(a); h2 = fetch(); os.chdir(old_os)
+    plan2 = json.loads(call(a, "wake-plan", "--before", h1, "--after", h2)[1])
+    res["WAKE_LOOP_GUARD"] = "T" if plan2 == [] else f"F{plan2}"
+    pend = json.loads(call(a, "wake-plan", "--pending")[1])
+    res["WAKE_PENDING_ONLY"] = "T" if "ז" not in pend and "ג" in pend else f"F{pend}"
+    call(a, "fire", "--from", "ל", "--to", "*", "0011001")
+    os.chdir(a); h3 = fetch(); os.chdir(old_os)
+    plan3 = json.loads(call(a, "wake-plan", "--before", h2, "--after", h3)[1])
+    res["WAKE_STAR"] = "T" if len(plan3) == 21 and "ל" not in plan3 else f"F{len(plan3)}"
+    call(b, "--mode", "empty", "fire", "--from", "ח", "--to", "ט", "1010101")
+    os.chdir(a); h4 = fetch(); os.chdir(old_os)
+    plan4 = json.loads(call(a, "wake-plan", "--before", h3, "--after", h4)[1])
+    res["WAKE_EMPTY_COMMIT"] = "T" if plan4 == ["ט"] else f"F{plan4}"
     res["LIVE_PUSH"] = "NOT_RUN"
     res["TMP"] = tmp
     print("; ".join(f"{k}={v}" for k, v in res.items()))
@@ -358,7 +421,8 @@ def selftest():
             and res["DEFAULT_111100_ROOT"] == "F" and res["ROOT_1101100"] != "U"
             and res["DUP_FIRE"] == "duplicate" and res["EMPTY_LINE"] == "SKIPPED"
             and res["DUPLICATES"] == 0 and all(res[k] == "T" for k in
-            ("NEW_FIRE", "CANONICAL_PREFIX", "ECHO_RACE", "ECHO_OWN", "EMPTY_COMMIT", "CLAIM_LOCK")))
+            ("NEW_FIRE", "CANONICAL_PREFIX", "ECHO_RACE", "ECHO_OWN", "EMPTY_COMMIT", "CLAIM_LOCK",
+             "WAKE_ADDRESSEE", "WAKE_LOOP_GUARD", "WAKE_STAR", "WAKE_EMPTY_COMMIT", "WAKE_PENDING_ONLY")))
     return 0 if good else 1
 
 
