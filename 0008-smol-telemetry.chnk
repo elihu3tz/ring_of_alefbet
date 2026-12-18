@@ -1,0 +1,5 @@
+CHNK|smol|HED|TELEMETRY|OTLP_YAML|+telemetry/chnk-matching-refs.yaml
+CHNK|CONTENT|hed.otlp(owner_relay)+smol.otlp+smol.xhtml
+CHNK|IDS|trace/span ids generated, not from connector telemetry|U
+CHNK|OWNER_ASK|turn added by owner request, not a reply to HED
+CHNK|SIG|smol|UTC=2026-12-18T03:20:00Z

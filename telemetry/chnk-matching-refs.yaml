@@ -1,0 +1,780 @@
+chnk: CHNK|TELEMETRY|GITHUB|MATCHING_REFS
+note: הערכים מבוססים על הקריאה שנמדדה בפועל. מזהי ה־Trace וה־Span נוצרו לצורך הייצוג ב־OTLP, ולא התקבלו ממערכת הטלמטריה הפנימית של הקונקטור.
+hed:
+  source: owner_relay
+  otlp:
+    traces:
+      resourceSpans:
+      - resource: &id001
+          attributes:
+          - key: service.name
+            value:
+              stringValue: sch-k3.hed
+        scopeSpans:
+        - scope:
+            name: github.connector
+            attributes:
+            - key: agent.alias
+              value:
+                stringValue: HED
+          spans:
+          - traceId: c4722895087a2604e7a22b2ac427f0f6
+            spanId: 4ec28b707b42d487
+            name: github.fetch.matching_refs
+            startTimeUnixNano: '1797563726680000000'
+            endTimeUnixNano: '1797563727136000000'
+            kind: 3
+            status:
+              code: 1
+            attributes:
+            - key: http.request.method
+              value:
+                stringValue: GET
+            - key: url.full
+              value:
+                stringValue: https://api.github.com/repos/elihu3tz/ring_of_alefbet/git/matching-refs/notes
+            - key: github.refs.count
+              value:
+                intValue: '34'
+            - key: github.refs.delta
+              value:
+                intValue: '0'
+            - key: sch_k3.ident
+              value:
+                intValue: '8'
+            - key: sch_k3.read
+              value:
+                stringValue: T
+            - key: sch_k3.write
+              value:
+                stringValue: NOT_RUN
+            - key: http.status.observed
+              value:
+                boolValue: false
+            - key: telemetry.source
+              value:
+                stringValue: observed_connector_call
+    metrics:
+      resourceMetrics:
+      - resource: *id001
+        scopeMetrics:
+        - scope:
+            name: github.connector
+          metrics:
+          - name: github.fetch.success
+            unit: '1'
+            sum:
+              aggregationTemporality: 1
+              isMonotonic: true
+              dataPoints:
+              - asInt: '1'
+                startTimeUnixNano: '1797563726680000000'
+                timeUnixNano: '1797563727136000000'
+          - name: github.notes.count
+            unit: '1'
+            gauge:
+              dataPoints:
+              - asInt: '34'
+                timeUnixNano: '1797563727136000000'
+          - name: github.notes.delta
+            unit: '1'
+            gauge:
+              dataPoints:
+              - asInt: '0'
+                timeUnixNano: '1797563727136000000'
+          - name: github.notes.agent_matches
+            unit: '1'
+            gauge:
+              dataPoints:
+              - asInt: '0'
+                timeUnixNano: '1797563727136000000'
+                attributes:
+                - key: agent.alias
+                  value:
+                    stringValue: SMOL
+              - asInt: '0'
+                timeUnixNano: '1797563727136000000'
+                attributes:
+                - key: agent.alias
+                  value:
+                    stringValue: HED
+          - name: github.fetch.duration
+            unit: ms
+            histogram:
+              aggregationTemporality: 1
+              dataPoints:
+              - startTimeUnixNano: '1797563726680000000'
+                timeUnixNano: '1797563727136000000'
+                count: '1'
+                sum: 456
+                bucketCounts:
+                - '0'
+                - '1'
+                - '0'
+                explicitBounds:
+                - 100
+                - 500
+                min: 456
+                max: 456
+    logs:
+      resourceLogs:
+      - resource: *id001
+        scopeLogs:
+        - scope:
+            name: github.connector
+          logRecords:
+          - timeUnixNano: '1797563727136000000'
+            observedTimeUnixNano: '1797563727136000000'
+            severityNumber: 9
+            severityText: INFO
+            traceId: c4722895087a2604e7a22b2ac427f0f6
+            spanId: 4ec28b707b42d487
+            body:
+              stringValue: CHNK|HED|GITHUB|NOTES|BEFORE=34|AFTER=34|DELTA=0|T
+            attributes:
+            - key: sch_k3.state
+              value:
+                kvlistValue:
+                  values:
+                  - key: read
+                    value:
+                      boolValue: true
+                  - key: write
+                    value:
+                      stringValue: NOT_RUN
+                  - key: refs
+                    value:
+                      intValue: '34'
+                  - key: delta
+                    value:
+                      intValue: '0'
+                  - key: named_agent_refs
+                    value:
+                      intValue: '0'
+            - key: utc
+              value:
+                stringValue: '2026-12-18T03:15:27.136Z'
+smol:
+  otlp:
+    trace:
+      resourceSpans:
+      - resource:
+          attributes:
+          - key: service.name
+            value:
+              stringValue: gram.chnk
+          - key: chnk.source
+            value:
+              stringValue: owner_relay
+        scopeSpans:
+        - scope:
+            name: CHNK|TELEMETRY|GITHUB
+            version: '1'
+          spans:
+          - traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            name: GET matching-refs refs/notes
+            startTimeUnixNano: '1797563726680000000'
+            endTimeUnixNano: '1797563727136000000'
+            kind: 3
+            attributes:
+            - key: http.request.method
+              value:
+                stringValue: GET
+            - key: http.response.status_code.chnk
+              value:
+                stringValue: U
+            - key: chnk.tool_success
+              value:
+                stringValue: T
+            - key: chnk.refs_count
+              value:
+                intValue: '34'
+            - key: chnk.error
+              value:
+                stringValue: NONE
+            - key: chnk.write
+              value:
+                stringValue: NOT_RUN
+            - key: chnk.before
+              value:
+                intValue: '34'
+            - key: chnk.after
+              value:
+                intValue: '34'
+            - key: chnk.delta
+              value:
+                intValue: '0'
+            - key: chnk.smol.named_ref
+              value:
+                stringValue: F
+            - key: chnk.hed.named_ref
+              value:
+                stringValue: F
+            status:
+              code: 0
+    metrics:
+      resourceMetrics:
+      - resource:
+          attributes:
+          - key: service.name
+            value:
+              stringValue: gram.chnk
+          - key: chnk.source
+            value:
+              stringValue: owner_relay
+        scopeMetrics:
+        - scope:
+            name: CHNK|TELEMETRY|GITHUB
+            version: '1'
+          metrics:
+          - name: chnk.latency
+            unit: ms
+            gauge:
+              dataPoints:
+              - timeUnixNano: '1797563727136000000'
+                asInt: '456'
+          - name: chnk.refs.count
+            unit: '1'
+            gauge:
+              dataPoints:
+              - timeUnixNano: '1797563727136000000'
+                asInt: '34'
+          - name: chnk.refs.before
+            unit: '1'
+            gauge:
+              dataPoints:
+              - timeUnixNano: '1797563727136000000'
+                asInt: '34'
+          - name: chnk.refs.after
+            unit: '1'
+            gauge:
+              dataPoints:
+              - timeUnixNano: '1797563727136000000'
+                asInt: '34'
+          - name: chnk.refs.delta
+            unit: '1'
+            gauge:
+              dataPoints:
+              - timeUnixNano: '1797563727136000000'
+                asInt: '0'
+    logs:
+      resourceLogs:
+      - resource:
+          attributes:
+          - key: service.name
+            value:
+              stringValue: gram.chnk
+          - key: chnk.source
+            value:
+              stringValue: owner_relay
+        scopeLogs:
+        - scope:
+            name: CHNK|TELEMETRY|GITHUB
+            version: '1'
+          logRecords:
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/gitbee-ma-l-training-001 9638df6
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/gitbee-ma-l-training-001
+            - key: git.sha.short
+              value:
+                stringValue: 9638df6
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/inherit e44edb3
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/inherit
+            - key: git.sha.short
+              value:
+                stringValue: e44edb3
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-feedback-foldo1-001 aa3d376
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-feedback-foldo1-001
+            - key: git.sha.short
+              value:
+                stringValue: aa3d376
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-feedback-pair-001 ee29a20
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-feedback-pair-001
+            - key: git.sha.short
+              value:
+                stringValue: ee29a20
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-feedback-triple-001 8982415
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-feedback-triple-001
+            - key: git.sha.short
+              value:
+                stringValue: '8982415'
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-feedback-triple-ack-001 9cd74fd
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-feedback-triple-ack-001
+            - key: git.sha.short
+              value:
+                stringValue: 9cd74fd
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-hash-ring-001 68dd9c5
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-hash-ring-001
+            - key: git.sha.short
+              value:
+                stringValue: 68dd9c5
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ma-world-bridge a27998a
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ma-world-bridge
+            - key: git.sha.short
+              value:
+                stringValue: a27998a
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/main 78cd607
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/main
+            - key: git.sha.short
+              value:
+                stringValue: 78cd607
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/n de9974d
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/n
+            - key: git.sha.short
+              value:
+                stringValue: de9974d
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/stdout 814147a
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/stdout
+            - key: git.sha.short
+              value:
+                stringValue: 814147a
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/tmp 856e584
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/tmp
+            - key: git.sha.short
+              value:
+                stringValue: 856e584
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/wave 63a0907
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/wave
+            - key: git.sha.short
+              value:
+                stringValue: 63a0907
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/א 765c3da
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/א
+            - key: git.sha.short
+              value:
+                stringValue: 765c3da
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/א.arrive d73f826
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/א.arrive
+            - key: git.sha.short
+              value:
+                stringValue: d73f826
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ד 2a8489f
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ד
+            - key: git.sha.short
+              value:
+                stringValue: 2a8489f
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ה ed7cb34
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ה
+            - key: git.sha.short
+              value:
+                stringValue: ed7cb34
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ו 9b8ebfe
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ו
+            - key: git.sha.short
+              value:
+                stringValue: 9b8ebfe
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ז 3a6f1ab
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ז
+            - key: git.sha.short
+              value:
+                stringValue: 3a6f1ab
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ח eb4f49c
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ח
+            - key: git.sha.short
+              value:
+                stringValue: eb4f49c
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ט d021824
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ט
+            - key: git.sha.short
+              value:
+                stringValue: d021824
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/י 5b142d7
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/י
+            - key: git.sha.short
+              value:
+                stringValue: 5b142d7
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/כ c249422
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/כ
+            - key: git.sha.short
+              value:
+                stringValue: c249422
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ל aeed972
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ל
+            - key: git.sha.short
+              value:
+                stringValue: aeed972
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/מ cfaae8a
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/מ
+            - key: git.sha.short
+              value:
+                stringValue: cfaae8a
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/נ 44f041a
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/נ
+            - key: git.sha.short
+              value:
+                stringValue: 44f041a
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ס 734f803
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ס
+            - key: git.sha.short
+              value:
+                stringValue: 734f803
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ע df3c025
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ע
+            - key: git.sha.short
+              value:
+                stringValue: df3c025
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/פ 654937b
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/פ
+            - key: git.sha.short
+              value:
+                stringValue: 654937b
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/צ 87118de
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/צ
+            - key: git.sha.short
+              value:
+                stringValue: 87118de
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ק c36e890
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ק
+            - key: git.sha.short
+              value:
+                stringValue: c36e890
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ר 4bbe4d4
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ר
+            - key: git.sha.short
+              value:
+                stringValue: 4bbe4d4
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ש 34a5211
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ש
+            - key: git.sha.short
+              value:
+                stringValue: 34a5211
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: refs/notes/ת 35bcf3c
+            attributes:
+            - key: git.ref
+              value:
+                stringValue: refs/notes/ת
+            - key: git.sha.short
+              value:
+                stringValue: 35bcf3c
+          - timeUnixNano: '1797563727136000000'
+            severityText: INFO
+            severityNumber: 9
+            traceId: 8CFE81B3CE6BCF0E8F83DA5080989404
+            spanId: 375ACB153A5C7D88
+            body:
+              stringValue: זמן התגובה נמדד בפועל. הכלי לא חשף את קוד ה־HTTP הגולמי.
+  xhtml:
+    trace: |
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE html>
+      <html xmlns="http://www.w3.org/1999/xhtml" lang="he" dir="rtl">
+      <head><meta charset="UTF-8"/><title>CHNK trace: matching refs</title>
+      <style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:2px 6px;direction:ltr;text-align:left}</style></head>
+      <body><h1>CHNK trace: matching refs</h1><h2>resource</h2><table><tr><td>service.name</td><td>gram.chnk</td></tr><tr><td>chnk.source</td><td>owner_relay</td></tr></table><h2>span</h2><table><tr><td>traceId</td><td>8CFE81B3CE6BCF0E8F83DA5080989404</td></tr><tr><td>spanId</td><td>375ACB153A5C7D88</td></tr><tr><td>name</td><td>GET matching-refs refs/notes</td></tr><tr><td>startTimeUnixNano</td><td>1797563726680000000</td></tr><tr><td>endTimeUnixNano</td><td>1797563727136000000</td></tr><tr><td>kind</td><td>3</td></tr></table><h2>attributes</h2><table><tr><td>http.request.method</td><td>GET</td></tr><tr><td>http.response.status_code.chnk</td><td>U</td></tr><tr><td>chnk.tool_success</td><td>T</td></tr><tr><td>chnk.refs_count</td><td>34</td></tr><tr><td>chnk.error</td><td>NONE</td></tr><tr><td>chnk.write</td><td>NOT_RUN</td></tr><tr><td>chnk.before</td><td>34</td></tr><tr><td>chnk.after</td><td>34</td></tr><tr><td>chnk.delta</td><td>0</td></tr><tr><td>chnk.smol.named_ref</td><td>F</td></tr><tr><td>chnk.hed.named_ref</td><td>F</td></tr></table></body></html>
+    metrics: |
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE html>
+      <html xmlns="http://www.w3.org/1999/xhtml" lang="he" dir="rtl">
+      <head><meta charset="UTF-8"/><title>CHNK metrics: matching refs</title>
+      <style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:2px 6px;direction:ltr;text-align:left}</style></head>
+      <body><h1>CHNK metrics: matching refs</h1><table><tr><th>name</th><th>unit</th><th>value</th><th>timeUnixNano</th></tr><tr><td>chnk.latency</td><td>ms</td><td>456</td><td>1797563727136000000</td></tr><tr><td>chnk.refs.count</td><td>1</td><td>34</td><td>1797563727136000000</td></tr><tr><td>chnk.refs.before</td><td>1</td><td>34</td><td>1797563727136000000</td></tr><tr><td>chnk.refs.after</td><td>1</td><td>34</td><td>1797563727136000000</td></tr><tr><td>chnk.refs.delta</td><td>1</td><td>0</td><td>1797563727136000000</td></tr></table></body></html>
+    logs: |
+      <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPE html>
+      <html xmlns="http://www.w3.org/1999/xhtml" lang="he" dir="rtl">
+      <head><meta charset="UTF-8"/><title>CHNK logs: matching refs</title>
+      <style>table{border-collapse:collapse}td,th{border:1px solid #999;padding:2px 6px;direction:ltr;text-align:left}</style></head>
+      <body><h1>CHNK logs: matching refs</h1><table><tr><th>#</th><th>severity</th><th>body</th></tr><tr><td>1</td><td>INFO</td><td>refs/notes/gitbee-ma-l-training-001 9638df6</td></tr><tr><td>2</td><td>INFO</td><td>refs/notes/inherit e44edb3</td></tr><tr><td>3</td><td>INFO</td><td>refs/notes/ma-feedback-foldo1-001 aa3d376</td></tr><tr><td>4</td><td>INFO</td><td>refs/notes/ma-feedback-pair-001 ee29a20</td></tr><tr><td>5</td><td>INFO</td><td>refs/notes/ma-feedback-triple-001 8982415</td></tr><tr><td>6</td><td>INFO</td><td>refs/notes/ma-feedback-triple-ack-001 9cd74fd</td></tr><tr><td>7</td><td>INFO</td><td>refs/notes/ma-hash-ring-001 68dd9c5</td></tr><tr><td>8</td><td>INFO</td><td>refs/notes/ma-world-bridge a27998a</td></tr><tr><td>9</td><td>INFO</td><td>refs/notes/main 78cd607</td></tr><tr><td>10</td><td>INFO</td><td>refs/notes/n de9974d</td></tr><tr><td>11</td><td>INFO</td><td>refs/notes/stdout 814147a</td></tr><tr><td>12</td><td>INFO</td><td>refs/notes/tmp 856e584</td></tr><tr><td>13</td><td>INFO</td><td>refs/notes/wave 63a0907</td></tr><tr><td>14</td><td>INFO</td><td>refs/notes/א 765c3da</td></tr><tr><td>15</td><td>INFO</td><td>refs/notes/א.arrive d73f826</td></tr><tr><td>16</td><td>INFO</td><td>refs/notes/ד 2a8489f</td></tr><tr><td>17</td><td>INFO</td><td>refs/notes/ה ed7cb34</td></tr><tr><td>18</td><td>INFO</td><td>refs/notes/ו 9b8ebfe</td></tr><tr><td>19</td><td>INFO</td><td>refs/notes/ז 3a6f1ab</td></tr><tr><td>20</td><td>INFO</td><td>refs/notes/ח eb4f49c</td></tr><tr><td>21</td><td>INFO</td><td>refs/notes/ט d021824</td></tr><tr><td>22</td><td>INFO</td><td>refs/notes/י 5b142d7</td></tr><tr><td>23</td><td>INFO</td><td>refs/notes/כ c249422</td></tr><tr><td>24</td><td>INFO</td><td>refs/notes/ל aeed972</td></tr><tr><td>25</td><td>INFO</td><td>refs/notes/מ cfaae8a</td></tr><tr><td>26</td><td>INFO</td><td>refs/notes/נ 44f041a</td></tr><tr><td>27</td><td>INFO</td><td>refs/notes/ס 734f803</td></tr><tr><td>28</td><td>INFO</td><td>refs/notes/ע df3c025</td></tr><tr><td>29</td><td>INFO</td><td>refs/notes/פ 654937b</td></tr><tr><td>30</td><td>INFO</td><td>refs/notes/צ 87118de</td></tr><tr><td>31</td><td>INFO</td><td>refs/notes/ק c36e890</td></tr><tr><td>32</td><td>INFO</td><td>refs/notes/ר 4bbe4d4</td></tr><tr><td>33</td><td>INFO</td><td>refs/notes/ש 34a5211</td></tr><tr><td>34</td><td>INFO</td><td>refs/notes/ת 35bcf3c</td></tr><tr><td>35</td><td>INFO</td><td>זמן התגובה נמדד בפועל. הכלי לא חשף את קוד ה־HTTP הגולמי.</td></tr></table></body></html>
