@@ -1,0 +1,41 @@
+# els-gpdot-r: the same els-gpdot run inside the gram-r-runtime image (rocker/r-ver:4.4,
+# as in .devcontainer/gram-r-runtime/devcontainer.json on chunkic). Dispatch only, read-only.
+# The CHNK line carries the step's real exit code, the R version and ACK as printed.
+name: els-gpdot-r
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gpdot-r:
+    runs-on: ubuntu-latest
+    container:
+      image: rocker/r-ver:4.4
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: deps the container lacks (git, python3, curl, ca-certificates)
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends git python3 curl ca-certificates
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: R version
+        run: |
+          rv=$(Rscript -e 'cat(R.version.string)')
+          echo "$rv"
+          echo "RVER=$rv" >> "$GITHUB_ENV"
+      - name: unzigo (CRC32 + SHA256 per member)
+        run: python3 -I gpdot/unzigo.py gpdot/gpdot.zigo out/gpdot | tee out-unzigo.txt
+      - name: gpdot.jl.user in Julia
+        run: |
+          set +e
+          julia --startup-file=no out/gpdot/gpdot/gpdot.jl.user > out-acku.dot
+          rc=$?
+          cat out-acku.dot
+          ack=$(sed -n 's/.*ACK: \([TFU]\).*/\1/p' out-acku.dot)
+          echo "CHNK|els|gpdot-r|run|gpdot.jl.user|exit=$rc|julia $(julia --version | cut -d' ' -f3), $RVER, ACK=${ack}" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit $rc
