@@ -1,0 +1,25 @@
+# els-gpdot: unpack the owner's gpdot.zigo (CRC32 + SHA256 per member) and run gpdot.jl.user in Julia.
+# Read-only: no Git writes, no secrets. The ACKU model's own call has no sighting, so its ACK is U by design.
+name: els-gpdot
+on:
+  push:
+    branches: [els/gpdot-acku]
+    paths: ["gpdot/**", ".github/workflows/els-gpdot.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gpdot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: unzigo (CRC32 + SHA256 per member)
+        run: python3 -I gpdot/unzigo.py gpdot/gpdot.zigo out/gpdot | tee out-unzigo.txt
+      - name: gpdot.jl.user in Julia
+        run: |
+          julia --startup-file=no out/gpdot/gpdot/gpdot.jl.user | tee out-acku.dot
+          ack=$(sed -n 's/.*ACK: \([TFU]\).*/\1/p' out-acku.dot)
+          echo "CHNK|els|gpdot|run|gpdot.jl.user|T|julia $(julia --version | cut -d' ' -f3), asserts 3/3, ACK=$ack" | tee -a "$GITHUB_STEP_SUMMARY"
