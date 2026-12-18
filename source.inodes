@@ -1,0 +1,25 @@
+{"type":"header","schema":"sch-k3.inode-axis/1","repo":"elihu3tz/ring_of_alefbet","axis":"x","identity":"Git blob SHA-1; logical inode, not OS inode or hard-link","scope":"connector read-only; refs resolved during observations; no execution"}
+{"type":"inode_ref","x":1,"inode":"I01","ref":"@elihu3tz","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":2,"inode":"I01","ref":"backup/elihu3tz-sparse-audit-pre-rebase","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":3,"inode":"I01","ref":"claude/runs-until-publish-9bvug0","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":4,"inode":"I01","ref":"claude/vav-gpdot-rebase","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":5,"inode":"I01","ref":"copilot/update-gitblob-rebase-closure","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":6,"inode":"I01","ref":"elihu3tz-patch-8","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":7,"inode":"I01","ref":"elihu3tz-patch-9","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":8,"inode":"I08","ref":"els/gpdot-acku","path":".github/workflows/els-gpdot.yml","blob":"490feb28897302b65f6f319d29dd6ef269285b18","observed":"T","ref_count":1}
+{"type":"inode_ref","x":9,"inode":"I01","ref":"experiment/elihu3tz-sparse-audit","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":10,"inode":"I01","ref":"experiment/roa-supabase-evidence-resolved","path":".github/workflows/main.R","blob":"5098de61f0eb4adc7e0ab3baac4c168eb78ef416","observed":"T","ref_count":9}
+{"type":"inode_ref","x":11,"inode":"I11","ref":"@elihu3tz","path":"archive/gematria-unpaired.tar","blob":"ab59aa704eb2957766f0066dff535a96729d0fee","observed":"T","ref_count":1}
+{"type":"inode_ref","x":12,"inode":"I12","ref":"@elihu3tz","path":"main/game.zigo","blob":"61a3ab10776e12a4d208bc8b79d437ffabd397dd","observed":"T","ref_count":3}
+{"type":"inode_ref","x":13,"inode":"I13","ref":"@elihu3tz","path":"main/game_2.zigo","blob":"4266531020a2cf61956c31e2bc1d585f03b17d77","observed":"T","ref_count":3}
+{"type":"inode_ref","x":14,"inode":"I14","ref":"@elihu3tz","path":"map/letters.cells","blob":"43d97782ab96db599ee16e772874788c8bebe741","observed":"T","ref_count":1}
+{"type":"inode_ref","x":15,"inode":"I15","ref":"@elihu3tz","path":"map/refs/ring-of-ma.refs","blob":"9a0fa50341c5addd6181670173959c73b5ce09b4","observed":"T","ref_count":1}
+{"type":"inode_ref","x":16,"inode":"I16","ref":"@elihu3tz","path":"plan/history/ת.user.cells","blob":"0bef53b3bacbcc31ade370f5b41e0126cc39cdf9","observed":"T","ref_count":1}
+{"type":"inode_ref","x":17,"inode":"I12","ref":"@elihu3tz","path":"register/game.zigo","blob":"61a3ab10776e12a4d208bc8b79d437ffabd397dd","observed":"T","ref_count":3}
+{"type":"inode_ref","x":18,"inode":"I13","ref":"@elihu3tz","path":"register/game_2.zigo","blob":"4266531020a2cf61956c31e2bc1d585f03b17d77","observed":"T","ref_count":3}
+{"type":"inode_ref","x":19,"inode":"I12","ref":"@elihu3tz","path":"tn/game.zigo","blob":"61a3ab10776e12a4d208bc8b79d437ffabd397dd","observed":"T","ref_count":3}
+{"type":"inode_ref","x":20,"inode":"I13","ref":"@elihu3tz","path":"tn/game_2.zigo","blob":"4266531020a2cf61956c31e2bc1d585f03b17d77","observed":"T","ref_count":3}
+{"type":"transport","x":21,"inode":null,"status":403,"source":"user-reported Claude proxy response","meaning":"request forbidden; does not imply object absence"}
+{"type":"lookup","x":22,"inode":null,"status":404,"source":"previous GitHub connector observation","ref":"handoff/vav-gpdot-20261202","path":"triphasic/sch-k3-triphasic.cnot","meaning":"file not found at that ref"}
+{"type":"history","x":23,"inode":null,"status":404,"source":"previous GitHub connector observation","base":"talk/plumbing","head":"handoff/vav-gpdot-20261202","meaning":"no common ancestor"}
+{"type":"summary","refs":20,"read_success":20,"unique_inodes":8,"workflow_execution":"U","git_write":"NOT_RUN"}
