@@ -1,0 +1,31 @@
+[Node]
+path = "Node.jl"
+size = 0
+binding = "REFERENCE_ONLY"
+ident = 8
+registers = 6
+mode = "AUDIT_ONLY"
+
+[Node.helper]
+runtime = "tcsh+python3"
+sha2 = "SHA-512"
+sha256 = "UTF-8"
+sha3 = "SHA3-256"
+residue = "length mod 300"
+spectral_min = 300
+
+[Node.pair]
+utf16 = "UTF-16LE"
+utf16_hash = "SHA-512"
+utf8_hash = "SHA-256"
+chain_pairs = 5
+
+[Node.exit]
+T = 0
+F = 125
+U = 2
+
+[Node.state]
+root_verified = "U"
+execution = "NOT_RUN"
+activation = false

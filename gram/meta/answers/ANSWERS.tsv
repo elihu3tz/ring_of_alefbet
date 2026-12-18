@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+# ANSWERS: each open question mapped to a line of Elihu's answer source (answers-source.txt) or the read-only GitHub files at elihu3tz/pardes@bdaae96ba306. SETTLED only where a line states it; otherwise U. No inference.
+# GitHub reads (contents API, ref bdaae96ba3069de2658e62b2ffa76e83b3a4a837, nothing run): helix.py sha256 15cf8fb5 | ring.py bd6df2f9 | README.md 1d6f7bcf | HANDOFF.md 0a644712
+# fact: commit bdaae96b itself only adds test_helix.py (author elihu3tz, 2026-12-15T20:18:22Z); the CHNK lines are later PR text, not in that commit.
+id	question	verdict	quoted_line	source	note
+G-Q1	B (both) semantics	U	-	-	source values are T, F, U and NOT(T); helix NOT_T = not T (two-valued); no line names a both-value
+G-Q2	which Hadamard matrix and gate mapping	U	1100001 1011011 0000111	answers-source.txt	no line says what these three 7-bit rows are; fact: a square Hadamard matrix of order 7 does not exist (orders 1, 2, 4k only), so they are not one
+G-Q3	which bits a gate reads	U	-	-	no line
+G-Q4	result when NAND and XOR both work	U	-	-	no line
+G-Q5	meaning of NOT between NAND and XOR/AND	U	"NOT_T": not rec["closed"],	helix.py:57	that NOT is between T and its complement, not between gates
+G-Q6	value of an inactive gate	U	CHNK|ב|ל|ANCHOR-001|U|NOT(run)=T, gate=RULE-ZIG-01 (no local clone/run)	answers-source.txt	candidate only: a gate that blocks a run is reported U, but it names RULE-ZIG-01, not XOR or AND
+G-Q7	ident domain	U	-	-	no line
+G-Q8	order of the two repos under NOT	U	-	-	no line
+C-AUTHOR	author of COMMIT_JSON / COMMIT_XML	RULE_SETTLED_VALUE_U	Git actor is the audit trail; event agent labels are not cryptographic identities.	answers-source.txt; README.md:14 (GitHub commit actor is the transport identity)	rule: author is the real git actor, never an agent label; which actor writes these two commits is not stated
+C-DATE	date of COMMIT_JSON / COMMIT_XML	U	-	-	no line
+C-REF	ref of COMMIT_JSON / COMMIT_XML	U	- Shared canonical task/claim log: [`agents/bus`]...	answers-source.txt	agents/bus is named as the claim log, not as a ref for these commits
+C-404	store the 404 entries	U	-	-	no line
+M-Q1..Q5	GITNOTE, refs/comm, status arrays, reg, adapted label	U	-	-	no line
+M-Q6	Node.jl meaning	U	This is the transport, not the Julia/Zig runtime.	README.md:3	candidate only: the repo names a Julia controller; Node.jl is not named

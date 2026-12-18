@@ -1,0 +1,10 @@
+Error: unknown subckt: xtie8 o11 n8 a 0 buffer_gate
+    Simulation interrupted due to error!
+
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run
+
+Note: No compatibility mode selected!
+
+
+Circuit: * sch-k3 / ssem / mosfet exit status — closed loop
+

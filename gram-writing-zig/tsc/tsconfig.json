@@ -1,0 +1,1 @@
+{"compilerOptions":{"target":"ES2022","module":"nodenext","strict":true,"outDir":"out","types":["node"],"skipLibCheck":true}}

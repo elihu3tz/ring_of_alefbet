@@ -1,0 +1,94 @@
+FIELD	EXPECTED	COMPUTED	RESULT
+pack.sha256	de4b2c53961b423503287230e120f919fa99c90dcbcbda02b51ceb5270e58409	de4b2c53961b423503287230e120f919fa99c90dcbcbda02b51ceb5270e58409	MATCH
+pack.bytes	5655	5655	MATCH
+pack.format	YMLC.PACK	YMLC.PACK	MATCH
+ctx.commits	['COMMIT_JSON', 'COMMIT_XML']	['COMMIT_JSON', 'COMMIT_XML']	MATCH
+ctx.distinct_ids	T	T	MATCH
+ctx.parents_empty	T	T	MATCH
+ctx.inner	0	0	MATCH
+ctx.gram_matches	T	T	MATCH
+ctx.commit_oid	U	U	MATCH
+ctx.git_ancestry_verification	U	U	MATCH
+reg.presence	U	U	MATCH
+reg.application	U	U	MATCH
+reg.if_present.J*e_json	[0, 1]	[0, 1]	MATCH
+reg.if_present.J*e_xml	[1, 0]	[1, 0]	MATCH
+reg.if_present.dot(e_json,J*e_xml)	1	1	MATCH
+reg.if_present.J*J==I	T	T	MATCH
+reg.if_absent.application	IDENTITY	IDENTITY	MATCH
+reg.if_absent.I*e_json	[1, 0]	[1, 0]	MATCH
+affine.guard_identity	T	T	MATCH
+affine.guard_swap	T	T	MATCH
+affine.swap_o_swap==identity	T	T	MATCH
+affine.identity_o_swap==swap	T	T	MATCH
+affine.guard_closed_under_concat	T	T	MATCH
+affine.balanced_input_stays_balanced	T	T	MATCH
+affine.registers	0	0	MATCH
+affine.sequence_state	U	U	MATCH
+affine.register_execution	BLOCKED	BLOCKED	MATCH
+ledger.buckets.OK.code	200	200	MATCH
+ledger.buckets.OK.json_parses	T	T	MATCH
+ledger.buckets.OK.xml_parses	T	T	MATCH
+ledger.buckets.OK.json==xml	T	T	MATCH
+ledger.buckets.OK.status_regex	T	T	MATCH
+ledger.buckets.OK.payload==CONCAT	T	T	MATCH
+ledger.buckets.OK.payload_size	58 declared 58	58 declared 58	MATCH
+ledger.buckets.OK.zlib_restores	T	T	MATCH
+ledger.buckets.OK.zlib_size	62 declared 62	62 declared 62	MATCH
+ledger.buckets.OK.blob_oid_computed	7c46907636f22335002c90105c65d3c944590802	7c46907636f22335002c90105c65d3c944590802	MATCH
+ledger.buckets.OK.exists_in_repo	T	T	MATCH
+ledger.buckets.OK.observation	U	U	MATCH
+ledger.buckets.OK.radix	U	U	MATCH
+ledger.buckets.OK.reg	U	U	MATCH
+ledger.buckets.NOT_FOUND.code	404	404	MATCH
+ledger.buckets.NOT_FOUND.json_parses	T	T	MATCH
+ledger.buckets.NOT_FOUND.xml_parses	T	T	MATCH
+ledger.buckets.NOT_FOUND.json==xml	T	T	MATCH
+ledger.buckets.NOT_FOUND.status_regex	T	T	MATCH
+ledger.buckets.NOT_FOUND.payload==CONCAT	T	T	MATCH
+ledger.buckets.NOT_FOUND.payload_size	60 declared 60	60 declared 60	MATCH
+ledger.buckets.NOT_FOUND.zlib_restores	T	T	MATCH
+ledger.buckets.NOT_FOUND.zlib_size	60 declared 60	60 declared 60	MATCH
+ledger.buckets.NOT_FOUND.blob_oid_computed	a63060851f5733a7fea58fda884df53257bab561	a63060851f5733a7fea58fda884df53257bab561	MATCH
+ledger.buckets.NOT_FOUND.exists_in_repo	F	F	MATCH
+ledger.buckets.NOT_FOUND.observation	U	U	MATCH
+ledger.buckets.NOT_FOUND.radix	U	U	MATCH
+ledger.buckets.NOT_FOUND.reg	U	U	MATCH
+ledger.filename_regex	T	T	MATCH
+ledger.bucket_selection	U	U	MATCH
+ledger.radix.NOT(15)	85	85	MATCH
+ledger.radix.NOT(85)	15	15	MATCH
+ledger.radix.involution	T	T	MATCH
+ledger.radix.mapping_to_buckets	U	U	MATCH
+ledger.balance.invariant	log(w_json)+log(w_xml)==0	log(w_json)+log(w_xml)==0	MATCH
+ledger.balance.weights	U	U	MATCH
+ledger.balance.evidence	U	U	MATCH
+ledger.balance.equations_equivalent	T	T	MATCH
+gitkeep.size	0	0	MATCH
+gitkeep.oid_computed	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	MATCH
+gitkeep.prefix_e69de29	T	T	MATCH
+gitkeep.exists_in_repo	T	T	MATCH
+gitnote.bytes	709	709	MATCH
+gitnote.oid_computed	7b22fee1c08e9355ee9470c43376daf6812ab959	7b22fee1c08e9355ee9470c43376daf6812ab959	MATCH
+gitnote.exists_in_repo	F	F	MATCH
+gitnote.git_note_created	F	F	MATCH
+plumbing.main	layer	layer	MATCH
+plumbing.Everything	stack	stack	MATCH
+plumbing.read	FREE_WITH_EXISTING_PERMISSION: DONE	FREE_WITH_EXISTING_PERMISSION: DONE	MATCH
+plumbing.write	APPROVAL_REQUIRED: NOT_DONE	APPROVAL_REQUIRED: NOT_DONE	MATCH
+plumbing.authorization	F	F	MATCH
+boundary.git_write	F	F	MATCH
+boundary.head_mutation	F	F	MATCH
+boundary.github_push	F	F	MATCH
+boundary.payload_mutation	F	F	MATCH
+boundary.execution	READ_ONLY	READ_ONLY	MATCH
+boundary.commit_creation	NOT_RUN	NOT_RUN	MATCH
+ledger.buckets.OK._exists_in_gram	-	F	INFO
+ledger.buckets.NOT_FOUND._exists_in_gram	-	F	INFO
+boundary.model_verification	T	T	MATCH
+write_request.state	WAITING_FOR_EXPLICIT_USER_APPROVAL	(not executed)	INFO
+READING	R1 the attached action file is a list of expected results; each field is recomputed and compared
+READING	R2 exists_in_repo is checked against the stack's cache repo (layer-cache objects); gram main is shown beside it
+READING	R3 bucket NOT_FOUND is the pack bucket whose status.code is 404 (pack id '404')
+READING	R4 json==xml compares JSON status/code with XML text/code attribute
+READING	R5 plumbing read DONE / write NOT_DONE and boundary execution READ_ONLY describe this run

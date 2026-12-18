@@ -1,0 +1,48 @@
+* plugins modeled with Elihu's classifier (verbatim block below), one input per plugin
+.PARAM VDD=3.3
+.PARAM VF={VDD/6}
+.PARAM VU={2*VDD/3}
+.PARAM VT={5*VDD/6}
+.subckt cls input false unknown true activation not_input
+BF false 0 V={VDD}*(V(input)<={VF})
+BU unknown 0 V={VDD}*
++ (V(input)>{VF})*(V(input)<{VT})
+BT true 0 V={VDD}*(V(input)>={VT})
+BACT activation 0 V=V(true)
+BNOT not_input 0 V={VDD}-V(input)
+.ends
+* input = observed state: VDD observed active, VU enabled but not observed working, 0 absent/disabled
+V1 in_superpowers 0 {VDD}
+V2 in_valtown 0 {VU}
+V3 in_github 0 {VU}
+V4 in_engineering 0 {VU}
+V5 in_honeycomb 0 {VU}
+V6 in_hydronode 0 {VU}
+V7 in_desktopcmd 0 {VU}
+V8 in_handshake 0 0
+V9 in_webhookcontract 0 0
+X1 in_superpowers f1 u1 t1 a1 n1 cls
+X2 in_valtown f2 u2 t2 a2 n2 cls
+X3 in_github f3 u3 t3 a3 n3 cls
+X4 in_engineering f4 u4 t4 a4 n4 cls
+X5 in_honeycomb f5 u5 t5 a5 n5 cls
+X6 in_hydronode f6 u6 t6 a6 n6 cls
+X7 in_desktopcmd f7 u7 t7 a7 n7 cls
+X8 in_handshake f8 u8 t8 a8 n8 cls
+X9 in_webhookcontract f9 u9 t9 a9 n9 cls
+* sweep check on one copy
+VS sw 0 0
+XS sw fs us ts as ns cls
+.control
+op
+print v(f1) v(u1) v(t1) v(a1) v(n1)
+print v(f2) v(u2) v(t2) v(a2) v(n2)
+print v(f3) v(u3) v(t3) v(f4) v(u4) v(t4) v(f5) v(u5) v(t5)
+print v(f6) v(u6) v(t6) v(f7) v(u7) v(t7)
+print v(f8) v(u8) v(t8) v(a8) v(n8)
+print v(f9) v(u9) v(t9) v(a9) v(n9)
+dc VS 0 3.3 0.05
+let s = v(fs)+v(us)+v(ts)
+print mean(s) minimum(s) maximum(s)
+.endc
+.end

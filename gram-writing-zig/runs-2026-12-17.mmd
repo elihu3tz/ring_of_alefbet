@@ -1,0 +1,47 @@
+%% Workflow of the main channel's runs, 2026-12-17 (UTC), from runs-2026-12-17.log
+%% classes: U = ran, no confirmation from Elihu; F = failed or undefined. No node is T.
+flowchart TD
+  subgraph S1["19:5x ctx6"]
+    A1["ctx6.tcsh<br/>tcsh, exit 0"]
+  end
+  subgraph S2["20:0x R stack"]
+    B0["els-r-plumbing.bundle<br/>17/18 objects"] --> B1["gram-stack-plumbing.csh<br/>init/hello/pump"]
+    B1 --> B2["send x3<br/>rc=2, .u8 missing"]
+    B1 --> B3["SCH-PLUMBING.tcsh<br/>memory U"]
+    B3 --> B4["Node.jl register<br/>50 entries"]
+    B4 --> B5["all.tcsh<br/>exit 1, not found"]
+    B4 --> B6["feed.py<br/>exit 1, source missing"]
+  end
+  subgraph S3["20:10 ident"]
+    C1["node.zig classify<br/>zig test, exit 0"]
+    C2["trig.py trigger<br/>exit 0"]
+    C3["Julia node.jl<br/>not installable"]
+  end
+  subgraph S4["20:15 cwd-asm"]
+    D0["node.cwd.asm"] --> D1["SCH-NODE<br/>nasm+ld, exit 0"]
+    D0 --> D2["node_asm + C driver<br/>-no-pie, exit 0"]
+  end
+  subgraph S5["20:17 githistory"]
+    E1[".githistory<br/>commit 5fdc35d"] --> E2["node-2.bundle<br/>verify ok"]
+  end
+  subgraph S6["20:20 audit"]
+    F1["typed in tsc<br/>4 match, cbb7ae7 missing"]
+    F2["as-is in tsc<br/>exit 2, 13 errors"]
+    F3["as yml<br/>PyYAML, exit 0"]
+    F4["tag BEBBDE<br/>only in handshake-helper"]
+  end
+  subgraph S7["20:35 frame80"]
+    G1["code.gs in node vm<br/>tick1 fires ident 2"] --> G2["gas-run.cjs<br/>identical output"]
+  end
+  subgraph S8["20:46 R frame"]
+    H1["Rscript full text<br/>exit 1, line 133"]
+    H2["Rscript FRAME<br/>exit 0"] --> H3["Node.jl port<br/>frame 4 ENODATA, exit 125"]
+  end
+  S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8
+  B6 --> E1
+  D1 --> E1
+  D2 --> E1
+  classDef U fill:#ffffff,stroke:#9e9e9e,color:#424242,stroke-dasharray: 4 3
+  classDef F fill:#414421,stroke:#BEBBDE,color:#BEBBDE
+  class A1,B0,B1,B3,B4,C1,C2,D0,D1,D2,E1,E2,F1,F3,G1,G2,H2 U
+  class B2,B5,B6,C3,F2,F4,H1,H3 F

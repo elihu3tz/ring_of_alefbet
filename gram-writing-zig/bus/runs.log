@@ -1,0 +1,38 @@
+# bus runs 2026-12-17T23:42:08Z — local only, not on GitHub; run here = U per the Zig-on-GitHub rule
+bus.py sha256 d073f3d56b4276dd5ead98a79057b3e18683c912a5180a4a75bb171c2f192e4b bytes 14180
+bus-wake.yml sha256 826b47eb47b204ef2dc2f15ecc34b6c862eefbdf6a106745b52702919791e5de
+--- run 1: selftest (local bare repo, exit 0)
+NAND_MATRIX6=64/64; NAND_MATRIX7=128/128; DEFAULT_111100_ROOT=F; ROOT_1101100=F; ROOT_21BIT=TTT; ROOT_8BIT=U; NEW_FIRE=T; DUP_FIRE=duplicate; EMPTY_LINE=SKIPPED; CANONICAL_PREFIX=T; ECHO_RACE=T; ECHO_OWN=T; DUPLICATES=0; NO_FROM_TICK=refused; EMPTY_COMMIT=T; AUTHOR=elihu3tz|bus/ג; CLAIM_LOCK=T; LIVE_PUSH=NOT_RUN; TMP=/tmp/bus-selftest-yf12uyjm
+exit=0
+--- run 2: matrix
+1101100 root=F
+1100001 root=T
+1011011 root=T
+0000111 root=T
+111100 root=F
+11011001 root=U
+--- run 3: status on a read-only clone of pardes agents/bus (60de56b, 264 lines): read OK, PENDING א 0, no write
+--- run 4: wake simulation: the workflow's 2 steps for 22 letters in parallel against a local bare repo
+fire ל->* 1101100 1011011 0000111; result: events 22, echoes 21 (ל sent it, so it does not echo), 21 distinct letters, dup_ids 0, PENDING lines 0, commits 23
+--- not run: bus-wake.yml on GitHub Actions (LIVE_PUSH=NOT_RUN, schedule=NOT_RUN)
+--- agent definitions, F until Elihu defines them: NAND tree = pairwise per level, odd bit carried up; 21 bits = three 7-bit words; 'גיטים ריקים' read as empty commits (--mode empty); letters = 22 (א..ת)
+--- run 5 2026-12-17T23:49:18Z: feedback loop ring<->pardes on two local bare repos (pardes seeded with its real 264-line events.jsonl + old bus.py)
+fire_ring=ok | relay=[origin->pardes=1 pardes->origin=0] | pardes_tick_א=[echo from=א wrote=1] | relay=[origin->pardes=0 pardes->origin=1] | ring_PENDING א 0  | fire_pardes_ב→ג=ok | relay=[origin->pardes=0 pardes->origin=1] | ring_tick_ג=[echo from=ג wrote=2] | relay=[origin->pardes=2 pardes->origin=0] | pardes_PENDING ג 0  | relay_again=[origin->pardes=0 pardes->origin=0]
+pardes CANONICAL_PREFIX=T; pardes files changed: events.jsonl ; old pardes bus.py status=T; pardes committers:  3 bus/relay, 1 bus/א, 1 bus/ב, 1 seed,
+bus.py sha256 7efa90e912c144dc7cb6a6fd7bcafa122631912fb9546d305e01c89a80882ee1; bus-wake.yml sha256 f3d169f0757eecfa2b96a50566a7a24766528c6a619a597bbdf73c9060546298
+--- not run: relay job on GitHub (needs secret PARDES_BUS_TOKEN = U); push of loop code = NOT_RUN
+--- push 2 2026-12-17T23:51:58Z (Elihu: "כן"): ring_of_alefbet agents/bus aca866a..e3ac0be (bus.py with relay), @elihu3tz 016bce5..bb412da (bus-wake.yml + relay job); normal push, no force; pardes untouched
+--- not found: /tmp/claude-0/s/857982048240/scratchpad/k3jl (k3idle.jl, jl.out) — not in this container; R and julia not installed here
+--- 2026-12-18T00:25:14Z val town wiring (Elihu: "יאללה חווט אותם"): bus-wake.yml on @elihu3tz already has workflow_dispatch -> no push needed
+--- Val Town tools: connection error twice (plugin:valtown:valtown did not connect) -> val NOT_RUN, not created; draft code saved as valtown/bus-wake-dispatch.ts (not run); secret GH_BUS_DISPATCH = U; interval 5m = agent's choice = F
+
+== run 8  2026-12-18T00:28:47Z  event-driven wake (local only)
+ask (Elihu, quoted): "השאיפה היא שזה לא יהיה לפי זמן אלא לןגיקה" / "קודם צריך לשמור אותם ערניים בטריגרים"
+bus.py: + who_wakes(fire) (single rule, default addressee, '*' = all but sender; status F), new_events, wake_plan, cmd wake-plan --before/--after | --pending
+sha256 bus.py 86152d51270b343f67ce6bc92835779280aed940907b9f9ab7d696594852d3f6
+event-driven/.github/workflows/bus-wake.yml: on push agents/bus paths events.jsonl + workflow_dispatch; no schedule; plan -> wake(matrix of planned letters) -> relay
+sha256 workflow a0e693d53aa06463f31fb00354473bb2409072349e336bb89d7f78eb7c514b75
+selftest exit 0: ... WAKE_ADDRESSEE=T; WAKE_LOOP_GUARD=T; WAKE_PENDING_ONLY=T; WAKE_STAR=T; WAKE_EMPTY_COMMIT=T; LIVE_PUSH=NOT_RUN
+sim (local bare repo, a fresh clone per job): push FIRE ה→ז, ל→ג -> plan ["ז","ג"] -> 2 wakes, 2 ECHO commits (bus/ז, bus/ג) -> plan of the ECHO push = [] ; workflow file kept in agents/bus tree; pending after = []
+limits: paths filter = events.jsonl, so an empty-mode FIRE does not trigger (U); FIRE relayed by GITHUB_TOKEN starts no run, waits for a manual run (--pending) (U)
+local run = U (not his Zig env on GitHub). push = NOT_RUN, waits for his yes.

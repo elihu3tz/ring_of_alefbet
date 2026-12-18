@@ -1,0 +1,240 @@
+format: YMLC.PACK
+encoding: UTF-8
+architecture:
+  ident: 8
+  arch: UINT8
+main:
+  type: layer
+  id: main
+  everything: stack
+  read: FREE_WITH_EXISTING_PERMISSION
+  write: REQUEST_AS_INFORMATION_THEN_EXPLICIT_USER_APPROVAL
+  authorization: F
+ctx:
+  type: CONTEXT
+  shared_tree:
+  - mos.fet
+  - fet.mos
+  - .gitkeep
+  - GITNOTE
+  commits:
+  - id: COMMIT_JSON
+    subject: mos.fet
+    basis:
+    - 1
+    - 0
+    parent: []
+    oid: U
+  - id: COMMIT_XML
+    subject: fet.mos
+    basis:
+    - 0
+    - 1
+    parent: []
+    oid: U
+  required: DISTINCT_COMMIT_IDS
+  orthogonality:
+    basis: SUBJECT
+    inner: dot(e_json,e_xml) = 0
+    gram:
+    - - 1
+      - 0
+    - - 0
+      - 1
+    git_ancestry_verification: U
+  reg:
+    type: OPTIONAL_INNER
+    presence: U
+    domain:
+    - PRESENT
+    - ABSENT
+    - U
+    present:
+      swap:
+      - - 0
+        - 1
+      - - 1
+        - 0
+      inner: dot(x,J*y)
+      application: J*x
+    absent:
+      application: IDENTITY
+      matrix:
+      - - 1
+        - 0
+      - - 0
+        - 1
+      bias:
+      - 0
+      - 0
+    unknown:
+      application: U
+      propagate: U
+    note: Inner product is a scalar pairing; J is the swap operator.
+  affine_protocol:
+    domain: LOG_COORDINATES_OF_POSITIVE_LEDGER_WEIGHTS
+    register: R=(A,b)
+    apply: R(x)=A*x+b
+    concat: R2 o R1=(A2*A1,A2*b1+b2)
+    identity:
+      A:
+      - - 1
+        - 0
+      - - 0
+        - 1
+      b:
+      - 0
+      - 0
+    swap:
+      A:
+      - - 0
+        - 1
+      - - 1
+        - 0
+      b:
+      - 0
+      - 0
+    registers: []
+    sequence_state: U
+    balance_guard:
+      input: x=(t,-t)
+      necessary_and_sufficient_for_all_balanced_inputs:
+      - '[1,1]*A*[1,-1]^T=0'
+      - '[1,1]*b=0'
+      on_false: F
+      on_unknown: U
+      on_absent: IDENTITY
+      unverified_register_execution: BLOCKED
+ledger:
+  subjects:
+  - COMMIT_JSON
+  - COMMIT_XML
+  status_domain:
+  - 200
+  - 404
+  buckets:
+  - id: OK
+    status:
+      code: 200
+      label: ok
+      observation: U
+    entries:
+      mos.fet:
+        representation: JSON
+        bytes: !!binary |
+          eyJzdGF0dXMiOiJvayIsImNvZGUiOjIwMH0K
+      fet.mos:
+        representation: XML
+        bytes: !!binary |
+          PHN0YXR1cyBjb2RlPSIyMDAiPm9rPC9zdGF0dXM+Cg==
+    gitblob:
+      type: blob
+      payload: !!binary |
+        eyJzdGF0dXMiOiJvayIsImNvZGUiOjIwMH0KPHN0YXR1cyBjb2RlPSIyMDAiPm9rPC9zdGF0dXM+
+        Cg==
+      size: 58
+      oid: U
+      git_object_created: false
+      binding: CONCAT(mos.fet,fet.mos)
+    zlib:
+      view: LOOSE_OBJECT_STORAGE
+      bytes: !!binary |
+        eJxLyslPUjC1YKhWKi5JLCktVrJSys9W0lFKzk9JVbIyMjCo5bKByCiAhGyVgEJKdvnZNvoQUTsu
+        AKkYFGM=
+      size: 62
+      restore: blob SP decimal(payload_length) NUL payload
+    radix: U
+    reg: U
+  - id: '404'
+    status:
+      code: 404
+      label: '404'
+      observation: U
+    entries:
+      mos.fet:
+        representation: JSON
+        bytes: !!binary |
+          eyJzdGF0dXMiOiI0MDQiLCJjb2RlIjo0MDR9Cg==
+      fet.mos:
+        representation: XML
+        bytes: !!binary |
+          PHN0YXR1cyBjb2RlPSI0MDQiPjQwNDwvc3RhdHVzPgo=
+    gitblob:
+      type: blob
+      payload: !!binary |
+        eyJzdGF0dXMiOiI0MDQiLCJjb2RlIjo0MDR9CjxzdGF0dXMgY29kZT0iNDA0Ij40MDQ8L3N0YXR1
+        cz4K
+      size: 60
+      oid: U
+      git_object_created: false
+      binding: CONCAT(mos.fet,fet.mos)
+    zlib:
+      view: LOOSE_OBJECT_STORAGE
+      bytes: !!binary |
+        eJxLyslPUjAzYKhWKi5JLCktVrJSMjEwUdJRSs5PSVWyArJruWwgUgogIVuwtB2QsNGHCNtxAQCw
+        HRPk
+      size: 60
+      restore: blob SP decimal(payload_length) NUL payload
+    radix: U
+    reg: U
+  bucket_selection: U
+  balance:
+    mode: LOGARITHMIC
+    positive_weights:
+    - w_json
+    - w_xml
+    weights:
+      w_json: U
+      w_xml: U
+    equations:
+    - log(w_json)+log(w_xml)=0
+    - w_json*w_xml=1
+    log_coordinates: x=(log(w_json),log(w_xml))
+    invariant: x[0]+x[1]=0
+    evidence: U
+  radices:
+    left: 15
+    right: 85
+    complement: 100-r
+    mapping_to_buckets: U
+    note: Radix tags, not an assumed finite field.
+  regex:
+    filename: ^(mos\.fet|fet\.mos)$
+    status: ^(200|404)$
+    scope: ROUTING_LABELS_ONLY
+    parsers:
+      JSON: JSON_PARSER
+      XML: XML_PARSER
+gitkeep:
+  path: .gitkeep
+  payload: !!binary ""
+  size: 0
+  expected_sha1_prefix: e69de29
+  git_object_created: false
+gitnote:
+  path: GITNOTE
+  payload: !!binary |
+    U0NILUxFREdFUiAvIFBST1RPQ09MCm1haW4gPSBsYXllcgpFdmVyeXRoaW5nID0gc3RhY2sKUkVB
+    RCA9IHBlcm1pdHRlZCB3aGVyZSBleGlzdGluZyByZWFkIGFjY2VzcyBwZXJtaXRzCldSSVRFID0g
+    cmVxdWVzdCBhcyBpbmZvcm1hdGlvbjsgZXhwbGljaXQgVVNFUiBhcHByb3ZhbCByZXF1aXJlZApH
+    SVRLRUVQID0gZW1wdHkgYmxvYiAoY29udmVudGlvbmFsIFNIQS0xIHByZWZpeCBlNjlkZTI5KQpH
+    SVROT1RFID0gcHJvdG9jb2w7IHRoaXMgZmlsZSBpcyBub3QgeWV0IGEgR2l0IG5vdGUKbW9zLmZl
+    dCA9IEpTT047IGZldC5tb3MgPSBYTUwKT0sgPSAyMDA7IDQwNCA9IDQwNApUaGUgMjAwIGFuZCA0
+    MDQgZmlsZXMgYXJlIGRlY2xhcmVkIHJlcHJlc2VudGF0aW9ucywgbm90IG9ic2VydmVkIEhUVFAg
+    cmVzcG9uc2VzLgpFYWNoIHByb3Bvc2VkIGNvbW1pdCBoYXMgaXRzIG93biBzdWJqZWN0IGJhc2lz
+    OyBib3RoIG1heSByZWZlcmVuY2UgdGhlIHNhbWUgdHJlZS4KT3J0aG9nb25hbGl0eSBpcyBtb2Rl
+    bGVkIG9uIHRoZSBzdWJqZWN0IGJhc2lzLCBub3QgZXN0YWJsaXNoZWQgYnkgR2l0IGFuY2VzdHJ5
+    LgpCYWxhbmNlZCBsb2dhcml0aG1pY2FsbHk6IHcxLHcyPjA7IGxvZyh3MSkrbG9nKHcyKT0wOyB3
+    MSp3Mj0xLgpObyB3ZWlnaHRzIGFzc2lnbmVkLiBObyBjb21taXQsIEdpdCBub3RlLCByZWYsIG9y
+    IEdpdEh1YiB3cml0ZSBwZXJmb3JtZWQuCg==
+  new_protocol: CTX/REG/AFFINE/BUCKETS
+  note_ref: U
+  git_note_created: false
+boundary:
+  git_write: false
+  head_mutation: false
+  github_push: false
+  payload_mutation: false
+  execution: NOT_RUN
+  commit_creation: NOT_RUN
+  model_verification: U

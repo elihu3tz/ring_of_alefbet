@@ -1,0 +1,17 @@
+{
+  "format": "CNOT",
+  "version": 2,
+  "container": "ZIP",
+  "integration": "CNOT proof AND known-true plugin root; exit override diagnostic only",
+  "validation": "Python topology/C cross-check: 64/64 vectors, 960/960 output comparisons. Exit decoder constants: 256/256 values. HDL compilation: NOT RUN (iverilog absent); AMS simulation: NOT RUN (no AMS simulator).",
+  "files": {
+    "sch-k3-24-gates.c": "17778ac9e14089a27ccfe1a6087c451954284e5226e0837fc01fcefd749d1472",
+    "sch-k3-24-gates.mos.fet": "2e033f273a02203adc3222b8ab1bbb702bb31faa3f40764de345fa2ec39327dd",
+    "test-results.txt": "f73660fb8d74d88d1ce8f5b33ce84a8d58dc5273427a98ea20adf9a9d49bcd5c",
+    "original-manifest.json": "62484142b5e710f5567fc12a44a6294d10ba313305988d0cff35b58c9c916b15",
+    "sch-k3-cnot-exit.v": "542306e28da2521fb42fbb3d074ebf0f1e84526e95acacf3ed94d9db15ca0b02",
+    "sch-k3-cnot-exit.vams": "3fbcae5ad3e511dcaaa94e34c215814e2436d5a608198fd3336a5faf3a196c20",
+    "sch-k3-cnot-exit-audit.txt": "9200335a08579229eaad85881f7f92a424ec7d66e8e82f369bddd0b95a932b06",
+    "plugin-idle.cir": "c38d874a9610117552f6ea8187f31546596c5d4a5de4dc8bf4fdbf13f8b9d37c"
+  }
+}

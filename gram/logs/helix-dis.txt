@@ -1,0 +1,13 @@
+magic cb0d0d0a flags 3 source_hash 5aa93e41778c4400
+code <module> line 1
+code   canonical line 10
+code   replay line 13
+code     <genexpr> line 21
+code   report line 47
+code   main line 71
+IMPORTS [('argparse', None), ('hashlib', None), ('json', None), ('datetime', ('datetime', 'timezone')), ('pathlib', ('Path',))]
+GLOBAL_NAMES ['Path', 'SEED', 'ValueError', '__doc__', '__name__', 'all', 'argparse', 'bytes', 'canonical', 'datetime', 'dict', 'hashlib', 'int', 'isinstance', 'json', 'len', 'main', 'max', 'print', 'replay', 'report', 'set', 'sorted', 'str', 'timezone']
+ATTRIBUTES ['ArgumentParser', 'add_argument', 'checkpoint', 'dumps', 'encode', 'error', 'events', 'fromhex', 'fromisoformat', 'hexdigest', 'items', 'loads', 'now', 'parse_args', 'read_text', 'replace', 'setdefault', 'sha256', 'splitlines', 'stale_after', 'strip', 'total_seconds', 'update', 'utc']
+STRINGS ['+00:00', '--checkpoint', '--stale-after', '0000000000000000000000000000000000000000000000000000000000000000', 'NOT_T', 'Read-only replay of agents/bus. Operational closure is not business proof.', 'U', 'Z', '__main__', 'agent', 'bad bus event', 'bad event note', 'bad event value', 'claim', 'claim_ts', 'closed', 'coordination_only', 'done', 'event ID collision', 'events', 'holder', 'id', 'kind', 'note', 'previous checkpoint absent: possible rewritten history', 'stale-after must be positive', 'task', 'ts']
+RISKY_IMPORTS none
+IO_ATTRS none | builtin open used: False

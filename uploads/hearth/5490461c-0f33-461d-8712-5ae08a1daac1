@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+# ==============================================================
+# SCH-K3 — CHNK HANDSHAKE / CWD SHELL
+# FORMAT: MLC/1 | ARCH: UINT8 | IDENT: 8 | MODE: AUDIT_ONLY
+# ==============================================================
+set -euo pipefail
+
+readonly U=0 F=1 T=2 IDENT=8 MASK=255 HTTP_ERROR=404
+readonly SOURCE=GITHUB REPOSITORY=elihu3tz/ring_of_alefbet BRANCH=chunkic
+readonly XMLC=handshake/chnk-handshake.xmlc UNPACK=handshake/unpack.sh
+readonly SOURCE_ROOT=hs-src TARGET_ROOT=hs
+readonly AUTO_ACTIVATE=0 LIVE_OPERATIONS=0
+CWD="$PWD"
+HTTP_STATUS=
+INSPECT_LOCAL=0
+
+# .REGISTERS
+R0=0; R1=0                    # HTTP_HIGH / HTTP_LOW; valid only if supplied
+R2=$U; R3=$U; R4=$U           # READ_SUCCESS / EXISTENCE / NOT_READ
+R5=$U; R6=NOT_RUN; R7=NONE    # AUTHORIZATION / EXECUTION / ERROR
+SOURCE_VERIFIED=$U
+FRAME_VALID=$U
+HANDSHAKE_VALID=$U
+
+# .FUNCTIONS
+knot() {
+    case "$1" in "$T") printf '%s' "$F";; "$F") printf '%s' "$T";; "$U") printf '%s' "$U";; *) return 2;; esac
+}
+kname() {
+    case "$1" in "$T") printf T;; "$F") printf F;; "$U") printf U;; *) return 2;; esac
+}
+nand8() {
+    local v="$1"
+    [[ "$v" =~ ^[0-9]{1,3}$ ]] && ((10#$v <= MASK)) || return 2
+    if ((10#$v == MASK)); then printf 0; else printf 1; fi
+}
+chnk() {
+    # Seven fields; payload is the last field and may contain pipes.
+    printf 'CHNK|guard|%s|%s|%s|%s|%s\n' "$1" "$2" "$3" "$4" "$5"
+}
+
+# .INPUT
+while (($#)); do
+    case "$1" in
+        --cwd) [[ $# -ge 2 ]] || exit 64; CWD="$2"; shift 2;;
+        --http) [[ $# -ge 2 ]] || exit 64; HTTP_STATUS="$2"; shift 2;;
+        --inspect-local) INSPECT_LOCAL=1; shift;;
+        --help)
+            printf '%s\n' 'Usage: bash CHNK_HANDSHAKE.mlc [--cwd DIR] [--http STATUS] [--inspect-local]'
+            exit 0;;
+        *) printf 'Unknown argument: %s\n' "$1" >&2; exit 64;;
+    esac
+done
+
+# .CTX CWD — only the current process; no filesystem writes.
+cd -- "$CWD"
+CWD="$(pwd -P)"
+chnk ROOT cwd PATH T "$CWD"
+chnk ROOT mode AUDIT_ONLY T "IDENT=$IDENT;auto_activate=$AUTO_ACTIVATE"
+
+# .TRIGGER HTTP_RESPONSE
+# The input is a supplied status, not evidence of an actual network request.
+if [[ -n "$HTTP_STATUS" ]]; then
+    [[ "$HTTP_STATUS" =~ ^[1-5][0-9]{2}$ ]] || { printf 'Invalid HTTP status\n' >&2; exit 64; }
+    R0=$((HTTP_STATUS >> 8))
+    R1=$((HTTP_STATUS & MASK))
+    STATUS=$(((R0 << 8) | R1))
+    chnk HTTP register HTTP_HIGH T "$R0"
+    chnk HTTP register HTTP_LOW T "$R1"
+    chnk HTTP input STATUS T "supplied=$STATUS;network_request=NOT_RUN"
+    case "$STATUS" in
+        200) R2=$U; R3=$U; R7=NONE;;
+        "$HTTP_ERROR") R2=$F; R3=$U; R7=NOT_FOUND;;
+        *) R2=$U; R3=$U; R7=UNRESOLVED;;
+    esac
+    R4="$(knot "$R2")"
+else
+    chnk HTTP input STATUS U "not_supplied"
+fi
+
+# .TRIGGER SOURCE_VERIFY
+# Optional local existence observation only; no file body is read.
+if (( INSPECT_LOCAL )); then
+    if [[ -f "$SOURCE_ROOT/$XMLC" && -f "$SOURCE_ROOT/$UNPACK" ]]; then
+        R3=$T
+    else
+        R3=$F
+    fi
+    chnk LOCAL existence "HANDSHAKE_FILES" "$(kname "$R3")" "local_only;content_not_read"
+fi
+# Neither a supplied HTTP code nor file existence proves remote provenance.
+SOURCE_VERIFIED=$U
+
+# .FRAMES — literal commands; never evaluated.
+chnk CLONE command "$SOURCE_ROOT" U 'NOT_RUN|git clone -q --depth 1 --branch chunkic https://github.com/elihu3tz/ring_of_alefbet hs-src'
+chnk UNPACK command "$TARGET_ROOT" U 'NOT_RUN|sh hs-src/handshake/unpack.sh hs-src/handshake/chnk-handshake.xmlc hs'
+chnk HANDSHAKE command "$TARGET_ROOT" U 'NOT_RUN|set -o pipefail; cd hs; sh chnk-handshake send weights_accum.chnk | sh chnk-handshake check'
+
+# .OUTPUT / .HALT
+chnk ROOT source VERIFIED "$(kname "$SOURCE_VERIFIED")" "$SOURCE/$REPOSITORY/$BRANCH"
+chnk ROOT register READ_SUCCESS "$(kname "$R2")" "supplied_status_model"
+chnk ROOT register FILE_EXISTENCE "$(kname "$R3")" "not_remote_provenance"
+chnk ROOT register NOT_CHNK "$(kname "$R4")" "KNOT(READ_SUCCESS);not_format_validation"
+chnk ROOT register FRAME_VALID "$(kname "$FRAME_VALID")" "NOT_RUN"
+chnk ROOT register HANDSHAKE_VALID "$(kname "$HANDSHAKE_VALID")" "NOT_RUN"
+chnk ROOT law NAND8 T "NAND8(255)=$(nand8 255);NAND8(0)=$(nand8 0)"
+chnk ROOT error STATUS T "$R7;resolution=U"
+chnk ROOT authorization ACTIVATION "$(kname "$R5")" "BLOCKED"
+chnk ROOT execution HALT T "$R6;live_operations=$LIVE_OPERATIONS;auto_activate=$AUTO_ACTIVATE"
+# EOF — MLC/1

@@ -1,0 +1,72 @@
+encoding {'register': 'u8', 'residue': '255-register', 'pair': 'ordered ASCII labels and uppercase hex', 'helper': 'UTF-16LE (no BOM)', 'stack': 'UTF-8'}
+root fields ['payload_utf8', 'sha256_utf8']
+chain {'head_sha256': '0e1c10a921488a7751147f6480d5e324d6562c28b27cfd5b09638b5c871146e3', 'authorization': 'U', 'live_operations': 'F', 'md5_role': 'legacy checksum only'}
+helper content 
+import hashlib as h
+import json
+import sys
+import tomllib
+
+def canon(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+
+def sha2(data):
+    return h.sha256(data).hexdigest()
+
+def require(ok, msg):
+    if not ok:
+        raise ValueError(msg)
+
+def verify(doc):
+    root = doc["root"]["payload_utf8"]
+    root_sha = sha2(root.encode("utf-8"))
+    require(root_sha == doc["root"]["sha256_utf8"], "root digest")
+    original = tomllib.loads(root)
+    x = original["register"]["source"]
+    sem = original["register"]["semantic_not"]
+    values = [x, 255-x, x, sem, 255, 0]
+    roles = ["SOURCE", "COMPLEMENT", "RESTORE", "SEMANTIC_NOT", "XOR_COMPLEMENT", "XOR_RESTORE"]
+    records = doc["ctx"]
+    require(len(records) == 6, "six contexts")
+    commits = []
+    for i, r in enumerate(records):
+        p = json.loads(r["payload_utf8"])
+        expected = {"id": f"R{i}", "role": roles[i], "value": values[i],
+                    "residue": 255-values[i], "root_sha256": root_sha}
+        require(p == expected and r["payload_utf8"].encode("utf-8") == canon(p), f"R{i} canonical payload")
+        u8 = canon(p)
+        wanted = {"sha1_u8": h.sha1(u8).hexdigest(),
+                  "sha3_256_u8": h.sha3_256(u8).hexdigest(),
+                  "sha256_utf8": sha2(u8)}
+        require(all(r.get(k) == v for k,v in wanted.items()), f"R{i} SHA")
+        envelope = {"payload": p, **wanted}
+        md5 = h.md5(canon(envelope), usedforsecurity=False).hexdigest()
+        require(r.get("md5_envelope") == md5, f"R{i} MD5")
+        commit = sha2(canon({**envelope, "md5_envelope": md5}))
+        require(r.get("commitment_sha256") == commit, f"R{i} commitment")
+        commits.append(commit)
+        print(f"CTX|R{i}|{p['value']:02X}|{p['residue']:02X}|SHA1+SHA3+SHA256+MD5=PASS")
+    links = doc["link"]
+    require(len(links) == 5, "five adjacent pairs")
+    prev = sha2(canon({"domain": "GRAM-CTX6/1", "root_sha256": root_sha}))
+    for i, link in enumerate(links):
+        pair = f"R{i}:{255-values[i]:02X}|R{i+1}:{255-values[i+1]:02X}"
+        utf16 = sha2(pair.encode("utf-16le"))
+        utf8 = sha2(pair.encode("utf-8"))
+        material = {"domain":"GRAM-CTX6-LINK/1","previous":prev,
+                    "left":commits[i],"right":commits[i+1],
+                    "sha2_utf16le":utf16,"sha256_utf8":utf8}
+        digest = sha2(canon(material))
+        require(link == {"from":f"R{i}","to":f"R{i+1}","residue_pair":pair,
+                         **material,"link_sha256":digest}, f"link {i}")
+        prev = digest
+        print(f"LINK|R{i}->R{i+1}|{pair}|UTF16+UTF8+CHAIN=PASS")
+    require(prev == doc["chain"]["head_sha256"], "head")
+    print("CHAIN_HEAD=" + prev)
+    print("VERIFICATION=PASS; AUTHORIZATION=U; LIVE_OPERATIONS=F")
+
+if __name__ == "__main__":
+    with open(sys.argv[1], "rb") as f:
+        verify(tomllib.load(f))
+
+ctx0 member {"commitment_sha256":"29b5f861e7b9c7d3a5ccf27c5b530293a72e4d8d4cc9722c8c17e0f26f2a2e2f","md5_envelope":"ee74bbc5173397351f79b2ce33d3a73f","payload_utf8":"{\"id\":\"R0\",\"residue\":240,\"role\":\"SOURCE\",\"root_sha256\":\"b5b4c6abee7e4f1924f63913b1254a2ea5bf5b683f5fa2ed66101b17b71d3347\",\"value\":15}","sha1_u8":"ab265eb1693f807f104855905b782d7c22cc246d","sha256_utf8":"246c03d739bd6432c57964654b8813ac28a7175142db7b1e13eef533db88fb8c","sha3_256_u8":"1f25acf645eb1d695e2d3054838eefc80d7e0f9c63d220953f75eb12e697bca8"}

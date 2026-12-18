@@ -1,0 +1,8 @@
+# every repo in INDEX is linked to every stack below
+src
+root
+GRAM
+GRAM/BIGRAM
+GRAM/BIGRAM/UNIGRAM
+GRAM/BIGRAM/TRIGRAM
+assert

@@ -1,0 +1,21 @@
+IDENT!=2 {'value': 0, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 1, 'power': 1, 'factorial': 1, 'trigger': 1, 'not_trigger': 0, 'lut': 0, 'match': 0}
+IDENT=2  {'value': 2, 'power': 1, 'factorial': 1, 'trigger': 1, 'not_trigger': 0, 'lut': 0, 'match': 0}
+IDENT!=2 {'value': 3, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 4, 'power': 1, 'factorial': 0, 'trigger': 1, 'not_trigger': 0, 'lut': 0, 'match': 0}
+IDENT!=2 {'value': 5, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 6, 'power': 0, 'factorial': 1, 'trigger': 1, 'not_trigger': 0, 'lut': 0, 'match': 0}
+IDENT!=2 {'value': 7, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 8, 'power': 1, 'factorial': 0, 'trigger': 1, 'not_trigger': 0, 'lut': 1, 'match': 1}
+IDENT!=2 {'value': 9, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 1, 'match': 0}
+IDENT!=2 {'value': 10, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 1, 'match': 0}
+IDENT!=2 {'value': 11, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 1, 'match': 0}
+IDENT!=2 {'value': 12, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 1, 'match': 0}
+IDENT!=2 {'value': 13, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 14, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+IDENT!=2 {'value': 15, 'power': 0, 'factorial': 0, 'trigger': 0, 'not_trigger': 1, 'lut': 0, 'match': 1}
+ident=2 match: [0]
+ident!=2 match=1: [0, 3, 5, 7, 8, 13, 14, 15]
+ident!=2 match=0: [1, 4, 6, 9, 10, 11, 12]
+ident!=2 trigger=1: [1, 4, 6, 8]
+exit 0

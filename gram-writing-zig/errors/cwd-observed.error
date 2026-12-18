@@ -1,0 +1,16 @@
+ERROR: bash: cd: /tmp/claude-0/s/857982048240/scratchpad/k3jl: No such file or directory
+Shell cwd was reset to /home/user
+
+CHNK|SHELL|CWD|ENOENT|F
+CHNK|SHELL|RESET|/home/user|T
+HTTP_STATUS=U
+EXIT_CODE=1
+BINARY=00000001
+HEX=01
+NOT=254
+INV=255
+XOR=255
+AND=0
+NAND=255
+ORIGIN=OBSERVED
+OBSERVED_HTTP=U

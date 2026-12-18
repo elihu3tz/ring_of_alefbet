@@ -1,0 +1,30 @@
+--- tick before arm
+{"A":false,"V":false,"P":false,"Q":false,"OUT":false,"Q_NEXT":false}
+STATE {"ACK":"0","OUT":"0","frameLen":0}
+--- installTrigger x2
+TRIGGER_CREATED pardesYmlcTick every 5m
+triggers 1
+--- armFrame
+STATE {"ARMED":"1","ACK":"0","OUT":"0","frameLen":80}
+--- tick 1
+CHNK|node|2|trigger|#CWD|T
+{"A":true,"V":true,"P":true,"Q":false,"OUT":true,"Q_NEXT":true}
+STATE {"ARMED":"1","ACK":"1","OUT":"1","LAST_IDENT":"2","frameLen":80}
+--- tick 2
+{"A":true,"V":true,"P":true,"Q":true,"OUT":false,"Q_NEXT":true}
+STATE {"ARMED":"1","ACK":"1","OUT":"0","LAST_IDENT":"2","frameLen":80}
+--- stopCircuit
+STATE {"ARMED":"0","ACK":"1","OUT":"0","LAST_IDENT":"2","frameLen":80}
+--- tick 3
+{"A":false,"V":true,"P":true,"Q":true,"OUT":false,"Q_NEXT":true}
+STATE {"ARMED":"0","ACK":"1","OUT":"0","LAST_IDENT":"2","frameLen":80}
+--- completePrefix
+"#" -> null
+"#C" -> #CWD
+"#CW" -> #CWD
+"#CWD" -> #CWD
+"#U" -> #UTF
+"#R" -> #RING
+"#X" -> null
+"" -> null
+exit 0

@@ -1,0 +1,16 @@
+# stack-map v0  built 2026-12-18 01:20Z by main channel
+# mapping status: F  ("כל מה שלא הגדרתי יהיה F")
+# evidence column = files/messages observed in each channel (T = observed, not a definition)
+CHNK|stack|layer|role|base|my-enviroment|F|topic: standalone os
+CHNK|stack|layer|role|layer|layer|F|topic: "a layer in the stack", 2 opaques
+CHNK|stack|layer|role|layer|layer-2|F|topic: "Container for one file"
+CHNK|stack|layer|role|handshake|handshake-helper|F|"השאיפה היא שהhandshake יכריע"
+CHNK|stack|layer|role|orchestrator|main|T|quote: "אתה האורקסטור"
+CHNK|stack|edge|layer->layer-2|bundle|T|observed: layer/push-to-layer-2/vertical-to-layer2.bundle
+CHNK|stack|edge|layer->layer-2|HEAD.git|T|observed: layer-2/head-git-bare/HEAD.git.bundle
+CHNK|stack|edge|layer-2->handshake|check|T|observed: layer-2/handshake-check/chnk-handshake
+CHNK|stack|edge|handshake->ring|notes/inode|T|observed: handshake-helper/handshake/notes-inode/notes-inode.bundle
+CHNK|stack|edge|layer->ring|refs/trace/node.jl|T|observed: layer vertical.git ef5cf3c
+CHNK|stack|edge|my-enviroment->layer|base|U|no files listed in my-enviroment
+CHNK|stack|edge|main->all|message_project|T|tool available; plugins shared account-wide
+CHNK|stack|order|layer-2 above or beside layer|U|not defined

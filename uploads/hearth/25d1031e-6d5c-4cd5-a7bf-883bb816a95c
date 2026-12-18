@@ -1,0 +1,123 @@
+pack:
+  sha256: de4b2c53961b423503287230e120f919fa99c90dcbcbda02b51ceb5270e58409
+  bytes: 5655
+  format: YMLC.PACK
+ctx:
+  commits:
+  - COMMIT_JSON
+  - COMMIT_XML
+  distinct_ids: T
+  parents_empty: T
+  inner: 0
+  gram_matches: T
+  commit_oid: U
+  git_ancestry_verification: U
+reg:
+  presence: U
+  application: U
+  if_present:
+    J*e_json:
+    - 0
+    - 1
+    J*e_xml:
+    - 1
+    - 0
+    dot(e_json,J*e_xml): 1
+    J*J==I: T
+  if_absent:
+    application: IDENTITY
+    I*e_json:
+    - 1
+    - 0
+affine:
+  guard_identity: T
+  guard_swap: T
+  swap_o_swap==identity: T
+  identity_o_swap==swap: T
+  guard_closed_under_concat: T
+  balanced_input_stays_balanced: T
+  registers: 0
+  sequence_state: U
+  register_execution: BLOCKED
+ledger:
+  buckets:
+    OK:
+      code: 200
+      json_parses: T
+      xml_parses: T
+      json==xml: T
+      status_regex: T
+      payload==CONCAT: T
+      payload_size: 58 declared 58
+      zlib_restores: T
+      zlib_size: 62 declared 62
+      blob_oid_computed: 7c46907636f22335002c90105c65d3c944590802
+      exists_in_repo: T
+      observation: U
+      radix: U
+      reg: U
+    NOT_FOUND:
+      code: 404
+      json_parses: T
+      xml_parses: T
+      json==xml: T
+      status_regex: T
+      payload==CONCAT: T
+      payload_size: 60 declared 60
+      zlib_restores: T
+      zlib_size: 60 declared 60
+      blob_oid_computed: a63060851f5733a7fea58fda884df53257bab561
+      exists_in_repo: F
+      observation: U
+      radix: U
+      reg: U
+  filename_regex: T
+  bucket_selection: U
+  radix:
+    NOT(15): 85
+    NOT(85): 15
+    involution: T
+    mapping_to_buckets: U
+  balance:
+    invariant: log(w_json)+log(w_xml)==0
+    weights: U
+    evidence: U
+    equations_equivalent: T
+gitkeep:
+  size: 0
+  oid_computed: e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+  prefix_e69de29: T
+  exists_in_repo: T
+gitnote:
+  bytes: 709
+  oid_computed: 7b22fee1c08e9355ee9470c43376daf6812ab959
+  exists_in_repo: F
+  git_note_created: F
+plumbing:
+  main: layer
+  Everything: stack
+  read: 'FREE_WITH_EXISTING_PERMISSION: DONE'
+  write: 'APPROVAL_REQUIRED: NOT_DONE'
+  authorization: F
+boundary:
+  git_write: F
+  head_mutation: F
+  github_push: F
+  payload_mutation: F
+  execution: READ_ONLY
+  commit_creation: NOT_RUN
+  model_verification: T
+write_request:
+  state: WAITING_FOR_EXPLICIT_USER_APPROVAL
+  would_create:
+  - blob mos.fet (200)
+  - blob fet.mos (200)
+  - blob .gitkeep
+  - blob GITNOTE
+  - tree shared_tree
+  - commit COMMIT_JSON
+  - commit COMMIT_XML
+  not_decided_by_pack:
+  - author and date of the commits
+  - which refs point at them
+  - whether the 404 entries are stored

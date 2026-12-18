@@ -1,0 +1,19 @@
+{"stage": 0, "status": "planned", "git_label": "none", "what": "logs/stages.jsonl: one JSON line per stage, written before it runs (format jsonl, as relayed; Elihu: 'לא זוכר מה הפורמט הנכון')", "utc": "2026-12-17T17:59:26Z", "seconds_left": 2734}
+{"stage": 0, "status": "done", "git_label": "none", "what": "file created", "utc": "2026-12-17T17:59:26Z", "seconds_left": 2734}
+{"stage": 1, "status": "planned", "git_label": "fetch", "what": "refs/notes/requests: one note per Elihu request, annotating its trace commit", "utc": "2026-12-17T17:59:26Z", "seconds_left": 2734}
+{"stage": 1, "status": "done", "git_label": "fetch", "what": "refs/notes/requests=b7e9e4ff16d53dc22a485753916aab555d896851 notes=11", "utc": "2026-12-17T17:59:34Z", "seconds_left": 2726}
+{"stage": 2, "status": "planned", "git_label": "fetch", "what": "refs/notes/keep: approval record (quoted) + UTC time on each request", "utc": "2026-12-17T17:59:35Z", "seconds_left": 2725}
+{"stage": 2, "status": "done", "git_label": "fetch", "what": "refs/notes/keep=0092893f383b31c07656b564e6572eaa5f39699e notes=11", "utc": "2026-12-17T17:59:35Z", "seconds_left": 2725}
+{"stage": 3, "status": "planned", "git_label": "fetch", "what": "refs/notes/tasks: open-task blob joining request note and keep note", "utc": "2026-12-17T17:59:35Z", "seconds_left": 2725}
+{"stage": 3, "status": "done", "git_label": "fetch", "what": "refs/notes/tasks=482b8f81577f1267a2d54851761bdc934c5d4944 open=11", "utc": "2026-12-17T17:59:37Z", "seconds_left": 2723}
+{"stage": 4, "status": "not_run", "git_label": "clone --bare (label)", "what": "closed-task split by ident=2: no task closed; closure not defined by Elihu = F; open questions: שפ, tsc as yml, zlib", "utc": "2026-12-17T17:59:37Z", "seconds_left": 2723}
+{"stage": "auto", "status": "planned", "what": "plan run on 19 not-run items: flows 1,2,3,6,8,9 + rule 18:13:28Z", "utc": "2026-12-17T18:15:45Z", "seconds_left": 1755}
+{"stage": "auto", "status": "done", "what": "19 items; .gitignore +5", "utc": "2026-12-17T18:15:58Z", "seconds_left": 1742}
+{"stage": "plan.py", "status": "planned", "what": "run gram-logic.jsonl flows in order on every annotated object", "utc": "2026-12-17T18:16:34Z", "seconds_left": 1706}
+{"stage": "plan.py", "status": "done", "what": "53 annotated objects, 89 records", "utc": "2026-12-17T18:16:43Z", "seconds_left": 1697}
+{"stage": "plan.py", "status": "planned", "what": "run gram-logic.jsonl flows in order on every annotated object", "utc": "2026-12-17T18:18:22Z", "seconds_left": 1598}
+{"stage": "plan.py", "status": "done", "what": "53 annotated objects, 89 records", "utc": "2026-12-17T18:18:30Z", "seconds_left": 1590}
+{"stage": "plan.py", "status": "planned", "what": "run gram-logic.jsonl flows in order on every annotated object", "utc": "2026-12-17T18:18:40Z", "seconds_left": 1580}
+{"stage": "plan.py", "status": "done", "what": "53 annotated objects, 89 records", "utc": "2026-12-17T18:18:49Z", "seconds_left": 1571}
+{"stage": "plan.py", "status": "planned", "what": "run gram-logic.jsonl flows in order on every annotated object", "utc": "2026-12-17T18:43:06Z", "seconds_left": 114}
+{"stage": "plan.py", "status": "done", "what": "53 annotated objects, 89 records", "utc": "2026-12-17T18:43:15Z", "seconds_left": 105}

@@ -1,0 +1,37 @@
+# RING of repos (Elihu 2026-12-17 16:53Z): center = repos/Node.jl
+# Elihu 2026-12-17 16:58Z: a repo links to the center by a mos.fet link or a fet.mos link
+# link column: which of the two each repo has = F (not defined by Elihu); what a link is physically = F
+center	repos/Node.jl	df0b1926659d4afaecd2a1c75efbddcbbd7e48e0
+link	mos.fet	COMMIT_JSON	repos/src/HEAD.git	refs/comm/json	55f134e97e98b08bceeca5d834ca60201fb00409
+link	fet.mos	COMMIT_XML	repos/src/HEAD.git	refs/comm/xml	6ee02ae45f1ba541cf36d2dcd5eb85ee8cb039e7
+member	repos/src/HEAD.git	repos/Node.jl	F
+member	repos/src/SCH-OBSERVE.smtv	repos/Node.jl	F
+member	repos/src/SCH-VERTICAL.smt	repos/Node.jl	F
+member	repos/GRAM/.own	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/.own	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/TRIGRAM/.gitignore	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/TRIGRAM/.own	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/TRIGRAM/bubble1	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/TRIGRAM/bubble2	repos/Node.jl	F
+member	repos/GRAM/BIGRAM/UNIGRAM/.own	repos/Node.jl	F
+member	repos/assert/SCH-OBSERVE-HEAD.ar	repos/Node.jl	F
+member	repos/meta/inputs/SCH-K3.asm	repos/Node.jl	F
+member	repos/meta/inputs/SCH-LEDGER.action.yml	repos/Node.jl	F
+member	repos/meta/inputs/SCH-LEDGER.ymlc.pack	repos/Node.jl	F
+member	repos/meta/inputs/claude-trace.ymlc	repos/Node.jl	F
+member	repos/meta/inputs/gram-logic.jsonl	repos/Node.jl	F
+member	repos/meta/inputs/layer-cache.h8 3	repos/Node.jl	F
+member	repos/meta/inputs/monad.sm	repos/Node.jl	F
+member	repos/meta/inputs/operand.trl 2	repos/Node.jl	F
+member	repos/meta/inputs/voltage_S.events	repos/Node.jl	F
+member	repos/meta/inputs/ymlc.pack 4	repos/Node.jl	F
+member	repos/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc	repos/Node.jl	F
+member	repos/helper/handshake/chnk-handshake.xmlc	repos/Node.jl	F
+member	repos/helper/handshake/unpack.sh	repos/Node.jl	F
+member	repos/meta/gates/SCH-GITIGNORE-GATES.els	repos/Node.jl	F
+member	repos/meta/gates/SCH-GITIGNORE-GATES.smt2	repos/Node.jl	F
+member	repos/meta/ring/SCH-RING-RATIOS.els	repos/Node.jl	F
+member	repos/meta/ring/SCH-RING-RATIOS.smt2	repos/Node.jl	F
+member	repos/LICENSE	repos/Node.jl	F
+member	repos/meta/.gitignore	repos/Node.jl	F
+member	repos/packs/ymlc.pack 4.git	repos/Node.jl	F

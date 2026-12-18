@@ -1,0 +1,5 @@
+CHNK|claude|handshake|report|SRC_ANCHOR|F|src/HEAD.git sha256 f700e4b4 unchanged by agent check; an agent does not set T
+CHNK|claude|handshake|report|RING_LINKS|F|25 ring members; link mos.fet or fet.mos not defined by Elihu
+CHNK|claude|handshake|report|RATIO_LAW_Z3|F|15 of 15 checks match agent-derived expectations; expectations not given by Elihu
+CHNK|claude|handshake|remark|R_RUNNER|F|STEP 32 record R_RUNNER was set T by an agent; F by quote 17:27:18Z
+CHNK|claude|handshake|define|HANDSHAKE_VERTICAL|U|Elihu 17:33:55Z: "ואז הוא U כי לא בטוח שמקושר לכל השיחות אבל עצם ההגדרה מספיקה כU אף שיצכן שיהיה F"

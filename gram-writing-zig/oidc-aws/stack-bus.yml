@@ -1,0 +1,28 @@
+# .github/workflows/stack-bus.yml  (ring_of_alefbet)
+# needs repo variables: AWS_ROLE_ARN, AWS_REGION, BUS_TOPIC_ARN  (no secrets)
+name: stack-bus
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: publish CHNK record
+        env:
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          msg="CHNK|bus|push|${REF}|${SHA:0:7}|U|actor=${ACTOR}"
+          aws sns publish --topic-arn "${{ vars.BUS_TOPIC_ARN }}" --message "$msg" \
+            --message-attributes "{\"ref\":{\"DataType\":\"String\",\"StringValue\":\"${REF}\"}}"
+          echo "$msg"

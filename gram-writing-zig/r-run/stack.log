@@ -1,0 +1,38 @@
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh init
+++ echo rc=0
+rc=0
+++ for r in environment inode not-inode main
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh hello environment
+++ echo rc=0
+rc=0
+++ for r in environment inode not-inode main
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh hello inode
+++ echo rc=0
+rc=0
+++ for r in environment inode not-inode main
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh hello not-inode
+++ echo rc=0
+rc=0
+++ for r in environment inode not-inode main
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh hello main
+++ echo rc=0
+rc=0
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh pump
+++ echo rc=0
+rc=0
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh send environment 15 environment.u8
+++ echo rc=2
+rc=2
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh send inode 240 inode.u8
+++ echo rc=2
+rc=2
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh send not-inode 10 not-inode.u8
+++ echo rc=2
+rc=2
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh pump
+++ echo rc=0
+rc=0
+++ tcsh -f /tmp/rrun/scripts/gram-stack-plumbing.csh recv main
+msg.main..tmp.15JwtIjD
+++ echo rc=0
+rc=0

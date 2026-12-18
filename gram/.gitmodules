@@ -1,0 +1,96 @@
+[submodule "repos/src/HEAD.git"]
+	path = repos/src/HEAD.git
+	url = ./repos/src/HEAD.git
+[submodule "repos/src/SCH-OBSERVE.smtv"]
+	path = repos/src/SCH-OBSERVE.smtv
+	url = ./repos/src/SCH-OBSERVE.smtv
+[submodule "repos/src/SCH-VERTICAL.smt"]
+	path = repos/src/SCH-VERTICAL.smt
+	url = ./repos/src/SCH-VERTICAL.smt
+[submodule "repos/GRAM/.own"]
+	path = repos/GRAM/.own
+	url = ./repos/GRAM/.own
+[submodule "repos/GRAM/BIGRAM/.own"]
+	path = repos/GRAM/BIGRAM/.own
+	url = ./repos/GRAM/BIGRAM/.own
+[submodule "repos/GRAM/BIGRAM/TRIGRAM/.gitignore"]
+	path = repos/GRAM/BIGRAM/TRIGRAM/.gitignore
+	url = ./repos/GRAM/BIGRAM/TRIGRAM/.gitignore
+[submodule "repos/GRAM/BIGRAM/TRIGRAM/.own"]
+	path = repos/GRAM/BIGRAM/TRIGRAM/.own
+	url = ./repos/GRAM/BIGRAM/TRIGRAM/.own
+[submodule "repos/GRAM/BIGRAM/TRIGRAM/bubble1"]
+	path = repos/GRAM/BIGRAM/TRIGRAM/bubble1
+	url = ./repos/GRAM/BIGRAM/TRIGRAM/bubble1
+[submodule "repos/GRAM/BIGRAM/TRIGRAM/bubble2"]
+	path = repos/GRAM/BIGRAM/TRIGRAM/bubble2
+	url = ./repos/GRAM/BIGRAM/TRIGRAM/bubble2
+[submodule "repos/GRAM/BIGRAM/UNIGRAM/.own"]
+	path = repos/GRAM/BIGRAM/UNIGRAM/.own
+	url = ./repos/GRAM/BIGRAM/UNIGRAM/.own
+[submodule "repos/assert/SCH-OBSERVE-HEAD.ar"]
+	path = repos/assert/SCH-OBSERVE-HEAD.ar
+	url = ./repos/assert/SCH-OBSERVE-HEAD.ar
+[submodule "repos/meta/inputs/SCH-K3.asm"]
+	path = repos/meta/inputs/SCH-K3.asm
+	url = ./repos/meta/inputs/SCH-K3.asm
+[submodule "repos/meta/inputs/SCH-LEDGER.action.yml"]
+	path = repos/meta/inputs/SCH-LEDGER.action.yml
+	url = ./repos/meta/inputs/SCH-LEDGER.action.yml
+[submodule "repos/meta/inputs/SCH-LEDGER.ymlc.pack"]
+	path = repos/meta/inputs/SCH-LEDGER.ymlc.pack
+	url = ./repos/meta/inputs/SCH-LEDGER.ymlc.pack
+[submodule "repos/meta/inputs/claude-trace.ymlc"]
+	path = repos/meta/inputs/claude-trace.ymlc
+	url = ./repos/meta/inputs/claude-trace.ymlc
+[submodule "repos/meta/inputs/gram-logic.jsonl"]
+	path = repos/meta/inputs/gram-logic.jsonl
+	url = ./repos/meta/inputs/gram-logic.jsonl
+[submodule "repos/meta/inputs/layer-cache.h8 3"]
+	path = repos/meta/inputs/layer-cache.h8 3
+	url = ./repos/meta/inputs/layer-cache.h8 3
+[submodule "repos/meta/inputs/monad.sm"]
+	path = repos/meta/inputs/monad.sm
+	url = ./repos/meta/inputs/monad.sm
+[submodule "repos/meta/inputs/operand.trl 2"]
+	path = repos/meta/inputs/operand.trl 2
+	url = ./repos/meta/inputs/operand.trl 2
+[submodule "repos/meta/inputs/voltage_S.events"]
+	path = repos/meta/inputs/voltage_S.events
+	url = ./repos/meta/inputs/voltage_S.events
+[submodule "repos/meta/inputs/ymlc.pack 4"]
+	path = repos/meta/inputs/ymlc.pack 4
+	url = ./repos/meta/inputs/ymlc.pack 4
+[submodule "repos/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc"]
+	path = repos/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc
+	url = ./repos/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc
+[submodule "repos/helper/handshake/chnk-handshake.xmlc"]
+	path = repos/helper/handshake/chnk-handshake.xmlc
+	url = ./repos/helper/handshake/chnk-handshake.xmlc
+[submodule "repos/helper/handshake/unpack.sh"]
+	path = repos/helper/handshake/unpack.sh
+	url = ./repos/helper/handshake/unpack.sh
+[submodule "repos/meta/gates/SCH-GITIGNORE-GATES.els"]
+	path = repos/meta/gates/SCH-GITIGNORE-GATES.els
+	url = ./repos/meta/gates/SCH-GITIGNORE-GATES.els
+[submodule "repos/meta/gates/SCH-GITIGNORE-GATES.smt2"]
+	path = repos/meta/gates/SCH-GITIGNORE-GATES.smt2
+	url = ./repos/meta/gates/SCH-GITIGNORE-GATES.smt2
+[submodule "repos/meta/ring/SCH-RING-RATIOS.els"]
+	path = repos/meta/ring/SCH-RING-RATIOS.els
+	url = ./repos/meta/ring/SCH-RING-RATIOS.els
+[submodule "repos/meta/ring/SCH-RING-RATIOS.smt2"]
+	path = repos/meta/ring/SCH-RING-RATIOS.smt2
+	url = ./repos/meta/ring/SCH-RING-RATIOS.smt2
+[submodule "repos/LICENSE"]
+	path = repos/LICENSE
+	url = ./repos/LICENSE
+[submodule "repos/meta/.gitignore"]
+	path = repos/meta/.gitignore
+	url = ./repos/meta/.gitignore
+[submodule "repos/packs/ymlc.pack 4.git"]
+	path = repos/packs/ymlc.pack 4.git
+	url = ./repos/packs/ymlc.pack 4.git
+[submodule "repos/Node.jl"]
+	path = repos/Node.jl
+	url = ./repos/Node.jl

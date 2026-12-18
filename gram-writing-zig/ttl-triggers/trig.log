@@ -1,0 +1,11 @@
+טריגר מספרי (Enter לסיום): {'value': 0, 'power': False, 'factorial': False, 'bool': False, 'not_bool': True}
+טריגר מספרי (Enter לסיום): {'value': 1, 'power': True, 'factorial': True, 'bool': True, 'not_bool': False}
+טריגר מספרי (Enter לסיום): {'value': 2, 'power': True, 'factorial': True, 'bool': True, 'not_bool': False}
+טריגר מספרי (Enter לסיום): {'value': 3, 'power': False, 'factorial': False, 'bool': False, 'not_bool': True}
+טריגר מספרי (Enter לסיום): {'value': 4, 'power': True, 'factorial': False, 'bool': True, 'not_bool': False}
+טריגר מספרי (Enter לסיום): {'value': 5, 'power': False, 'factorial': False, 'bool': False, 'not_bool': True}
+טריגר מספרי (Enter לסיום): {'value': 6, 'power': False, 'factorial': True, 'bool': True, 'not_bool': False}
+טריגר מספרי (Enter לסיום): {'value': 7, 'power': False, 'factorial': False, 'bool': False, 'not_bool': True}
+טריגר מספרי (Enter לסיום): {'value': 8, 'power': True, 'factorial': False, 'bool': True, 'not_bool': False}
+טריגר מספרי (Enter לסיום): נדרש מספר שלם.
+טריגר מספרי (Enter לסיום): exit 0

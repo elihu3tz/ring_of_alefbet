@@ -1,0 +1,34 @@
+ASSERT SCH-OBSERVE-HEAD.ar blob 2332990a4d6c3f9e26cf5e3bd0dc5733700dd1c7
+ASSERT_STAMP 20261217-150645
+MEASURED_AT 20261217-151036Z
+REFERENCE root = src (/mnt/attach/project-files/gram/root), unchanged by this measurement
+  + e402b630 HEAD(20261217-150645).git (not in the reference)
+  ~ bd26f2c2 SCH-OBSERVE-adapted.smtv against cd562ad6 SCH-OBSERVE.smtv: +124 -8 lines
+  - 78f7093c SCH-VERTICAL.smt (reference file not in the assert)
+ASSERT_DIFF 3
+Z3 SCH-OBSERVE-adapted.smtv
+  01 LAYER_IS_LOCAL                   expected unsat got unsat OK
+  02 STACK_IS_GLOBAL                  expected unsat got unsat OK
+  03 EVERY_CLAIM_ONE_RELATION         expected unsat got unsat OK
+  04 CONFLICT_ONLY_IN_MEMORY          expected unsat got unsat OK
+  05 CONFLICT_IS_HASH_F               expected unsat got unsat OK
+  06 HASH_F_IS_EXACTLY_TWO            expected unsat got unsat OK
+  07 CORRECTED_TOPICS_DIFFER          expected unsat got unsat OK
+  08 SCOPE_CORRECTION_NO_CONFLICT     expected unsat got unsat OK
+  09 WRAP_PRESERVES_BOTH_VIEWS        expected unsat got unsat OK
+  10 VIEWS_ARE_NOT_ONE                expected sat   got sat   OK
+  11 LAYER_WRITER_UNDETERMINED        expected sat   got sat   OK
+  13 MEMORY_OFF_REGISTER              expected unsat got unsat OK
+  14 NO_AUTHORIZATION                 expected unsat got unsat OK
+  15 REBASE_CONFLICT_WRAPS            expected unsat got unsat OK
+  16 NOT_XOR_INVARIANT                expected unsat got unsat OK
+  17 VERTICAL_TABLE                   expected sat   got sat   OK
+  12 TABLE                            expected sat   got sat   OK
+  CHECKS 17
+ASSERT_Z3 ALL_MATCH
+LAYER SRC      tree 2f232c98 diff 0
+LAYER LEVEL_01 tree 1cc8ac1e diff 3
+LAYER LEVEL_02 tree 2a14e4de diff 8
+LAYER LEVEL_03 tree b406a36d diff 6
+LAYER GRAM     tree 9789fb2e diff 9
+LC.bin 000000000000000300000008000000060000000900000003 (slots SRC,LEVEL_01,LEVEL_02,LEVEL_03,GRAM,ASSERT)

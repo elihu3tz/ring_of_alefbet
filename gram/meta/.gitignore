@@ -1,0 +1,46 @@
+# ============================================================
+# SCH-LEDGER / REMAINDER
+# What the action left undone. Each pattern is a path the
+# action did not write. Comments carry the state.
+# write: APPROVAL_REQUIRED | authorization: F | git_write: F
+# ============================================================
+
+# CTX — proposed commits, not created. oid U.
+/COMMIT_JSON
+/COMMIT_XML
+
+# Shared tree of the pack — not written.
+/mos.fet
+/fet.mos
+/GITNOTE
+# .gitkeep is not listed: its blob e69de29 already exists.
+
+# LEDGER — bucket NOT_FOUND (404). Entries decoded, not stored.
+/404/
+
+# REG — presence U. Not applied, not written.
+/reg
+
+# AFFINE — no registers. Sequence U. Execution BLOCKED.
+/registers/
+
+# Refs for the proposed commits — not decided.
+/refs/
+
+# ------------------------------------------------------------
+# U — no path exists yet, so there is nothing to ignore.
+# ------------------------------------------------------------
+# weights           : w_json, w_xml
+# balance evidence  : log(w_json) + log(w_xml) == 0
+# bucket_selection
+# radix -> buckets  : 15 | 85
+# git ancestry      : COMMIT_JSON, COMMIT_XML
+# git note          : GITNOTE is a file, not yet a note
+# github push
+
+# ------------------------------------------------------------
+# Waiting on the user.
+# ------------------------------------------------------------
+# 1. approve the write
+# 2. keep or replace refs/comm/json, refs/comm/xml, Everything
+# 3. refs and author for the new commits

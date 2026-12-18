@@ -1,0 +1,68 @@
+$ sha256sum *
+b8fcee243847adcd10e9a7c92dc335e5dd4d2a399ce6798f746f4dd8847e4903  Commit-eval.lean
+691d36125b24093b4f525b76d40f8c6f22fc5c4f149947398de6f61527b09c22  Commit.lean
+07e332f7f1e86f1dcc3c96d719251f1c63f54599874cc8000b78d8e89c1e6156  LC 2.bin
+35ce7dca5360808a8710a2d420e6daac7a38041e4a31a755242c281f02351316  SCH-LAYER-2.tcsh
+71422882418c04b68f4f5ea2e05d8b45308f55070b6b4fdc111a15355d5857fe  SCH-TRUTH 3.tcsh
+8a185a6d35a0d7e03960ef16ed73b965d597599e68e1d39e8e8735d202c4c72c  state2.txt
+[exit 0]
+
+$ sha1sum *
+d63e9cd8c3225716821d30b2cf9cfe80e6ee7067  Commit-eval.lean
+530a1a6bad0e039f546a3db4b8af3ad195c5b30f  Commit.lean
+a4769f0d41a2c47a28fc65b6eef000d2bc27fef4  LC 2.bin
+6b67832bc55035a54013c8e02735b4d28d8ef09c  SCH-LAYER-2.tcsh
+9b1e90414742e07ec5ec7fb0be7b3d6222aeac86  SCH-TRUTH 3.tcsh
+dd71d451f0f86255fd337fe103d76c523d034fa5  state2.txt
+[exit 0]
+
+$ wc -c *
+  655 Commit-eval.lean
+  580 Commit.lean
+    4 LC 2.bin
+25323 SCH-LAYER-2.tcsh
+24350 SCH-TRUTH 3.tcsh
+13661 state2.txt
+64573 total
+[exit 0]
+
+$ for f in *; do printf '%s  %s\n' "$(printf %s "$(sha256sum "$f"|cut -c1-64)"|sha1sum|cut -c1-40)" "$f"; done
+9637376c6016294448118e16ef37a813a20a4016  Commit-eval.lean
+bfce2adc5061b9f72f9e1678c293ce8961e2b1fc  Commit.lean
+20281612a94b6f12fb2899f7fc8693f05e5b4529  LC 2.bin
+e60a614cf722067f2b45c647b36283269544fd29  SCH-LAYER-2.tcsh
+2ae7925e51603c60fd0771d73d56daf09eea8597  SCH-TRUTH 3.tcsh
+e231745a197422cf692f634af06f890992d30ccf  state2.txt
+[exit 0]
+
+$ head -c 24044 SCH-LAYER-2.tcsh | sha256sum
+118e29ed06cb8f4cb4bf304e1cc2d883dfe5f7c0cfe13a48ee75d8ad791b1b0a  -
+[exit 0]
+
+$ head -c 24044 SCH-LAYER-2.tcsh | sha1sum
+1f398268a70c6108a596408c77d583240a08e59e  -
+[exit 0]
+
+$ printf 'LAYER 9ca4d57f8cd20fdd12b063a4716c78784bf9ab24a5bd100a73ea642f43994b0a\nLAYER-2 d0085b43a7eea3cfec673ff36f9828cb5b58ca3e05afa6a56636fdf30f112d8e\n' | sha256sum
+45921e8ffa620e79499aca9e2edbab5d9ef92c46094c1b824179b53d038211a3  -
+[exit 0]
+
+$ printf 'LAYER 9ca4d57f8cd20fdd12b063a4716c78784bf9ab24a5bd100a73ea642f43994b0a\nLAYER-2 d0085b43a7eea3cfec673ff36f9828cb5b58ca3e05afa6a56636fdf30f112d8e\n' | sha1sum
+75924a7364b58762f74d601f717f9ec1ee71c5e8  -
+[exit 0]
+
+$ od -An -tx1 'LC 2.bin'
+ f2 a8 5a 04
+[exit 0]
+
+$ lean --version
+Lean (version 4.15.0, x86_64-unknown-linux-gnu, commit 11651562caae, Release)
+[exit 0]
+
+$ lean Commit.lean
+[exit 0]
+
+$ lean Commit-eval.lean
+[(0, Mark.U, Mark.hashF), (1, Mark.F, Mark.F), (2, Mark.U, Mark.hashF), (3, Mark.U, Mark.hashF)]
+[exit 0]
+

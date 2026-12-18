@@ -1,0 +1,28 @@
+{
+  "format": "CNOT",
+  "version": 1,
+  "container": "ZIP",
+  "project": "SCH-K3 / SSEM",
+  "logic": "24 NAND2 gates; 12 additional NOT stages",
+  "mosfet_count": 96,
+  "default_input": "111100",
+  "default_output": "010101010101010",
+  "validation": {
+    "C": "compiled; 64/64 inputs, 960/960 output comparisons",
+    "SPICE": "not run"
+  },
+  "files": {
+    "sch-k3-24-gates.c": {
+      "bytes": 3170,
+      "sha256": "17778ac9e14089a27ccfe1a6087c451954284e5226e0837fc01fcefd749d1472"
+    },
+    "sch-k3-24-gates.mos.fet": {
+      "bytes": 1842,
+      "sha256": "2e033f273a02203adc3222b8ab1bbb702bb31faa3f40764de345fa2ec39327dd"
+    },
+    "test-results.txt": {
+      "bytes": 551,
+      "sha256": "f73660fb8d74d88d1ce8f5b33ce84a8d58dc5273427a98ea20adf9a9d49bcd5c"
+    }
+  }
+}

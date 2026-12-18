@@ -1,0 +1,19 @@
+# Runs in the main channel, 2026-12-17 (UTC). Status per run: T only where a check itself printed T; agent verdict never T.
+# time|what|input|tool|exit|result|state|files
+19:5x|ctx6.tcsh|ctx1..6.json ROOT.json|tcsh|0|ran after one quoting fix (ctx6f.tcsh)|U|ctx6/
+20:0x|R stack (gram-stack-plumbing.csh init/hello/send/pump/recv + SCH-PLUMBING.tcsh)|els-r-plumbing.bundle (17/18 objects, base 231b3f0 missing)|tcsh|0 and 2|3 send steps rc=2 (missing .u8); memory U: mos.fet/fet.mos are dirs|U|r-run/stack.log sch.log sch-after.log
+20:0x|all.tcsh|-|tcsh|1|file not found|F|r-run/run-all.log
+20:0x|feed.py|tool-results txt|python3 -I|1|source file not in this env|F|node feed/feed.log
+20:10|node.zig classify|6 lines + edge cases|zig test|0|5 null, cwd line 2|U|ident/node.zig
+20:10|trig.py (trigger port)|tmp root|python3|0|JL/GITIGNORE/LEDGER paths as coded|U|ident/trig.py
+20:10|Julia node.jl|-|-|-|julia not installable (network)|U|-
+20:15|SCH-NODE.asm from node.cwd.asm|-|nasm+ld|0|5 JL U, cwd line 2 T, ASSERT T|U|cwd-asm/sch-node.run.log
+20:15|node_asm classify/route|6 lines + edge + live cwd string|as+gcc -no-pie|0|cwd=2, others 0; needs -no-pie|U|cwd-asm/node_asm.run.log
+20:17|.githistory|7 logs|git|0|commit 5fdc35d, node-2.bundle|U|r-run/node-2.bundle
+20:20|audit typed|YAML values|tsc 6.0.2 + node 22|0|frames/ident/encoding match; cbb7ae7 not found|U|tsc/
+20:21|audit as-is|YAML text|tsc|2|13 TS2304; node exit 1|F|tsc/raw/
+20:22|audit as yml|YAML text|PyYAML 6.0.3|0|5 maps|U|tsc/raw/yml.out
+20:24|tag BEBBDE|-|grep/git|-|not here; exists only in handshake-helper trace.git|U|-
+20:35|frame80 code.gs|stand-ins for Apps Script|node vm|0|tick1 OUT=T ident 2, tick2/3 no fire|U|frame80/
+20:37|gas-run.cjs|frame80.gs|node|0|identical to frame80/run.log; your run.log path absent|U|frame80/gas-run/
+20:46|SCH-K3 R FRAME + Node.jl|FRAME$tail -> appsscript.json|Rscript + python port|1 / 0 / 125|R full: error at line 133; R FRAME ok; frame 4 ENODATA|F|r-frame/

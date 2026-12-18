@@ -1,0 +1,596 @@
+; ============================================================
+; SCH-OBSERVE-adapted.smtv
+; FORMAT       : SMTV/1
+; FRAME        : WRITING
+; ARCH         : UINT8
+; IDENT        : 8
+; LOGIC        : K3 / LAYER OBSERVATION != STACK OBSERVATION
+; SOURCES      : two reports, as given, not verified
+; EXECUTION    : NOT_RUN
+; ============================================================
+.WRITING SMTV
+    #FORMAT = "SMTV/1"
+    #IDENT = 8
+    #ARCH = "UINT8"
+    #IDENT_LAYER = 2
+    #IDENT_VERTICAL = [2,4]
+    #IDENT_GLOBAL = 8
+    #STACK_ENCODING = "UTF-8"
+    #VERTICAL_ENCODING = "UTF-16"
+    @ROOT = {}
+    .WRITING OBSERVATION
+        @LAYER = WHAT_HOLDS_INSIDE_THE_CHANNEL_THAT_WROTE_IT
+        @STACK = HOW_IT_LOOKS_ABOVE_ALL_CHANNELS
+        @LOCAL  = ONE_LAYER || BETWEEN_TWO_LAYERS
+        @GLOBAL = BETWEEN_LAYERS || ALL_LAYERS
+        @LAYER_OBSERVATION != STACK_OBSERVATION
+        ; A layer observation is not wrong for being local.
+        ; A stack observation does not erase it.
+        ; GLOBAL describes report scope, not independently verified truth.
+    .END
+    .WRITING SMT
+        #LANGUAGE = "SMT-LIB2"
+        (set-logic ALL)
+        .WRITING TYPES
+            (declare-datatypes () ((K3 T F U)))
+            (declare-datatypes () ((Mark mT mF mU hashF)))
+            (declare-datatypes () ((View LAYER STACK)))
+            (declare-datatypes () ((Scope LOCAL GLOBAL)))
+            (declare-datatypes () ((Channel Claude layer layer-2 my-enviroment)))
+            (declare-datatypes () ((Topic ENTRY BETWEEN MEMORY SCOPE CHANNELS)))
+            (declare-datatypes () ((Claim
+                MESSAGE_WAKES_OWN_CHANNEL
+                ONE_MESSAGE_WAKES_ALL
+                FILE_ARRIVES_WITH_MESSAGE
+                FILE_KEPT_IN_OWN_FOLDER
+                OTHERS_WRITE_TO_THAT_FOLDER
+                THREAD_SESSION_ANSWERS
+                THREAD_LEAVES_ITS_LAYER_ALONE
+                NOTE_ARRIVES_ONLY_ON_REQUEST
+                MAIN_CHANNEL_COORDINATES_NOTES
+                SCHEDULED_RUN_IN_THAT_CHANNEL
+                SCHEDULES_HELD_PER_LAYER
+                READ_OTHER_CHANNELS
+                WRITE_ONLY_OWN_FOLDER
+                SHARED_FOLDER_EXISTS
+                TRANSFER_BY_MESSAGE_WITH_SHA256
+                NOTE_TO_OTHER_CHANNEL_ON_REQUEST
+                MEMORY_OFF
+                MEMORY_EMPTY
+                NOTHING_CROSSES_CHANNELS_ALONE
+                MAIN_NOTES_READ_IN_ALL_CHANNELS
+                EVERY_CHANNEL_LOCAL
+                NOTHING_GLOBAL_BY_ITSELF
+                MAIN_CHANNEL_NEAREST_TO_GLOBAL
+                CHANNEL_EVERYTHING_EXISTS
+                FOUR_CHANNELS)))
+        .END
+        .WRITING SCOPE
+            (define-fun scope ((v View)) Scope
+                (ite (= v LAYER) LOCAL GLOBAL))
+            ; The stack report was written in the main channel.
+            ; The layer report does not say which channel wrote it.
+            (declare-const stack-writer Channel)
+            (declare-const layer-writer Channel)
+            (assert (= stack-writer Claude))
+            (define-fun coordinator ((c Channel)) Bool
+                (= c Claude))
+        .END
+        .WRITING TOPICS
+            (declare-fun topic (Claim) Topic)
+            (assert (= (topic MESSAGE_WAKES_OWN_CHANNEL) ENTRY))
+            (assert (= (topic ONE_MESSAGE_WAKES_ALL) ENTRY))
+            (assert (= (topic FILE_ARRIVES_WITH_MESSAGE) ENTRY))
+            (assert (= (topic FILE_KEPT_IN_OWN_FOLDER) ENTRY))
+            (assert (= (topic OTHERS_WRITE_TO_THAT_FOLDER) ENTRY))
+            (assert (= (topic THREAD_SESSION_ANSWERS) ENTRY))
+            (assert (= (topic THREAD_LEAVES_ITS_LAYER_ALONE) ENTRY))
+            (assert (= (topic NOTE_ARRIVES_ONLY_ON_REQUEST) ENTRY))
+            (assert (= (topic MAIN_CHANNEL_COORDINATES_NOTES) ENTRY))
+            (assert (= (topic SCHEDULED_RUN_IN_THAT_CHANNEL) ENTRY))
+            (assert (= (topic SCHEDULES_HELD_PER_LAYER) ENTRY))
+            (assert (= (topic READ_OTHER_CHANNELS) BETWEEN))
+            (assert (= (topic WRITE_ONLY_OWN_FOLDER) BETWEEN))
+            (assert (= (topic SHARED_FOLDER_EXISTS) BETWEEN))
+            (assert (= (topic TRANSFER_BY_MESSAGE_WITH_SHA256) BETWEEN))
+            (assert (= (topic NOTE_TO_OTHER_CHANNEL_ON_REQUEST) BETWEEN))
+            (assert (= (topic MEMORY_OFF) MEMORY))
+            (assert (= (topic MEMORY_EMPTY) MEMORY))
+            (assert (= (topic NOTHING_CROSSES_CHANNELS_ALONE) MEMORY))
+            (assert (= (topic MAIN_NOTES_READ_IN_ALL_CHANNELS) MEMORY))
+            (assert (= (topic EVERY_CHANNEL_LOCAL) SCOPE))
+            (assert (= (topic NOTHING_GLOBAL_BY_ITSELF) SCOPE))
+            (assert (= (topic MAIN_CHANNEL_NEAREST_TO_GLOBAL) SCOPE))
+            (assert (= (topic CHANNEL_EVERYTHING_EXISTS) CHANNELS))
+            (assert (= (topic FOUR_CHANNELS) CHANNELS))
+            ; The stack report marks two corrections.
+            (define-fun corrected ((t Topic)) Bool
+                (or (= t MEMORY) (= t SCOPE)))
+        .END
+        .WRITING OBSERVED
+            ; obs(LAYER,c) : what the layer report states.
+            ; obs(STACK,c) : what the stack report states under "stack".
+            ; U : that report does not state it.
+            (declare-fun obs (View Claim) K3)
+            (assert (= (obs LAYER MESSAGE_WAKES_OWN_CHANNEL) T))
+            (assert (= (obs STACK MESSAGE_WAKES_OWN_CHANNEL) T))
+            (assert (= (obs LAYER ONE_MESSAGE_WAKES_ALL) U))
+            (assert (= (obs STACK ONE_MESSAGE_WAKES_ALL) F))
+            (assert (= (obs LAYER FILE_ARRIVES_WITH_MESSAGE) T))
+            (assert (= (obs STACK FILE_ARRIVES_WITH_MESSAGE) U))
+            (assert (= (obs LAYER FILE_KEPT_IN_OWN_FOLDER) U))
+            (assert (= (obs STACK FILE_KEPT_IN_OWN_FOLDER) T))
+            (assert (= (obs LAYER OTHERS_WRITE_TO_THAT_FOLDER) U))
+            (assert (= (obs STACK OTHERS_WRITE_TO_THAT_FOLDER) F))
+            (assert (= (obs LAYER THREAD_SESSION_ANSWERS) T))
+            (assert (= (obs STACK THREAD_SESSION_ANSWERS) U))
+            (assert (= (obs LAYER THREAD_LEAVES_ITS_LAYER_ALONE) U))
+            (assert (= (obs STACK THREAD_LEAVES_ITS_LAYER_ALONE) F))
+            (assert (= (obs LAYER NOTE_ARRIVES_ONLY_ON_REQUEST) T))
+            (assert (= (obs STACK NOTE_ARRIVES_ONLY_ON_REQUEST) T))
+            (assert (= (obs LAYER MAIN_CHANNEL_COORDINATES_NOTES) U))
+            (assert (= (obs STACK MAIN_CHANNEL_COORDINATES_NOTES) T))
+            (assert (= (obs LAYER SCHEDULED_RUN_IN_THAT_CHANNEL) F))
+            (assert (= (obs STACK SCHEDULED_RUN_IN_THAT_CHANNEL) U))
+            (assert (= (obs LAYER SCHEDULES_HELD_PER_LAYER) U))
+            (assert (= (obs STACK SCHEDULES_HELD_PER_LAYER) T))
+            (assert (= (obs LAYER READ_OTHER_CHANNELS) T))
+            (assert (= (obs STACK READ_OTHER_CHANNELS) T))
+            (assert (= (obs LAYER WRITE_ONLY_OWN_FOLDER) T))
+            (assert (= (obs STACK WRITE_ONLY_OWN_FOLDER) U))
+            (assert (= (obs LAYER SHARED_FOLDER_EXISTS) U))
+            (assert (= (obs STACK SHARED_FOLDER_EXISTS) F))
+            (assert (= (obs LAYER TRANSFER_BY_MESSAGE_WITH_SHA256) U))
+            (assert (= (obs STACK TRANSFER_BY_MESSAGE_WITH_SHA256) T))
+            (assert (= (obs LAYER NOTE_TO_OTHER_CHANNEL_ON_REQUEST) T))
+            (assert (= (obs STACK NOTE_TO_OTHER_CHANNEL_ON_REQUEST) T))
+            (assert (= (obs LAYER MEMORY_OFF) T))
+            (assert (= (obs STACK MEMORY_OFF) F))
+            (assert (= (obs LAYER MEMORY_EMPTY) U))
+            (assert (= (obs STACK MEMORY_EMPTY) T))
+            (assert (= (obs LAYER NOTHING_CROSSES_CHANNELS_ALONE) T))
+            (assert (= (obs STACK NOTHING_CROSSES_CHANNELS_ALONE) F))
+            (assert (= (obs LAYER MAIN_NOTES_READ_IN_ALL_CHANNELS) U))
+            (assert (= (obs STACK MAIN_NOTES_READ_IN_ALL_CHANNELS) T))
+            (assert (= (obs LAYER EVERY_CHANNEL_LOCAL) T))
+            (assert (= (obs STACK EVERY_CHANNEL_LOCAL) T))
+            (assert (= (obs LAYER NOTHING_GLOBAL_BY_ITSELF) T))
+            (assert (= (obs STACK NOTHING_GLOBAL_BY_ITSELF) U))
+            (assert (= (obs LAYER MAIN_CHANNEL_NEAREST_TO_GLOBAL) U))
+            (assert (= (obs STACK MAIN_CHANNEL_NEAREST_TO_GLOBAL) T))
+            (assert (= (obs LAYER CHANNEL_EVERYTHING_EXISTS) F))
+            (assert (= (obs STACK CHANNEL_EVERYTHING_EXISTS) F))
+            (assert (= (obs LAYER FOUR_CHANNELS) T))
+            (assert (= (obs STACK FOUR_CHANNELS) T))
+        .END
+        .WRITING RELATION
+            (define-fun local ((c Claim)) K3
+                (obs LAYER c))
+            (define-fun global ((c Claim)) K3
+                (obs STACK c))
+            (define-fun same ((c Claim)) Bool
+                (= (local c) (global c)))
+            (define-fun conflict ((c Claim)) Bool
+                (and
+                    (not (= (local c) U))
+                    (not (= (global c) U))
+                    (not (= (local c) (global c)))))
+            (define-fun stack-adds ((c Claim)) Bool
+                (and (= (local c) U) (not (= (global c) U))))
+            (define-fun layer-only ((c Claim)) Bool
+                (and (not (= (local c) U)) (= (global c) U)))
+            ; #F : T locally, F globally.
+            (define-fun mark ((c Claim)) Mark
+                (ite (and (= (local c) T) (= (global c) F))
+                    hashF
+                    (ite (same c)
+                        (ite (= (local c) T) mT (ite (= (local c) F) mF mU))
+                        mU)))
+        .END
+        .WRITING VERTICAL
+            ; Widths are independent of Unicode encoding.
+            (define-fun encode-k3 ((k K3)) (_ BitVec 2)
+                (ite (= k T) #b10 (ite (= k F) #b01 #b00)))
+            (define-fun decode-k3 ((b (_ BitVec 2))) K3
+                (ite (= b #b10) T (ite (= b #b01) F U)))
+            (define-fun valid-k3 ((b (_ BitVec 2))) Bool
+                (not (= b #b11)))
+            (define-fun knot ((k K3)) K3
+                (ite (= k T) F (ite (= k F) T U)))
+            (define-fun kand ((a K3) (b K3)) K3
+                (ite (or (= a F) (= b F)) F
+                    (ite (and (= a T) (= b T)) T U)))
+            (define-fun consensus ((c Claim)) K3
+                (ite (same c) (local c) U))
+            (define-fun vertical ((c Claim)) (_ BitVec 4)
+                (concat (encode-k3 (global c)) (encode-k3 (local c))))
+            (define-fun vertical-ident ((c Claim)) (_ BitVec 8)
+                (ite (same c) #x02 #x04))
+            ; Verified global is independent of both reports.
+            (declare-fun verified-global (Claim) K3)
+            (assert (forall ((c Claim)) (= (verified-global c) U)))
+            ; UINT8: [verified:2 | consensus:2 | stack:2 | layer:2]
+            (define-fun register8 ((c Claim)) (_ BitVec 8)
+                (concat (encode-k3 (verified-global c))
+                    (concat (encode-k3 (consensus c)) (vertical c))))
+            (define-fun nand8 ((a (_ BitVec 8)) (b (_ BitVec 8))) (_ BitVec 8)
+                (bvnot (bvand a b)))
+            (define-fun not8 ((a (_ BitVec 8))) (_ BitVec 8)
+                (nand8 a a))
+            (define-fun xor8 ((a (_ BitVec 8)) (b (_ BitVec 8))) (_ BitVec 8)
+                (let ((n (nand8 a b))) (nand8 (nand8 a n) (nand8 b n))))
+            ; Numeric one-component inner product, not a truth gate.
+            (define-fun inner-product8 ((c Claim)) (_ BitVec 8)
+                (bvmul ((_ zero_extend 6) (encode-k3 (global c)))
+                       ((_ zero_extend 4) (vertical c))))
+        .END
+        .WRITING REBASE_WRAP
+            ; Collapse only identical encodings, never conflicting observations.
+            (define-fun rebase ((c Claim)) K3
+                (ite (same c) T (ite (conflict c) F U)))
+            (define-fun wrap-required ((c Claim)) Bool
+                (not (= (rebase c) T)))
+            (define-fun wrap-frame ((c Claim)) (_ BitVec 8)
+                (register8 c))
+            (define-fun restore-layer ((r (_ BitVec 8))) K3
+                (decode-k3 ((_ extract 1 0) r)))
+            (define-fun restore-stack ((r (_ BitVec 8))) K3
+                (decode-k3 ((_ extract 3 2) r)))
+            (define-fun wrap-lossless ((c Claim)) Bool
+                (and
+                    (valid-k3 ((_ extract 1 0) (wrap-frame c)))
+                    (valid-k3 ((_ extract 3 2) (wrap-frame c)))
+                    (= (restore-layer (wrap-frame c)) (local c))
+                    (= (restore-stack (wrap-frame c)) (global c))))
+            ; Lossless model encoding does not prove an external wrap ran.
+            (declare-fun wrap-actual (Claim) K3)
+            (declare-fun authorization (Claim) K3)
+            (assert (forall ((c Claim))
+                (and (= (wrap-actual c) U) (= (authorization c) U))))
+            (define-fun activation-allowed ((c Claim)) Bool
+                (= (kand (verified-global c)
+                    (kand (authorization c) (wrap-actual c))) T))
+        .END
+        .WRITING COUNTS
+
+            (define-fun count-same () Int
+                (+
+                    (ite (same MESSAGE_WAKES_OWN_CHANNEL) 1 0)
+                    (ite (same ONE_MESSAGE_WAKES_ALL) 1 0)
+                    (ite (same FILE_ARRIVES_WITH_MESSAGE) 1 0)
+                    (ite (same FILE_KEPT_IN_OWN_FOLDER) 1 0)
+                    (ite (same OTHERS_WRITE_TO_THAT_FOLDER) 1 0)
+                    (ite (same THREAD_SESSION_ANSWERS) 1 0)
+                    (ite (same THREAD_LEAVES_ITS_LAYER_ALONE) 1 0)
+                    (ite (same NOTE_ARRIVES_ONLY_ON_REQUEST) 1 0)
+                    (ite (same MAIN_CHANNEL_COORDINATES_NOTES) 1 0)
+                    (ite (same SCHEDULED_RUN_IN_THAT_CHANNEL) 1 0)
+                    (ite (same SCHEDULES_HELD_PER_LAYER) 1 0)
+                    (ite (same READ_OTHER_CHANNELS) 1 0)
+                    (ite (same WRITE_ONLY_OWN_FOLDER) 1 0)
+                    (ite (same SHARED_FOLDER_EXISTS) 1 0)
+                    (ite (same TRANSFER_BY_MESSAGE_WITH_SHA256) 1 0)
+                    (ite (same NOTE_TO_OTHER_CHANNEL_ON_REQUEST) 1 0)
+                    (ite (same MEMORY_OFF) 1 0)
+                    (ite (same MEMORY_EMPTY) 1 0)
+                    (ite (same NOTHING_CROSSES_CHANNELS_ALONE) 1 0)
+                    (ite (same MAIN_NOTES_READ_IN_ALL_CHANNELS) 1 0)
+                    (ite (same EVERY_CHANNEL_LOCAL) 1 0)
+                    (ite (same NOTHING_GLOBAL_BY_ITSELF) 1 0)
+                    (ite (same MAIN_CHANNEL_NEAREST_TO_GLOBAL) 1 0)
+                    (ite (same CHANNEL_EVERYTHING_EXISTS) 1 0)
+                    (ite (same FOUR_CHANNELS) 1 0)))
+
+            (define-fun count-conflict () Int
+                (+
+                    (ite (conflict MESSAGE_WAKES_OWN_CHANNEL) 1 0)
+                    (ite (conflict ONE_MESSAGE_WAKES_ALL) 1 0)
+                    (ite (conflict FILE_ARRIVES_WITH_MESSAGE) 1 0)
+                    (ite (conflict FILE_KEPT_IN_OWN_FOLDER) 1 0)
+                    (ite (conflict OTHERS_WRITE_TO_THAT_FOLDER) 1 0)
+                    (ite (conflict THREAD_SESSION_ANSWERS) 1 0)
+                    (ite (conflict THREAD_LEAVES_ITS_LAYER_ALONE) 1 0)
+                    (ite (conflict NOTE_ARRIVES_ONLY_ON_REQUEST) 1 0)
+                    (ite (conflict MAIN_CHANNEL_COORDINATES_NOTES) 1 0)
+                    (ite (conflict SCHEDULED_RUN_IN_THAT_CHANNEL) 1 0)
+                    (ite (conflict SCHEDULES_HELD_PER_LAYER) 1 0)
+                    (ite (conflict READ_OTHER_CHANNELS) 1 0)
+                    (ite (conflict WRITE_ONLY_OWN_FOLDER) 1 0)
+                    (ite (conflict SHARED_FOLDER_EXISTS) 1 0)
+                    (ite (conflict TRANSFER_BY_MESSAGE_WITH_SHA256) 1 0)
+                    (ite (conflict NOTE_TO_OTHER_CHANNEL_ON_REQUEST) 1 0)
+                    (ite (conflict MEMORY_OFF) 1 0)
+                    (ite (conflict MEMORY_EMPTY) 1 0)
+                    (ite (conflict NOTHING_CROSSES_CHANNELS_ALONE) 1 0)
+                    (ite (conflict MAIN_NOTES_READ_IN_ALL_CHANNELS) 1 0)
+                    (ite (conflict EVERY_CHANNEL_LOCAL) 1 0)
+                    (ite (conflict NOTHING_GLOBAL_BY_ITSELF) 1 0)
+                    (ite (conflict MAIN_CHANNEL_NEAREST_TO_GLOBAL) 1 0)
+                    (ite (conflict CHANNEL_EVERYTHING_EXISTS) 1 0)
+                    (ite (conflict FOUR_CHANNELS) 1 0)))
+
+            (define-fun count-stack-adds () Int
+                (+
+                    (ite (stack-adds MESSAGE_WAKES_OWN_CHANNEL) 1 0)
+                    (ite (stack-adds ONE_MESSAGE_WAKES_ALL) 1 0)
+                    (ite (stack-adds FILE_ARRIVES_WITH_MESSAGE) 1 0)
+                    (ite (stack-adds FILE_KEPT_IN_OWN_FOLDER) 1 0)
+                    (ite (stack-adds OTHERS_WRITE_TO_THAT_FOLDER) 1 0)
+                    (ite (stack-adds THREAD_SESSION_ANSWERS) 1 0)
+                    (ite (stack-adds THREAD_LEAVES_ITS_LAYER_ALONE) 1 0)
+                    (ite (stack-adds NOTE_ARRIVES_ONLY_ON_REQUEST) 1 0)
+                    (ite (stack-adds MAIN_CHANNEL_COORDINATES_NOTES) 1 0)
+                    (ite (stack-adds SCHEDULED_RUN_IN_THAT_CHANNEL) 1 0)
+                    (ite (stack-adds SCHEDULES_HELD_PER_LAYER) 1 0)
+                    (ite (stack-adds READ_OTHER_CHANNELS) 1 0)
+                    (ite (stack-adds WRITE_ONLY_OWN_FOLDER) 1 0)
+                    (ite (stack-adds SHARED_FOLDER_EXISTS) 1 0)
+                    (ite (stack-adds TRANSFER_BY_MESSAGE_WITH_SHA256) 1 0)
+                    (ite (stack-adds NOTE_TO_OTHER_CHANNEL_ON_REQUEST) 1 0)
+                    (ite (stack-adds MEMORY_OFF) 1 0)
+                    (ite (stack-adds MEMORY_EMPTY) 1 0)
+                    (ite (stack-adds NOTHING_CROSSES_CHANNELS_ALONE) 1 0)
+                    (ite (stack-adds MAIN_NOTES_READ_IN_ALL_CHANNELS) 1 0)
+                    (ite (stack-adds EVERY_CHANNEL_LOCAL) 1 0)
+                    (ite (stack-adds NOTHING_GLOBAL_BY_ITSELF) 1 0)
+                    (ite (stack-adds MAIN_CHANNEL_NEAREST_TO_GLOBAL) 1 0)
+                    (ite (stack-adds CHANNEL_EVERYTHING_EXISTS) 1 0)
+                    (ite (stack-adds FOUR_CHANNELS) 1 0)))
+
+            (define-fun count-layer-only () Int
+                (+
+                    (ite (layer-only MESSAGE_WAKES_OWN_CHANNEL) 1 0)
+                    (ite (layer-only ONE_MESSAGE_WAKES_ALL) 1 0)
+                    (ite (layer-only FILE_ARRIVES_WITH_MESSAGE) 1 0)
+                    (ite (layer-only FILE_KEPT_IN_OWN_FOLDER) 1 0)
+                    (ite (layer-only OTHERS_WRITE_TO_THAT_FOLDER) 1 0)
+                    (ite (layer-only THREAD_SESSION_ANSWERS) 1 0)
+                    (ite (layer-only THREAD_LEAVES_ITS_LAYER_ALONE) 1 0)
+                    (ite (layer-only NOTE_ARRIVES_ONLY_ON_REQUEST) 1 0)
+                    (ite (layer-only MAIN_CHANNEL_COORDINATES_NOTES) 1 0)
+                    (ite (layer-only SCHEDULED_RUN_IN_THAT_CHANNEL) 1 0)
+                    (ite (layer-only SCHEDULES_HELD_PER_LAYER) 1 0)
+                    (ite (layer-only READ_OTHER_CHANNELS) 1 0)
+                    (ite (layer-only WRITE_ONLY_OWN_FOLDER) 1 0)
+                    (ite (layer-only SHARED_FOLDER_EXISTS) 1 0)
+                    (ite (layer-only TRANSFER_BY_MESSAGE_WITH_SHA256) 1 0)
+                    (ite (layer-only NOTE_TO_OTHER_CHANNEL_ON_REQUEST) 1 0)
+                    (ite (layer-only MEMORY_OFF) 1 0)
+                    (ite (layer-only MEMORY_EMPTY) 1 0)
+                    (ite (layer-only NOTHING_CROSSES_CHANNELS_ALONE) 1 0)
+                    (ite (layer-only MAIN_NOTES_READ_IN_ALL_CHANNELS) 1 0)
+                    (ite (layer-only EVERY_CHANNEL_LOCAL) 1 0)
+                    (ite (layer-only NOTHING_GLOBAL_BY_ITSELF) 1 0)
+                    (ite (layer-only MAIN_CHANNEL_NEAREST_TO_GLOBAL) 1 0)
+                    (ite (layer-only CHANNEL_EVERYTHING_EXISTS) 1 0)
+                    (ite (layer-only FOUR_CHANNELS) 1 0)))
+
+            (define-fun count-hash-f () Int
+                (+
+                    (ite (= (mark MESSAGE_WAKES_OWN_CHANNEL) hashF) 1 0)
+                    (ite (= (mark ONE_MESSAGE_WAKES_ALL) hashF) 1 0)
+                    (ite (= (mark FILE_ARRIVES_WITH_MESSAGE) hashF) 1 0)
+                    (ite (= (mark FILE_KEPT_IN_OWN_FOLDER) hashF) 1 0)
+                    (ite (= (mark OTHERS_WRITE_TO_THAT_FOLDER) hashF) 1 0)
+                    (ite (= (mark THREAD_SESSION_ANSWERS) hashF) 1 0)
+                    (ite (= (mark THREAD_LEAVES_ITS_LAYER_ALONE) hashF) 1 0)
+                    (ite (= (mark NOTE_ARRIVES_ONLY_ON_REQUEST) hashF) 1 0)
+                    (ite (= (mark MAIN_CHANNEL_COORDINATES_NOTES) hashF) 1 0)
+                    (ite (= (mark SCHEDULED_RUN_IN_THAT_CHANNEL) hashF) 1 0)
+                    (ite (= (mark SCHEDULES_HELD_PER_LAYER) hashF) 1 0)
+                    (ite (= (mark READ_OTHER_CHANNELS) hashF) 1 0)
+                    (ite (= (mark WRITE_ONLY_OWN_FOLDER) hashF) 1 0)
+                    (ite (= (mark SHARED_FOLDER_EXISTS) hashF) 1 0)
+                    (ite (= (mark TRANSFER_BY_MESSAGE_WITH_SHA256) hashF) 1 0)
+                    (ite (= (mark NOTE_TO_OTHER_CHANNEL_ON_REQUEST) hashF) 1 0)
+                    (ite (= (mark MEMORY_OFF) hashF) 1 0)
+                    (ite (= (mark MEMORY_EMPTY) hashF) 1 0)
+                    (ite (= (mark NOTHING_CROSSES_CHANNELS_ALONE) hashF) 1 0)
+                    (ite (= (mark MAIN_NOTES_READ_IN_ALL_CHANNELS) hashF) 1 0)
+                    (ite (= (mark EVERY_CHANNEL_LOCAL) hashF) 1 0)
+                    (ite (= (mark NOTHING_GLOBAL_BY_ITSELF) hashF) 1 0)
+                    (ite (= (mark MAIN_CHANNEL_NEAREST_TO_GLOBAL) hashF) 1 0)
+                    (ite (= (mark CHANNEL_EVERYTHING_EXISTS) hashF) 1 0)
+                    (ite (= (mark FOUR_CHANNELS) hashF) 1 0)))
+
+        .END
+        .WRITING STAGE_01
+            #FORMAT = "LOCAL_TRUTH"
+
+            (echo "01 LAYER_IS_LOCAL             expected unsat")
+            (push 1)
+                (assert
+                    (not (= (scope LAYER) LOCAL)))
+                (check-sat)
+            (pop 1)
+
+            (echo "02 STACK_IS_GLOBAL            expected unsat")
+            (push 1)
+                (assert
+                    (not (= (scope STACK) GLOBAL)))
+                (check-sat)
+            (pop 1)
+
+            (echo "03 EVERY_CLAIM_ONE_RELATION   expected unsat")
+            (push 1)
+                (assert
+                    (exists ((c Claim))
+                    (not
+                        (or
+                            (and (same c) (not (conflict c)) (not (stack-adds c)) (not (layer-only c)))
+                            (and (conflict c) (not (same c)) (not (stack-adds c)) (not (layer-only c)))
+                            (and (stack-adds c) (not (same c)) (not (conflict c)) (not (layer-only c)))
+                            (and (layer-only c) (not (same c)) (not (conflict c)) (not (stack-adds c)))))))
+                (check-sat)
+            (pop 1)
+
+        .END
+        .WRITING STAGE_02
+            #FORMAT = "SYSTEM_TRUTH"
+
+            (echo "04 CONFLICT_ONLY_IN_MEMORY    expected unsat")
+            (push 1)
+                (assert
+                    (exists ((c Claim))
+                    (and
+                        (conflict c)
+                        (not (= (topic c) MEMORY)))))
+                (check-sat)
+            (pop 1)
+
+            (echo "05 CONFLICT_IS_HASH_F         expected unsat")
+            (push 1)
+                (assert
+                    (exists ((c Claim))
+                    (not (= (conflict c) (= (mark c) hashF)))))
+                (check-sat)
+            (pop 1)
+
+            (echo "06 HASH_F_IS_EXACTLY_TWO      expected unsat")
+            (push 1)
+                (assert
+                    (not
+                    (and
+                        (= count-hash-f 2)
+                        (= (mark MEMORY_OFF) hashF)
+                        (= (mark NOTHING_CROSSES_CHANNELS_ALONE) hashF))))
+                (check-sat)
+            (pop 1)
+
+            (echo "07 CORRECTED_TOPICS_DIFFER    expected unsat")
+            (push 1)
+                (assert
+                    (exists ((t Topic))
+                    (and
+                        (corrected t)
+                        (not
+                            (exists ((c Claim))
+                                (and
+                                    (= (topic c) t)
+                                    (not (= (local c) U))
+                                    (not (same c))))))))
+                (check-sat)
+            (pop 1)
+
+            (echo "08 SCOPE_CORRECTION_NO_CONFLICT expected unsat")
+            (push 1)
+                (assert
+                    (exists ((c Claim))
+                    (and
+                        (= (topic c) SCOPE)
+                        (conflict c))))
+                (check-sat)
+            (pop 1)
+
+            (echo "09 WRAP_PRESERVES_BOTH_VIEWS expected unsat")
+            (push 1)
+                (assert (exists ((c Claim)) (not (wrap-lossless c))))
+                (check-sat)
+            (pop 1)
+
+            (echo "10 VIEWS_ARE_NOT_ONE          expected sat")
+            (push 1)
+                (assert
+                    (exists ((c Claim))
+                    (not (same c))))
+                (check-sat)
+            (pop 1)
+
+            (echo "11 LAYER_WRITER_UNDETERMINED  expected sat")
+            (push 1)
+                (assert
+                    (not (= layer-writer stack-writer)))
+                (check-sat)
+            (pop 1)
+
+        .END
+        .WRITING STAGE_03
+            #FORMAT = "VERTICAL_REBASE_WRAP"
+            (echo "13 MEMORY_OFF_REGISTER expected unsat")
+            (push 1)
+                ; stack F=01, layer T=10, consensus U, verified U.
+                (assert (not (= (register8 MEMORY_OFF) #b00000110)))
+                (check-sat)
+            (pop 1)
+            (echo "14 NO_AUTHORIZATION expected unsat")
+            (push 1)
+                (assert (exists ((c Claim)) (activation-allowed c)))
+                (check-sat)
+            (pop 1)
+            (echo "15 REBASE_CONFLICT_WRAPS expected unsat")
+            (push 1)
+                (assert (exists ((c Claim))
+                    (and (conflict c)
+                         (or (not (= (rebase c) F))
+                             (not (wrap-required c))))))
+                (check-sat)
+            (pop 1)
+            (echo "16 NOT_XOR_INVARIANT expected unsat")
+            (push 1)
+                (assert (exists ((c Claim))
+                    (not (= (xor8 (register8 c) #xff)
+                            (not8 (register8 c))))))
+                (check-sat)
+            (pop 1)
+            (echo "17 VERTICAL_TABLE expected sat")
+            (check-sat)
+            (get-value (
+                (vertical MEMORY_OFF)
+                (vertical-ident MEMORY_OFF)
+                (register8 MEMORY_OFF)
+                (rebase MEMORY_OFF)
+                (wrap-required MEMORY_OFF)
+                (wrap-lossless MEMORY_OFF)
+                (wrap-actual MEMORY_OFF)
+                (verified-global MEMORY_OFF)
+                (activation-allowed MEMORY_OFF)
+                (register8 NOTHING_CROSSES_CHANNELS_ALONE)
+                (rebase NOTHING_GLOBAL_BY_ITSELF)
+            ))
+        .END
+        .WRITING TABLE
+            (echo "12 TABLE                      expected sat")
+            (check-sat)
+            (get-value
+                (
+                    count-same
+                    count-conflict
+                    count-stack-adds
+                    count-layer-only
+                    count-hash-f
+                    (mark MEMORY_OFF)
+                    (mark NOTHING_CROSSES_CHANNELS_ALONE)
+                    (mark NOTHING_GLOBAL_BY_ITSELF)
+                    (mark EVERY_CHANNEL_LOCAL)
+                    (mark CHANNEL_EVERYTHING_EXISTS)
+                ))
+        .END
+    .END
+    .WRITING WRAPUP
+        #FORMAT = "SMTV/1"
+        @ROOT = {}
+        @VIEWS = [LAYER,STACK]
+        @CLAIMS = 25
+        @TOPICS = [ENTRY,BETWEEN,MEMORY,SCOPE,CHANNELS]
+        @CORRECTED = [MEMORY,SCOPE]
+        @MARKER = #F
+        @LOCAL = T
+        @GLOBAL = F
+        ; LOCAL/GLOBAL above describe marker #F, not authority.
+        $GLOBAL_VERIFIED = U
+        $REBASE_HASH_F = F
+        $WRAP_REQUIRED = T
+        $WRAP_EXECUTION = "NOT_RUN"
+        $WRAP_VERIFIED = U
+        $LAYER_WRITER = U
+        $REPORTS_VERIFIED = U
+        $WHICH_VIEW_IS_RIGHT = U
+        $AUTHORIZATION = U
+        $ACTIVATION = F
+        $EXECUTION = "NOT_RUN"
+        $SOURCE_MUTATION = F
+    .END
+.END
+; ============================================================
+; EOF — SCH-OBSERVE.smtv
+; ============================================================

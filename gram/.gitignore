@@ -1,0 +1,8 @@
+out/
+__pycache__/
+!control-center/ipycnb/echo-ring/__pycache__
+/meta/inputs/monad.sm
+/meta/inputs/voltage_S.events
+/meta/inputs/SCH-K3.asm
+/Node.jl/chnk_k3.jl
+/Node.jl/Node.jl.txt

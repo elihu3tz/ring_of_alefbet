@@ -1,0 +1,12 @@
+# Push gram -> elihu3tz/foldo1 (2026-12-17 18:30Z)
+- Elihu: "כן, elihu3tz/gram פרטי", then "אז חבר לelihu3tz/foldo1". Coordinator brief: stop if foldo1 not private.
+- Checked via gh api: foldo1 private=false, visibility=public, default branch @elihu3tz.
+- ls-remote foldo1: 55 refs (HEAD, 24 refs/heads incl @elihu3tz, copilot/*, exports/*; 30 refs/pull/*). No refs/heads/main.
+- gram: 96 refs, main checked out, logs/EXECUTION.log modified (untouched by me).
+- STOPPED: nothing pushed, no trace commit written, gram untouched.
+- Next: push only after foldo1 is private, or a new private elihu3tz/gram exists and is attached.
+- 18:32Z Elihu "הפכתי לפרטי". Rechecked 18:33Z: gh api private=false visibility=public, updated_at 2026-12-09T19:06:19Z; anonymous GET api.github.com/repos/elihu3tz/foldo1 = 200. ls-remote still 55. STOPPED again, nothing pushed.
+- Plan when private: push absent refs by explicit refspec; trace as NEW ref (refs/trace/chnk is existing; moving it = overwrite per his law), e.g. refs/trace/chnk-push/0 with parent refs/trace/chnk.
+- 18:34Z pytest test_foldo1.py in clone /home/user/scratch/foldo1-clone (@elihu3tz 220f17d): rc0, 12 passed, nothing installed. Trace: new ref refs/trace/chnk-run/0 = 6b3a0b2 (parent refs/trace/chnk 1489654, which was not moved).
+- 18:35Z Elihu's 4 commands run in the clone: rc 0,1,0,0; #1 and #3 empty output, #2 no match. Trace refs/trace/chnk-run/1 = cc76d50 (parent chnk-run/0). gram now 98 refs.
+- 19:34Z Elihu rule (verbatim): "הסכם לערוצים שאין יותר ״לא עשיתי״ כהכרזה. או במצבעים כnot על מה שבוצע, או ששמים בגיטיגנור". Apply in all future reports of this thread.

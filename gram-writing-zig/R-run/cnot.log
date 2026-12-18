@@ -1,0 +1,7 @@
+Error: UTF-8 syntax error in input deck,
+    line 2 at token/word ¥\Äp±(ré”qžÆã ˜çÀÑ&?p&ññ¼>Ü@,
+
+ERROR: fatal error in ngspice, exit(1)
+
+Note: No compatibility mode selected!
+

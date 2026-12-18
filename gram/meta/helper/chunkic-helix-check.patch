@@ -1,0 +1,103 @@
+diff --git a/.github/workflows/ymlc.yml b/.github/workflows/ymlc.yml
+index f1232d2..2f8fddb 100644
+--- a/.github/workflows/ymlc.yml
++++ b/.github/workflows/ymlc.yml
+@@ -27,6 +27,26 @@ jobs:
+           r-version: "4.4"
+       - name: SCH-K3 in the R runtime
+         run: Rscript --version && Rscript ymlc/sch_k3.R out/r
++      - name: helix (compiled, pardes bdaae96b) on the R runner's run.yml, through the handshake helper
++        if: always()
++        run: |
++          set +e
++          PYC=control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc
++          mkdir -p out/helper
++          python3 --version
++          python3 "$PYC" out/r/run.yml > out/helper/helix.out 2> out/helper/helix.err
++          rc=$?
++          case "$rc" in 0) t=T ;; 125) t=F ;; *) t=U ;; esac
++          if [ -s out/r/run.yml ]; then r=T; else r=U; fi
++          {
++            echo "# CHNK|agent|scope|kind|key|tri|value"
++            echo "CHNK|ymlc|helper|run|R_RUNNER|$r|$(Rscript --version 2>&1 | head -1)"
++            echo "CHNK|ymlc|helper|run|HELIX_ON_RUN_YML|$t|rc=$rc"
++          } > out/helper/check.chnk
++          cat out/helper/check.chnk
++          sh handshake/unpack.sh handshake/chnk-handshake.xmlc out/helper/hs
++          /bin/bash out/helper/hs/chnk-handshake send out/helper/check.chnk | /bin/bash out/helper/hs/chnk-handshake check | tee out/helper/ack.txt
++          echo "handshake exit ${PIPESTATUS[1]} (0=T 125=F 2/3=U)"
+       - name: yml cache manifest
+         id: cachemf
+         env:
+diff --git a/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc b/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc
+new file mode 100644
+index 0000000000000000000000000000000000000000..f8bf27484377dadb4d5e8eae8842b34894d48fe9
+GIT binary patch
+literal 5269
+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
+
+literal 0
+HcmV?d00001
+

@@ -1,0 +1,116 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: * ============================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+v(idle00) = 0.000000e+00
+v(idle01) = 0.000000e+00
+v(idle02) = 0.000000e+00
+v(idle03) = 0.000000e+00
+v(idle04) = 0.000000e+00
+v(unk00) = 1.800000e+00
+v(unk01) = 0.000000e+00
+v(unk02) = 0.000000e+00
+v(unk03) = 0.000000e+00
+v(unk04) = 0.000000e+00
+v(idle_trig00) = 0.000000e+00
+v(idle_trig01) = 0.000000e+00
+v(idle_trig02) = 0.000000e+00
+v(idle_trig03) = 0.000000e+00
+v(idle_trig04) = 0.000000e+00
+v(active_trig00) = 0.000000e+00
+v(active_trig01) = 1.800000e+00
+v(active_trig02) = 1.800000e+00
+v(active_trig03) = 1.800000e+00
+v(active_trig04) = 1.800000e+00
+v(idle05) = 0.000000e+00
+v(idle06) = 0.000000e+00
+v(idle07) = 0.000000e+00
+v(idle08) = 0.000000e+00
+v(idle09) = 0.000000e+00
+v(unk05) = 0.000000e+00
+v(unk06) = 0.000000e+00
+v(unk07) = 0.000000e+00
+v(unk08) = 0.000000e+00
+v(unk09) = 0.000000e+00
+v(idle_trig05) = 0.000000e+00
+v(idle_trig06) = 0.000000e+00
+v(idle_trig07) = 0.000000e+00
+v(idle_trig08) = 0.000000e+00
+v(idle_trig09) = 0.000000e+00
+v(active_trig05) = 1.800000e+00
+v(active_trig06) = 1.800000e+00
+v(active_trig07) = 1.800000e+00
+v(active_trig08) = 1.800000e+00
+v(active_trig09) = 1.800000e+00
+v(idle10) = 0.000000e+00
+v(idle11) = 0.000000e+00
+v(idle12) = 0.000000e+00
+v(idle13) = 0.000000e+00
+v(idle14) = 0.000000e+00
+v(unk10) = 0.000000e+00
+v(unk11) = 0.000000e+00
+v(unk12) = 0.000000e+00
+v(unk13) = 0.000000e+00
+v(unk14) = 0.000000e+00
+v(idle_trig10) = 0.000000e+00
+v(idle_trig11) = 0.000000e+00
+v(idle_trig12) = 0.000000e+00
+v(idle_trig13) = 0.000000e+00
+v(idle_trig14) = 0.000000e+00
+v(active_trig10) = 1.800000e+00
+v(active_trig11) = 1.800000e+00
+v(active_trig12) = 1.800000e+00
+v(active_trig13) = 1.800000e+00
+v(active_trig14) = 1.800000e+00
+v(idle15) = 0.000000e+00
+v(idle16) = 0.000000e+00
+v(idle17) = 0.000000e+00
+v(idle18) = 0.000000e+00
+v(idle19) = 0.000000e+00
+v(unk15) = 0.000000e+00
+v(unk16) = 0.000000e+00
+v(unk17) = 0.000000e+00
+v(unk18) = 0.000000e+00
+v(unk19) = 0.000000e+00
+v(idle_trig15) = 0.000000e+00
+v(idle_trig16) = 0.000000e+00
+v(idle_trig17) = 0.000000e+00
+v(idle_trig18) = 0.000000e+00
+v(idle_trig19) = 0.000000e+00
+v(active_trig15) = 1.800000e+00
+v(active_trig16) = 1.800000e+00
+v(active_trig17) = 1.800000e+00
+v(active_trig18) = 1.800000e+00
+v(active_trig19) = 1.800000e+00
+v(idle20) = 0.000000e+00
+v(idle21) = 0.000000e+00
+v(idle22) = 0.000000e+00
+v(idle23) = 0.000000e+00
+v(idle24) = 0.000000e+00
+v(unk20) = 0.000000e+00
+v(unk21) = 0.000000e+00
+v(unk22) = 0.000000e+00
+v(unk23) = 0.000000e+00
+v(unk24) = 0.000000e+00
+v(idle_trig20) = 0.000000e+00
+v(idle_trig21) = 0.000000e+00
+v(idle_trig22) = 0.000000e+00
+v(idle_trig23) = 0.000000e+00
+v(idle_trig24) = 0.000000e+00
+v(active_trig20) = 1.800000e+00
+v(active_trig21) = 1.800000e+00
+v(active_trig22) = 1.800000e+00
+v(active_trig23) = 1.800000e+00
+v(active_trig24) = 1.800000e+00
+v(test_idle_trig) = 1.800000e+00
+v(test_active_trig0) = 0.000000e+00
+v(test_idle_trig1) = 0.000000e+00
+v(test_active_trig) = 1.800000e+00
+Note: Simulation executed from .control section 

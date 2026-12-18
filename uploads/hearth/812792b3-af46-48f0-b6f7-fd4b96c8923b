@@ -1,0 +1,405 @@
+{
+  "ipycnb": 1,
+  "ipycnb_minor": 0,
+  "metadata": {
+    "name": "GS1 – ישר מהפרדס",
+    "timezone": "Asia/Jerusalem",
+    "description": "Synthetic offline demo, no live contacts"
+  },
+  "cells": [
+    {
+      "id": "SCH-001",
+      "cell_type": "sch",
+      "depends_on": [],
+      "source": {
+        "kind": "model",
+        "products": [
+          {
+            "id": "orange",
+            "name": "תפוזים",
+            "unit": "bag",
+            "weightKg": 3,
+            "price": 20,
+            "spare": 3
+          },
+          {
+            "id": "clementine",
+            "name": "קלמנטינות",
+            "unit": "bag",
+            "weightKg": 3,
+            "price": 25,
+            "spare": 3
+          },
+          {
+            "id": "strawberry",
+            "name": "תותים",
+            "unit": "basket",
+            "weightKg": 0,
+            "price": 15,
+            "spare": 3
+          }
+        ],
+        "crateKg": 25,
+        "entities": [
+          "Sale",
+          "Customer",
+          "Order",
+          "Product",
+          "Building",
+          "Inventory",
+          "Payment",
+          "Delivery",
+          "Event",
+          "Alert"
+        ],
+        "invariants": [
+          "nonnegative inventory",
+          "delivery requires photo and sent status",
+          "payment independent of delivery",
+          "unique event ID"
+        ]
+      }
+    },
+    {
+      "id": "TSCH-001",
+      "cell_type": "tsch",
+      "depends_on": [
+        "SCH-001"
+      ],
+      "source": {
+        "kind": "dispatch",
+        "handlers": {
+          "PUBLISH": "publish",
+          "ORDER_UPSERT": "upsert",
+          "ORDER_CANCEL": "cancel",
+          "HARVEST": "harvest",
+          "FINISH_HARVEST": "finishHarvest",
+          "CLOSE_REGULAR": "closeRegular",
+          "LATE_DECISION": "lateDecision",
+          "PACK": "pack",
+          "ROUTE": "route",
+          "LOAD": "load",
+          "PHOTO": "photo",
+          "MESSAGE_STATUS": "messageStatus",
+          "PAYMENT_VERIFY": "paymentVerify",
+          "REMINDER": "reminder",
+          "FINISH_SALE": "finishSale"
+        }
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "id": "C-001",
+      "cell_type": "c",
+      "depends_on": [
+        "TSCH-001"
+      ],
+      "source": {
+        "kind": "control",
+        "target": "simulation",
+        "shell": [
+          "validate",
+          "simulate",
+          "test",
+          "build"
+        ],
+        "events": [
+          {
+            "id": "e1",
+            "type": "PUBLISH",
+            "payload": {
+              "saleId": "GS1-demo"
+            }
+          },
+          {
+            "id": "e2",
+            "type": "ORDER_UPSERT",
+            "payload": {
+              "orderId": "o1",
+              "customerId": "c1",
+              "building": "B12",
+              "floor": 18,
+              "apartment": "72",
+              "items": {
+                "orange": 2
+              },
+              "method": "Bit"
+            }
+          },
+          {
+            "id": "e3",
+            "type": "ORDER_UPSERT",
+            "payload": {
+              "orderId": "o2",
+              "customerId": "c2",
+              "building": "B12",
+              "floor": 15,
+              "apartment": "60",
+              "items": {
+                "orange": 1,
+                "clementine": 2,
+                "strawberry": 1
+              },
+              "method": "Bit"
+            }
+          },
+          {
+            "id": "e4",
+            "type": "ORDER_UPSERT",
+            "payload": {
+              "orderId": "o1",
+              "customerId": "c1",
+              "building": "B12",
+              "floor": 18,
+              "apartment": "72",
+              "items": {
+                "orange": 3
+              },
+              "method": "Bit"
+            }
+          },
+          {
+            "id": "e5",
+            "type": "ORDER_UPSERT",
+            "payload": {
+              "orderId": "o3",
+              "customerId": "c3",
+              "building": "B12",
+              "floor": 2,
+              "apartment": "8",
+              "items": {
+                "orange": 1
+              },
+              "method": "Bit"
+            }
+          },
+          {
+            "id": "e6",
+            "type": "ORDER_CANCEL",
+            "payload": {
+              "orderId": "o3",
+              "customerId": "c3"
+            }
+          },
+          {
+            "id": "e7",
+            "type": "HARVEST",
+            "payload": {
+              "product": "orange",
+              "crates": 1
+            }
+          },
+          {
+            "id": "e8",
+            "type": "HARVEST",
+            "payload": {
+              "product": "clementine",
+              "crates": 1
+            }
+          },
+          {
+            "id": "e9",
+            "type": "HARVEST",
+            "payload": {
+              "product": "strawberry",
+              "units": 4
+            }
+          },
+          {
+            "id": "e10",
+            "type": "FINISH_HARVEST",
+            "payload": {}
+          },
+          {
+            "id": "e11",
+            "type": "CLOSE_REGULAR",
+            "payload": {}
+          },
+          {
+            "id": "e12",
+            "type": "PACK",
+            "payload": {
+              "orderId": "o1"
+            }
+          },
+          {
+            "id": "e13",
+            "type": "PACK",
+            "payload": {
+              "orderId": "o2"
+            }
+          },
+          {
+            "id": "e14",
+            "type": "PACK",
+            "payload": {
+              "spare": true,
+              "product": "orange",
+              "units": 4
+            }
+          },
+          {
+            "id": "e15",
+            "type": "PACK",
+            "payload": {
+              "spare": true,
+              "product": "clementine",
+              "units": 6
+            }
+          },
+          {
+            "id": "e16",
+            "type": "PACK",
+            "payload": {
+              "spare": true,
+              "product": "strawberry",
+              "units": 3
+            }
+          },
+          {
+            "id": "e17",
+            "type": "ORDER_UPSERT",
+            "payload": {
+              "orderId": "o4",
+              "customerId": "c4",
+              "building": "B12",
+              "floor": 9,
+              "apartment": "34",
+              "items": {
+                "orange": 1
+              },
+              "method": "Bit",
+              "deliveryMethod": "club"
+            }
+          },
+          {
+            "id": "e18",
+            "type": "LATE_DECISION",
+            "payload": {
+              "orderId": "o4",
+              "approve": true
+            }
+          },
+          {
+            "id": "e19",
+            "type": "ROUTE",
+            "payload": {
+              "buildings": [
+                "B12"
+              ]
+            }
+          },
+          {
+            "id": "e20",
+            "type": "LOAD",
+            "payload": {
+              "orderId": "o1"
+            }
+          },
+          {
+            "id": "e21",
+            "type": "LOAD",
+            "payload": {
+              "orderId": "o2"
+            }
+          },
+          {
+            "id": "e22",
+            "type": "LOAD",
+            "payload": {
+              "orderId": "o4"
+            }
+          },
+          {
+            "id": "e23",
+            "type": "PHOTO",
+            "payload": {
+              "orderId": "o1",
+              "photoId": "demo-o1"
+            }
+          },
+          {
+            "id": "e24",
+            "type": "MESSAGE_STATUS",
+            "payload": {
+              "orderId": "o1",
+              "status": "FAILED"
+            }
+          },
+          {
+            "id": "e25",
+            "type": "MESSAGE_STATUS",
+            "payload": {
+              "orderId": "o1",
+              "status": "SENT"
+            }
+          },
+          {
+            "id": "e26",
+            "type": "PHOTO",
+            "payload": {
+              "orderId": "o2",
+              "photoId": "demo-o2"
+            }
+          },
+          {
+            "id": "e27",
+            "type": "MESSAGE_STATUS",
+            "payload": {
+              "orderId": "o2",
+              "status": "SENT"
+            }
+          },
+          {
+            "id": "e28",
+            "type": "PHOTO",
+            "payload": {
+              "orderId": "o4",
+              "photoId": "demo-o4"
+            }
+          },
+          {
+            "id": "e29",
+            "type": "MESSAGE_STATUS",
+            "payload": {
+              "orderId": "o4",
+              "status": "SENT"
+            }
+          },
+          {
+            "id": "e30",
+            "type": "PAYMENT_VERIFY",
+            "payload": {
+              "orderId": "o1",
+              "amount": 60
+            }
+          },
+          {
+            "id": "e31",
+            "type": "REMINDER",
+            "payload": {
+              "orderId": "o2",
+              "approved": true
+            }
+          },
+          {
+            "id": "e32",
+            "type": "FINISH_SALE",
+            "payload": {}
+          },
+          {
+            "id": "e33",
+            "type": "PAYMENT_VERIFY",
+            "payload": {
+              "orderId": "o2",
+              "amount": 85
+            }
+          }
+        ]
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}

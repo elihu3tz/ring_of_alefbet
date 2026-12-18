@@ -1,0 +1,19 @@
+01 XOR_WORKS_AT_IDENT_2	expected sat	got sat	MATCH
+02 XOR_WORKS_AT_IDENT_8	expected unsat	got unsat	MATCH
+03 AND_WORKS_AT_IDENT_8	expected unsat	got unsat	MATCH
+04 NAND_WORKS_AT_IDENT_8	expected sat	got sat	MATCH
+05 NAND_WORKS_AT_IDENT_1	expected sat	got sat	MATCH
+06 NOT_ON_ONE_REPO	expected unsat	got unsat	MATCH
+07 NOT_BETWEEN_TWO_REPOS	expected sat	got sat	MATCH
+08 NAND_WORKS_NOT_GITIGNORE	expected unsat	got unsat	MATCH
+09 XOR_WORKS_NOT_GITHISTORY	expected unsat	got unsat	MATCH
+10 AND_WORKS_NOT_GITHISTORY	expected unsat	got unsat	MATCH
+11 NAND_BOTH_AT_ONCE_ALLOWED	expected sat	got sat	MATCH
+12 XOR_BOTH_AT_IDENT_8	expected unsat	got unsat	MATCH
+13 GITIGNORE_AND_GITHISTORY_2	expected sat	got sat	MATCH
+14 FACT_HADAMARD_ORDER_2	expected sat	got sat	MATCH
+15 FACT_HADAMARD_ORDER_3	expected unsat	got unsat	MATCH
+16 FACT_SYLVESTER_H2_IS_AND	expected unsat	got unsat	MATCH
+17 FACT_NOT_NAND_EQUALS_AND	expected unsat	got unsat	MATCH
+18 FACT_NOT_NAND_EQUALS_XOR	expected sat	got sat	MATCH
+checks 18 diffs 0

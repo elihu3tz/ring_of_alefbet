@@ -1,0 +1,74 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: GRAM stack bus - GitHub OIDC role scoped to elihu3tz/ring_of_alefbet, one SQS queue, one SNS topic
+Parameters:
+  Repo:
+    Type: String
+    Default: elihu3tz/ring_of_alefbet
+  CreateOidcProvider:
+    Type: String
+    AllowedValues: ['true','false']
+    Default: 'true'
+    Description: set false if token.actions.githubusercontent.com already exists in the account
+Conditions:
+  MakeProvider: !Equals [!Ref CreateOidcProvider, 'true']
+Resources:
+  GitHubOidc:
+    Type: AWS::IAM::OIDCProvider
+    Condition: MakeProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+  BusTopic:
+    Type: AWS::SNS::Topic
+    Properties: { TopicName: gram-stack-bus }
+  BusQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: gram-stack-bus
+      MessageRetentionPeriod: 1209600
+  QueuePolicy:
+    Type: AWS::SQS::QueuePolicy
+    Properties:
+      Queues: [!Ref BusQueue]
+      PolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal: { Service: sns.amazonaws.com }
+            Action: sqs:SendMessage
+            Resource: !GetAtt BusQueue.Arn
+            Condition: { ArnEquals: { aws:SourceArn: !Ref BusTopic } }
+  TopicToQueue:
+    Type: AWS::SNS::Subscription
+    Properties:
+      TopicArn: !Ref BusTopic
+      Protocol: sqs
+      Endpoint: !GetAtt BusQueue.Arn
+      RawMessageDelivery: true
+  BusRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: gram-stack-bus-gha
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Sub arn:aws:iam::${AWS::AccountId}:oidc-provider/token.actions.githubusercontent.com
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals: { token.actions.githubusercontent.com:aud: sts.amazonaws.com }
+              StringLike: { token.actions.githubusercontent.com:sub: !Sub 'repo:${Repo}:*' }
+      Policies:
+        - PolicyName: bus-only
+          PolicyDocument:
+            Statement:
+              - Effect: Allow
+                Action: [sns:Publish]
+                Resource: !Ref BusTopic
+              - Effect: Allow
+                Action: [sqs:ReceiveMessage, sqs:DeleteMessage, sqs:GetQueueAttributes]
+                Resource: !GetAtt BusQueue.Arn
+Outputs:
+  RoleArn: { Value: !GetAtt BusRole.Arn }
+  TopicArn: { Value: !Ref BusTopic }
+  QueueUrl: { Value: !Ref BusQueue }

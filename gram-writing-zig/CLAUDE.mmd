@@ -1,0 +1,36 @@
+%% gram.writing/v1 for Claude Code, from CLAUDE.md
+%% node ids match gram-writing.ttl
+flowchart TD
+  template["gram-writing.toml<br/>schema gram.writing/v1, ident 2"]
+  code["gram_writing.zig<br/>Zig, std only"]
+  template --> writing
+  template --> memory
+  template --> logic
+  template --> execution
+  subgraph writing["[writing]"]
+    first_line["first_line = DIRECT_ANSWER"]
+    paragraphs["paragraphs = SHORT"]
+    multiple_parts["multiple_parts = BOLD_LABELS"]
+    error_ack["error_acknowledgment = ONE_SENTENCE"]
+  end
+  subgraph memory["[memory]"]
+    mem_file["MEMORY.md, MARKDOWN, LOCAL, git = false"]
+    mem_fields["date, user_quote, agent_note (optional)"]
+    mem_append["append only: never rewrite or delete"]
+  end
+  subgraph logic["[logic]"]
+    U["U = 0b00"]
+    B["B = 0b01"]
+    F["F = 0b10, anything not defined"]
+    T["T = 0b11, never set by an agent"]
+  end
+  subgraph execution["[execution]"]
+    auto["auto_activate = false"]
+    run_test["zig test gram_writing.zig"]
+    run_check["zig run gram_writing.zig -- check"]
+    run_remember["zig run gram_writing.zig -- remember date quote note"]
+  end
+  code --> run_test
+  code --> run_check
+  code --> run_remember
+  run_remember --> mem_append

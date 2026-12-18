@@ -1,0 +1,10 @@
+name: els
+description: Run one GRAM layer command inside the els environment
+inputs:
+  args:
+    description: PACKFILE.els arguments
+    required: true
+runs:
+  using: docker
+  image: Dockerfile
+  args: ${{ inputs.args }}

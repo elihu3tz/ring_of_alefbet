@@ -1,0 +1,14 @@
+; SPDX-License-Identifier: Apache-2.0
+; SCH-RING-RATIOS: the ring's link-weight law, as Elihu stated it on 2026-12-17 17:01Z (verbatim):
+;   "זה פועל לפי לוגיקת הnand xor and not שכתבתי ולפי עצי avl וradices וbuckets
+;    יש גם לוגיקת חיווטים לפי red black אבל בעקרון זה פועל על יחסים 1/6, 2/3, 1/3 כחוקיים ו1/2 ו0 ו2 כלא חוקיים. גם קבוצה ריקה זה חוקי. סגירה זה 1 או pi"
+LEGAL      = {1/6, 1/3, 2/3} and the empty set
+ILLEGAL    = {1/2, 0, 2}
+CLOSURE    = 1 | pi
+MATCH      = Node.jl/chnk_k3.jl factors: T=2/3, U=1/3, F=1/6 (same three values)
+LINKS      = mos.fet (COMMIT_JSON 55f134e9) | fet.mos (COMMIT_XML 6ee02ae4)
+U          = how AVL trees, radices and buckets map a repo onto mos.fet or fet.mos
+U          = where red-black wiring applies
+U          = how each repo's weight is computed
+U          = what closure = pi means as a number (pi is not a rational)
+U          = a ratio outside both lists (e.g. 1/12): the statement lists legal and illegal values, not "everything else"

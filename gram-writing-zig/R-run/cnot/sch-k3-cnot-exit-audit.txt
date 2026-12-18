@@ -1,0 +1,1 @@
+Python topology/C cross-check: 64/64 vectors, 960/960 output comparisons. Exit decoder constants: 256/256 values. HDL compilation: NOT RUN (iverilog absent); AMS simulation: NOT RUN (no AMS simulator).

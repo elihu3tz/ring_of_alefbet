@@ -1,0 +1,27 @@
+CHNK|USER|operand.left|type|gram-ring6-node.toxml|T|CUSTOM_ENVELOPE
+CHNK|USER|operand.left|origin|gram-ring6-node.toxml|T|gram-ring6-node.tomlc
+CHNK|USER|operand.left|rename|gram-ring6-node.toxml|T|EXTENSION_ONLY
+CHNK|USER|operand.left|sha256|gram-ring6-node.toxml|T|PREFIX=c86ccb83
+CHNK|USER|operand.left|identity|gram-ring6-node.toxml|T|BYTE_IDENTICAL
+CHNK|guard|operand.left|verify|gram-ring6-node.toxml|U|FULL_SHA256_NOT_VERIFIED
+CHNK|USER|operand.right|type|LC.bin|T|LINK
+CHNK|USER|operand.right|origin|LC.bin|T|LC 6.bin
+CHNK|USER|operand.right|sha256|LC.bin|T|PREFIX=547fbfc6
+CHNK|USER|operand.right|identity|LC.bin|T|BYTE_IDENTICAL
+CHNK|guard|operand.right|verify|LC.bin|U|FULL_SHA256_NOT_VERIFIED
+CHNK|USER|export|classify|export/gram-ring6-node.toxml|F|TCSH
+CHNK|USER|export|preserve|export/gram-ring6-node.toxml|T|NO_DELETE
+CHNK|guard|root|bind|operand.left&operand.right|U|UNRESOLVED
+CHNK|guard|root|sha2|operand.left&operand.right|U|NOT_RUN
+CHNK|guard|root|sha256|operand.left&operand.right|U|NOT_RUN
+IDENT=8
+OPERAND_LEFT=gram-ring6-node.toxml
+OPERAND_RIGHT=LC.bin
+LEFT_STATE=T
+RIGHT_STATE=T
+PREVIOUS_STATE=F
+BINDING=U
+EXECUTION=NOT_RUN
+DELETE=0
+OVERWRITE=0
+AUTO_ACTIVATE=0

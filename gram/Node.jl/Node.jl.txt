@@ -1,0 +1,474 @@
+OPENQASM 3.0;
+include "stdgates.inc";
+// ======================================================================
+// 🍊 YASHIR MARSHAL — QUANTUM PERMISSION FRAME v1.0
+// File: yashir_permissions.qasm
+// ======================================================================
+//
+// OpenQASM 3.0
+//
+// X    = NOT / Permission Toggle
+// CX   = Controlled XOR
+// CCX  = Controlled AND into an initialized target
+//
+// RWX:
+//     q[2] = READ    = 100
+//     q[1] = WRITE   = 010
+//     q[0] = EXECUTE = 001
+//
+// This circuit simulates permission logic.
+// It does not modify Linux permissions or authorize Google/Meta APIs.
+//
+// ======================================================================
+// ======================================================================
+// 01. QUANTUM REGISTERS
+// ======================================================================
+qubit[3] linux;
+qubit[3] google;
+qubit[3] meta;
+qubit[3] linux_mask;
+qubit[3] google_mask;
+qubit[3] meta_mask;
+qubit[3] linux_previous;
+qubit[3] google_previous;
+qubit[3] meta_previous;
+qubit[3] linux_delta;
+qubit[3] google_delta;
+qubit[3] meta_delta;
+qubit[3] linux_verified;
+qubit[3] google_verified;
+qubit[3] meta_verified;
+qubit[3] linux_effective;
+qubit[3] google_effective;
+qubit[3] meta_effective;
+// ======================================================================
+// 02. CLASSICAL REGISTERS
+// ======================================================================
+bit[3] LINUX_RWX;
+bit[3] GOOGLE_RWX;
+bit[3] META_RWX;
+bit[3] LINUX_DELTA;
+bit[3] GOOGLE_DELTA;
+bit[3] META_DELTA;
+bit[3] LINUX_EFFECTIVE;
+bit[3] GOOGLE_EFFECTIVE;
+bit[3] META_EFFECTIVE;
+bit[3] LINUX_CLEARED;
+// ======================================================================
+// 03. FUNCTION: XOR RWX
+// ======================================================================
+gate xor_rwx m0, m1, m2, r0, r1, r2 {
+cx m0, r0;
+cx m1, r1;
+cx m2, r2;
+}
+// ======================================================================
+// 04. FUNCTION: COPY CLASSICAL BASIS STATE
+// ======================================================================
+//
+// Target qubits must be initialized to zero.
+// This is not arbitrary quantum-state cloning.
+// ======================================================================
+gate copy_rwx s0, s1, s2, d0, d1, d2 {
+cx s0, d0;
+cx s1, d1;
+cx s2, d2;
+}
+// ======================================================================
+// 05. FUNCTION: PERMISSION DIFFERENCE
+// ======================================================================
+//
+// DELTA = PREVIOUS XOR CURRENT
+// ======================================================================
+gate delta_rwx p0, p1, p2, n0, n1, n2, d0, d1, d2 {
+cx p0, d0;
+cx n0, d0;
+cx p1, d1;
+cx n1, d1;
+cx p2, d2;
+cx n2, d2;
+}
+// ======================================================================
+// 06. FUNCTION: EFFECTIVE AUTHORIZATION
+// ======================================================================
+//
+// EFFECTIVE = REQUESTED AND VERIFIED
+//
+// Output targets initialized to zero.
+// ======================================================================
+gate effective_rwx r0, r1, r2, v0, v1, v2, e0, e1, e2 {
+ccx r0, v0, e0;
+ccx r1, v1, e1;
+ccx r2, v2, e2;
+}
+// ======================================================================
+// 07. INITIALIZE ALL PERMISSION STATES
+// ======================================================================
+reset linux;
+reset google;
+reset meta;
+reset linux_mask;
+reset google_mask;
+reset meta_mask;
+reset linux_previous;
+reset google_previous;
+reset meta_previous;
+reset linux_delta;
+reset google_delta;
+reset meta_delta;
+reset linux_verified;
+reset google_verified;
+reset meta_verified;
+reset linux_effective;
+reset google_effective;
+reset meta_effective;
+// ======================================================================
+// 08. INITIAL PERMISSIONS
+// ======================================================================
+// Linux = 110 = RW-
+x linux[2];
+x linux[1];
+// Google = 100 = R--
+x google[2];
+// Meta = 101 = R-X
+x meta[2];
+x meta[0];
+// ======================================================================
+// 09. SNAPSHOT PREVIOUS PERMISSIONS
+// ======================================================================
+copy_rwx
+linux[0], linux[1], linux[2],
+linux_previous[0], linux_previous[1], linux_previous[2];
+copy_rwx
+google[0], google[1], google[2],
+google_previous[0], google_previous[1], google_previous[2];
+copy_rwx
+meta[0], meta[1], meta[2],
+meta_previous[0], meta_previous[1], meta_previous[2];
+// ======================================================================
+// 10. TOGGLE MASKS
+// ======================================================================
+// Linux mask = 001
+// Request execute capability.
+x linux_mask[0];
+// Google mask = 010
+// Request write capability.
+x google_mask[1];
+// Meta mask = 100
+// Disable read capability in application policy.
+x meta_mask[2];
+// ======================================================================
+// 11. EXECUTE XOR PERMISSION TRANSITIONS
+// ======================================================================
+// Linux: 110 XOR 001 = 111
+xor_rwx
+linux_mask[0], linux_mask[1], linux_mask[2],
+linux[0], linux[1], linux[2];
+// Google: 100 XOR 010 = 110
+xor_rwx
+google_mask[0], google_mask[1], google_mask[2],
+google[0], google[1], google[2];
+// Meta: 101 XOR 100 = 001
+xor_rwx
+meta_mask[0], meta_mask[1], meta_mask[2],
+meta[0], meta[1], meta[2];
+// ======================================================================
+// 12. XOR DELTA DETECTOR
+// ======================================================================
+delta_rwx
+linux_previous[0], linux_previous[1], linux_previous[2],
+linux[0], linux[1], linux[2],
+linux_delta[0], linux_delta[1], linux_delta[2];
+delta_rwx
+google_previous[0], google_previous[1], google_previous[2],
+google[0], google[1], google[2],
+google_delta[0], google_delta[1], google_delta[2];
+delta_rwx
+meta_previous[0], meta_previous[1], meta_previous[2],
+meta[0], meta[1], meta[2],
+meta_delta[0], meta_delta[1], meta_delta[2];
+// ======================================================================
+// 13. VERIFIED PROVIDER PERMISSIONS
+// ======================================================================
+//
+// Demonstration constants only.
+//
+// In production these values must come from trusted Linux,
+// Google OAuth and Meta authorization validators.
+// ======================================================================
+// Verified Linux = 110
+x linux_verified[2];
+x linux_verified[1];
+// Verified Google = 100
+x google_verified[2];
+// Verified Meta = 101
+x meta_verified[2];
+x meta_verified[0];
+// ======================================================================
+// 14. EFFECTIVE PERMISSION GATE
+// ======================================================================
+// Linux requested 111 AND verified 110 = effective 110
+effective_rwx
+linux[0], linux[1], linux[2],
+linux_verified[0], linux_verified[1], linux_verified[2],
+linux_effective[0], linux_effective[1], linux_effective[2];
+// Google requested 110 AND verified 100 = effective 100
+effective_rwx
+google[0], google[1], google[2],
+google_verified[0], google_verified[1], google_verified[2],
+google_effective[0], google_effective[1], google_effective[2];
+// Meta requested 001 AND verified 101 = effective 001
+effective_rwx
+meta[0], meta[1], meta[2],
+meta_verified[0], meta_verified[1], meta_verified[2],
+meta_effective[0], meta_effective[1], meta_effective[2];
+// ======================================================================
+// 15. FRAME INTEGRITY — NAND3
+// ======================================================================
+qubit[3] frame;
+qubit frame_work;
+qubit frame_nand;
+bit[3] FRAME_STATE;
+bit FRAME_NAND;
+bit FRAME_VALID;
+reset frame;
+reset frame_work;
+reset frame_nand;
+// Frame assignment:
+//
+// frame[2] = JS
+// frame[1] = JSON
+// frame[0] = HTML
+//
+// All three verified = 111
+x frame[2];
+x frame[1];
+x frame[0];
+// NAND3(JS, JSON, HTML)
+gate nand3 a, b, c, work, result {
+ccx a, b, work;
+ccx work, c, result;
+x result;
+ccx a, b, work;
+}
+nand3 frame[2], frame[1], frame[0], frame_work, frame_nand;
+FRAME_STATE = measure frame;
+FRAME_NAND = measure frame_nand;
+FRAME_VALID = !FRAME_NAND;
+// ======================================================================
+// 16. PAYMENT / DELIVERY LATCH
+// ======================================================================
+//
+// q[0] = PAYMENT_VERIFIED
+// q[1] = DELIVERY_CONFIRMED
+//
+// 00 = ⬛️
+// 01 = 🔲
+// 10 = ✔️
+// 11 = ☑️
+//
+// Inputs below are simulated verified states.
+// ======================================================================
+qubit[2] order_previous;
+qubit[2] order_next;
+qubit[2] order_delta;
+bit[2] ORDER_PREVIOUS;
+bit[2] ORDER_NEXT;
+bit[2] ORDER_DELTA;
+bit NODE_FINANCE;
+bit NODE_DELIVERY;
+bit NODE_TAGS;
+reset order_previous;
+reset order_next;
+reset order_delta;
+// Previous state = 01
+// Payment verified, delivery pending.
+x order_previous[0];
+// Next state = 11
+// Payment verified, delivery confirmed.
+x order_next[0];
+x order_next[1];
+// XOR previous and next.
+cx order_previous[0], order_delta[0];
+cx order_next[0], order_delta[0];
+cx order_previous[1], order_delta[1];
+cx order_next[1], order_delta[1];
+ORDER_PREVIOUS = measure order_previous;
+ORDER_NEXT = measure order_next;
+ORDER_DELTA = measure order_delta;
+// ======================================================================
+// 17. BUSINESS NODE TRIGGERS
+// ======================================================================
+NODE_FINANCE = ORDER_DELTA[0];
+NODE_DELIVERY = ORDER_DELTA[1];
+NODE_TAGS = ORDER_DELTA[0] | ORDER_DELTA[1];
+// ======================================================================
+// 18. ADDITIONAL SEMANTIC DELTA
+// ======================================================================
+//
+// Detect changes that do not alter the two-bit latch.
+//
+// Bit 0 = Partial payment / ledger change
+// Bit 1 = Address / route change
+// Bit 2 = Product quantity change
+// ======================================================================
+qubit[3] semantic_delta;
+bit[3] SEMANTIC_DELTA;
+bit NODE_ORDER_CALCULATE;
+reset semantic_delta;
+// Demonstration: payment ledger changed.
+x semantic_delta[0];
+SEMANTIC_DELTA = measure semantic_delta;
+NODE_FINANCE =
+NODE_FINANCE |
+SEMANTIC_DELTA[0];
+NODE_DELIVERY =
+NODE_DELIVERY |
+SEMANTIC_DELTA[1];
+NODE_ORDER_CALCULATE = SEMANTIC_DELTA[2];
+NODE_TAGS =
+NODE_TAGS |
+SEMANTIC_DELTA[0] |
+SEMANTIC_DELTA[1] |
+SEMANTIC_DELTA[2];
+// ======================================================================
+// 19. MASTER SECURITY GATE
+// ======================================================================
+//
+// Security gate inputs:
+//
+// q[0] = IDENTITY_VERIFIED
+// q[1] = RESOURCE_AUTHORIZED
+// q[2] = OPERATOR_APPROVED
+// q[3] = POLICY_VERIFIED
+//
+// All permission checks must pass.
+// ======================================================================
+qubit[4] security;
+qubit security_work1;
+qubit security_work2;
+qubit security_result;
+bit SECURITY_VALID;
+reset security;
+reset security_work1;
+reset security_work2;
+reset security_result;
+// Example host-verified input mask: 1111
+x security[0];
+x security[1];
+x security[2];
+x security[3];
+// Reversible AND4
+ccx security[0], security[1], security_work1;
+ccx security[2], security[3], security_work2;
+ccx security_work1, security_work2, security_result;
+// Uncompute intermediate work qubits.
+ccx security[2], security[3], security_work2;
+ccx security[0], security[1], security_work1;
+SECURITY_VALID = measure security_result;
+// ======================================================================
+// 20. READ / WRITE / EXECUTE OUTPUT
+// ======================================================================
+LINUX_RWX = measure linux;
+GOOGLE_RWX = measure google;
+META_RWX = measure meta;
+LINUX_DELTA = measure linux_delta;
+GOOGLE_DELTA = measure google_delta;
+META_DELTA = measure meta_delta;
+LINUX_EFFECTIVE = measure linux_effective;
+GOOGLE_EFFECTIVE = measure google_effective;
+META_EFFECTIVE = measure meta_effective;
+// ======================================================================
+// 21. FUNCTIONAL DISPATCH
+// ======================================================================
+bit LINUX_READ;
+bit LINUX_WRITE;
+bit LINUX_EXECUTE;
+bit GOOGLE_READ;
+bit GOOGLE_WRITE;
+bit GOOGLE_EXECUTE;
+bit META_READ;
+bit META_WRITE;
+bit META_EXECUTE;
+bit MARSHAL_READY;
+MARSHAL_READY = FRAME_VALID & SECURITY_VALID;
+LINUX_READ = MARSHAL_READY & LINUX_EFFECTIVE[2];
+LINUX_WRITE = MARSHAL_READY & LINUX_EFFECTIVE[1];
+LINUX_EXECUTE = MARSHAL_READY & LINUX_EFFECTIVE[0];
+GOOGLE_READ = MARSHAL_READY & GOOGLE_EFFECTIVE[2];
+GOOGLE_WRITE = MARSHAL_READY & GOOGLE_EFFECTIVE[1];
+GOOGLE_EXECUTE = MARSHAL_READY & GOOGLE_EFFECTIVE[0];
+META_READ = MARSHAL_READY & META_EFFECTIVE[2];
+META_WRITE = MARSHAL_READY & META_EFFECTIVE[1];
+META_EXECUTE = MARSHAL_READY & META_EFFECTIVE[0];
+// ======================================================================
+// 22. REVOKE ALL LOCAL REQUESTED PERMISSIONS
+// ======================================================================
+//
+// Classical equivalent:
+//
+// XOR EAX, EAX
+//
+// Quantum CX cannot use the same qubit as control and target.
+// RESET is used instead. RESET is non-unitary.
+// ======================================================================
+reset linux;
+LINUX_CLEARED = measure linux;
+// ======================================================================
+// 23. FINAL OUTPUT
+// ======================================================================
+//
+// PROVIDER | PREVIOUS | MASK | REQUESTED | VERIFIED | EFFECTIVE
+// ---------+----------+------+-----------+----------+----------
+// LINUX    |   110    | 001  |    111    |   110    |    110
+// GOOGLE   |   100    | 010  |    110    |   100    |    100
+// META     |   101    | 100  |    001    |   101    |    001
+//
+// FRAME_STATE          = 111
+// FRAME_NAND           = 0
+// FRAME_VALID          = 1
+//
+// ORDER_PREVIOUS       = 01
+// ORDER_NEXT           = 11
+// ORDER_DELTA          = 10
+//
+// NODE_FINANCE         = 1
+// NODE_DELIVERY        = 1
+// NODE_TAGS            = 1
+// NODE_ORDER_CALCULATE = 0
+//
+// SECURITY_VALID       = 1
+// MARSHAL_READY        = 1
+//
+// LINUX_CLEARED        = 000
+//
+// ======================================================================
+// ARCHITECTURE
+// ======================================================================
+//
+// QASM()
+//   ├── X()
+//   ├── CX()
+//   ├── CCX()
+//   ├── XOR_RWX()
+//   ├── DELTA_RWX()
+//   ├── EFFECTIVE_RWX()
+//   ├── NAND3()
+//   ├── SECURITY_GATE()
+//   └── MEASURE()
+//
+// TSCH -> QASM -> MEASUREMENT -> JSON -> JS -> HTML
+//
+// Classical host must enforce actual permissions,
+// execute approved adapters and persist events.
+//
+// No root.
+// No automatic credential changes.
+// No actual provider operations.
+// No customer data in quantum registers.
+// Simulation results expected from ideal basis-state execution.
+// Circuit execution and importer compatibility not yet tested.
+//
+// ======================================================================
+// EOF — YASHIR QUANTUM PERMISSION FRAME v1.0
+// ======================================================================

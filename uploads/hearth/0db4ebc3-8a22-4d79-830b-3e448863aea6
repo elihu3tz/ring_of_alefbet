@@ -1,0 +1,27 @@
+-- elfhead.hs - print the ELF header of each file.  Usage: runghc elfhead.hs FILE...
+import qualified Data.ByteString as B
+import Numeric (showHex)
+import System.Environment (getArgs)
+
+le :: B.ByteString -> Int -> Int -> Int
+le d o n = B.foldr (\w a -> a * 256 + fromIntegral w) 0 (B.take n (B.drop o d))
+
+hex2 :: Int -> String
+hex2 v = let s = showHex v "" in if length s < 2 then '0' : s else s
+
+mach :: Int -> String
+mach 0x3e = "x86_64"
+mach 0xb7 = "aarch64"
+mach m = "0x" ++ showHex m ""
+
+main :: IO ()
+main = getArgs >>= mapM_ (\f -> do
+  d <- B.readFile f
+  if B.length d < 64 || B.take 4 d /= B.pack [0x7f, 0x45, 0x4c, 0x46] then putStrLn (f ++ "|NOT_ELF") else do
+    putStrLn (f ++ "|" ++ mach (le d 18 2) ++ "|size=" ++ show (B.length d))
+    putStrLn (unwords (map (hex2 . fromIntegral) (B.unpack (B.take 20 d))))
+    putStrLn ("type " ++ show (le d 16 2) ++ " mach 0x" ++ showHex (le d 18 2) ""
+      ++ " entry 0x" ++ showHex (le d 24 8) "" ++ " phoff " ++ show (le d 32 8)
+      ++ " shoff 0x" ++ showHex (le d 40 8) "" ++ " ehsize " ++ show (le d 52 2)
+      ++ " phentsize " ++ show (le d 54 2) ++ " phnum " ++ show (le d 56 2)
+      ++ " shentsize " ++ show (le d 58 2)))

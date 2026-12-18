@@ -1,0 +1,42 @@
+; SPDX-License-Identifier: Apache-2.0
+; SCH-GITIGNORE-GATES: the .gitignore as a Hadamard matrix with gates, as Elihu stated it
+; (message 2026-12-17 15:56Z). Every @ value below is his statement; anything he did not
+; state is U and listed under OPEN. Nothing here picks a value.
+.WRITING GITIGNORE_GATES
+    @OPERANDS = (GITIGNORE, REPO)              ; gates act on the gitignore and the repo together
+    @OUTCOME_DOMAIN = {T, F, B, U}             ; T possible, F impossible, B both at once (declared), U not decided
+    @B_SEMANTICS = U                           ; "both at once" is declared as a value; its algebra is not stated
+    .WRITING GATES
+        @NAND = DEFINED_FOR_EVERY_IDENT
+        @NOT  = DEFINED_FOR_EVERY_IDENT
+        @XOR  = ACTIVE_ONLY_AT_IDENT_2
+        @AND  = ACTIVE_ONLY_AT_IDENT_2
+        @NOT_SCOPE = BETWEEN_TWO_REPOS_ONLY    ; never on a single repo
+        @NOT_RELATES = (NAND, {XOR, AND})      ; "NOT is defined between NAND and XOR and AND"
+    .END
+    .WRITING CLASSIFY
+        @IF_NAND_WORKS = GITIGNORE
+        @IF_XOR_WORKS  = GITHISTORY
+        @IF_AND_WORKS  = GITHISTORY
+    .END
+    .WRITING HADAMARD
+        #ORDER = U
+        @MATRIX = U
+        @MAPPING_TO_GATES = U
+        @NOTE = "facts checked, not chosen: an order-2 Hadamard exists, order 3 does not; Sylvester H2[a][b] = (-1)^(a AND b)"
+    .END
+    .WRITING IDENT
+        @DOMAIN = U                            ; the model quantifies over all integers
+        @PACK_IDENT = 8                        ; SCH-LEDGER.ymlc.pack architecture.ident, layer-cache @ident
+    .END
+    .WRITING OPEN
+        @Q1 = "what B (both at once) does under each gate, and how a result of B is classified"
+        @Q2 = "which Hadamard matrix (order, entries) and how its rows/columns map onto NAND, XOR, AND, NOT"
+        @Q3 = "what bit of the gitignore and what bit of the repo a gate reads (per path? ignored / present in history?)"
+        @Q4 = "if NAND and XOR (or AND) both work at ident 2, is the result gitignore, githistory, or both (B)?"
+        @Q5 = "what 'NOT between NAND and XOR/AND' means: NOT(NAND)=AND holds bit by bit, NOT(NAND)=XOR does not (a=b=1)"
+        @Q6 = "what an inactive gate (XOR/AND at ident != 2) returns: F, U, or no value"
+        @Q7 = "the domain of ident (the pack and the cache use 8, where XOR and AND are inactive)"
+        @Q8 = "how NOT between two repos reads its operands: which repo is first, and what each contributes"
+    .END
+.END

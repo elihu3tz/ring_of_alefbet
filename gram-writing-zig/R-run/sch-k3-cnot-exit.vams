@@ -1,0 +1,138 @@
+`include "disciplines.vams"
+// Behavioral Verilog-AMS model. Not a transistor-level simulation.
+// Plugin K3 voltage domain: F=0, U=1.65, T=3.3 V.
+// Proof, gate outputs, exit bits and n6..n8 use 0/1.8 V.
+// No implicit conversion of U to true. Echo is local RC, not external ACK.
+module sch_k3_cnot_exit_ams(proof, plugin, skills, registered, mcp, hooks, auth, wake, exit_override, exit_in, gate_bits, exit_status, plugin_delta, plugin_valid, plugin_root, plugin_nand_root, plugin_idle, plugin_active, echo, n6, n7, n8, e00, e01, e02, e7e, e7f, e80, e82, e89, e8f, efe, eff, e03_7d);
+ input [5:0] proof; electrical [5:0] proof;
+ input [7:0] exit_in; electrical [7:0] exit_in;
+ input plugin, skills, registered, mcp, hooks, auth, wake, exit_override; electrical plugin, skills, registered, mcp, hooks, auth, wake, exit_override;
+ output [23:0] gate_bits; electrical [23:0] gate_bits;
+ output [7:0] exit_status; electrical [7:0] exit_status;
+ output plugin_delta, plugin_valid, plugin_root, plugin_nand_root, plugin_idle, plugin_active, echo, n6, n7, n8, e00, e01, e02, e7e, e7f, e80, e82, e89, e8f, efe, eff, e03_7d; electrical plugin_delta, plugin_valid, plugin_root, plugin_nand_root, plugin_idle, plugin_active, echo, n6, n7, n8, e00, e01, e02, e7e, e7f, e80, e82, e89, e8f, efe, eff, e03_7d;
+ parameter real VLOG=1.8, VK3=3.3, TR=1n;
+ integer p0,p1,p2,p3,p4,p5;
+ integer g0,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20,g21,g22,g23;
+ integer qplugin,qmcp,qauth,qwake,valid_k,root_k,idle_k,active_k,result_b,not_b,activation_b,exit_b;
+ analog function integer k3;
+    input value,rail;
+    real value,rail;
+    begin
+      if(value > 0.75*rail) k3=2;
+      else if(value < 0.25*rail) k3=0;
+      else k3=1;
+    end
+ endfunction
+ analog function integer kmin;
+    input x,y;
+    integer x,y;
+    begin kmin=(x<y)?x:y; end
+ endfunction
+ analog begin
+   p0=(V(proof[0])>0.75*VLOG);
+   p1=(V(proof[1])>0.75*VLOG);
+   p2=(V(proof[2])>0.75*VLOG);
+   p3=(V(proof[3])>0.75*VLOG);
+   p4=(V(proof[4])>0.75*VLOG);
+   p5=(V(proof[5])>0.75*VLOG);
+   g0=!(p0 && p1);
+   g1=!(g0 && g0);
+   g2=!(g1 && p2);
+   g3=!(g2 && g2);
+   g4=!(g3 && p3);
+   g5=!(g4 && g4);
+   g6=!(g5 && p4);
+   g7=!(g6 && g6);
+   g8=!(g7 && p5);
+   g9=!(g8 && g8);
+   g10=!(g9 && g9);
+   g11=!(g10 && g10);
+   g12=!(g11 && g11);
+   g13=!(g12 && g12);
+   g14=!(g13 && g13);
+   g15=!(g14 && g14);
+   g16=!(g15 && g15);
+   g17=!(g16 && g16);
+   g18=!(g17 && g17);
+   g19=!(g18 && g18);
+   g20=!(g19 && g19);
+   g21=!(g20 && g20);
+   g22=!(g21 && g21);
+   g23=!(g22 && g22);
+   qplugin=k3(V(plugin),VK3); qmcp=k3(V(mcp),VK3);
+   qauth=k3(V(auth),VK3); qwake=k3(V(wake),VK3);
+   valid_k=kmin(kmin(qplugin,qmcp),qauth);
+   root_k=kmin(valid_k,qwake);
+   idle_k=kmin(valid_k,2-qwake);
+   active_k=(root_k==2);
+   result_b=g11 && active_k;
+   not_b=!result_b;
+   activation_b=!not_b;
+   exit_b=not_b;
+   if(V(exit_override)>0.75*VLOG) begin
+      exit_b=0;
+      if(V(exit_in[0])>0.75*VLOG) exit_b=exit_b+1;
+      if(V(exit_in[1])>0.75*VLOG) exit_b=exit_b+2;
+      if(V(exit_in[2])>0.75*VLOG) exit_b=exit_b+4;
+      if(V(exit_in[3])>0.75*VLOG) exit_b=exit_b+8;
+      if(V(exit_in[4])>0.75*VLOG) exit_b=exit_b+16;
+      if(V(exit_in[5])>0.75*VLOG) exit_b=exit_b+32;
+      if(V(exit_in[6])>0.75*VLOG) exit_b=exit_b+64;
+      if(V(exit_in[7])>0.75*VLOG) exit_b=exit_b+128;
+   end
+   V(plugin_delta)<+transition(VK3*(abs(V(plugin))>0.1),0,TR);
+   V(plugin_valid)<+transition(VK3*valid_k/2.0,0,TR);
+   V(plugin_root)<+transition(VK3*root_k/2.0,0,TR);
+   V(plugin_nand_root)<+transition(VK3*(2-root_k)/2.0,0,TR);
+   V(plugin_idle)<+transition(VK3*idle_k/2.0,0,TR);
+   V(plugin_active)<+transition(VK3*active_k,0,TR);
+   I(echo)<+(V(echo)-V(plugin_active))/10000.0+V(echo)/1000000.0+10n*ddt(V(echo));
+   V(n6)<+transition(VLOG*result_b,0,TR);
+   V(n7)<+transition(VLOG*not_b,0,TR);
+   V(n8)<+transition(VLOG*activation_b,0,TR);
+   V(gate_bits[0])<+transition(VLOG*g0,0,TR);
+   V(gate_bits[1])<+transition(VLOG*g1,0,TR);
+   V(gate_bits[2])<+transition(VLOG*g2,0,TR);
+   V(gate_bits[3])<+transition(VLOG*g3,0,TR);
+   V(gate_bits[4])<+transition(VLOG*g4,0,TR);
+   V(gate_bits[5])<+transition(VLOG*g5,0,TR);
+   V(gate_bits[6])<+transition(VLOG*g6,0,TR);
+   V(gate_bits[7])<+transition(VLOG*g7,0,TR);
+   V(gate_bits[8])<+transition(VLOG*g8,0,TR);
+   V(gate_bits[9])<+transition(VLOG*g9,0,TR);
+   V(gate_bits[10])<+transition(VLOG*g10,0,TR);
+   V(gate_bits[11])<+transition(VLOG*g11,0,TR);
+   V(gate_bits[12])<+transition(VLOG*g12,0,TR);
+   V(gate_bits[13])<+transition(VLOG*g13,0,TR);
+   V(gate_bits[14])<+transition(VLOG*g14,0,TR);
+   V(gate_bits[15])<+transition(VLOG*g15,0,TR);
+   V(gate_bits[16])<+transition(VLOG*g16,0,TR);
+   V(gate_bits[17])<+transition(VLOG*g17,0,TR);
+   V(gate_bits[18])<+transition(VLOG*g18,0,TR);
+   V(gate_bits[19])<+transition(VLOG*g19,0,TR);
+   V(gate_bits[20])<+transition(VLOG*g20,0,TR);
+   V(gate_bits[21])<+transition(VLOG*g21,0,TR);
+   V(gate_bits[22])<+transition(VLOG*g22,0,TR);
+   V(gate_bits[23])<+transition(VLOG*g23,0,TR);
+   V(exit_status[0])<+transition(VLOG*((exit_b>>0)&1),0,TR);
+   V(exit_status[1])<+transition(VLOG*((exit_b>>1)&1),0,TR);
+   V(exit_status[2])<+transition(VLOG*((exit_b>>2)&1),0,TR);
+   V(exit_status[3])<+transition(VLOG*((exit_b>>3)&1),0,TR);
+   V(exit_status[4])<+transition(VLOG*((exit_b>>4)&1),0,TR);
+   V(exit_status[5])<+transition(VLOG*((exit_b>>5)&1),0,TR);
+   V(exit_status[6])<+transition(VLOG*((exit_b>>6)&1),0,TR);
+   V(exit_status[7])<+transition(VLOG*((exit_b>>7)&1),0,TR);
+   V(e00)<+transition(VLOG*(exit_b==0),0,TR);
+   V(e01)<+transition(VLOG*(exit_b==1),0,TR);
+   V(e02)<+transition(VLOG*(exit_b==2),0,TR);
+   V(e7e)<+transition(VLOG*(exit_b==126),0,TR);
+   V(e7f)<+transition(VLOG*(exit_b==127),0,TR);
+   V(e80)<+transition(VLOG*(exit_b==128),0,TR);
+   V(e82)<+transition(VLOG*(exit_b==130),0,TR);
+   V(e89)<+transition(VLOG*(exit_b==137),0,TR);
+   V(e8f)<+transition(VLOG*(exit_b==143),0,TR);
+   V(efe)<+transition(VLOG*(exit_b==254),0,TR);
+   V(eff)<+transition(VLOG*(exit_b==255),0,TR);
+   V(e03_7d)<+transition(VLOG*(exit_b>=3 && exit_b<=125),0,TR);
+ end
+endmodule

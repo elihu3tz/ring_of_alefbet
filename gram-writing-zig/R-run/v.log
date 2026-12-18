@@ -1,0 +1,2 @@
+PASS: 64 CNOT vectors, 960 gate comparisons, 256 exit values, K3 recovery/fail-closed.
+sch-k3-cnot-exit.v:109: $finish called at 327000 (1ps)

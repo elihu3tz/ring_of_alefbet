@@ -1,0 +1,180 @@
+#!/bin/tcsh -f
+# ============================================================
+# SCH-K3 / PLUMBING / STACK(3) x HELPER(1)
+# STACK   : environment | inode | not(inode)      one agent per layer
+# HELPER  : vertical, cuts all three              handshake + main
+# PEER    : claude                                reached through helper only
+# MEMORY  : mos.fet , fet.mos                     per channel
+# USAGE   : tcsh -f SCH-PLUMBING.tcsh [ROOT] [--write]
+# EXIT    : T=0  F=125  U=2
+# ============================================================
+setenv LC_ALL C
+
+set IDENT_GLOBAL  = 8
+set IDENT_LAYER   = 2
+set IDENT_HELPER  = U
+
+set NAMES   = ( environment inode "not(inode)" )
+set DIRS    = ( environment inode not-inode )
+set HELPER  = helper
+set MAIN    = main
+set PEER    = claude
+set MEMORY  = ( mos.fet fet.mos )
+
+set AUTHORIZATION = U
+set WRITE         = 0
+set ROOT          = .
+set ZERO          = 0000000000000000000000000000000000000000
+set EMPTY         = e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+
+foreach a ( $argv )
+    if ( "$a" == "--write" ) then
+        set WRITE = 1
+    else
+        set ROOT = "$a"
+    endif
+end
+
+if ( ! -d "$ROOT" ) then
+    echo "CHNK|guard|root|read|$ROOT|U|NOT_A_DIRECTORY"
+    exit 2
+endif
+set ROOT = `cd "$ROOT" && pwd`
+
+# ── 1. MEMORY ────────────────────────────────────────
+# a channel offers both files or its memory is U
+
+set MOS   = ( U U U )
+set FET   = ( U U U )
+set STATE = ( U U U )
+
+set i = 1
+while ( $i <= 3 )
+    set d = "$ROOT/$DIRS[$i]"
+    if ( -f "$d/mos.fet" ) set MOS[$i] = `git hash-object "$d/mos.fet"`
+    if ( -f "$d/fet.mos" ) set FET[$i] = `git hash-object "$d/fet.mos"`
+    if ( "$MOS[$i]" != U && "$FET[$i]" != U ) set STATE[$i] = T
+    echo "CHNK|guard|$NAMES[$i]|memory|mos.fet|`if ( $MOS[$i] == U ) echo U``if ( $MOS[$i] != U ) echo T`|$MOS[$i]"
+    echo "CHNK|guard|$NAMES[$i]|memory|fet.mos|`if ( $FET[$i] == U ) echo U``if ( $FET[$i] != U ) echo T`|$FET[$i]"
+    @ i++
+end
+
+# ── 2. HANDSHAKE : channel <-> helper ────────────────
+# SYN = channel offers mos.fet , ACK = helper answers on fet.mos
+
+set i = 1
+while ( $i <= 3 )
+    echo "CHNK|guard|$HELPER|syn|$NAMES[$i]|$STATE[$i]|mos.fet=$MOS[$i]"
+    echo "CHNK|guard|$HELPER|ack|$NAMES[$i]|$STATE[$i]|fet.mos=$FET[$i]"
+    echo "CHNK|guard|$NAMES[$i]|connect|$NAMES[$i]->$HELPER|$STATE[$i]|refs/$HELPER/$DIRS[$i];ident=$IDENT_LAYER"
+    @ i++
+end
+
+# ── 3. DIRECT EDGES : none ───────────────────────────
+
+set i = 1
+while ( $i <= 3 )
+    set j = 1
+    while ( $j <= 3 )
+        if ( $i != $j ) echo "CHNK|guard|$NAMES[$i]|direct|$NAMES[$i]->$NAMES[$j]|F|BLOCKED;ONLY_THROUGH_$HELPER"
+        @ j++
+    end
+    echo "CHNK|guard|$NAMES[$i]|direct|$NAMES[$i]->$PEER|F|BLOCKED;ONLY_THROUGH_$HELPER"
+    @ i++
+end
+
+# ── 4. ROUTES : channel -> helper -> channel ─────────
+# KAND : F wins , then U , else T
+
+set i = 1
+while ( $i <= 3 )
+    set j = 1
+    while ( $j <= 3 )
+        if ( $i != $j ) then
+            set r = T
+            foreach s ( $STATE[$i] $STATE[$j] )
+                if ( "$s" == F ) set r = F
+                if ( "$s" == U && "$r" != F ) set r = U
+            end
+            echo "CHNK|guard|$HELPER|route|$NAMES[$i]->$HELPER->$NAMES[$j]|$r|mos.fet=$MOS[$i];fet.mos=$FET[$i]"
+        endif
+        @ j++
+    end
+    @ i++
+end
+
+# ── 5. COMPLEMENT : helper -> claude ─────────────────
+# the channel hands (mos.fet , fet.mos) ; the helper hands the swapped pair
+
+set i = 1
+while ( $i <= 3 )
+    echo "CHNK|guard|$HELPER|complement|$NAMES[$i]->$HELPER->$PEER|$STATE[$i]|refs/$PEER/$DIRS[$i];mos.fet=$FET[$i];fet.mos=$MOS[$i]"
+    @ i++
+end
+
+# ── 6. MAIN ──────────────────────────────────────────
+
+set BINDING = T
+foreach s ( $STATE )
+    if ( "$s" == F ) set BINDING = F
+    if ( "$s" == U && "$BINDING" != F ) set BINDING = U
+end
+echo "CHNK|guard|$HELPER|main|refs/heads/$MAIN|$BINDING|handshake=3;ident=$IDENT_HELPER;global=$IDENT_GLOBAL"
+
+# ── 7. PLUMBING : written only with T , T and --write ─
+
+set EXECUTION = NOT_RUN
+if ( $WRITE == 1 && "$AUTHORIZATION" == T && "$BINDING" == T ) then
+    set LINKS = ""
+    set i = 1
+    while ( $i <= 3 )
+        set d = "$ROOT/$DIRS[$i]"
+        set b1 = `git -C "$ROOT" hash-object -w "$d/mos.fet"`
+        set b2 = `git -C "$ROOT" hash-object -w "$d/fet.mos"`
+        set t  = `printf '100644 blob %s\tfet.mos\n100644 blob %s\tmos.fet\n' $b2 $b1 | git -C "$ROOT" mktree`
+        if ( "$b1" == "" || "$b2" == "" || "$t" == "" ) exit 125
+        set c  = `git -C "$ROOT" commit-tree $t -m "$NAMES[$i]"`
+        if ( "$c" == "" ) exit 125
+        git -C "$ROOT" update-ref refs/heads/$DIRS[$i] $c $ZERO || exit 125
+        git -C "$ROOT" update-ref refs/$HELPER/$DIRS[$i] $c $ZERO || exit 125
+        set tx = `printf '100644 blob %s\tfet.mos\n100644 blob %s\tmos.fet\n' $b1 $b2 | git -C "$ROOT" mktree`
+        if ( "$tx" == "" ) exit 125
+        set cx = `git -C "$ROOT" commit-tree $tx -m "$HELPER complement $NAMES[$i]"`
+        if ( "$cx" == "" ) exit 125
+        git -C "$ROOT" update-ref refs/$PEER/$DIRS[$i] $cx $ZERO || exit 125
+        set LINKS = "$LINKS $cx"
+        echo "CHNK|guard|$NAMES[$i]|update-ref|refs/$HELPER/$DIRS[$i]|T|$c"
+        echo "CHNK|guard|$HELPER|update-ref|refs/$PEER/$DIRS[$i]|T|$cx"
+        @ i++
+    end
+    set k = `git -C "$ROOT" hash-object -w -t blob /dev/null`
+    set L = ( $LINKS )
+    set tm = `printf '100644 blob %s\t.gitkeep\n160000 commit %s\t%s\n160000 commit %s\t%s\n160000 commit %s\t%s\n' $k $L[1] $DIRS[1] $L[2] $DIRS[2] $L[3] $DIRS[3] | git -C "$ROOT" mktree`
+    if ( "$k" == "" || "$tm" == "" ) exit 125
+    set cm = `git -C "$ROOT" commit-tree $tm -m "$HELPER $MAIN"`
+    if ( "$cm" == "" ) exit 125
+    git -C "$ROOT" update-ref refs/heads/$MAIN $cm $ZERO || exit 125
+    echo "CHNK|guard|$HELPER|update-ref|refs/heads/$MAIN|T|$cm"
+    set EXECUTION = RAN
+endif
+
+# ── ROOT ─────────────────────────────────────────────
+
+echo "IDENT=$IDENT_GLOBAL"
+echo "STACK=$NAMES"
+echo "HELPER=$HELPER"
+echo "PEER=$PEER"
+echo "MAIN=$MAIN"
+echo "BINDING=$BINDING"
+echo "AUTHORIZATION=$AUTHORIZATION"
+echo "WRITE=$WRITE"
+echo "EXECUTION=$EXECUTION"
+
+switch ( "$BINDING" )
+    case T:
+        exit 0
+    case F:
+        exit 125
+    case U:
+        exit 2
+endsw

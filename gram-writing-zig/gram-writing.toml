@@ -1,0 +1,38 @@
+[boilerplate]
+schema = "gram.writing/v1"
+ident = 2
+encoding = "UTF-8"
+
+[writing]
+first_line = "DIRECT_ANSWER"
+paragraphs = "SHORT"
+multiple_parts = "BOLD_LABELS"
+error_acknowledgment = "ONE_SENTENCE"
+
+[memory]
+path = "MEMORY.md"
+format = "MARKDOWN"
+fields = ["date", "user_quote", "agent_note"]
+agent_note_optional = true
+scope = "LOCAL"
+
+[memory.provenance]
+git = false
+sha = "U"
+ref = "U"
+trace = "U"
+
+[logic]
+U = 0b00
+B = 0b01
+F = 0b10
+T = 0b11
+
+[observation]
+writing_template = "T"
+memory_reported = "T"
+memory_verified = "U"
+global_persistence = "U"
+
+[execution]
+auto_activate = false

@@ -1,0 +1,24 @@
+@prefix gw:   <urn:gram:writing:v1#> .
+@prefix toml: <urn:gram:writing:v1:toml#> .
+@prefix mmd:  <urn:gram:writing:v1:mmd#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+gw:links a rdfs:Class ; rdfs:label "link from a CLAUDE.mmd node to a gram-writing.toml key" .
+
+mmd:template      gw:toml toml:boilerplate ;          gw:file "gram-writing.toml" .
+mmd:code          gw:file "gram_writing.zig" .
+mmd:first_line    gw:toml toml:writing.first_line ;    gw:value "DIRECT_ANSWER" .
+mmd:paragraphs    gw:toml toml:writing.paragraphs ;    gw:value "SHORT" .
+mmd:multiple_parts gw:toml toml:writing.multiple_parts ; gw:value "BOLD_LABELS" .
+mmd:error_ack     gw:toml toml:writing.error_acknowledgment ; gw:value "ONE_SENTENCE" .
+mmd:mem_file      gw:toml toml:memory.path , toml:memory.format , toml:memory.scope , toml:memory.provenance.git .
+mmd:mem_fields    gw:toml toml:memory.fields , toml:memory.agent_note_optional .
+mmd:U             gw:toml toml:logic.U ; gw:value "0b00" .
+mmd:B             gw:toml toml:logic.B ; gw:value "0b01" .
+mmd:F             gw:toml toml:logic.F ; gw:value "0b10" .
+mmd:T             gw:toml toml:logic.T ; gw:value "0b11" .
+mmd:auto          gw:toml toml:execution.auto_activate ; gw:value "false" .
+mmd:mem_append    gw:toml "F" .
+mmd:run_test      gw:toml "F" .
+mmd:run_check     gw:toml "F" .
+mmd:run_remember  gw:toml "F" .

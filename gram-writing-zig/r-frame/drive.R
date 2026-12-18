@@ -1,0 +1,7 @@
+source(commandArgs(TRUE)[1])
+cat("names:", names(FRAME), "\n")
+for (k in names(FRAME)) cat(sprintf("%s|chars=%d|lines=%d\n", k, nchar(FRAME[[k]]), length(strsplit(FRAME[[k]], "\n")[[1]])))
+writeLines(FRAME$tail, "appsscript.json")
+cat("tail -> appsscript.json\n")
+ids <- c(jl=regmatches(FRAME$jl, regexpr("libfile_[A-Za-z0-9_-]+", FRAME$jl)), python=regmatches(FRAME$python, regexpr("libfile_[A-Za-z0-9_-]+", FRAME$python)))
+print(ids)

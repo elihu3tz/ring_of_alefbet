@@ -1,0 +1,6 @@
+args <- c("-I","/tmp/ssemr/src/seq.ssem","--verify","--run")
+rc1 <- system2("python3", args)
+cat("rc_base=", rc1, "\n")
+args2 <- c("-I","/tmp/ssemr/src/seq.ssem","--run","--append","/mnt/project-files/gram-writing-zig/r-frame/full.txt","/mnt/project-files/gram-writing-zig/r-frame/sch.R","/mnt/project-files/gram-writing-zig/r-frame/Node.jl")
+rc2 <- system2("python3", args2)
+cat("rc_append_r=", rc2, "\n")

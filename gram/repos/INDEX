@@ -1,0 +1,36 @@
+# repo	file	blob	commit
+repos/src/HEAD.git	src/HEAD.git	e402b63055d6739721fa42c78c46b9871f3128e8	74c71afdbab6b53eb2200f89c63ecdf4208844a6
+repos/src/SCH-OBSERVE.smtv	src/SCH-OBSERVE.smtv	cd562ad6ba693aed08eef1f73578fba6068ac3fa	a35e3500f7d6a363d8aadd13919985caa547cad2
+repos/src/SCH-VERTICAL.smt	src/SCH-VERTICAL.smt	78f7093c0704173362b29e49b6ee6f17a83f64fc	fba459b0dbf74feb2809058376160103072550f5
+repos/GRAM/.own	GRAM/.own	6974945af4b42126cdf5e5708f1b020a15aba2b0	960781f7e9cd117af36281633bb4307f6d2ba8fe
+repos/GRAM/BIGRAM/.own	GRAM/BIGRAM/.own	41d6b53002c3d41239e30ab59203368f5b43b356	78ef3186fc7aadee48ec4ba442ec71bfba54f830
+repos/GRAM/BIGRAM/TRIGRAM/.gitignore	GRAM/BIGRAM/TRIGRAM/.gitignore	8b137891791fe96927ad78e64b0aad7bded08bdc	c9cce3a020f581a3b10190484ea709f0b83533b1
+repos/GRAM/BIGRAM/TRIGRAM/.own	GRAM/BIGRAM/TRIGRAM/.own	6688124f76b750cd826fd588737820cd72dda35b	fd34a4f99cc1704c71ddf4a7858bf2d891c01b12
+repos/GRAM/BIGRAM/TRIGRAM/bubble1	GRAM/BIGRAM/TRIGRAM/bubble1	d2852365875d1bd8fd0b44f311992809bba89aee	aa6f1dd4ae14fcd79e3b95c7eec7679328d9aa6f
+repos/GRAM/BIGRAM/TRIGRAM/bubble2	GRAM/BIGRAM/TRIGRAM/bubble2	a17ab73c1661d078d81340d6406eb096dd5dac6d	a2a4fc4f2097a2dcda6ab59012de131015330c10
+repos/GRAM/BIGRAM/UNIGRAM/.own	GRAM/BIGRAM/UNIGRAM/.own	1495923be5745b6cfa9f7f901c11f46a38fd6269	b334c4f1e46cc04215fefb70a547c7ccc990adfb
+repos/assert/SCH-OBSERVE-HEAD.ar	assert/SCH-OBSERVE-HEAD.ar	2332990a4d6c3f9e26cf5e3bd0dc5733700dd1c7	2840bf770f30d2331379a832a536ea2287c55553
+repos/meta/inputs/SCH-K3.asm	meta/inputs/SCH-K3.asm	2caac70ba18c694f919093c8b62fc9e6753ef3f1	425e4f90b1a5e20e46d421eaf6b900036773aec2
+repos/meta/inputs/SCH-LEDGER.action.yml	meta/inputs/SCH-LEDGER.action.yml	40f290a9d985e40bb014cee0d57bce86d46c4af3	d246e5f0bc1a919f99894880ea44634b063a5cee
+repos/meta/inputs/SCH-LEDGER.ymlc.pack	meta/inputs/SCH-LEDGER.ymlc.pack	7f8417a9620d27a8ea79d5d94bd34ee13d47debe	524dab697609f3c798b51647d7839df9b7240e36
+repos/meta/inputs/claude-trace.ymlc	meta/inputs/claude-trace.ymlc	b40c73ca334ba7713c3dea4cf0c1c021e3bd746a	1052d56338aefecd2421c59ee5ab4caa5ee21754
+repos/meta/inputs/gram-logic.jsonl	meta/inputs/gram-logic.jsonl	9d7f06c5d17be5becccbd13e6a126d8d8b052ed7	102b1ce909af03dbfc7ec72a8e82c7ea340de596
+repos/meta/inputs/layer-cache.h8 3	meta/inputs/layer-cache.h8 3	9f89e8fc3c53a9cfa42cef00c0484addb37740c3	361314abab6d819f98a23bd02f2f866bb06a999f
+repos/meta/inputs/monad.sm	meta/inputs/monad.sm	0b1400f55d43e1e6de149a4b33460d666b334f1e	e180ceeb0edab6167d9891151f122b184594c81e
+repos/meta/inputs/operand.trl 2	meta/inputs/operand.trl 2	2fa392c6329a67454897e75eeec04bdac908b1ea	420cc24907b0f3d9721b69f59a0c919c3dd29c15
+repos/meta/inputs/voltage_S.events	meta/inputs/voltage_S.events	f03a33d1620091e4f88ecac231a3bee797187315	f0cf5943581cb0c23a048acc24176e2db87b0610
+repos/meta/inputs/ymlc.pack 4	meta/inputs/ymlc.pack 4	ac627d3610d82dfb689b5d8d2b37c65c7c212760	d9d9a5e23de372bb443e8ba7bd58b69004fec063
+repos/control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc	control-center/ipycnb/echo-ring/__pycache__/helix.cpython-312.pyc	f8bf27484377dadb4d5e8eae8842b34894d48fe9	6170069eb0496d526e1317b74d004399d02890fd
+repos/helper/handshake/chnk-handshake.xmlc	helper/handshake/chnk-handshake.xmlc	03e3fc945621e1a25ea685a93ae9fb36bc250297	482c3bb5a67ce591e455f3d87c83356317fb4c86
+repos/helper/handshake/unpack.sh	helper/handshake/unpack.sh	4249d83d30ea5b882951f1589408e6f0ef4cc83b	9646093cefdea05467803d6dac10fad0e4c3eefe
+repos/meta/gates/SCH-GITIGNORE-GATES.els	meta/gates/SCH-GITIGNORE-GATES.els	bb1bad90f702c7a9f30f82990b5f59e557fecc56	adac835d265b1ff4b0f61ac2fa48ff59d4bfd5c2
+repos/meta/gates/SCH-GITIGNORE-GATES.smt2	meta/gates/SCH-GITIGNORE-GATES.smt2	cb0dfd50fbc4dee99fbefdd0c46c58ed0ce43c91	bfb5b5b507c6d873dad359d5f63a7ac7068bda53
+repos/meta/ring/SCH-RING-RATIOS.els	meta/ring/SCH-RING-RATIOS.els	7b6af88abaf78a4ab2e061e47ca95ee5bf164534	840601c069394d71f04541a6eb8a3e281c2a9aa6
+repos/meta/ring/SCH-RING-RATIOS.smt2	meta/ring/SCH-RING-RATIOS.smt2	523e07c6bab0fd9b8e73d7362cce18a5db3b5f24	8709354734804352f998bb256ddab953933de876
+repos/LICENSE	LICENSE	d645695673349e3947e8e5ae42332d0ac3164cd7	698077d3605df7a31ac857ed34ef05ea7dc5b157
+repos/meta/.gitignore	meta/.gitignore	18e63be42fdaa963859072a99d691a0f3ee06ba8	a4aa08e7e8517c9eb79bc00c23d6c40dc4c6f41d
+# root = src: root/<name> is served by repos/src/<name>
+# PACK repos: unpacked as given; ref main = the pack's one commit, or U
+repos/packs/ymlc.pack 4.git	meta/inputs/ymlc.pack 4	PACK:24 objects	231b3f0f980f74ab933601b212aa8bb8f2ddbeb2
+# HUB: center of the ring; one repo for the folder Node.jl/ (column 3 = its tree)
+repos/Node.jl	Node.jl/	602f0865cfead24cc0f02c8f192d5c50b664c523	df0b1926659d4afaecd2a1c75efbddcbbd7e48e0

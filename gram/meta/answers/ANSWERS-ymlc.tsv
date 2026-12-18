@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# ANSWERS from ymlc.pack 4 (sha256 df5db2eb, commit 231b3f0f) and Elihu's thread messages. Quoted lines only; otherwise U.
+# spec.ymlc = blob a7da4e96 ; r/run.yml = blob 61644844 (both in repos/packs/ymlc.pack 4.git, ref main)
+id	question	verdict	quoted_line	source	note
+C-AUTHOR	author	SETTLED	הauthor הוא @elihu3tz / של כלל המערכת, וגם מצויין בroot	thread cmsg_01Av72v325gA2Kd4UWcwCketXqp4KyiKXb3ohgH2arNtbE, cmsg_01Av72v325gA2Kd4UWcwCketGFVapH9Ut3RhtJ7WrPN852	author of every new commit = elihu3tz; email U; no line in root/ or src/ names it (searched); existing commits not rewritten
+G-Q2	which Hadamard matrix and gate mapping	SETTLED	definition: "H[i,j] = A[i,j] * B[i,j]" / NAND expression: "J - (A ⊙ B)" / XOR expression: "A + B - 2*(A ⊙ B)" / AND expression: "A ⊙ B"	spec.ymlc HADAMARD, GATES	Hadamard = elementwise product of binary matrices, not a Hadamard matrix; my gates model (H2 order checks 14-16) tested a reading the spec does not use
+G-Q3	which bits a gate reads	PARTLY	LEFT identity: GITIGNORE matrix: A / RIGHT identity: REPOSITORY matrix: B / entry_domain: [0, 1]	spec.ymlc REPOSITORIES	the gate reads entries of A and B; what one entry stands for: state U
+G-Q4	NAND and XOR both work	SETTLED	- [2, T, T, F, T, T, T] / mutually_exclusive: F	spec.ymlc TRUTH_TABLE, EVALUATION.parallel	GITIGNORE T and GITHISTORY T, PARALLEL T
+G-Q5	NOT between NAND and XOR/AND	SETTLED	type: INTER_REPOSITORY_GATE / left_family: NAND / right_family: XOR, AND / "NOT(A,B,GITIGNORE)": "GITHISTORY" / scalar_boolean_NOT: F	spec.ymlc GATES.NOT, ADJACENCY	NOT swaps the gate family; it is not bitwise NOT. My checks 17-18 tested a bitwise reading the spec rules out
+G-Q6	value of an inactive gate	SETTLED_WITH_CONFLICT	- ["!=2", T, F, F, T, F, F] / enabled else: F / "WORKS(g)": "KAND(ENABLED(g), VERIFIED(g))"	spec.ymlc TRUTH_TABLE, GATES	inactive XOR/AND = F; conflicts with r/run.yml {op: 'INACTIVE_GATE', declared: U, verified: U}
+G-Q7	ident domain	PARTLY	domain: "positive integer" / value: U	spec.ymlc IDENT	domain settled; value U (run.yml STATE ident: 2, NOT_STATE ident: 4, CHNK idents 2,4,8)
+G-Q8	order of the two repos under NOT	SETTLED	operands: [A, B] / "NOT(A,B,NOT(A,B,FAMILY))": FAMILY / single_operand "NOT(A)": UNDEFINED	spec.ymlc REPOSITORIES, GATES.NOT	A = gitignore matrix first, B = repository second
+G-Q1	B (both) semantics	SETTLED_WITH_CONFLICT	K3 domain: [T, F, U] / "GITIGNORE and GITHISTORY may coexist"	spec.ymlc K3, ASSERT	in the spec, "both at once" is coexistence (PARALLEL), not a 4th value. r/run.yml H4 tables use T/F/U/B (row and column order not labelled). My gates model declared B as a 4th value: not the spec's reading
+R-PAIR	what pairing R with the runner means	U	RUNTIME: R / R_VERSION: 'R version 4.4.3 (2025-02-28)'	r/run.yml	run.yml holds no R code; installed R is 4.3.3 (Ubuntu r-base-core 4.3.3-2build2): version mismatch

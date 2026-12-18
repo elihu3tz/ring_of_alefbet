@@ -1,0 +1,12 @@
+@prefix sch: <urn:sch-k3:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# TTL triggers from truth.asm (dag_edges) and decide_trigger. state: U (ran, not confirmed by Elihu)
+sch:NODE_A sch:code "000" ; sch:attr "REF_MAIN" ; sch:mask "1000" ; sch:to sch:NODE_RESULT .
+sch:NODE_B sch:code "001" ; sch:attr "IMPORT_KIT" ; sch:mask "0100" ; sch:to sch:NODE_AND .
+sch:NODE_C sch:code "010" ; sch:attr "EXPORT_RAW" ; sch:mask "0010" ; sch:to sch:NODE_OR .
+sch:NODE_D sch:code "011" ; sch:attr "IS_PRIME" ; sch:mask "0001" ; sch:to sch:NODE_OR .
+sch:NODE_OR sch:code "100" ; sch:to sch:NODE_AND .
+sch:NODE_AND sch:code "101" ; sch:to sch:NODE_NOT .
+sch:NODE_NOT sch:code "110" ; sch:to sch:NODE_RESULT .
+sch:NODE_RESULT sch:code "111" ; sch:trueAt "1000","1001","1010","1011","1100" ; sch:state "U" .
+sch:decide_trigger sch:boolTrue 1,2,4,6,8 ; sch:notBool 0,3,5,7 ; sch:state "U" .

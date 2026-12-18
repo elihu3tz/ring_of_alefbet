@@ -1,0 +1,117 @@
+.WRITING: YMLC
+TRACE:
+  agent: claude·C1
+  session: claude-code (cloud, Ubuntu)
+  repository: elihu3tz/ring_of_alefbet
+  date: 2026-12-17
+  scope: ymlc runner -> ledger -> SCH-K3 in R -> yml cache -> ELS r-plumbing
+  k3: {T: ran and held, F: ran and failed, U: not decidable here}
+  git_write: [chunkic (append only), els/r-plumbing (new branch)]
+  force_push: F
+  deploy: F
+
+STEPS:
+  - id: 1
+    request: "runner for Actions, export as ymlc artifact"
+    did: [ymlc/spec.ymlc, ymlc/run.py, .github/workflows/ymlc.yml]
+    commit: fd67aa3
+    run: {id: 50095397615, conclusion: success}
+    result: {SPEC_CONSISTENT: T, TRUTH_TABLE: T, NOT_MATRIX: T, IDENT_MASK: T, LIVE_PARALLEL: U}
+    note: "spec consistent with itself; gates themselves not verified (WORKS = U)"
+
+  - id: 2
+    request: "export as ymlc.pack"
+    did: ["git packfile of the run tree, step in the workflow"]
+    commit: 97dc6f3
+    run: {id: 50095663551, conclusion: success}
+    out: [ymlc.pack, ymlc.pack.head]
+
+  - id: 3
+    request: "add SCH-LEDGER, export ran and failed, model as yml cache"
+    did: [ledger/ (zip 2), ymlc/ledger.py, "actions/cache/save"]
+    commit: 98c3532
+    run: {id: 50096043064, conclusion: success}
+    result: {T: 25, F: 4, U: 5}
+    failed: [".gitkeep (01, absent)", "GITNOTE (AND|11, is 10)", "mos.fet (AND|11, is 10)", "fet.mos (AND|11, is 10)"]
+    undecided: ["git_graph x4: USER_REPORTED", "NOT: no second repository"]
+    cache: {key: ymlc-ledger-ad87fc5c8cc24ad1, saved: T}
+
+  - id: 4
+    request: (fix found by me)
+    did: ["upload-artifact include-hidden-files: true"]
+    commit: cd8e999
+    run: {id: 50096228272, conclusion: success}
+    note: "dotfiles were missing from the artifact; cache save skipped: key already exists"
+
+  - id: 5
+    request: "add to the code in R runtime format"
+    did: ["ymlc/sch_k3.R: STATE, NOT(STATE), five circuits (NASM frame), H4"]
+    commit: 0968356
+    run: {id: 50099921257, conclusion: failure}
+    why: "Rscript: command not found on ubuntu-latest"
+
+  - id: 6
+    did: ["r-lib/actions/setup-r@v2, R 4.4"]
+    commit: 482a61d
+    run: {id: 50100059508, conclusion: success}
+    result:
+      SCH-RUN.u8: "01 02 01 01 01 02 01 80 00 00 04"
+      INNER_PRODUCT: 4
+      AND_SUM: 4
+      CIRCUITS_EXPECTED_OUTPUT: T
+      ASSERT: {T: 15, F: 0}
+      H4: {NAND_XOR_EQ_NOR: {declared: T, verified: F, counterexamples: 6}, ALL_verified: F}
+    pack_commit: 231b3f0f980f74ab933601b212aa8bb8f2ddbeb2
+
+  - id: 7
+    request: "export also as yml cache"
+    did: ["cache key = hashFiles(ymlc/**, ledger/**, workflow)", "out/cache.yml: every file, bytes, sha256"]
+    commit: 9ea4ead
+    run: {id: 50102590326, conclusion: success}
+    cache: {key: ymlc-ef02e572b0199a10ececbafc41b36d223b597d8abce8e2f3d760f9660d77792d, files: 17, saved: T}
+
+  - id: 8
+    request: "check the stack built in duet (everything)"
+    did: ["searched 29 repos, branches, and the commits 618eb3b 0407364 09ca6a3 90a9bc2"]
+    result: U
+    why: "not found in any repository this session can reach"
+
+  - id: 9
+    request: "find gram"
+    found: "ring_of_alefbet chunkic gram/ (gates.sh, solution.txt, gram.clipy, gram-flow.csh, steps.jsonl)"
+    missing: [run/plan_v3.py, gram-logic.jsonl]
+    foldo1: {fetched_all_refs: T, gram: absent, pushed_at: 2026-12-04T12:55:44Z}
+
+  - id: 10
+    request: "pytest test_foldo1.py"
+    result: {passed: 12, failed: 0}
+
+  - id: 11
+    request: "run on Ubuntu / Claude Code first, to be caught in the channels"
+    base: 231b3f0 (from ymlc.pack of run 50100059508)
+    did: ["r/gram_gates.R (gram gates in R, linked to SCH-K3 H4)", "run/run-workflow.ts compiled by tsc 6.0.2, node 22"]
+    commits: [17b2a85, 70545b7]
+    branch: els/r-plumbing
+    steps:
+      gram.bash: T
+      sch_k3.R: T
+      gram_gates.R: T
+      solution_eq_bash: T
+      solution_eq_R: T
+      r_run_yml_eq_rerun: F
+    why_F: "only R_VERSION differs: 4.4.3 (Actions) vs 4.3.3 (here)"
+    posted: agents/bus ELS-R-PLUMBING
+    not_run: ["self-hosted runner (f24fd6e)", "ELS commits 4be5d6e f24fd6e 3a3231c: not on GitHub"]
+
+EXPORTS:
+  - {file: ymlc.pack, sha256_16: be15753af1d67c54}
+  - {file: ymlc.cache.yml, sha256_16: 29c5ab91875b7f0d}
+  - {file: sch-k3.r.run.yml, sha256_16: b2709e8e1443ffd2}
+  - {file: run-workflow.yml, sha256_16: d0e3357a22be0636}
+  - {file: els-r-plumbing.bundle, sha256_16: 3d1a4aa5baa85d7d}
+
+OPEN:
+  - "gram.bundle from ELS (231b3f0..HEAD) to compare with els/r-plumbing"
+  - "run/plan_v3.py and gram-logic.jsonl"
+  - "GitHub billing for private repos (pardes Actions)"
+.END: YMLC

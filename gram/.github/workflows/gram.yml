@@ -1,0 +1,36 @@
+name: GRAM layers (els)
+on:
+  workflow_dispatch:
+  push:
+    branches: [gram-layers]
+jobs:
+  layers:
+    runs-on: ubuntu-latest   # host only; each layer step runs inside the els image
+    steps:
+      - uses: actions/checkout@v4
+      - name: preview (all 3 levels)
+        uses: ./.els
+        with: { args: --preview }
+      - name: verify-z3 root (root = src, the two sources of truth)
+        uses: ./.els
+        with: { args: --verify-z3 root }
+      - name: verify-z3 source
+        uses: ./.els
+        with: { args: --verify-z3 source }
+      - name: verify-z3 attached
+        uses: ./.els
+        with: { args: --verify-z3 attached spec/GRAM.els }
+      - name: materialize (UNIGRAM, BIGRAM, TRIGRAM -> git objects + PACK)
+        uses: ./.els
+        with: { args: --materialize spec/GRAM.els --out out/gram.git }
+      - name: LC.bin (each layer against root = src)
+        uses: ./.els
+        with: { args: --lc spec/GRAM.els }
+      - name: measure the assert blob against root = src (dated)
+        uses: ./.els
+        with: { args: --measure assert/SCH-OBSERVE-HEAD.ar spec/GRAM.els }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: gram-pack, path: |
+            out/
+            measurements/ }

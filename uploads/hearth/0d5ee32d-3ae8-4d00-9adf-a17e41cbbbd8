@@ -1,0 +1,37 @@
+* GRAM PLUGIN IDLE - IDENT=8 - behavioral SPICE model
+* K3: F=0V, U=1.65V, T=3.3V (voltage abstraction)
+* No external connections, Git writes or plugin execution.
+.param VDD=3.3
+Vcc vcc 0 {VDD}
+* BEFORE: 0-1ms; AFTER: 1-2ms; MCP recovery: 2-3ms
+* AUTH granted: 3-4ms; WAKE pulse: 4-5ms
+Vplugin plugin 0 PWL(0 0 1m 0 1.001m 3.3 7m 3.3)
+Vskills skills 0 PWL(0 0 1m 0 1.001m 3.3 7m 3.3)
+Vregistered registered 0 PWL(0 0 1m 0 1.001m 3.3 7m 3.3)
+Vmcp mcp 0 PWL(0 0 2m 0 2.001m 3.3 7m 3.3)
+Vhooks hooks 0 1.65
+Vauth auth 0 PWL(0 1.65 3m 1.65 3.001m 3.3 7m 3.3)
+Vwake wake 0 PWL(0 0 4m 0 4.001m 3.3 5m 3.3 5.001m 0)
+* Snapshot delta against BEFORE (binary change, not K3 value).
+Bdelta delta 0 V=3.3*(abs(V(plugin))>0.1)
+* K3 AND: F dominates U; U dominates T.
+Bvalid valid 0 V=min(min(V(plugin),V(mcp)),V(auth))
+Broot root 0 V=min(V(valid),V(wake))
+Bnand nand_root 0 V=3.3-V(root)
+* Fail closed: U never enables activation.
+Bactive active 0 V=3.3*(V(root)>2.475)
+* IDLE = valid AND NOT wake; unknown is preserved.
+Bidle idle 0 V=min(V(valid),3.3-V(wake))
+* RC feedback represents local response only, not a real agent ACK.
+Recho active echo 10k
+Cecho echo 0 10n
+Rload echo 0 1Meg
+.tran 1u 7m
+.meas tran before_root FIND V(root) AT=0.5m
+.meas tran after_root FIND V(root) AT=1.5m
+.meas tran unknown_valid FIND V(valid) AT=2.5m
+.meas tran ready_idle FIND V(idle) AT=3.5m
+.meas tran wake_active FIND V(active) AT=4.5m
+.meas tran echo_peak FIND V(echo) AT=4.9m
+.meas tran return_idle FIND V(idle) AT=6m
+.end

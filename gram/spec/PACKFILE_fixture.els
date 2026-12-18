@@ -1,0 +1,76 @@
+; Test fixture: excerpt of the PACKFILE / GRAM sections of Elihu's spec (typed by Claude for tests, not the spec of record).
+.WRITING GRAM
+    #LEVELS = 3
+    .WRITING LEVEL_01
+        @UNIT =
+            BIND(A,NOT,B)
+    .END
+    .WRITING LEVEL_02
+        @BIGRAM(A,B) = (
+            UNIGRAM(A,B),
+            TRIGRAM(A,B)
+        )
+    .END
+    .WRITING LEVEL_03
+        @TRIGRAM(A,B) =
+            (A,NOT,B)
+    .END
+.END
+.WRITING PACKFILE
+    #FORMAT = "PACK"
+    .WRITING PLUMBING
+        .WRITING OBJECTS
+            .WRITING A
+                #TYPE = "blob"
+                @NAME = "bubble1"
+                @GIT_SHA1 =
+                    d2852365875d1bd8fd0b44f311992809bba89aee
+                $PAYLOAD = OPAQUE
+            .END
+            .WRITING NOT
+                #TYPE = "blob"
+                @NAME = ".gitignore"
+                @GIT_SHA1 =
+                    8b137891791fe96927ad78e64b0aad7bded08bdc
+                @PAYLOAD = [0x0A]
+            .END
+            .WRITING B
+                #TYPE = "blob"
+                @NAME = "bubble2"
+                @GIT_SHA1 =
+                    a17ab73c1661d078d81340d6406eb096dd5dac6d
+                $PAYLOAD = OPAQUE
+            .END
+        .END
+    .END
+    .WRITING TREE_MAP
+        @FRAME    = TREE_ROOT
+        @OWN      = BLOB_ROOT
+        @NAME     = "GRAM"
+        @ROOT = BIGRAM_TREE
+        .WRITING BIGRAM
+            @ENTRIES(BIGRAM_TREE) = [
+                (".own", BIGRAM_BLOB),
+                ("UNIGRAM", UNIGRAM_TREE),
+                ("TRIGRAM", TRIGRAM_TREE)
+            ]
+            .WRITING UNIGRAM
+                @ENTRIES(UNIGRAM_TREE) = [
+                    (".own", UNIGRAM_BLOB)
+                ]
+            .END
+            .WRITING TRIGRAM
+                @ENTRIES(TRIGRAM_TREE) = [
+                    (".own", TRIGRAM_BLOB),
+                    ("bubble1", A),
+                    (".gitignore", NOT),
+                    ("bubble2", B)
+                ]
+            .END
+        .END
+    .END
+    .WRITING PACK
+        #SIGNATURE = [0x50,0x41,0x43,0x4B]
+        @KNOWN_COMMIT_PREFIX = "c1ec762"
+    .END
+.END

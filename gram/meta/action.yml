@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+name: GRAM meta-repo
+description: >
+  The system that holds the per-file repos (repos/INDEX). Runs in the els environment,
+  inside the repository only. Recomputes every field of meta/inputs/SCH-LEDGER.action.yml
+  from meta/inputs/SCH-LEDGER.ymlc.pack and the layer cache, logs each step to
+  logs/EXECUTION.log, and writes no git object, ref, note or commit.
+inputs:
+  step:
+    description: "run-action (default), anchors, values, conflicts, or boundary"
+    default: run-action
+runs:
+  using: docker
+  image: Dockerfile
+  args:
+    - --in
+    - meta/inputs/SCH-LEDGER.ymlc.pack
+    - --in
+    - meta/inputs/SCH-LEDGER.action.yml
+    - --
+    - python3
+    - meta/meta_action.py
+    - ${{ inputs.step }}
+    - meta/inputs/SCH-LEDGER.action.yml

@@ -1,0 +1,13 @@
+Warning message:
+In system2("python3", c("-I", "triggers.nand.py"), stdout = TRUE,  :
+  running command ''python3' -I triggers.nand.py 2>&1' had status 1
+  File "/tmp/clipy/work/triggers.nand.py", line 124, in main
+    result=boolean_matrix()
+  File "/tmp/clipy/work/triggers.nand.py", line 116, in boolean_matrix
+    assert root == 0 and result["o10"]["value"] == 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+TRIGGERS_NAND_EXIT=1
+NETLIST_LOGIC|G=1,0,1|O9=1|O10=0|O11=1
+NAND9_DIRECT|O9=1
+exit 0

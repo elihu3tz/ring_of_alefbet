@@ -1,0 +1,14 @@
+/* frame.c - static frame around runghc: frame RING_DIRECTORY
+ * Runs: runghc <dir>/mosring.hs <dir>.  Builds with musl or glibc, no other code. */
+#include <stdio.h>
+#include <unistd.h>
+
+int main(int argc, char **argv) {
+    char script[4096];
+    if (argc != 2) { fputs("Usage: frame RING_DIRECTORY\n", stderr); return 2; }
+    if (snprintf(script, sizeof script, "%s/mosring.hs", argv[1]) >= (int)sizeof script) return 2;
+    char *cmd[] = { "runghc", script, argv[1], NULL };
+    execvp(cmd[0], cmd);
+    perror("runghc");            /* reached only if runghc is missing */
+    return 127;
+}

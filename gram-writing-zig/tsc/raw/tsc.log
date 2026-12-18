@@ -1,0 +1,14 @@
+audit.ts(2,8): error TS2304: Cannot find name 'refs'.
+audit.ts(2,13): error TS2304: Cannot find name 'trace'.
+audit.ts(2,19): error TS2552: Cannot find name 'audit'. Did you mean 'Audio'?
+audit.ts(3,11): error TS2304: Cannot find name 'cbb7ae7'.
+audit.ts(4,11): error TS2304: Cannot find name 'ac541d7'.
+audit.ts(7,10): error TS2304: Cannot find name 'csh'.
+audit.ts(11,11): error TS2304: Cannot find name 'T'.
+audit.ts(12,13): error TS2304: Cannot find name 'T'.
+audit.ts(13,11): error TS2304: Cannot find name 'T'.
+audit.ts(14,20): error TS2304: Cannot find name 'T'.
+audit.ts(15,18): error TS2304: Cannot find name 'T'.
+audit.ts(16,28): error TS2304: Cannot find name 'NOT_PRESENT'.
+audit.ts(25,13): error TS2304: Cannot find name 'UTF'.
+exit 2

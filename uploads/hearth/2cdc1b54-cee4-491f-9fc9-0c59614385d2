@@ -1,0 +1,164 @@
+# Orchard setup for Windows PowerShell 7+
+# Creates/verifies one private repository, installs missing tools only with
+# consent, and opens the official authorization pages. No secrets are printed
+# by this script, and no existing Google projects/forms are modified.
+# Review the official authentication prompts and never share their codes.
+
+& {
+    $ErrorActionPreference = 'Continue'
+    $owner = 'elihu3tz'
+    $name = 'straight-from-the-orchard'
+    $repo = "$owner/$name"
+    $repoUrl = 'Not verified'
+    $visibility = 'Not verified'
+    $login = 'Not verified'
+    $claspStatus = 'Not verified'
+    $localStatus = 'Not verified'
+
+    function Refresh-Path {
+        $paths = @($env:Path,
+            [Environment]::GetEnvironmentVariable('Path','Machine'),
+            [Environment]::GetEnvironmentVariable('Path','User'),
+            "$env:APPDATA\npm")
+        $env:Path = $paths -join ';'
+    }
+
+    function Ensure-Tool {
+        param([string]$Command, [string]$Package)
+        if (Get-Command $Command -ErrorAction SilentlyContinue) { return }
+        if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+            Write-Warning "Cannot find WinGet. Install $Package manually."
+            return
+        }
+        $choice = Read-Host "Install $Package from WinGet? (y/n)"
+        if ($choice -eq 'y') {
+            winget.exe install --id $Package --exact --source winget
+            Refresh-Path
+        }
+    }
+
+    try {
+        Write-Host "`n=== 1. GITHUB CLI ===" -ForegroundColor Cyan
+        Refresh-Path
+        Ensure-Tool 'gh.exe' 'GitHub.cli'
+        if (-not (Get-Command gh.exe -ErrorAction SilentlyContinue)) {
+            Write-Warning 'GitHub CLI is not available. Reopen PowerShell after installation and retry.'
+            Start-Process 'https://github.com/new'
+            return
+        }
+        gh.exe --version
+
+        Write-Host "`n=== 2. AUTHENTICATION ===" -ForegroundColor Cyan
+        gh.exe auth status --hostname github.com *> $null
+        if ($LASTEXITCODE -ne 0) {
+            gh.exe auth login --hostname github.com --web --git-protocol https
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning 'GitHub authentication did not complete.'
+                return
+            }
+        }
+        $login = gh.exe api user --jq '.login'
+        if ($LASTEXITCODE -ne 0 -or $login -ne $owner) {
+            Write-Warning "Expected account $owner; authentication failed or another account is active."
+            return
+        }
+        Write-Host "Authenticated as $login" -ForegroundColor Green
+
+        Write-Host "`n=== 3. REPOSITORY ===" -ForegroundColor Cyan
+        gh.exe repo view $repo --json visibility *> $null
+        if ($LASTEXITCODE -ne 0) {
+            gh.exe repo create $repo --private --add-readme --description 'Orchard orders, picking, packing and deliveries'
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning 'Repository creation failed. No retry or visibility changes attempted.'
+                return
+            }
+        }
+        $raw = gh.exe repo view $repo --json visibility,url
+        if ($LASTEXITCODE -ne 0) {
+            Write-Warning 'Could not verify repository.'
+            return
+        }
+        $info = $raw | ConvertFrom-Json
+        $repoUrl = $info.url
+        $visibility = $info.visibility
+        if ($visibility -ne 'PRIVATE') {
+            Write-Warning 'Repository is not private. Stopping without changing visibility or authorizing apps.'
+            return
+        }
+        Write-Host "Verified private repository: $repoUrl" -ForegroundColor Green
+
+        Write-Host "`n=== 4. AI INTEGRATIONS ===" -ForegroundColor Cyan
+        Write-Host "Authorize ONLY $repo, not all repositories. Review each app's permissions."
+        Start-Process 'https://github.com/settings/installations/88694748'
+        Start-Process 'https://claude.ai/code'
+        Start-Process 'https://jules.google/'
+
+        Write-Host "`n=== 5. LOCAL TOOLS ===" -ForegroundColor Cyan
+        Ensure-Tool 'git.exe' 'Git.Git'
+        Ensure-Tool 'node.exe' 'OpenJS.NodeJS.LTS'
+        if (Get-Command git.exe -ErrorAction SilentlyContinue) {
+            git.exe --version
+            $folder = Join-Path $HOME 'Documents\GitHub'
+            $localRepo = Join-Path $folder $name
+            if (-not (Test-Path -LiteralPath $folder)) {
+                New-Item -ItemType Directory -Path $folder | Out-Null
+            }
+            if (-not (Test-Path -LiteralPath $localRepo)) {
+                gh.exe repo clone $repo $localRepo
+                if ($LASTEXITCODE -eq 0) { $localStatus = 'Cloned successfully' }
+            } else {
+                $localStatus = 'Folder already exists; unchanged'
+            }
+        }
+        if (Get-Command node.exe -ErrorAction SilentlyContinue) { node.exe --version }
+
+        Write-Host "`n=== 6. GOOGLE CLOUD SDK ===" -ForegroundColor Cyan
+        if (Get-Command gcloud -ErrorAction SilentlyContinue) {
+            gcloud --version
+        } else {
+            Write-Warning 'Google Cloud SDK not on this terminal PATH; not required to create the repo.'
+        }
+
+        Write-Host "`n=== 7. CLASP ===" -ForegroundColor Cyan
+        if (Get-Command npm.cmd -ErrorAction SilentlyContinue) {
+            npm.cmd --version
+            if (-not (Get-Command clasp.cmd -ErrorAction SilentlyContinue)) {
+                if ((Read-Host 'Install official @google/clasp from npm? (y/n)') -eq 'y') {
+                    npm.cmd install -g @google/clasp
+                    Refresh-Path
+                }
+            }
+        }
+        if (Get-Command clasp.cmd -ErrorAction SilentlyContinue) {
+            clasp.cmd --version
+            if ((Read-Host 'Authorize clasp to manage Google Apps Script projects? (y/n)') -eq 'y') {
+                Start-Process 'https://script.google.com/home/usersettings'
+                Write-Host 'Review the Apps Script API setting for the intended Google account.'
+                [void](Read-Host 'Press Enter when ready')
+                clasp.cmd login
+                if ($LASTEXITCODE -eq 0) {
+                    clasp.cmd list-scripts *> $null
+                    if ($LASTEXITCODE -eq 0) {
+                        $claspStatus = 'Connected and list verified'
+                    } else {
+                        $claspStatus = 'Login completed; list verification failed'
+                    }
+                } else {
+                    $claspStatus = 'Login did not complete'
+                }
+            } else {
+                $claspStatus = 'Installed; authorization skipped'
+            }
+        }
+    } finally {
+        Write-Host "`n================================" -ForegroundColor Green
+        Write-Host 'SETUP RESULTS' -ForegroundColor Green
+        Write-Host "GitHub account: $login"
+        Write-Host "Repository: $repoUrl"
+        Write-Host "Visibility: $visibility"
+        Write-Host "Local repository: $localStatus"
+        Write-Host "Apps Script: $claspStatus"
+        Write-Host 'AI access: Must be confirmed in each browser app'
+        Write-Host '================================'
+    }
+}

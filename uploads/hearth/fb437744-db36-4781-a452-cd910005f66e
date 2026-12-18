@@ -1,0 +1,26 @@
+# handshake-helper: inventory
+
+Source: files Elihu attached on 2026-12-17. Runs happen only in Elihu's Zig environment on GitHub (repo elihu3tz/ring_of_alefbet, branch chunkic), never locally. Default mode is AUDIT_ONLY.
+
+## git-action/  (TypeScript, GitHub Actions)
+- git-handshake.v1.ts: checks git installed, cwd is a work tree, identity; fallback identity = github-actions[bot]. (git-handshake.tsc was byte-identical, not kept twice.)
+- git-handshake.v2.ts: same, fallback identity = GITHUB_ACTOR (id+actor@users.noreply.github.com), bot only outside Actions. Current version.
+
+## gitbee/  (GitBee handshake: bash + Haskell, .ghc = ZIP)
+- handshake.v1.sh / handshake.v1.ghc: fsck, IDENT = HEAD commit, bitmask MASK=0x1E at strides 2,4,8; --check (local) / --sync (git-bug pull/push + push current branch + remote readback ACK).
+- handshake.v2.ghc: IDENT=8 only; adds --u8 (8 raw bytes [IDENT,MASK,HOT,KEEP,XOR,NAND,XOF,BARE]). Contains handshake.hs, handshake.sh, README.md, manifest.json, handshake.u8.
+- handshake.u8: example frame 08 1e 06 02 04 1c 1a 18 from test commit 6e8e9d02..., not a remote ACK.
+- *.gitblob.zlib: git loose-object copies of handshake.v2.ghc and handshake.u8.
+- --sync pushes to origin: only on Elihu's explicit ask.
+
+## chnk/  (CHNK ternary T/F/U records)
+- chnk-handshake.xmlc: packs chnk-handshake (send/check wire: HELLO chnk/1 <bytes> <name> -> ACK/NAK; exit 0=T, 125=F, 2/3=U), chnk_accum.sh (ternary + conservation law), weights_accum.chnk. Unpack with handshake/unpack.sh (in the repo, not attached).
+- CHNK_HANDSHAKE.mlc: AUDIT_ONLY guard; prints CHNK records for cwd, a supplied HTTP status, local file existence; clone/unpack/handshake are literal NOT_RUN frames.
+
+## prime-pack/
+- prime-pack-handshake.bundle: git bundle, HEAD 2722c68 "PRIME.PACK: preserve handshake files and reported ACK inventory" on prime-pack; refs/keep/handshake = handshake inventory (.coml) blob; tree has handshake/, src/prime.zig, core/prime.ttl, inventory.coml.
+
+## Reported from the my-enviroment channel (2026-12-17, not re-run here)
+- Unpacked chnk files live in that channel's folder: elihu3tz/handshake/hs/. `sh chnk-handshake send weights_accum.chnk | sh chnk-handshake check` -> ACK chnk/1 536 11 0 T.
+- CHNK_HANDSHAKE.mlc --http 404 --inspect-local -> READ_SUCCESS=F, FILE_EXISTENCE=F, VERIFIED=U, all frames NOT_RUN.
+- Bundle verifies; nothing from it run. git-handshake.ts not run (needs @actions/core, @actions/exec). Nothing pushed.

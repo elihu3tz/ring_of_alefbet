@@ -1,0 +1,35 @@
+* SCH-K3 / SSEM / MOSFET EXIT STATUS — CLOSED LOOP
+* Insert after sch-k3-stack-activation.mos.fet, before .CONTROL / .END.
+* Closes the two open ends of the exit extension:
+*   1. n8 (ACTIVATION) is tied to o11, so b0 follows the activation latch.
+*   2. NAND6 is defined, so the 3..125 range decoder has a subcircuit.
+* The four ACK pins stay fail-closed (0V) until each letter's reply arrives.
+* T = 1.8V / F = 0V. Generic CMOS model; not simulation-tested.
+
+* ────────── LOOP CLOSURE ──────────
+XTIE8 o11 n8 a 0 BUFFER_GATE
+XTIE6 o9  n6 a 0 BUFFER_GATE
+XTIE7 o10 n7 a 0 BUFFER_GATE
+
+* ────────── NAND6 ─────────────────
+.SUBCKT NAND6 i5 i4 i3 i2 i1 i0 o vdd gnd
+MP5 o i5 vdd vdd PM W=2u L=180n
+MP4 o i4 vdd vdd PM W=2u L=180n
+MP3 o i3 vdd vdd PM W=2u L=180n
+MP2 o i2 vdd vdd PM W=2u L=180n
+MP1 o i1 vdd vdd PM W=2u L=180n
+MP0 o i0 vdd vdd PM W=2u L=180n
+MN5 o  i5 s5  gnd NM W=6u L=180n
+MN4 s5 i4 s4  gnd NM W=6u L=180n
+MN3 s4 i3 s3  gnd NM W=6u L=180n
+MN2 s3 i2 s2  gnd NM W=6u L=180n
+MN1 s2 i1 s1  gnd NM W=6u L=180n
+MN0 s1 i0 gnd gnd NM W=6u L=180n
+.ENDS NAND6
+
+* (then the EXIT REGISTER, NOT/COMPLEMENT, NAND8, MATCH8,
+*  EXIT DECODER and RANGE blocks exactly as supplied)
+*
+* EXPECTED, BOOLEAN:
+*   no ACK, no gate, no push: ROOT=0 NOT_ROOT=1 ACTIVATION=0 -> b0=1 -> EXIT 01, e01=1
+*   all six evidence pins high: ROOT=1 NOT_ROOT=0 ACTIVATION=1 -> b0=0 -> EXIT 00, e00=1

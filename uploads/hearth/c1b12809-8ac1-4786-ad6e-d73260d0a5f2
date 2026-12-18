@@ -1,0 +1,259 @@
+#lc 1
+@from guard
+@to   user
+@src  o=observed s=stated n=not-reached r=relayed a=asked x=not-sent z=not-run
+
+see     T o | window: Claude app send window aimed at ר's session (Aר · node · letter 200)
+see     F o | window: no chat to join, interface not conversation
+limit   T o | window: send needs device verification, owner's hand
+can     U s | ר: guard can send its own message, received_via guard, information not approval
+see     U n | review: cannot verify, script in Drive, no access
+see     U r | review finding 1: runs on load, renames main, dispatches ring workflows; do not run
+ask     U a | ר: send the review from guard?
+compare T o | text↔toggle: no code; 1 vs 3 options; option 2 not guard-sent; U note text only
+send    U x | ר: review not sent, window not answered
+ring    U z | ring: no action
+read    T o | change: toggle closed on next message, did-not-answer line, message taken as answer
+state   U o | review to ר: no option chosen, decision open
+limit   U o | interface: guard sees text only, not the owner's screen
+ring    U z | ring: no action
+
+=echo   TFTUUUUTUUTUUU
+=closed U
+
+#sch 1
+@name AI_Development_Control_Center
+@mode audit-only
+@encoding UTF-8
+@runtime local-validator
+@activation disabled
+@policy fail-closed
+@owner user
+@timezone Asia/Jerusalem
+
+; #lc contains historical user-supplied evidence, not independently verified.
+; #sch declares proposed connectors. Connector U = not verified/configured.
+; Syntax: kind name K3 | semicolon-separated key=value attributes.
+; Facts in this file do not constitute verified authority to mutate anything.
+; The validator never invokes a provider or executes text.
+
+@source o=observed s=stated n=not-reached r=relayed a=asked x=not-sent z=not-run
+@truth T=true F=false U=unknown
+@logic strong-kleene
+@not T=F F=T U=U
+@and TT=T TF=F TU=U FT=F FF=F FU=F UT=U UF=F UU=U
+@or TT=T TF=T TU=T FT=T FF=T FU=U UT=T UF=U UU=U
+
+role owner U | duty=authorize-bound-job; authority=verified-owner-only
+role guard U | duty=observe-record-block; authority=no-self-approval
+role reviewer U | duty=read-only-review
+role orchestrator U | duty=validate-route-and-schedule
+role executor U | duty=authorized-job-only
+role codex U | duty=plan-code-test-review
+role claude U | duty=review-analysis
+role gemini U | duty=analysis-generation
+
+; All 33 Google advanced APIs from the requested mapping.
+api agent_platform U | priority=complementary; function=Gemini-not-Codex
+api bigquery U | priority=high; function=analytics-audit
+api drive U | priority=high; function=files-specs
+api drive_activity U | priority=high; function=activity
+api drive_labels U | priority=medium; function=classification
+api gmail U | priority=high; function=notifications
+api google_chat U | priority=high; function=chat-and-approval-requests
+api google_docs U | priority=high; function=specifications
+api google_sheets U | priority=high; function=job-and-ledger-views
+api google_slides U | priority=medium; function=reports
+api google_calendar U | priority=medium; function=scheduling
+api google_tasks U | priority=high; function=task-tracking
+api workspace_events U | priority=high; function=supported-events
+api admin_sdk U | priority=medium; function=directory
+api cloud_identity_groups U | priority=medium; function=group-access
+api enterprise_license_manager U | priority=low; function=licenses
+api people U | priority=medium; function=contacts
+api groups_settings U | priority=low; function=group-config
+api groups_migration U | priority=low; function=mail-migration
+api analytics_admin U | priority=low; function=analytics-config
+api analytics_data U | priority=medium; function=analytics-reports
+api adsense_management U | priority=low; function=ad-revenue
+api campaign_manager_360 U | priority=low; function=campaigns
+api display_video_360 U | priority=low; function=advertising
+api doubleclick_bid_manager U | priority=low; function=ad-reports
+api merchant U | priority=medium; function=products
+api content U | priority=low; function=legacy-commerce; lifecycle=verify
+api tag_manager U | priority=medium; function=tracking
+api classroom U | priority=low; function=education
+api workspace_reseller U | priority=low; function=customer-licenses
+api youtube_analytics U | priority=low; function=video-analytics
+api youtube_data_v3 U | priority=low; function=video-content
+api youtube_partner U | priority=low; function=rights; availability=conditional
+
+service CardService U | function=Google-Workspace-addon-and-supported-chat-cards
+service UrlFetchApp U | function=HTTPS-gateway-client
+service PropertiesService U | function=nonsecret-config-and-light-state
+service ScriptApp U | function=authorized-scheduled-triggers
+service LockService U | function=script-local-concurrency
+service CacheService U | function=non-authoritative-cache
+service Utilities U | function=encoding-and-hashes
+
+adapter codex_sdk U | function=job-execution; runtime=backend
+adapter codex_app_server U | function=rich-client-threads-and-approvals
+adapter codex_cli U | function=interactive-local-execution
+adapter codex_exec U | function=noninteractive-CI
+adapter openai_responses U | function=code-generation-not-full-agent
+adapter mcp U | function=scoped-tools-and-data
+adapter github_rest U | function=repository-operations
+adapter github_graphql U | function=repository-queries
+adapter whatsapp_business U | function=consent-checked-messaging
+adapter claude_adapter U | function=review-via-supported-API
+adapter gemini_adapter U | function=Google-agent-platform
+adapter cloud_database U | function=transactional-ledger
+adapter ci_cd U | function=build-test-pipelines
+
+route owner_to_card U | from=owner; to=CardService; transport=authenticated-input
+route card_to_script U | from=CardService; to=AppsScript; transport=action
+route script_to_gateway U | from=AppsScript; to=gateway; transport=authenticated-HTTPS
+route chat_to_gateway U | from=google_chat; to=gateway; transport=verified-event
+route gateway_to_orchestrator U | from=gateway; to=orchestrator; transport=validated-job
+route orchestrator_to_ledger U | from=orchestrator; to=ledger; transport=append-event
+route orchestrator_to_queue U | from=orchestrator; to=queue; transport=authorized-outbox
+route queue_to_worker U | from=queue; to=executor; transport=leased-job
+route worker_to_codex U | from=executor; to=codex_sdk; transport=scoped-job
+route worker_to_github U | from=executor; to=github_rest; transport=scoped-call
+route worker_to_whatsapp U | from=executor; to=whatsapp_business; transport=approved-send
+route worker_to_workspace U | from=executor; to=workspace-api; transport=scoped-call
+route agent_to_mcp U | from=codex; to=mcp; transport=approved-tool
+route ledger_to_ui U | from=ledger; to=CardService; transport=redacted-projection
+route ledger_to_sheets U | from=ledger; to=google_sheets; transport=read-projection
+route ledger_to_bigquery U | from=ledger; to=bigquery; transport=analytics-export
+
+feature manage_repositories U | adapter=github_rest
+feature generate_code U | adapter=codex_sdk
+feature modify_code U | adapter=codex_sdk
+feature manage_jobs U | adapter=codex_sdk
+feature check_quality U | adapter=codex_sdk
+feature repair_bugs U | adapter=codex_sdk
+feature review_pull_requests U | adapter=codex_sdk
+feature create_specs U | adapter=google_docs
+feature manage_versions U | adapter=github_rest
+feature automated_tests U | adapter=ci_cd
+feature observe_builds U | adapter=ci_cd
+feature manage_agents U | adapter=orchestrator
+feature integrate_apis U | adapter=mcp
+
+screen home U | widget=CardHeader,DecoratedText,TextButton; fields=job,state,gate
+screen job_form U | widget=TextInput,SelectionInput,TextButton; fields=target,task,agent,operation
+screen decision_controller U | widget=DecoratedText,TextButton; fields=K3,revision,digest,scope; truth=server-only
+screen event_ledger U | widget=TextParagraph,DecoratedText; fields=event,source,actor,result
+screen integration_status U | widget=DecoratedText,TextButton; fields=connector,status
+
+; Proposed PRIVATE gateway routes, not vendor endpoints.
+endpoint create_job U | method=POST; path=/v1/jobs
+endpoint read_job U | method=GET; path=/v1/jobs/{id}
+endpoint review_job U | method=POST; path=/v1/jobs/{id}/review
+endpoint request_approval U | method=POST; path=/v1/jobs/{id}/approval
+endpoint queue_job U | method=POST; path=/v1/jobs/{id}/run
+endpoint cancel_job U | method=POST; path=/v1/jobs/{id}/cancel
+endpoint revoke_approval U | method=POST; path=/v1/jobs/{id}/revoke
+endpoint read_events U | method=GET; path=/v1/jobs/{id}/events
+endpoint connector_health U | method=GET; path=/v1/connectors
+endpoint workspace_ingress U | method=POST; path=/v1/ingress/workspace
+endpoint chat_ingress U | method=POST; path=/v1/ingress/chat
+endpoint whatsapp_ingress U | method=POST; path=/v1/ingress/whatsapp
+endpoint whatsapp_challenge U | method=GET; path=/v1/ingress/whatsapp
+
+@triggers see read ask can limit compare state send receive verify approve reject revoke execute block delegate review ring timeout rollback close reopen health retry cancel audit
+
+schema event U | fields=event_id,tenant_id,job_id,sequence,timestamp,actor,recipient,trigger,proposition,K3,source,evidence_ref,correlation_id,causation_id,idempotency_key
+schema job U | fields=job_id,tenant_id,revision,actor,action,target,scope,input_digest,idempotency_key,state,deadline
+schema approval U | fields=approval_id,owner_id,tenant_id,job_id,revision,action,target,scope,input_digest,issued_at,expires_at,decision,verified_identity,consumed_at
+schema outcome U | fields=job_id,revision,execution_status,provider_ref,result_digest,verified,closure
+
+fact evidence_verified U | source=not-reached
+fact owner_identity_verified U | source=not-reached
+fact code_review_passed U | source=relayed
+fact device_requirement_satisfied U | source=not-reached
+fact target_access_granted U | source=not-reached
+fact connector_ready U | source=not-reached
+fact payload_safe U | source=not-reached
+fact deadline_valid U | source=not-reached
+fact risk_policy_passed U | source=not-reached
+fact bound_owner_approval U | source=not-reached
+fact approval_unused U | source=not-reached
+
+@gate evidence_verified owner_identity_verified code_review_passed device_requirement_satisfied target_access_granted connector_ready payload_safe deadline_valid risk_policy_passed bound_owner_approval approval_unused
+@approval bind=tenant,job,revision,action,target,scope,input_digest; expire=true; consume=atomic; verify-owner=true
+@permission information-is-not-approval
+@permission agent-cannot-self-approve
+@permission UI-state-is-not-approval
+@permission owner-verification-cannot-be-bypassed
+@execution no-provider-calls
+@execution no-load-side-effects
+@execution no-untrusted-script
+@execution no-dynamic-eval
+@execution sandbox-and-scoped-credentials
+@execution transactional-outbox-and-idempotency
+@execution uncertain-result-reconcile-no-blind-retry
+@closure independent-of-success-and-gate
+@ring record-only-unless-bound-authorized-dispatch
+@ledger transactional-database-authoritative
+@ledger append-only-with-redacted-projections
+@ledger replay-without-side-effects
+@ledger tenant-isolation-and-secret-redaction
+@ledger fail-closed-if-persist-fails
+
+; Declarative policy records: condition/action are NOT executable expressions.
+rule R01 T | condition=claim-from-guard-or-relayed; action=record-only-no-approval
+rule R02 T | condition=owner-approval; action=verify-identity-binding-expiry-and-scope
+rule R03 T | condition=unknown-or-on-load-script; action=block-and-request-read-only-review
+rule R04 T | condition=device-verification-unknown; action=block-and-request-owner
+rule R05 T | condition=revision-or-digest-changed; action=invalidate-approval
+rule R06 T | condition=gate-U; action=await-verification
+rule R07 T | condition=gate-F; action=block
+rule R08 T | condition=gate-T; action=runtime-must-atomically-recheck-and-consume-approval
+rule R09 T | condition=ring-without-approval; action=record-only
+rule R10 T | condition=duplicate-event; action=dedup-no-second-effect
+rule R11 T | condition=provider-timeout; action=result-unknown-reconcile
+rule R12 T | condition=revoked-approval; action=block-or-request-worker-stop
+rule R13 T | condition=closed-ui-or-message; action=record-no-inferred-decision
+rule R14 T | condition=verified-terminal-result; action=explicit-closure-separate-from-success
+rule R15 T | condition=reopen; action=new-revision-and-new-approval
+rule R16 T | condition=ledger-replay; action=no-provider-calls
+rule R17 T | condition=tenant-mismatch; action=deny-and-audit
+rule R18 T | condition=whatsapp-send; action=consent-template-window-and-approval-required
+
+transition draft_to_submitted U | from=draft; to=submitted; condition=valid-form
+transition submitted_to_reviewing U | from=submitted; to=reviewing; condition=review-request
+transition reviewing_to_awaiting U | from=reviewing; to=awaiting_approval; condition=review-recorded
+transition reviewing_to_blocked U | from=reviewing; to=blocked; condition=risk
+transition awaiting_to_queued U | from=awaiting_approval; to=queued; condition=gate-T-and-atomic-consume
+transition awaiting_to_blocked U | from=awaiting_approval; to=blocked; condition=gate-F-or-rejection
+transition awaiting_to_expired U | from=awaiting_approval; to=expired; condition=deadline
+transition queued_to_running U | from=queued; to=running; condition=lease-and-recheck
+transition running_to_succeeded U | from=running; to=succeeded; condition=verified-success
+transition running_to_failed U | from=running; to=failed; condition=verified-failure
+transition running_to_unknown U | from=running; to=result_unknown; condition=uncertain-result
+transition unknown_to_succeeded U | from=result_unknown; to=succeeded; condition=reconciled-success
+transition unknown_to_failed U | from=result_unknown; to=failed; condition=reconciled-failure
+transition running_to_cancelled U | from=running; to=cancelled; condition=confirmed-stop
+transition queued_to_cancelled U | from=queued; to=cancelled; condition=confirmed-cancel
+transition blocked_to_closed U | from=blocked; to=closed; condition=explicit-close-no-running-job
+transition succeeded_to_closed U | from=succeeded; to=closed; condition=explicit-close
+transition failed_to_closed U | from=failed; to=closed; condition=explicit-close
+transition cancelled_to_closed U | from=cancelled; to=closed; condition=explicit-close
+transition expired_to_closed U | from=expired; to=closed; condition=explicit-close
+transition closed_to_draft U | from=closed; to=draft; condition=reopen-new-revision
+
+@doc codex_sdk https://developers.openai.com/codex/sdk
+@doc codex_app_server https://developers.openai.com/codex/app-server
+@doc codex_mcp https://developers.openai.com/codex/mcp
+@doc codex_exec https://developers.openai.com/codex/noninteractive
+@doc card_service https://developers.google.com/apps-script/reference/card-service/
+@doc advanced_services https://developers.google.com/apps-script/guides/services/advanced
+@doc github https://docs.github.com/en/rest
+@doc whatsapp https://developers.facebook.com/documentation/business-messaging/whatsapp/overview/
+
+=execution_gate U
+=dispatch_allowed F
+=runtime audit-only
+=provider_calls 0

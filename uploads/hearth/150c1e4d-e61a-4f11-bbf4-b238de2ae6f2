@@ -1,0 +1,186 @@
+#!/bin/tcsh -f
+# @elihu3tz | IDENT=8 | AUDIT_ONLY
+# 3 layers: environment, inode, not-inode. Orthogonal helper + main.
+# mos.fet = layer -> helper; fet.mos = helper -> layer.
+# The main boundary complements the u8; memory bytes remain unchanged.
+# Commands: init | hello ROLE | send ROLE U8 FILE | pump | recv ROLE
+# A single authorized helper must run pump. No automatic dispatch.
+# tcsh unavailable in the export environment: runtime verification U.
+# This is a filesystem transport contract, not OS isolation or a live GPT connector.
+# Consumers must retain packet IDs for replay deduplication.
+
+umask 077
+set root = "$HOME/.gram-stack"
+if ( $?GRAM_STACK ) then
+    set root = "$GRAM_STACK"
+endif
+set roles = ( environment inode not-inode main )
+set nonomatch
+if ( $#argv < 1 ) exit 2
+set cmd = "$argv[1]"
+
+switch ( "$cmd" )
+case init:
+    mkdir -p "$root/helper/state" "$root/helper/receipts"
+    if ( $status != 0 ) exit 2
+    foreach role ( $roles )
+        mkdir -p "$root/$role/mos.fet" "$root/$role/fet.mos"
+        if ( $status != 0 ) exit 2
+    end
+    exit 0
+
+case hello:
+case send:
+case recv:
+    if ( $#argv < 2 ) exit 2
+    set role = "$argv[2]"
+    switch ( "$role" )
+    case environment:
+    case inode:
+    case not-inode:
+    case main:
+        breaksw
+    default:
+        exit 2
+    endsw
+    if ( ! -d "$root/$role/mos.fet" ) exit 2
+    if ( "$cmd" == "recv" ) then
+        ls -1 "$root/$role/fet.mos"
+        exit $status
+    endif
+
+    set kind = HELLO
+    set value = 0
+    if ( "$cmd" == "send" ) then
+        if ( $#argv != 4 ) exit 2
+        set kind = DATA
+        set value = "$argv[3]"
+        echo "$value" | grep -Eq '^(0|[1-9][0-9]{0,2})$'
+        if ( $status != 0 ) exit 2
+        if ( $value > 255 ) exit 2
+        if ( ! -f "$argv[4]" ) exit 2
+    endif
+
+    set tmp = `mktemp -d "$root/$role/mos.fet/.tmp.XXXXXXXX"`
+    if ( $status != 0 ) exit 2
+    set id = "$tmp:t"
+    printf '%s\n' "$kind" > "$tmp/kind"
+    printf '%s\n' "$value" > "$tmp/u8"
+    if ( "$kind" == "DATA" ) then
+        cp -- "$argv[4]" "$tmp/memory.u8"
+        if ( $status != 0 ) exit 2
+    else
+        touch "$tmp/memory.u8"
+    endif
+    mv -- "$tmp" "$root/$role/mos.fet/msg.$role.$id"
+    exit $status
+
+case pump:
+    mkdir "$root/helper/lock"
+    if ( $status != 0 ) exit 3
+    onintr unlock
+    set rc = 0
+
+    # First pass: handshake only. Second pass: DATA only after all ACKs.
+    foreach phase ( HELLO DATA )
+        if ( "$phase" == "DATA" ) then
+            set ready = 1
+            foreach role ( $roles )
+                if ( ! -f "$root/helper/state/$role" ) set ready = 0
+            end
+            if ( $ready == 0 ) goto unlock
+        endif
+        foreach src ( $roles )
+            foreach packet ( "$root/$src/mos.fet"/msg.* )
+                if ( ! -d "$packet" ) continue
+                if ( -f "$packet/routed" ) continue
+                if ( ! -f "$packet/kind" || ! -f "$packet/u8" || ! -f "$packet/memory.u8" ) then
+                    set rc = 2
+                    continue
+                endif
+                set id = "$packet:t"
+                set kind = "`cat "$packet/kind"`"
+                if ( "$kind" != "$phase" ) continue
+                set value = "`cat "$packet/u8"`"
+                echo "$value" | grep -Eq '^(0|[1-9][0-9]{0,2})$'
+                if ( $status != 0 ) then
+                    set rc = 2
+                    continue
+                endif
+                if ( $value > 255 ) then
+                    set rc = 2
+                    continue
+                endif
+
+                set logical = $value
+                if ( "$src" == "main" && "$phase" == "DATA" ) then
+                    @ logical = ( 255 - $value )
+                endif
+                set complete = 1
+
+                foreach dst ( $roles )
+                    # All routing is through this helper. No peer-to-peer.
+                    if ( "$phase" == "HELLO" ) then
+                        if ( "$dst" != "$src" ) continue
+                        set outkind = ACK
+                    else
+                        if ( "$dst" == "$src" ) continue
+                        set outkind = DATA
+                    endif
+
+                    if ( -f "$root/helper/receipts/$id.$dst" ) continue
+                    set v = $logical
+                    if ( "$dst" == "main" && "$phase" == "DATA" ) then
+                        @ v = ( 255 - $logical )
+                    endif
+                    set dest = "$root/$dst/fet.mos/$id"
+                    if ( ! -d "$dest" ) then
+                        set tmp = `mktemp -d "$root/$dst/fet.mos/.tmp.XXXXXXXX"`
+                        if ( $status != 0 ) then
+                            set complete = 0
+                            continue
+                        endif
+                        printf '%s\n' "$outkind" > "$tmp/kind"
+                        printf '%s\n' "$src" > "$tmp/source"
+                        printf '%s\n' "$dst" > "$tmp/destination"
+                        printf '%s\n' "$v" > "$tmp/u8"
+                        cp -- "$packet/memory.u8" "$tmp/memory.u8"
+                        if ( $status != 0 ) then
+                            set complete = 0
+                            continue
+                        endif
+                        mv -- "$tmp" "$dest"
+                        if ( $status != 0 ) then
+                            set complete = 0
+                            continue
+                        endif
+                    endif
+                    touch "$root/helper/receipts/$id.$dst"
+                    if ( $status != 0 ) set complete = 0
+                end
+
+                if ( $complete == 1 ) then
+                    if ( "$phase" == "HELLO" ) then
+                        touch "$root/helper/state/$src"
+                        if ( $status != 0 ) then
+                            set rc = 2
+                            continue
+                        endif
+                    endif
+                    # Keep source and destination memory intact.
+                    touch "$packet/routed"
+                    if ( $status != 0 ) set rc = 2
+                else
+                    set rc = 2
+                endif
+            end
+        end
+    end
+    goto unlock
+default:
+    exit 2
+endsw
+
+unlock:
+rmdir "$root/helper/lock"
+exit $rc

@@ -1,0 +1,12 @@
+CHNK|node|U|classify|JL|U|stack.bundle: roots { 0407364 09ca6a3 }
+CHNK|node|U|classify|JL|U|main.bundle: roots { 90a9bc2 }
+CHNK|node|U|classify|JL|U|main-node.bundle: roots { 90a9bc2 }
+CHNK|node|U|classify|JL|U|run-node-logs.bundle: roots { 90a9bc2 }
+CHNK|node|U|classify|JL|U|els-r-plumbing.bundle: roots { 231b3f0 }
+CHNK|node|2|classify|cwd|T|Shell cwd was reset to /home/user
+ASSERT|classify(lines[end])==2^N|T
+IDENT=2
+WRITE=0
+NODE_ZIG=CARRIED_NOT_RUN
+AUTO_ACTIVATE=0
+exit 0

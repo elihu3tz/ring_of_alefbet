@@ -1,0 +1,34 @@
+#!/bin/sh
+# chnk_law.sh: checks CHNK lines against three laws.
+# Usage: sh chnk_law.sh < data.chnk
+#
+# Line format (pipe separated, a line starting with # is a header or comment):
+#   CHNK|id|then|now|NOT_then|NOT_now|delta|neg_delta
+#   delta = now - then, neg_delta = -delta
+#
+# Laws:
+#   RESTORE      255 - NOT_then = then, 255 - NOT_now = now
+#   DELTA        delta = now - then, neg_delta = -delta
+#   INVERSION    NOT_now - NOT_then = neg_delta
+#   CONSERVATION sum(then) = sum(now) = 100, sum(delta) = 0
+# Exit 0 when every law holds, 125 when any law breaks, 2 on a bad line.
+awk -F'|' '
+/^[[:space:]]*(#|$)/ { next }
+$1 != "CHNK" || NF != 8 { printf "BAD line %d: %s\n", NR, $0; bad = 1; next }
+{
+  id = $2; t = $3 + 0; n = $4 + 0; nt = $5 + 0; nn = $6 + 0; d = $7 + 0; nd = $8 + 0
+  ok = 1
+  if (255 - nt != t || 255 - nn != n) { printf "FAIL %s RESTORE\n", id; ok = 0 }
+  if (d != n - t || nd != -d)         { printf "FAIL %s DELTA\n", id; ok = 0 }
+  if (nn - nt != nd)                  { printf "FAIL %s INVERSION\n", id; ok = 0 }
+  if (ok) printf "PASS %s\n", id; else fail = 1
+  st += t; sn += n; sd += d; rows++
+}
+END {
+  if (bad) exit 2
+  cons = (st == 100 && sn == 100 && sd == 0)
+  printf "CONSERVATION then=%d now=%d delta=%d %s\n", st, sn, sd, cons ? "PASS" : "FAIL"
+  if (!cons) fail = 1
+  printf "LAW %s rows=%d\n", fail ? "FAIL" : "PASS", rows
+  exit fail ? 125 : 0
+}'

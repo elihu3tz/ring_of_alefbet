@@ -1,0 +1,354 @@
+# GRAM build log  |  task: build the system on the spec + 3 layers  |  times Asia/Jerusalem (UTC+02:00)
+# Where: Claude's cloud sandbox only (read-only computation). Nothing pushed to GitHub, nothing run on Elihu's computer.
+# Status: waiting for repo choice + the real .els file. HEAD/main of every repo untouched.
+
+2026-12-17 16:29 START   request received: spec HOLE_01/UNIGRAM/HOLE_02/H8/BIGRAM/GRAM/PACKFILE/SRC, levels LEVEL_01..03
+2026-12-17 16:30 SEARCH  repos with bubble1/bubble2/c1ec762: scanned 12 public elihu3tz repos (blob:none clones, read-only)
+2026-12-17 16:30 RESULT  8b137891 (.gitignore) present in ring_of_alefbet, kitmember | d2852365, a17ab73c: not found | commit c1ec762: not found
+2026-12-17 16:30 NOTE    private repos pardes, env-contract not attached to this session, not checked
+2026-12-17 16:31 VERIFY  printf '\n' | git hash-object --stdin -> 8b137891791fe96927ad78e64b0aad7bded08bdc  => @PAYLOAD=[0x0A] CONFIRMED
+2026-12-17 16:31 INSTALL z3-solver 5.5.0 (sandbox)
+2026-12-17 16:31 RUN     src_z3.py (SRC/PYTHON, unchanged) -> sat
+2026-12-17 16:31 CHECK   N=46 leaves=32 internal=14 multi-child=11 unsorted=7 histogram total=46 sum=260 => all consistent with SRC/TREE_MAP
+2026-12-17 16:31 CHECK   unsorted groups: PACKFILE PLUMBING BUBBLES MODEL MODEL GIT_A H8
+2026-12-17 16:32 BUILD   first tree pass with git mktree --missing (UNIGRAM 1cc8ac1e, TRIGRAM b406a36d; root 74d51399 / BIGRAM 5616e9c5 SUPERSEDED at 16:35)
+2026-12-17 16:32 FINDING git sorts TRIGRAM as .gitignore,.own,bubble1,bubble2 ; BIGRAM as TRIGRAM,UNIGRAM (= spec NOT(BIGRAM))
+2026-12-17 16:32 WRITE   PACKFILE.els runner: --preview | --verify-z3 source | --verify-z3 attached | --materialize
+2026-12-17 16:32 ASK     repo choice (ring_of_alefbet branch or new private repo gram)
+2026-12-17 16:33 CHANGE  Elihu: layers must run by els, not ubuntu
+2026-12-17 16:35 WRITE   gram_layers.py: els runtime, pure Python, no git binary, no shell
+                         reads .els -> layer3 leaves from PACKFILE/PLUMBING/OBJECTS
+                                    -> layer1 own = LEVEL_01 @UNIT, layer3 own = LEVEL_03 @TRIGRAM(A,B), layer2 own = LEVEL_02 @BIGRAM(A,B)
+                                    -> trees from @ENTRIES(...), root from TREE_MAP @OWN/@ROOT
+                                    -> commit, loose objects, PACK v2 + idx v2 (signature 0x50 0x41 0x43 0x4B)
+2026-12-17 16:35 WRITE   .els/Dockerfile (python:3.12-slim + z3-solver==5.5.0.0, entrypoint PACKFILE.els)
+2026-12-17 16:35 WRITE   .els/action.yml (docker action "els") + .github/workflows/gram.yml (each layer step: uses ./.els)
+2026-12-17 16:36 VERIFY  git verify-pack on els-built pack -> ok ; UNIGRAM/TRIGRAM trees identical to git's own result
+2026-12-17 16:39 FOUND   bubble1 (112 B), bubble2 (97 B) in channel my-enviroment, folder elihu3tz/bubbles
+2026-12-17 16:39 VERIFY  sha1(blob bubble1) = d2852365875d1bd8fd0b44f311992809bba89aee  MATCH (no trailing newline)
+2026-12-17 16:39 VERIFY  sha1(blob bubble2) = a17ab73c1661d078d81340d6406eb096dd5dac6d  MATCH (no trailing newline)
+2026-12-17 16:40 BUILD   full materialize with payloads -> 12 objects, git fsck --full clean
+2026-12-17 16:44 REPORT  log requested; --preview switched to the els layers (was still on git mktree, showed superseded SHAs); old git builder removed
+2026-12-17 16:45 VERIFY  all 4 modes rerun: preview root 9789fb2e = materialize root 9789fb2e, fsck ok
+2026-12-17 16:45 WAIT    repo choice + real .els attachment (tests used spec/PACKFILE_fixture.els, typed by Claude)
+
+# ---------- U fields resolved ----------
+UNIGRAM.@HASH 8b137891 = blob [0x0A]            TRUE
+SRC.$SAT                                         sat
+SRC.$EXECUTION                                   RUN (sandbox)
+SRC.TREE_MAP counts (46/260/352/32/9/5/15/7)     consistent
+PACK.$VERSION                                    2
+PACK.$OBJECT_COUNT                               12 (commit, 4 trees, 4 .own blobs, A, NOT, B)
+PACK.$TREE_ROOT_SHA1                             9789fb2efc247109d8541f228d5b6b46d9d54440
+PACK.$NEW_COMMIT_SHA1                            ae7f5a8fbc44f69adbd1818dfa1397010e0b1de7 (placeholder author "GRAM els", date 1765929600 +0200)
+PACK.$PACK_CHECKSUM                              40ac9b4b01053c308534332e40e0fb5eb17cbb81
+HEAD_MUTATION / PAYLOAD_MUTATION                 F / F
+$SERIALIZATION (.own)                            chosen by Claude from LEVEL text (spec left it U)
+$PACK_MATERIALIZATION                            RUN (sandbox), not pushed
+$GATE_IGNORED, $STATISTICAL_INDEPENDENCE         U (not computable from the spec)
+
+# ---------- command output: --preview spec/PACKFILE_fixture.els ----------
+LEVEL  GRAM     COUNT  SCOPE     VISIBLE
+1      UNIGRAM  1      UNIFIED   [BIND(A,NOT,B)]
+2      BIGRAM   2      DUAL      (UNIGRAM, TRIGRAM)
+3      TRIGRAM  3      EXPANDED  (A, NOT, B)
+
+NOT: NOT(LEVEL_01) = LEVEL_03, NOT(LEVEL_03) = LEVEL_01, NOT(LEVEL_02) = LEVEL_02 (pair swapped)
+NOT(NOT(x)) = x for every level; payload bytes unchanged.
+
+GRAM/                     tree 9789fb2efc247109d8541f228d5b6b46d9d54440
+  .own                    blob 6974945af4b42126cdf5e5708f1b020a15aba2b0
+  BIGRAM/                 tree 2a14e4def4eca382e67e25c557a3bc9af909f40b (level 2)
+    .own                  blob 41d6b53002c3d41239e30ab59203368f5b43b356
+    UNIGRAM/              tree 1cc8ac1e888b1fd332a895409c6bb8b3132284b4 (level 1)
+      .own                blob 1495923be5745b6cfa9f7f901c11f46a38fd6269
+    TRIGRAM/              tree b406a36d8cc46adf4c44497794a916cfb06bc758 (level 3)
+      .own                blob 6688124f76b750cd826fd588737820cd72dda35b
+      bubble1  (A)        blob d2852365875d1bd8fd0b44f311992809bba89aee
+      .gitignore (NOT)    blob 8b137891791fe96927ad78e64b0aad7bded08bdc = 0x0A
+      bubble2  (B)        blob a17ab73c1661d078d81340d6406eb096dd5dac6d
+
+GRAM order TRIGRAM: ['.own', 'bubble1', '.gitignore', 'bubble2']  git sort: ['.gitignore', '.own', 'bubble1', 'bubble2']
+GRAM order BIGRAM:  ['.own', 'UNIGRAM', 'TRIGRAM']  git sort: ['.own', 'TRIGRAM', 'UNIGRAM']
+objects (commit not counted): 11
+
+# ---------- command output: --verify-z3 source ----------
+sat
+PACKFILE 1 352 19
+PLUMBING 21 316 0
+HEAD 22 46 23
+BUBBLES 47 315 0
+OBJECTS 48 103 0
+BLOB_1 49 72 22
+BLOB_2 73 87 13
+IGNORE 88 102 13
+HOLE_01 104 174 0
+MODEL 105 173 0
+OBJECTS 106 118 11
+GIT_A 119 131 11
+GIT_B 132 142 9
+GIT_C 143 152 8
+ATTRIBUTES 153 162 8
+WRAPUP 163 172 8
+WHITESPACE 175 183 7
+HOLE_02 184 314 7
+MODEL 192 313 7
+OBJECTS 200 221 6
+BLOB_1 207 214 6
+BLOB_2 215 217 1
+IGNORE 218 220 1
+GIT_A 222 260 6
+TREE_A 229 236 6
+COMMIT_A1 237 244 6
+COMMIT_A2 245 252 6
+ORTHOGONALITY 253 259 5
+GIT_B 261 287 4
+GATE_1 266 271 4
+GATE_2 272 276 3
+GIT_C 277 286 3
+TRANSITION 281 285 3
+ATTRIBUTES 288 302 3
+ROOT 292 296 3
+SRC 297 301 3
+WRAPUP 303 312 8
+H8 317 344 2
+R 320 323 2
+Julia 324 327 2
+Zig 328 331 2
+INNER_PRODUCT 332 335 2
+COVARIANCE 336 339 2
+SEPARATION 340 343 2
+ASSERT 345 347 1
+WRAPUP 348 351 2
+
+# ---------- command output: --verify-z3 attached spec/PACKFILE_fixture.els ----------
+file: spec/PACKFILE_fixture.els
+sat: sat
+FRAME_COUNT 15  OWN_COUNT 45  SPAN 75  LEAVES 9  MIXED 4  ZERO_OWN 2  DISTINCT_OWN 7  UNSORTED_GROUPS 3  ROOT_FRAMES 2
+
+# ---------- command output: --materialize spec/PACKFILE_fixture.els (with payloads) ----------
+A              d2852365875d1bd8fd0b44f311992809bba89aee
+NOT            8b137891791fe96927ad78e64b0aad7bded08bdc
+B              a17ab73c1661d078d81340d6406eb096dd5dac6d
+UNIGRAM_BLOB   1495923be5745b6cfa9f7f901c11f46a38fd6269
+TRIGRAM_BLOB   6688124f76b750cd826fd588737820cd72dda35b
+BIGRAM_BLOB    41d6b53002c3d41239e30ab59203368f5b43b356
+BLOB_ROOT      6974945af4b42126cdf5e5708f1b020a15aba2b0
+TRIGRAM_TREE   b406a36d8cc46adf4c44497794a916cfb06bc758
+UNIGRAM_TREE   1cc8ac1e888b1fd332a895409c6bb8b3132284b4
+BIGRAM_TREE    2a14e4def4eca382e67e25c557a3bc9af909f40b
+TREE_ROOT      9789fb2efc247109d8541f228d5b6b46d9d54440
+COMMIT         ae7f5a8fbc44f69adbd1818dfa1397010e0b1de7
+PACK_VERSION   2
+OBJECT_COUNT   12
+PACK_CHECKSUM  40ac9b4b01053c308534332e40e0fb5eb17cbb81
+
+# ---------- tree read back by git + fsck ----------
+100644 blob 6974945af4b42126cdf5e5708f1b020a15aba2b0	.own
+040000 tree 2a14e4def4eca382e67e25c557a3bc9af909f40b	BIGRAM
+100644 blob 41d6b53002c3d41239e30ab59203368f5b43b356	BIGRAM/.own
+040000 tree b406a36d8cc46adf4c44497794a916cfb06bc758	BIGRAM/TRIGRAM
+100644 blob 8b137891791fe96927ad78e64b0aad7bded08bdc	BIGRAM/TRIGRAM/.gitignore
+100644 blob 6688124f76b750cd826fd588737820cd72dda35b	BIGRAM/TRIGRAM/.own
+100644 blob d2852365875d1bd8fd0b44f311992809bba89aee	BIGRAM/TRIGRAM/bubble1
+100644 blob a17ab73c1661d078d81340d6406eb096dd5dac6d	BIGRAM/TRIGRAM/bubble2
+040000 tree 1cc8ac1e888b1fd332a895409c6bb8b3132284b4	BIGRAM/UNIGRAM
+100644 blob 1495923be5745b6cfa9f7f901c11f46a38fd6269	BIGRAM/UNIGRAM/.own
+fsck --full: ok
+
+# ---------- files in project folder gram/ ----------
+.els/Dockerfile
+.els/action.yml
+.github/workflows/gram.yml
+GRAM_report.new
+PACKFILE.els
+gram_layers.py
+payloads/bubble1
+payloads/bubble2
+spec/PACKFILE_fixture.els
+src_z3.py
+
+================ 17:10  root = src (sources of truth) + LC.bin ================
+Elihu: both files are root = src, the sources of truth; LC.bin works on diffs; everything is compared to them.
+root/ and src/ each hold SCH-OBSERVE.smtv + SCH-VERTICAL.smt, byte for byte as attached.
+---- python3 PACKFILE.els --verify-z3 root
+== SCH-OBSERVE.smtv
+  01 LAYER_IS_LOCAL                   expected unsat got unsat OK
+  02 STACK_IS_GLOBAL                  expected unsat got unsat OK
+  03 EVERY_CLAIM_ONE_RELATION         expected unsat got unsat OK
+  04 CONFLICT_ONLY_IN_MEMORY          expected unsat got unsat OK
+  05 CONFLICT_IS_HASH_F               expected unsat got unsat OK
+  06 HASH_F_IS_EXACTLY_TWO            expected unsat got unsat OK
+  07 CORRECTED_TOPICS_DIFFER          expected unsat got unsat OK
+  08 SCOPE_CORRECTION_NO_CONFLICT     expected unsat got unsat OK
+  09 STACK_NEVER_ERASES_LAYER         expected unsat got unsat OK
+  10 VIEWS_ARE_NOT_ONE                expected sat   got sat   OK
+  11 LAYER_WRITER_UNDETERMINED        expected sat   got sat   OK
+  12 TABLE                            expected sat   got sat   OK
+  CHECKS 12
+== SCH-VERTICAL.smt
+  01 THREE_CHANNELS                   expected unsat got unsat OK
+  02 LOOK_ALIKES_ONE_SIDED            expected unsat got unsat OK
+  03 SLOTS_SAME_BYTES                 expected unsat got unsat OK
+  04 SLOT_SUM_3523                    expected unsat got unsat OK
+  05 FORMS_DIFFER                     expected unsat got unsat OK
+  06 SLOT_HASH_ONLY_IN_LAYER          expected unsat got unsat OK
+  07 LC_CHANNEL_AND_SLOT              expected unsat got unsat OK
+  08 NAME_IS_NOT_EVIDENCE             expected sat   got sat   OK
+  09 REPORT_EQUALS_EXACT_RESCAN       expected unsat got unsat OK
+  10 FOLDED_DIFFERS_ONLY_BRIDGE       expected unsat got unsat OK
+  11 FOLDED_HAS_FOUR                  expected unsat got unsat OK
+  12 STDOUT_IS_COORDINATION           expected sat   got sat   OK
+  13 STDOUT_IS_NOT_COORDINATION       expected sat   got sat   OK
+  14 TABLE                            expected sat   got sat   OK
+  CHECKS 14
+ROOT_Z3 ALL_MATCH
+---- python3 PACKFILE.els --lc spec/PACKFILE_fixture.els
+REF (root = src) tree 2f232c982ba88af041a7d15bc6be96356ecc01ec
+  REF cd562ad6ba693aed08eef1f73578fba6068ac3fa SCH-OBSERVE.smtv
+  REF 78f7093c0704173362b29e49b6ee6f17a83f64fc SCH-VERTICAL.smt
+SRC      tree 2f232c98  diff 0  shared 2  missing 0  extra 0
+LEVEL_01 tree 1cc8ac1e  diff 3  shared 0  missing 2  extra 1
+    - SCH-OBSERVE.smtv
+    - SCH-VERTICAL.smt
+    + .own
+LEVEL_02 tree 2a14e4de  diff 8  shared 0  missing 2  extra 6
+    - SCH-OBSERVE.smtv
+    - SCH-VERTICAL.smt
+    + .own
+    + TRIGRAM/.gitignore
+    + TRIGRAM/.own
+    + TRIGRAM/bubble1
+    + TRIGRAM/bubble2
+    + UNIGRAM/.own
+LEVEL_03 tree b406a36d  diff 6  shared 0  missing 2  extra 4
+    - SCH-OBSERVE.smtv
+    - SCH-VERTICAL.smt
+    + .gitignore
+    + .own
+    + bubble1
+    + bubble2
+GRAM     tree 9789fb2e  diff 9  shared 0  missing 2  extra 7
+    - SCH-OBSERVE.smtv
+    - SCH-VERTICAL.smt
+    + .own
+    + BIGRAM/.own
+    + BIGRAM/TRIGRAM/.gitignore
+    + BIGRAM/TRIGRAM/.own
+    + BIGRAM/TRIGRAM/bubble1
+    + BIGRAM/TRIGRAM/bubble2
+    + BIGRAM/UNIGRAM/.own
+LC.bin 0000000000000003000000080000000600000009 (20 bytes = 5 slots x 4, order SRC,LEVEL_01,LEVEL_02,LEVEL_03,GRAM)
+LC.bin layout: 5 slots x 4 bytes, uint32 big-endian, order SRC,LEVEL_01,LEVEL_02,LEVEL_03,GRAM.
+Slot = (reference files missing from the part) + (part files not in the reference), matched by blob SHA.
+SRC slot is the guard: src/ against root/, must be 0.
+
+================ 17:11  assert blob + dated measurement ================
+Elihu: the new files together are one blob that is an assert against the sources of truth; the diffs are a measurement at a given moment.
+assert/SCH-OBSERVE-HEAD.ar is that blob; its two members are byte-identical to the loose SCH-OBSERVE-adapted.smtv and HEAD.git.
+root/ (sources of truth) is NOT changed; the adapted file is measured against root/SCH-OBSERVE.smtv.
+ASSERT SCH-OBSERVE-HEAD.ar blob 2332990a4d6c3f9e26cf5e3bd0dc5733700dd1c7
+ASSERT_STAMP 20261217-150645
+MEASURED_AT 20261217-151036Z
+REFERENCE root = src (/mnt/attach/project-files/gram/root), unchanged by this measurement
+  + e402b630 HEAD(20261217-150645).git (not in the reference)
+  ~ bd26f2c2 SCH-OBSERVE-adapted.smtv against cd562ad6 SCH-OBSERVE.smtv: +124 -8 lines
+  - 78f7093c SCH-VERTICAL.smt (reference file not in the assert)
+ASSERT_DIFF 3
+Z3 SCH-OBSERVE-adapted.smtv
+  01 LAYER_IS_LOCAL                   expected unsat got unsat OK
+  02 STACK_IS_GLOBAL                  expected unsat got unsat OK
+  03 EVERY_CLAIM_ONE_RELATION         expected unsat got unsat OK
+  04 CONFLICT_ONLY_IN_MEMORY          expected unsat got unsat OK
+  05 CONFLICT_IS_HASH_F               expected unsat got unsat OK
+  06 HASH_F_IS_EXACTLY_TWO            expected unsat got unsat OK
+  07 CORRECTED_TOPICS_DIFFER          expected unsat got unsat OK
+  08 SCOPE_CORRECTION_NO_CONFLICT     expected unsat got unsat OK
+  09 WRAP_PRESERVES_BOTH_VIEWS        expected unsat got unsat OK
+  10 VIEWS_ARE_NOT_ONE                expected sat   got sat   OK
+  11 LAYER_WRITER_UNDETERMINED        expected sat   got sat   OK
+  13 MEMORY_OFF_REGISTER              expected unsat got unsat OK
+  14 NO_AUTHORIZATION                 expected unsat got unsat OK
+  15 REBASE_CONFLICT_WRAPS            expected unsat got unsat OK
+  16 NOT_XOR_INVARIANT                expected unsat got unsat OK
+  17 VERTICAL_TABLE                   expected sat   got sat   OK
+  12 TABLE                            expected sat   got sat   OK
+  CHECKS 17
+ASSERT_Z3 ALL_MATCH
+LAYER SRC      tree 2f232c98 diff 0
+LAYER LEVEL_01 tree 1cc8ac1e diff 3
+LAYER LEVEL_02 tree 2a14e4de diff 8
+LAYER LEVEL_03 tree b406a36d diff 6
+LAYER GRAM     tree 9789fb2e diff 9
+LC.bin 000000000000000300000008000000060000000900000003 (slots SRC,LEVEL_01,LEVEL_02,LEVEL_03,GRAM,ASSERT)
+
+================ 17:13  the repository is here ================
+Elihu: the repository is here. No GitHub repo, no push.
+This folder is now the git repository. .git written by gram_layers.commit_here (no git binary); checked read-only with git: status clean, fsck ok.
+commit b44ee84aa9368c34215e1ad0681d1a08ab321f1f  GRAM stack: root = src, 3 layers, assert, measurements
+040000 tree e116e4e909e962c11be574010bc20a8b033762ad	.els
+040000 tree 3ee22de5adf857bfabecc4576d9494ff750d7556	.github
+100644 blob ea93687fe2cf78fa598bfbd417a2b2f6f3278ae4	.gitignore
+040000 tree 9789fb2efc247109d8541f228d5b6b46d9d54440	GRAM
+100644 blob e2420123a77fb8e2f7fb533931bd3406ff5e2f53	GRAM_report.log
+100644 blob e3c07521ad6564c6010948d01455a64709ddb816	PACKFILE.els
+040000 tree ad1316c28aaf1585fad8b02b13eab3f38718176b	assert
+100644 blob 295ac7713323af439656330c095f03260e2ff62b	gram_layers.py
+040000 tree 59b5f67811c508d2e853bd5fdc8306936fa39f54	measurements
+040000 tree 97529b468fca536911b0b91b0f09b5f9a832cef8	payloads
+040000 tree 2f232c982ba88af041a7d15bc6be96356ecc01ec	root
+040000 tree 033646284148b1027f0935d25615025ddcb1d09f	spec
+040000 tree 2f232c982ba88af041a7d15bc6be96356ecc01ec	src
+100644 blob 27295ecb8f449a4148ce11848447c0178daa1a01	src_z3.py
+
+================ 17:15  ANCHOR: src/HEAD.git ================
+Elihu: HEAD.git must never be touched, only built on; it is the src of the whole system.
+Added byte for byte to src/ and root/ (root = src). Pinned in gram_layers: sha256 f700e4b4..., blob e402b630.
+Every build, LC run and commit now stops if src/HEAD.git or root/HEAD.git is missing or changed (tested on a copy: 'ANCHOR changed: src/HEAD.git', exit 1).
+Read-only on disk is not possible here: the shared folder ignores chmod (stays -rw-r--r--).
+$ sha256sum <upload> src/HEAD.git root/HEAD.git
+f700e4b4b35949de6d94b73bc9cc8528b93014100d8123c9bb0af72337e911a8  upload/HEAD.git
+f700e4b4b35949de6d94b73bc9cc8528b93014100d8123c9bb0af72337e911a8  src/HEAD.git
+f700e4b4b35949de6d94b73bc9cc8528b93014100d8123c9bb0af72337e911a8  root/HEAD.git
+$ cmp upload src/HEAD.git
+identical
+$ git log --oneline main
+96bf58f GRAM stack: root = src, 3 layers, assert, measurements
+0e0bf1a GRAM stack: root = src, 3 layers, assert, measurements
+b44ee84 GRAM stack: root = src, 3 layers, assert, measurements
+$ git rev-parse main:src main:root
+63d29bdfcb1eefdfe384fb55e1711974d769d4b8
+63d29bdfcb1eefdfe384fb55e1711974d769d4b8
+$ git cat-file -p main:src
+100644 blob e402b63055d6739721fa42c78c46b9871f3128e8	HEAD.git
+100644 blob cd562ad6ba693aed08eef1f73578fba6068ac3fa	SCH-OBSERVE.smtv
+100644 blob 78f7093c0704173362b29e49b6ee6f17a83f64fc	SCH-VERTICAL.smt
+$ git cat-file -p e402b630
+.git/HEAD(.git/HEAD)=.git/HEAD
+$ git log --format="%h %s" -- src/HEAD.git
+96bf58f 2026-12-17 15:15:07 +0000 GRAM stack: root = src, 3 layers, assert, measurements
+$ git status --short
+(clean)
+$ git fsck --full
+fsck exit 0
+$ stat src/HEAD.git
+-rw-r--r-- 31 bytes src/HEAD.git
+
+================ 17:40  every file is its own repo ================
+Elihu: each file is a separate repo; every added file becomes a repo for all the stacks.
+repos/<stack path>/<file>: a bare git repo holding that one file (blob, tree, commit on main). Linked into main as gitlinks (160000) in .gitmodules.
+repos/INDEX lists every repo; repos/STACKS: every repo is linked to every stack. root = src, so root files use src's repos. src is only read.
+Auto-rule: sync_repos runs inside every --commit-here. Tested on a copy: new file -> repo + gitlink + INDEX line; changed file -> new commit with the old one as parent; changed src/HEAD.git -> 'ANCHOR changed', exit 1.
+# repo	file	blob	commit
+repos/src/HEAD.git	src/HEAD.git	e402b63055d6739721fa42c78c46b9871f3128e8	74c71afdbab6b53eb2200f89c63ecdf4208844a6
+repos/src/SCH-OBSERVE.smtv	src/SCH-OBSERVE.smtv	cd562ad6ba693aed08eef1f73578fba6068ac3fa	a35e3500f7d6a363d8aadd13919985caa547cad2
+repos/src/SCH-VERTICAL.smt	src/SCH-VERTICAL.smt	78f7093c0704173362b29e49b6ee6f17a83f64fc	fba459b0dbf74feb2809058376160103072550f5
+repos/GRAM/.own	GRAM/.own	6974945af4b42126cdf5e5708f1b020a15aba2b0	960781f7e9cd117af36281633bb4307f6d2ba8fe
+repos/GRAM/BIGRAM/.own	GRAM/BIGRAM/.own	41d6b53002c3d41239e30ab59203368f5b43b356	78ef3186fc7aadee48ec4ba442ec71bfba54f830
+repos/GRAM/BIGRAM/TRIGRAM/.gitignore	GRAM/BIGRAM/TRIGRAM/.gitignore	8b137891791fe96927ad78e64b0aad7bded08bdc	c9cce3a020f581a3b10190484ea709f0b83533b1
+repos/GRAM/BIGRAM/TRIGRAM/.own	GRAM/BIGRAM/TRIGRAM/.own	6688124f76b750cd826fd588737820cd72dda35b	fd34a4f99cc1704c71ddf4a7858bf2d891c01b12
+repos/GRAM/BIGRAM/TRIGRAM/bubble1	GRAM/BIGRAM/TRIGRAM/bubble1	d2852365875d1bd8fd0b44f311992809bba89aee	aa6f1dd4ae14fcd79e3b95c7eec7679328d9aa6f
+repos/GRAM/BIGRAM/TRIGRAM/bubble2	GRAM/BIGRAM/TRIGRAM/bubble2	a17ab73c1661d078d81340d6406eb096dd5dac6d	a2a4fc4f2097a2dcda6ab59012de131015330c10
+repos/GRAM/BIGRAM/UNIGRAM/.own	GRAM/BIGRAM/UNIGRAM/.own	1495923be5745b6cfa9f7f901c11f46a38fd6269	b334c4f1e46cc04215fefb70a547c7ccc990adfb
+repos/assert/SCH-OBSERVE-HEAD.ar	assert/SCH-OBSERVE-HEAD.ar	2332990a4d6c3f9e26cf5e3bd0dc5733700dd1c7	2840bf770f30d2331379a832a536ea2287c55553
+# root = src: root/<name> is served by repos/src/<name>

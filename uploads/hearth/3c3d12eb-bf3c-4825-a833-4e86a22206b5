@@ -1,0 +1,385 @@
+אפיון טכני  |  WhatsApp Business Platform
+
+WhatsApp Business Platform
+
+מסמך אפיון טכני – כיסוי מלא ואינטגרציה עצמאית
+
+גרסה 1.0  |  15 בדצמבר 2026  |  ישראל
+
+# תקציר מנהלים
+
+ההמלצה היא לבנות מערכת עצמאית על גבי ה־Cloud API הרשמי של Meta, בצירוף Business Management API, Marketing Messages API, Webhooks ו־Flows. יכולות Calling, Groups, מסחר ותשלומים יופעלו מודולרית רק לאחר בדיקת זכאות. אין צורך בספק BSP לעסק המנהל את נכסיו בעצמו; מוצר SaaS לעסקים אחרים מחייב מסלול שותף והרשאות מתאימות.
+
+כיסוי מלא אינו שכפול של אפליקציית WhatsApp. הוא כולל את כלל היכולות העסקיות הנתמכות בפועל, בתוספת מערכת משלימה לנציגים, CRM, אוטומציות, סוכני שירות ממוקדים, קמפיינים, אנליטיקה, אבטחה וחשבונאות. אין להבטיח יכולות שאינן חשופות או שאינן מאושרות.
+
+## ארבע החלטות קריטיות
+
+– תמחור: החל מ־1.10.2026 גם הודעות שירות מעבר ל־1,000 בחודש למספר והודעות Utility בתוך חלון שירות מחויבות, למעט חריגי חינם.
+
+– שיווק: לבחור כבר עכשיו ב־Marketing Messages API; החל מ־13.4.2027 חשבונות Messaging חדשים לא יוכלו לשווק דרך Cloud API, וב־13.10.2027 התמיכה תסתיים לכל החשבונות.
+
+– זהות לקוח: BSUID הוא מפתח הכרחי. מספר הטלפון עשוי להיעדר כאשר לקוח משתמש בשם משתמש; יש לתכנן זיהוי ללא תלות במספר.
+
+– תכנון מסחרי: להבחין בין מוצר שירות עסקי ממוקד לבין עוזר AI כללי, הכפוף להגבלות מיוחדות של Meta.
+
+**מקורות: **[סקירת הפלטפורמה](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview) ; [תמחור](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) ; [מעבר השיווק](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview) ; [BSUID](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids) ; [מדיניות AI](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers)
+
+## מפת המסמך
+
+עמודים 2–4: כיסוי וקטלוג API; 5: הרשאות והקמה; 6: Webhooks; 7: מסרים וניהול שגיאות; 8: יכולות מתקדמות; 9: ישראל ותמחור; 10: ארכיטקטורה; 11: דרישות פיתוח; 12: תוכנית מימוש ובדיקות; 13: מקורות והחלטות פתוחות.
+
+# 1. מטריצת כיסוי פונקציונלי
+
+| **יכולת** | **כיסוי** | **השלמה / תנאי** |
+| --- | --- | --- |
+| טקסט, תמונה, וידאו, מסמך, אודיו, מדבקה, מיקום, אנשי קשר | ישיר | שליחה וקבלה, לפי סוגי הודעה נתמכים |
+| כפתורי תשובה, רשימות, CTA, תגובה, הקשר לתגובה | ישיר | חלון שירות או תבנית מתאימה |
+| Templates: Utility, Marketing, Authentication | ישיר | אישור, שפה, איכות, סיווג וחיוב |
+| Flows – טופס, תור, ליד, משוב | ישיר + פיתוח | Flow JSON, endpoint מוצפן, חיבור למערכות |
+| OTP | ישיר + פיתוח | תבנית אימות; יצירה ואימות קוד בצד העסק |
+| קטלוגים, מוצרים, עגלות והזמנות | חלקי | מסחר נתמך; מלאי, ERP ותשלומים עצמאיים |
+| שיחות קוליות עסקיות | מותנה | זכאות, אישור נמען בשיחה יוצאת, SIP/WebRTC |
+| קבוצות | מותנה | OBA, הזמנה, 8 משתתפים, מגבלות סוגי הודעה |
+| Coexistence עם Business app | מותנה | מסלול שותף, סנכרון מוגבל, 20 mps |
+| Multi-agent, Inbox, CRM, Helpdesk | פיתוח | תורים, הקצאה, SLA, הרשאות, תיעוד |
+| קמפיינים, פילוח, אוטומציה, AI | פיתוח | מנוע עסקי + API שיווקי; מדיניות AI |
+| דוחות חיוב, מסירה, קריאה, המרות | חלקי | אירועים ו־analytics; BI, ייחוס והצלבה עצמאיים |
+| היסטוריה מלאה, חשבונות פרטיים, ספר טלפונים | לא נתמך כללית | לא לייבא באופן שרירותי; Coexistence – חריג מוגבל |
+| וידאו, סטטוסים, קבוצות צרכניות קיימות, עריכה/מחיקה | לא מובטח | לא בהיקף בסיס; פיילוט רק אם API מתועד ומורשה |
+
+**מקורות: **[סוגי הודעות](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) ; [קבוצות](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups) ; [שיחות](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling) ; [Coexistence](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users)
+
+סיווג ההמלצה: ישיר = ממשק Meta מתועד; פיתוח = אחריות המוצר; מותנה = שער זכאות לפני פיתוח או התחייבות. שירותי Meta אינם תחליף למאגר אנשי קשר או CRM.
+
+# 2. קטלוג ממשקי API – ליבה וניהול
+
+בסיס: https://graph.facebook.com/{V}. יש להצמיד גרסה נתמכת בהגדרה מרכזית; בזמן המחקר Reference v27.0 זמין, אך יש לבצע בדיקת תאימות לכל endpoint לפני קיבוע. מזהים: B = Business Portfolio, W = Messaging account/WABA ID, P = phone_number_id, T = template_id, M = media_id.
+
+| **HTTP / נתיב יחסי** | **שימוש** | **הרשאה*** |
+| --- | --- | --- |
+| POST /P/messages | הודעות שירות, Utility, Authentication; גם קריאה/הקלדה לפי payload | MSG |
+| POST /P/marketing_messages | שליחת תבנית שיווק; במקום Cloud לאורך זמן | MSG |
+| POST /P/media | העלאת מדיה multipart/form-data | MSG |
+| GET /M; DELETE /M | URL הורדה זמני, מחיקת מדיה; הורדה עם token | MSG |
+| GET /W/phone_numbers; GET /P | רשימת מספרים, מצב, quality, throughput, limits | MGMT |
+| POST /P/request_code; POST /P/verify_code | אימות בעלות מספר (SMS/VOICE) | MGMT** |
+| POST /P/register; POST /P/deregister | רישום Cloud API עם PIN; ביטול מבוקר | MSG** |
+| GET, POST /P/whatsapp_business_profile | פרופיל העסק: תיאור, כתובת, אתר, תמונה | MGMT** |
+| GET, POST, DELETE /W/subscribed_apps | מנוי אפליקציה ל־Webhooks בחשבון | MGMT |
+| GET, POST, DELETE /W/message_templates | רשימה, יצירה, מחיקה לפי מזהה/שם לפי reference | MGMT |
+| POST /T; GET /T | עדכון תבנית ושליפת פרטים | MGMT |
+| GET /W?fields=analytics,pricing_analytics | מדדים, חיוב; הרחבת fields לפי reference | MGMT |
+| GET /B/owned_whatsapp_business_accounts | גילוי נכסים בבעלות העסק | BUS** |
+| GET /B/client_whatsapp_business_accounts | גילוי חשבונות לקוחות משותפים | BUS** |
+| GET /debug_token | בדיקת תוקף והרשאות token | Token app |
+
+* MSG = whatsapp_business_messaging; MGMT = whatsapp_business_management; BUS = business_management. ** יש לבדוק דרישה מדויקת ו־asset assignments לכל פעולה ב־Reference; הטבלה מיפוי יישום ואינה תחליף לחוזה endpoint.
+
+**מקורות: **[API reference ואינדקס](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview) ; [הרשאות](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions) ; [Graph WABA v27](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account) ; [MM endpoint](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/get-started)
+
+# 3. קטלוג ממשקי API – הרחבות
+
+| **HTTP / נתיב יחסי** | **שימוש ותנאים** |
+| --- | --- |
+| GET, POST /W/flows | רשימת Flows ויצירה (MGMT) |
+| GET, POST, DELETE /FLOW_ID | שליפת Flow, שינוי metadata, מחיקת טיוטה |
+| POST /FLOW_ID/assets; GET /FLOW_ID/assets | טעינה ושליפת קובץ Flow JSON |
+| POST /FLOW_ID/publish; POST /FLOW_ID/deprecate | פרסום / הוצאה משימוש; ניהול גרסאות |
+| POST, GET /P/whatsapp_business_encryption | מפתח ציבורי ל־Flows data channel |
+| POST /P/calls; GET /P/call_permissions | פתיחה/קבלה/דחייה/סיום שיחה ובדיקת הרשאה (MSG) |
+| GET, POST /P/settings | הגדרות מספר כולל Calling לפי reference |
+| POST /P/groups | יצירת קבוצה; רק OBA מתאים |
+| GET /GROUP_ID; GET /GROUP_ID/join_requests | מידע קבוצה ובקשות הצטרפות |
+| GET /P/groups; POST /GROUP_ID; DELETE /GROUP_ID | רשימת קבוצות ושינוי/מחיקה; לבדוק reference לפני קיבוע |
+| POST /P/messages | שליחת קבוצה לפי recipient_type ו־group ID |
+| GET /W/product_catalogs; GET, POST /P/whatsapp_commerce_settings | קישור קטלוג והגדרות מסחר; Commerce API בנפרד |
+| GET, POST /P/message_qrdls | QR ו־deep links לפי API reference |
+| GET /oauth/access_token | החלפת code ב־Embedded Signup בצד שרת בלבד |
+
+Direct Send: יכולת חדשה ל־Utility (ו־Authentication בשלב alpha). מותנית בדרך כלל במכסה 100,000 או ללא הגבלה; יש לבדוק את הבאנר ב־WhatsApp Manager. אין להחליף את תהליך התבניות הסטנדרטי לפני אישור ותיעוד חבילת ה־API.
+
+**מקורות: **[Flows API](https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowsapi) ; [Calling reference](https://developers.facebook.com/documentation/business-messaging/whatsapp/reference/whatsapp-business-phone-number/calling-api) ; [Groups reference](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/reference) ; [Direct Send](https://developers.facebook.com/documentation/business-messaging/whatsapp/direct-send) ; [אינדקס API](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
+
+## מחזור גרסה
+
+לשמור רשימת endpoints ותיעוד schema לפי גרסה, להריץ contract tests בסביבת staging, ולנטר changelog. לא להשתמש ב־On-Premises API: הגרסה האחרונה הסתיימה ב־23.10.2025.
+
+**מקורות: **[סיום On-Premises](https://developers.facebook.com/docs/whatsapp/on-premises/sunset/)
+
+# 4. הרשאות, נכסים והקמה
+
+| **הרשאה / נכס** | **שימוש** |
+| --- | --- |
+| whatsapp_business_messaging | שליחה, הודעות נכנסות, סטטוסים ושיחות |
+| whatsapp_business_management | תבניות, חשבון, מספרים, אנליטיקה, Webhooks ניהוליים |
+| business_management | גישה תוכנתית ל־Business Portfolio לפי צורך |
+| whatsapp_business_manage_events | אירועי המרה בשילוב Conversions API |
+| ads_read | מדדי המרה דרך Insights API, לפי שימוש |
+| catalog_management / ads_management | רק אם חיבור Commerce/Ads דורש לפי endpoint |
+| System User Token | מפתח ארוך־חיים עבור נכסים עסקיים עצמיים |
+| Business Integration System User Token | Token scoped ללקוח שהעניק גישה ב־Embedded Signup |
+
+**מקורות: **[Permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions) ; [Access tokens](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens)
+
+## מסלול עסק יחיד
+
+– הקמת Business Portfolio, אפליקציית Meta, חשבון WhatsApp/Messaging, מספר בבעלות העסק; אימות בעלות SMS או שיחה; אישור שם תצוגה ובדיקת עסק לפי צורך.
+
+– חיבור אמצעי תשלום, שיוך נכסים ל־System User, יצירת token מתאים ואימות scopes ב־debug_token; רישום מספר ו־PIN דו־שלבי, מנוי ל־Webhooks ובדיקת תבנית.
+
+– מספר שכבר בשימוש דורש מעבר מתוכנן או Coexistence מורשה, לא מחיקה מיידית. להכין גיבוי מורשה, חלון מעבר ותוכנית rollback.
+
+## מסלול SaaS / Tech Provider
+
+– App Review + Advanced Access להרשאות הלקוחות; Business/Access Verification לפי דרישות Meta. Embedded Signup v4; v2/v3 הוצאו משימוש ב־15.10.2026.
+
+– איסוף WABA/Messaging ID, מספר וקוד המרה; החלפה בשרת, שמירת token נפרד לכל tenant, רישום (למעט Coexistence), מנוי וניסיון הודעה. הנכסים בבעלות הלקוח.
+
+**מקורות: **[הקמה](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) ; [מספרים](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/phone-numbers) ; [Embedded Signup](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
+
+# 5. Webhooks ומודל אירועים
+
+להקים כתובת HTTPS ציבורית עם GET לאימות ו־POST לקבלה; לאמת hub.verify_token ולהחזיר hub.challenge; ב־POST לאמת X-Hub-Signature-256 באמצעות HMAC-SHA256 של גוף גולמי ו־App Secret, בהשוואה קבועת זמן. לאמת מול רשימת WABA/מספרים מורשים, לשמור אירוע באופן עמיד ולהחזיר 200 במהירות. עיבוד אסינכרוני עם deduplication.
+
+| **שדה Webhook** | **פעולה במערכת** |
+| --- | --- |
+| messages | inbound messages, statuses: sent/delivered/read/failed; הקשר, מדיה, referral, reaction, interactive/Flow response; חיוב pricing |
+| message_template_status_update | אישור, דחייה, השהיה, השבתה; חסימת שליחה |
+| message_template_quality_update; template_category_update | איכות/שינוי קטגוריה; ניתוב וחישוב מחיר מחדש |
+| message_template_components_update | סנכרון schema וגרסאות תבנית |
+| account_update; account_review_update; account_alerts | הפרת מדיניות, השבתה, offboarding, OBA, סקירה |
+| business_capability_update | מכסה, יכולת ומספרים; עדכון rate limiter |
+| phone_number_quality_update; phone_number_name_update | איכות מספר/שם עסקי |
+| calls | הקמה וחיבור/סיום שיחה; אם SIP ייתכן מסלול שונה |
+| group_lifecycle_update; group_participants_update; group_settings_update | יצירה/מחיקה, הצטרפות, שינוי קבוצה |
+| history; smb_message_echoes; smb_app_state_sync | Coexistence: סנכרון מותר והודעות אפליקציה |
+| automatic_events | אירועי המרה אם הוגדרו ומותרים |
+
+**מקורות: **[שדות Webhooks](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview) ; [אימות endpoint](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint) ; [קבוצות](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/reference)
+
+מעטפת טיפוסית: object=whatsapp_business_account; entry[].id; changes[].field; changes[].value.metadata.phone_number_id; value.messages[] / statuses[]. לשמור raw payload מוגן ולנרמל גרסה. לא להניח סדר כרונולוגי או מסירה יחידה; לא להניח שכל קריאה תדווח.
+
+# 6. הודעות, מדיניות ומגבלות
+
+## דוגמת בקשה – הודעת טקסט בחלון שירות
+
+POST https://graph.facebook.com/{V}/{P}/messages
+
+Authorization: Bearer <TOKEN>
+
+Content-Type: application/json
+
+{
+
+  "messaging_product": "whatsapp",
+
+  "to": "<RECIPIENT_NUMBER>",
+
+  "type": "text",
+
+  "text": {"body": "Hello, how can we help?"}
+
+}
+
+בתגובה מוצלחת לשמור messages[0].id (wamid). קבלת מזהה אינה מוכיחה מסירה; סטטוס מתקבל ב־Webhook. לתבנית: type=template, template.name, language.code, components[]. לשיווק יש לנתב ל־marketing_messages. יש לאמת payload לפי סוג הודעה והגרסה.
+
+## שער מדיניות לפני כל שליחה
+
+– רק נמען עם הרשאת תקשורת מתאימה; לשמור מקור/תאריך/היקף Opt-in ולכבד Opt-out מיידית. לא לייבא רשימות ללא הרשאה.
+
+– חלון שירות 24 שעות מתחדש לפי הודעה נכנסת (או שיחה נכנסת כשנתמך). בחלון מותר שירות חופשי; מחוצה לו תבנית מאושרת בלבד, גם אם יש חלון תמחור חינם.
+
+– מגבלת נמענים ייחודיים מחוץ לחלון ב־24 שעות מתגלגלות משותפת ל־Business Portfolio. מדרגות: 250, 2,000, 10,000, 100,000, ללא הגבלה; העלאה לפי מסלול זכאות ואיכות. אין לעקוף מגבלות באמצעות מספרים.
+
+– Throughput: Cloud API עד 1,000 הודעות לשנייה במספרים זכאים; אין להניח שזה המצב בפועל. Coexistence קבוע 20 mps. מגבלת קצב לנמען, Graph API ו־quality בנפרד; לנטר ולהתאים.
+
+– שגיאות: 190 token; 200 הרשאה; 130429 קצב; 131026 לא ניתן למסור; 131047 חלון שירות; 131049 מגבלות שיווק; 132xxx תבניות. לא לבצע retry עיוור; backoff+jitter רק לשגיאות זמניות, תור כשל ופעולה ידנית כשמצב לא ברור.
+
+**מקורות: **[שליחה](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages) ; [מכסות](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits) ; [שגיאות](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes) ; [מדיניות עסקית](https://business.whatsapp.com/policy)
+
+# 7. יכולות מתקדמות ותנאי זכאות
+
+## Calling
+
+שיחה נכנסת: כל מדינת Cloud נתמכת. שיחה יוצאת: ישראל אינה ברשימת המדינות המוחרגות; נדרש מספר Cloud מתאים, מכסה של 2,000 נמענים ביום לפחות, הגדרה פעילה, הרשאת משתמש לשיחה יוצאת ותשתית מדיה SIP או WebRTC. שיחות נכנסות חינם מצד Meta; יוצאות לפי יעד, משך מעוגל לפולסים של 6 שניות ומדרגת נפח. נדרש ספק/שרת VoIP ותפעול עצמאי. לא להבטיח וידאו ללא ניסוי נפרד.
+
+**מקורות: **[Calling](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling) ; [תמחור שיחות](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing)
+
+## Groups
+
+נדרש Official Business Account (OBA), שאינו זהה לאימות עסק. 8 משתתפים לקבוצה, 10,000 קבוצות למספר, עסק Cloud אחד לקבוצה; הצטרפות באמצעות הזמנה. ללא Calling בקבוצה, הודעות Authentication, Commerce ואינטראקטיביות; ללא עריכה/מחיקה של הודעות. לא זמין במספר Coexistence או Multi-solution Conversations. תמחור ייעודי לפי מסירה; אין להבטיח גישה לקבוצות צרכניות קיימות.
+
+**מקורות: **[Groups](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups) ; [תמחור קבוצות](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups/pricing)
+
+## Flows, קטלוג, תשלום
+
+Flows: עיצוב מסכים ו־JSON, בדיקות תקינות, פרסום, שליחה, webhook השלמה; עבור Data Exchange נדרש endpoint מאובטח עם מפתח ציבורי והצפנת payload לפי פרוטוקול Meta, ניהול flow_token, אימות חתימה, health check ותוקף סשן. לשמור רק מידע נחוץ. קטלוג: Commerce Manager, מזהי מוצר, מחירים ומלאי מסונכרנים; קליטת הזמנה ל־ERP.
+
+אין אישור גורף למסלול תשלום native בישראל. ברירת מחדל: קישור תשלום HTTPS לסולק חיצוני מאושר, אימות webhook מהסולק וסגירת הזמנה; אין לאסוף מספרי כרטיס בצ׳אט. יש לבדוק זמינות commerce/payment features בחשבון לפני הפעלה.
+
+**מקורות: **[Flows API](https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowsapi) ; [Flows changelog](https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/changelog) ; [תיעוד commerce](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
+
+## AI וסנכרון אפליקציה
+
+AI לשירות הלקוחות של העסק שונה ממתן עוזר כללי כמוצר. מדיניות AI Providers מגבילה עוזרים כלליים למדינות שבהן Meta מחויבת משפטית לאפשרם; ישראל לא אומתה כחריג. Coexistence: מסלול שותף, סנכרון היסטוריה מוגבל בהסכמה, echoes ומגבלות לקוחות משלימים; לא להבטיח גישה מלאה לעבר.
+
+**מקורות: **[AI Providers](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing/ai-providers) ; [Coexistence](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users)
+
+# 8. ישראל – זכאות ותמחור
+
+ישראל (+972) אינה ברשימת הגבלת מדינות Cloud API. ה־Marketing API אינו שולל את ישראל ברשימת הזמינות הגאוגרפית; Calling לשני הכיוונים עקרונית זמין בכפוף לתנאים; Groups תלוי OBA; תשלומים native טרם אומתו. נדרשת בדיקת מספר אמיתי, חיוב והגבלות בחשבון. ממשק המוצר יתמוך בעברית RTL, אזור זמן Asia/Jerusalem, מספרי E.164, תבניות בעברית.
+
+**מקורות: **[מדינות מוגבלות](https://developers.facebook.com/documentation/business-messaging/whatsapp/support#country-restrictions) ; [Marketing availability](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/get-started) ; [Calling](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling)
+
+## מחירי רשימה – דולר להודעה שנמסרה לנמען +972
+
+| **קטגוריה** | **USD** | **הערה** |
+| --- | --- | --- |
+| Marketing | 0.0353 | תעריף בסיס; MM max price עשוי להשתנות |
+| Utility | 0.0053 | גם בחלון שירות מ־1.10.2026 |
+| Authentication | 0.0053 | ללא international rate נפרד בשורת ישראל |
+| Service | 0.0053 | 1,000 ראשונות בחודש למספר ללא חיוב |
+| Meta Business Agent | $2 / 1M tokens | אם זמין; נפרד מ־AI צד ג׳; לפי tokens |
+
+מחירון בתוקף 1.10.2026; מסירה ולא ניסיון שליחה. מחיר לפי קידומת נמען וקטגוריה, לא מיקום העסק. הודעות נכנסות חינם. FEP לאחר CTWA זכאי ותגובה תוך 24 שעות עשוי להימשך עד 7 ימים; ללא חיוב לקטגוריות הרגילות, לא Meta Business Agent. Utility ו־Authentication בלבד מקבלות מדרגות נפח (ישראל: Utility מעל 100,000; Authentication מעל 300,000 הודעות מחויבות בחודש; הנחה שולית).
+
+**מקורות: **[תמחור Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing) ; [PDF מחירון Meta – עותק אצל Gupshup](https://www.gupshup.ai/resources/wp-content/uploads/2026/11/USD_Oct2026.pdf)
+
+## תרחיש תקציב חודשי – מספר אחד, ללא FEP או הנחות
+
+| **נפח שנמסר** | **חישוב** | **עלות USD** |
+| --- | --- | --- |
+| 5,000 Marketing | 5,000 × 0.0353 | 176.50 |
+| 10,000 Utility | 10,000 × 0.0053 | 53.00 |
+| 2,000 Authentication | 2,000 × 0.0053 | 10.60 |
+| 3,000 Service | 2,000 × 0.0053 | 10.60 |
+| סה״כ | 20,000 מסירות | 250.70 |
+
+לא כולל מע״מ, המרה, שיחות, תשתית, AI, סליקה ועמלות ספק. מחיר שיחות לישראל לפי rate card נפרד; אומדן משני: 0.0127 דולר לדקה עד 50,000 דקות בחודש, לפי Dialaunch; לא אומת ישירות מהמחירון הרשמי ולכן אינו כלול. יש לאמת מחירון והסכם חיוב לפני הצעת מחיר.
+
+**מקורות: **[תמחור שיחות Meta](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/pricing) ; [אומדן שיחות ישראל – Dialaunch](https://dialaunch.com/whatsapp-business-calling/israel)
+
+# 9. ארכיטקטורת ייחוס
+
+הצעה למערכת עצמאית מרובת לקוחות; גם לעסק יחיד ניתן להשתמש באותה חלוקה. התרשים הוא לוגי, לא התחייבות לטכנולוגיה מסוימת.
+
+| **רכיב** | **תפקיד וזרימת מידע** |
+| --- | --- |
+| WhatsApp / Meta Graph API | Cloud + Marketing + Management + Flows + Calling + Groups |
+| Webhook gateway | HTTPS, signature, tenant mapping, durable event inbox → 200 |
+| Queue + workers | עיבוד inbound / outbound, dedup, ordering per conversation, DLQ |
+| Policy + channel adapter | opt-in, חלון שירות, תבנית, איכות, מכסה, תקציב, routing API |
+| Conversation service | session, נציג, הקצאה, נעילה, הודעות, סטטוסים, SLA |
+| Automation + AI + CRM | טריגרים, כלים, תורים, knowledge base, אישור והעברה לנציג |
+| PostgreSQL + object storage | נתוני ליבה, raw event audit, קבצים מוצפנים |
+| Agent Console / Admin | ממשק נציגים, תבניות, קמפיינים, דוחות וניהול חשבון |
+| BI + billing ledger | מדדי מסירה/קריאה, עלות משוערת, חשבונית והתאמות |
+| Observability + KMS | סודות, לוגים מסוננים, alerts, traces, ניטור איכות ומכסה |
+
+## זרימה נכנסת
+
+לקוח → Meta → Webhook Gateway → תור → נרמול אירוע → שיוך זהות ופתיחת שיחה → מנוע כללים → נציג או AI → תיעוד. תשובת AI תישלח רק דרך שער מדיניות בדיוק כמו תשובת נציג.
+
+## זרימה יוצאת
+
+נציג / קמפיין / מערכת CRM → Outbox → Policy Engine → תור לפי tenant ומספר → Cloud או Marketing endpoint → wamid → סטטוסים → ledger, CRM ו־UI. ב־timeout עם תוצאה לא ידועה למנוע retry כפול; לציין מצב UNKNOWN עד בירור.
+
+## מודל נתונים
+
+Tenant, Credential, BusinessPortfolio, MessagingAccount, PhoneNumber, ContactIdentity (BSUID וטלפון nullable), Consent, Conversation, Message, DeliveryEvent, TemplateVersion, Campaign, FlowSession, Group, Call, CostEntry, AuditLog. מפתחות tenant_id בכל טבלה; unique(waba_id, wamid) או מזהה אירוע מורכב; מיפוי BSUID ל־portfolio.
+
+# 10. דרישות פיתוח עצמאיות
+
+| **מודול** | **דרישה פונקציונלית ובקרת קבלה** |
+| --- | --- |
+| Inbox / CRM | תצוגת שיחה, חיפוש, תגיות, הקצאה, פנקס לקוח, הקשר הודעה וקבצים, סנכרון דו־כיווני; נעילה למניעת מענה כפול |
+| הרשאות | RBAC לפי תפקיד ומחלקה; SSO/MFA, tenant isolation; נציג לא רואה עסק אחר |
+| Templates | CRUD, שפות, משתנים, preview, סטטוס/איכות, reclassification, גרסאות ואישור מנהל |
+| קמפיינים | קהל מורשה, הסרות, תזמון ואזור זמן, sampling, pause/resume, תקציב מקסימלי, סטטוס מסירה |
+| Automation | טריגרים, תנאים, timers, retry, audit, idempotence, stop-on-human ו־fallback |
+| סוכן AI עסקי | RAG ממאגר מאושר, צמצום PII, זיהוי אי־ודאות והסלמה; אישור לפעולות רגישות, מניעת prompt injection |
+| מסחר | קטלוג וסנכרון SKU, webhook הזמנה, סליקה חיצונית, אישור תשלום מהסולק |
+| דוחות | נמסרו/נכשלו/נקראו, SLA, נציגים, קמפיין, עלות לפי category ויעד, ייצוא |
+| ניהול חשבון | Onboarding, token health, הרשאות, display name, quality, quotas, capability flags |
+| אבטחה | TLS, KMS, סוד נפרד ללקוח, הצפנה במנוחה, least privilege, הפרדה בין production/test, מחיקת מידע לפי מדיניות |
+
+## תפעול ושמירת מידע
+
+להגדיר מדיניות שימור ובקשות עיון/מחיקה, סריקת קבצים וקישורים, הגנת API, גיבויים מוצפנים ותרגילי שחזור. יש לבחון עם יועץ מקומי חובות הגנת פרטיות ואבטחת מידע, דיוור והסכמה; אין לראות באישור Meta אישור משפטי בישראל. לא לשמור OTP או אמצעי תשלום בלוגים.
+
+יעדי שירות מוצעים, לא SLA של Meta: זמינות מערכת 99.9%, acknowledgement ל־Webhook בתוך שנייה p95, RPO עד 15 דקות ו־RTO עד 4 שעות, תחת נפח מוסכם. להגדיר מדדי עומס לאחר פיילוט.
+
+# 11. תוכנית מימוש ובדיקות קבלה
+
+| **שלב** | **תוצרים** | **שער מעבר** |
+| --- | --- | --- |
+| 0 – Discovery | בחירת עסק יחיד/SaaS, זכאות בישראל, מספר, token, תקציב | ניסוי מסירה + webhook + חיוב |
+| 1 – MVP | Cloud, טקסט ומדיה, Inbox, templates, consent, סטטוסים | הודעה נכנסת, תשובה, שגיאות, 24h |
+| 2 – Production | CRM, אוטומציה, MM API, קמפיינים, pricing ledger, RBAC | בדיקות עומס, בידוד, opt-out |
+| 3 – Advanced | Flows, AI ממוקד, קטלוג, BSUID, דוחות | טופס ותהליך עסקי מקצה לקצה |
+| 4 – Conditional | Calling, Groups, Coexistence, Direct Send, תשלום | זכאות ו־test account בפועל |
+| 5 – Scale | מכסות, ניטור, DR, גרסאות, onboarding SaaS | SLO, אימות עלויות, review |
+
+## תרחישי בדיקה חיוניים
+
+– Webhook: חתימה שגויה נדחית; תקינה נשמרת פעם אחת; duplicate/out-of-order אינו משכפל שיחה; אירוע לא מוכר מנותב לבדיקה.
+
+– שליחה: בתוך חלון ומחוצה לו, תבנית מאושרת/מושהית, Opt-out, quality נמוכה, quota, rate limiting, token expired; retry מבוקר.
+
+– זהות: BSUID ללא טלפון, שינוי מספר, tenant אחר, OTP דורש מספר; אין דליפת מידע בין חשבונות.
+
+– תמחור: 1,000/1,001 הודעות שירות, FEP, Utility בתוך החלון, שינוי קטגוריה, התאמת חיובים מול Meta; עצירת קמפיין בתקציב.
+
+– תהליכים: שני נציגים במקביל, handoff AI, Flow מוצפן, סריקת מדיה, מחיקת מידע, גיבוי ושחזור, עומס תורים.
+
+– מותנה: חיוג נכנס/יוצא והסכמה; קבוצת OBA והזמנה; sync echo; בדיקת פיצ׳רים מוגבלים לפני מסירתם.
+
+אומדן שלבים אינו מוצג בשבועות ללא נתוני צוות, נפח, מערכות CRM/ERP, דרישות SLA וזכאות. לקבוע Scope ו־Definition of Done לכל שלב, כולל דוח בדיקות ואישור עסקי.
+
+# 12. מקורות ועדכון אפיון
+
+מקורות Meta נבדקו בתאריך 15.12.2026. מסמך זה מתאר את היקף הפלטפורמה ואת חוזי הממשקים העיקריים לצורך פיתוח, ולא את כל השדות/enum/קודי השגיאה של OpenAPI. תיעוד חי, זכאות, וגרסאות יש לבדוק לפני פיתוח כל endpoint. לא בוצע login או ניסוי בחשבון WABA ישראלי אמיתי.
+
+[Meta – Overview / reference index](https://developers.facebook.com/documentation/business-messaging/whatsapp/overview)
+
+[About the Platform – חשבונות ונכסים](https://developers.facebook.com/documentation/business-messaging/whatsapp/about-the-platform)
+
+[Access Tokens](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens)
+
+[Permissions](https://developers.facebook.com/documentation/business-messaging/whatsapp/permissions)
+
+[Sending messages](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages)
+
+[Templates](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview)
+
+[Messaging limits](https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits)
+
+[Webhooks](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview)
+
+[BSUID](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-scoped-user-ids)
+
+[Pricing + Rate Cards](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)
+
+[Marketing Messages API – מעבר 2027](https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview)
+
+[Calling](https://developers.facebook.com/documentation/business-messaging/whatsapp/calling)
+
+[Groups](https://developers.facebook.com/documentation/business-messaging/whatsapp/groups)
+
+[Flows API](https://developers.facebook.com/documentation/business-messaging/whatsapp/flows/guides/flowsapi)
+
+[Embedded Signup v4](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview)
+
+[Coexistence](https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/onboarding-business-app-users)
+
+[מדיניות WhatsApp לעסקים](https://business.whatsapp.com/policy)
+
+[תנאי WhatsApp Business Solution](https://www.whatsapp.com/legal/business-solution-terms/)
+
+[Graph API WABA Reference v27](https://developers.facebook.com/docs/graph-api/reference/whats-app-business-account)
+
+[מחירון USD 1.10.2026 – עותק PDF אצל ספק](https://www.gupshup.ai/resources/wp-content/uploads/2026/11/USD_Oct2026.pdf)
+
+## החלטות פתוחות לפני תחילת בנייה
+
+האם המערכת לשימוש פנימי או SaaS? כמה מספרים, משתמשים ונמענים? האם מספר קיים דורש Coexistence? מי בעל החשבון והחיוב, אילו CRM/ERP וסולקים, ומה נדרש ב־Calling/Groups? לאחר קבלת תשובות יש להשלים בדיקת זכאות, מחירון שיחות בפועל, מודל עלויות ו־API contracts מדויקים.

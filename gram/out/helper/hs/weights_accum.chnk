@@ -1,0 +1,13 @@
+# CHNK|agent|scope|kind|key|tri|value
+# The option weights from Dec 17, as accumulation from the first message.
+CHNK|claude|weights|init|report|U|60
+CHNK|claude|weights|init|lawyer|U|5
+CHNK|claude|weights|init|research|U|15
+CHNK|claude|weights|init|journalist|U|8
+CHNK|claude|weights|init|public|U|10
+CHNK|claude|weights|init|leverage|U|2
+CHNK|claude|weights|delta|report|U|-15
+CHNK|claude|weights|delta|lawyer|U|20
+CHNK|claude|weights|delta|journalist|U|-1
+CHNK|claude|weights|delta|public|U|-3
+CHNK|claude|weights|delta|leverage|U|-1

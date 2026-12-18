@@ -1,0 +1,12 @@
+frames.sch_node_asm|10890|10890|MATCH
+frames.node_asm|2404|2404|MATCH
+cwd.ident|2|2|MATCH
+cwd.encoding_ascii_utf8|UTF-8|UTF-8|MATCH
+trace.commit|cbb7ae7|NOT_FOUND_HERE|DIFF
+verification.sha256|T|CLAIM_ONLY
+verification.assembly|T|CLAIM_ONLY
+verification.frames|T|CLAIM_ONLY
+verification.stack_execution|T|CLAIM_ONLY
+verification.core_assembly|T|CLAIM_ONLY
+verification.cryptographic_signature|NOT_PRESENT|CLAIM_ONLY
+exit 0

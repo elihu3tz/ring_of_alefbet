@@ -1,0 +1,1356 @@
+```
+// ============================================================
+// RUST — AUGMENTED CAPABILITY CONTINUATION TREE
+// ============================================================
+//
+// ROOT         = Entry point
+// KEY          = Node identity / lookup
+// OPCODE       = State transformation
+// ACL          = Traversal and execution permissions
+// POINTER      = Continuation
+// AUGMENTATION = Subtree metadata
+// None / NIL   = Structural termination
+//
+// Invariants:
+// 1. No continuation -> HALT.
+// 2. No authorization -> DENIED.
+// 3. Revoked capability -> REVOKED.
+// 4. Child authority cannot exceed parent authority.
+// 5. Agent cannot mutate the control tree.
+// 6. No implicit backtracking.
+```
+
+```
+// ============================================================
+// 01. OPCODE / KEY / ACL
+// ============================================================
+
+pub type Key = u64;
+pub type ACL = u64;
+
+pub const READ:     ACL = 1 << 0;
+pub const WRITE:    ACL = 1 << 1;
+pub const EXECUTE:  ACL = 1 << 2;
+pub const TOOL:     ACL = 1 << 3;
+pub const DELEGATE: ACL = 1 << 4;
+
+#[derive(Debug, Clone, Copy)]
+pub enum Opcode {
+    Root,
+    Nop,
+    Read,
+    Write,
+    Execute,
+    ToolCall,
+    Delegate,
+    Branch,
+    Halt,
+}
+
+impl Opcode {
+    pub fn required_acl(self) -> ACL {
+        match self {
+            Self::Root     => 0,
+            Self::Nop      => 0,
+            Self::Read     => READ,
+            Self::Write    => WRITE,
+            Self::Execute  => EXECUTE,
+            Self::ToolCall => TOOL,
+            Self::Delegate => DELEGATE,
+            Self::Branch   => 0,
+            Self::Halt     => 0,
+        }
+    }
+}
+```
+
+```
+// ============================================================
+// 02. NODE / ROOT / AUGMENTATION
+// ============================================================
+
+#[derive(Debug, Default)]
+pub struct Augmentation {
+    pub effective_acl: ACL,
+    pub subtree_acl: ACL,
+    pub subtree_size: usize,
+    pub subtree_height: usize,
+    pub reachable: bool,
+}
+
+#[derive(Debug)]
+pub struct Node {
+    pub key: Key,
+    pub opcode: Opcode,
+    pub acl: ACL,
+
+    pub cost: u64,
+    pub revoked: bool,
+
+    pub left: Option<Box<Node>>,
+    pub right: Option<Box<Node>>,
+
+    pub aug: Augmentation,
+}
+
+pub struct Tree {
+    pub root: Option<Box<Node>>,
+    pub root_acl: ACL,
+}
+
+impl Node {
+    pub fn new(key: Key, opcode: Opcode, acl: ACL) -> Self {
+        Self {
+            key,
+            opcode,
+            acl,
+            cost: 1,
+            revoked: false,
+            left: None,
+            right: None,
+            aug: Augmentation::default(),
+        }
+    }
+}
+```
+
+```
+// ============================================================
+// 03. AUGMENTATION — TOP DOWN + BOTTOM UP
+// ============================================================
+//
+// effective_acl(v) = effective_acl(parent) & acl(v)
+//
+// subtree_size(v) = 1 + size(left) + size(right)
+//
+// subtree_height(v) = 1 + max(height(left), height(right))
+//
+// subtree_acl(v) = reachable_acl(v)
+//                | subtree_acl(left)
+//                | subtree_acl(right)
+//
+// NIL:
+//     size   = 0
+//     height = 0
+//     acl    = 0
+
+pub fn augment(
+    node: &mut Option<Box<Node>>,
+    inherited_acl: ACL,
+    parent_reachable: bool,
+) {
+    let Some(n) = node.as_mut() else {
+        return;
+    };
+
+    let effective = inherited_acl & n.acl;
+    let required = n.opcode.required_acl();
+
+    let reachable = parent_reachable
+        && !n.revoked
+        && (effective & required) == required;
+
+    n.aug.effective_acl = effective;
+    n.aug.reachable = reachable;
+
+    let descend = reachable && !matches!(n.opcode, Opcode::Halt);
+
+    augment(&mut n.left, effective, descend);
+    augment(&mut n.right, effective, descend);
+
+    let l = n.left.as_ref().map(|x| &x.aug);
+    let r = n.right.as_ref().map(|x| &x.aug);
+
+    n.aug.subtree_size = 1
+        + l.map_or(0, |a| a.subtree_size)
+        + r.map_or(0, |a| a.subtree_size);
+
+    n.aug.subtree_height = 1 + std::cmp::max(
+        l.map_or(0, |a| a.subtree_height),
+        r.map_or(0, |a| a.subtree_height),
+    );
+
+    n.aug.subtree_acl =
+        (if reachable { effective } else { 0 })
+        | l.map_or(0, |a| a.subtree_acl)
+        | r.map_or(0, |a| a.subtree_acl);
+}
+
+impl Tree {
+    pub fn rebuild(&mut self) {
+        augment(&mut self.root, self.root_acl, true);
+    }
+}
+```
+
+```
+// ============================================================
+// 04. AGENT STATE / TERMINATION ALGEBRA
+// ============================================================
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Stop {
+    Nil,
+    ExplicitHalt,
+    Denied,
+    Revoked,
+    BudgetExhausted,
+    Cancelled,
+    ExecutionFault,
+}
+
+#[derive(Debug)]
+pub struct AgentState {
+    pub authority: ACL,
+    pub budget: u64,
+    pub steps: u64,
+    pub branch: bool,
+    pub trace: Vec<Key>,
+}
+
+#[derive(Debug, Clone, Copy)]
+pub enum Direction {
+    Left,
+    Right,
+    Nil,
+}
+
+pub trait Executor {
+    fn execute(
+        &mut self,
+        opcode: Opcode,
+        state: &mut AgentState,
+    ) -> Result<Direction, Stop>;
+}
+```
+
+```
+// ============================================================
+// 05. TRAVERSAL — SINGLE CONTINUATION MACHINE
+// ============================================================
+//
+// current = ROOT
+// current = delta(current, state, ACL)
+//
+// current == None => HALT
+//
+// No recursion stack.
+// No implicit DFS backtracking.
+// No automatic restart from ROOT.
+
+use std::sync::atomic::{AtomicBool, Ordering};
+
+pub fn traverse<E: Executor>(
+    tree: &Tree,
+    state: &mut AgentState,
+    executor: &mut E,
+    cancelled: &AtomicBool,
+) -> Stop {
+    let mut current = tree.root.as_deref();
+
+    state.authority &= tree.root_acl;
+
+    loop {
+        if cancelled.load(Ordering::Acquire) {
+            return Stop::Cancelled;
+        }
+
+        let Some(node) = current else {
+            return Stop::Nil;
+        };
+
+        if node.revoked {
+            return Stop::Revoked;
+        }
+
+        state.authority &= node.acl;
+
+        let required = node.opcode.required_acl();
+
+        if (state.authority & required) != required {
+            return Stop::Denied;
+        }
+
+        if matches!(node.opcode, Opcode::Halt) {
+            return Stop::ExplicitHalt;
+        }
+
+        if state.budget < node.cost {
+            return Stop::BudgetExhausted;
+        }
+
+        state.budget -= node.cost;
+        state.steps += 1;
+        state.trace.push(node.key);
+
+        let previous_authority = state.authority;
+        let previous_budget = state.budget;
+
+        let direction = match executor.execute(node.opcode, state) {
+            Ok(direction) => direction,
+            Err(reason) => return reason,
+        };
+
+        // Prevent executor from increasing its authority or budget.
+        state.authority &= previous_authority;
+        state.budget = state.budget.min(previous_budget);
+
+        current = match direction {
+            Direction::Left  => node.left.as_deref(),
+            Direction::Right => node.right.as_deref(),
+            Direction::Nil   => None,
+        };
+    }
+}
+```
+
+```
+// ============================================================
+// 06. STRUCTURAL OPERATIONS
+// ============================================================
+
+pub fn find(node: Option<&Node>, key: Key) -> Option<&Node> {
+    let n = node?;
+
+    if n.key == key {
+        return Some(n);
+    }
+
+    find(n.left.as_deref(), key)
+        .or_else(|| find(n.right.as_deref(), key))
+}
+
+pub fn prune(node: &mut Option<Box<Node>>, key: Key) -> bool {
+    let Some(n) = node.as_mut() else {
+        return false;
+    };
+
+    if n.key == key {
+        *node = None;
+        return true;
+    }
+
+    prune(&mut n.left, key) || prune(&mut n.right, key)
+}
+
+pub fn revoke(node: &mut Option<Box<Node>>, key: Key) -> bool {
+    let Some(n) = node.as_mut() else {
+        return false;
+    };
+
+    if n.key == key {
+        n.revoked = true;
+        return true;
+    }
+
+    revoke(&mut n.left, key) || revoke(&mut n.right, key)
+}
+
+impl Tree {
+    pub fn prune(&mut self, key: Key) -> bool {
+        let changed = prune(&mut self.root, key);
+
+        if changed {
+            self.rebuild();
+        }
+
+        changed
+    }
+
+    pub fn revoke(&mut self, key: Key) -> bool {
+        let changed = revoke(&mut self.root, key);
+
+        if changed {
+            self.rebuild();
+        }
+
+        changed
+    }
+}
+
+// prune  = Remove continuation -> NIL
+// revoke = Preserve topology, invalidate authority
+// find   = Locate node without executing it
+```
+
+```
+// ============================================================
+// GO — OPCODE KEY ROOT ACL TREE
+// ============================================================
+//
+// Rust Option<Box<Node>> <=> Go *Node
+// Rust None             <=> Go nil
+//
+// Go implementation:
+// Pointer-based tree
+// Iterative traversal
+// ACL inheritance
+// Augmentation
+// Context cancellation
+// Atomic root publication
+
+package agent
+
+import (
+    "context"
+    "sync/atomic"
+)
+
+type Key uint64
+type ACL uint64
+type Opcode uint8
+type Direction uint8
+type Stop uint8
+
+const (
+    READ ACL = 1 << iota
+    WRITE
+    EXECUTE
+    TOOL
+    DELEGATE
+)
+
+const (
+    OP_ROOT Opcode = iota
+    OP_NOP
+    OP_READ
+    OP_WRITE
+    OP_EXECUTE
+    OP_TOOL
+    OP_DELEGATE
+    OP_BRANCH
+    OP_HALT
+)
+
+const (
+    LEFT Direction = iota
+    RIGHT
+    NIL
+)
+
+const (
+    STOP_NIL Stop = iota
+    STOP_HALT
+    STOP_DENIED
+    STOP_REVOKED
+    STOP_BUDGET
+    STOP_CANCELLED
+    STOP_FAULT
+)
+
+func RequiredACL(op Opcode) (ACL, bool) {
+    switch op {
+    case OP_READ:
+        return READ, true
+    case OP_WRITE:
+        return WRITE, true
+    case OP_EXECUTE:
+        return EXECUTE, true
+    case OP_TOOL:
+        return TOOL, true
+    case OP_DELEGATE:
+        return DELEGATE, true
+    case OP_ROOT, OP_NOP, OP_BRANCH, OP_HALT:
+        return 0, true
+    default:
+        return 0, false
+    }
+}
+```
+
+```
+// ============================================================
+// 07. GO — NODE / AUGMENTATION / ROOT
+// ============================================================
+
+type Augmentation struct {
+    EffectiveACL  ACL
+    SubtreeACL    ACL
+    SubtreeSize   uint64
+    SubtreeHeight uint64
+    Reachable     bool
+}
+
+type Node struct {
+    Key     Key
+    Opcode  Opcode
+    ACL     ACL
+    Cost    uint64
+    Revoked bool
+
+    Left  *Node
+    Right *Node
+
+    Aug Augmentation
+}
+
+type Tree struct {
+    Root    *Node
+    RootACL ACL
+}
+
+type AgentState struct {
+    Authority ACL
+    Budget    uint64
+    Steps     uint64
+    Branch    bool
+    Trace     []Key
+}
+
+type Executor interface {
+    Execute(
+        ctx context.Context,
+        opcode Opcode,
+        state *AgentState,
+    ) (Direction, error)
+}
+```
+
+```
+// ============================================================
+// 08. GO — AUGMENTED TREE
+// ============================================================
+
+func Augment(
+    node *Node,
+    inherited ACL,
+    parentReachable bool,
+) Augmentation {
+
+    if node == nil {
+        return Augmentation{}
+    }
+
+    effective := inherited & node.ACL
+    required, valid := RequiredACL(node.Opcode)
+
+    reachable := parentReachable &&
+        valid &&
+        !node.Revoked &&
+        effective&required == required
+
+    descend := reachable && node.Opcode != OP_HALT
+
+    left := Augment(node.Left, effective, descend)
+    right := Augment(node.Right, effective, descend)
+
+    height := left.SubtreeHeight
+
+    if right.SubtreeHeight > height {
+        height = right.SubtreeHeight
+    }
+
+    var localACL ACL
+
+    if reachable {
+        localACL = effective
+    }
+
+    node.Aug = Augmentation{
+        EffectiveACL: effective,
+        SubtreeACL: localACL |
+            left.SubtreeACL |
+            right.SubtreeACL,
+        SubtreeSize: 1 +
+            left.SubtreeSize +
+            right.SubtreeSize,
+        SubtreeHeight: 1 + height,
+        Reachable: reachable,
+    }
+
+    return node.Aug
+}
+
+func (tree *Tree) Rebuild() {
+    Augment(tree.Root, tree.RootACL, true)
+}
+```
+
+```
+// ============================================================
+// 09. GO — TRAVERSAL
+// ============================================================
+
+func Traverse(
+    ctx context.Context,
+    tree *Tree,
+    state *AgentState,
+    executor Executor,
+) Stop {
+
+    if tree == nil {
+        return STOP_NIL
+    }
+
+    current := tree.Root
+
+    state.Authority &= tree.RootACL
+
+    for {
+        select {
+        case <-ctx.Done():
+            return STOP_CANCELLED
+        default:
+        }
+
+        // Structural termination.
+        if current == nil {
+            return STOP_NIL
+        }
+
+        if current.Revoked {
+            return STOP_REVOKED
+        }
+
+        state.Authority &= current.ACL
+
+        required, valid := RequiredACL(current.Opcode)
+
+        if !valid {
+            return STOP_FAULT
+        }
+
+        if state.Authority&required != required {
+            return STOP_DENIED
+        }
+
+        if current.Opcode == OP_HALT {
+            return STOP_HALT
+        }
+
+        if state.Budget < current.Cost {
+            return STOP_BUDGET
+        }
+
+        state.Budget -= current.Cost
+        state.Steps++
+        state.Trace = append(state.Trace, current.Key)
+
+        authority := state.Authority
+        budget := state.Budget
+
+        direction, err := executor.Execute(
+            ctx,
+            current.Opcode,
+            state,
+        )
+
+        state.Authority &= authority
+
+        if state.Budget > budget {
+            state.Budget = budget
+        }
+
+        if ctx.Err() != nil {
+            return STOP_CANCELLED
+        }
+
+        if err != nil {
+            return STOP_FAULT
+        }
+
+        switch direction {
+        case LEFT:
+            current = current.Left
+
+        case RIGHT:
+            current = current.Right
+
+        case NIL:
+            current = nil
+
+        default:
+            return STOP_FAULT
+        }
+    }
+}
+```
+
+```
+// ============================================================
+// 10. GO — STRUCTURAL MUTATION
+// ============================================================
+//
+// Mutate only unpublished trees.
+// Never mutate a tree concurrently with traversal.
+
+func Find(node *Node, key Key) *Node {
+    if node == nil {
+        return nil
+    }
+
+    if node.Key == key {
+        return node
+    }
+
+    if found := Find(node.Left, key); found != nil {
+        return found
+    }
+
+    return Find(node.Right, key)
+}
+
+func Prune(node **Node, key Key) bool {
+    if node == nil || *node == nil {
+        return false
+    }
+
+    if (*node).Key == key {
+        *node = nil
+        return true
+    }
+
+    return Prune(&(*node).Left, key) ||
+        Prune(&(*node).Right, key)
+}
+
+func Revoke(node *Node, key Key) bool {
+    target := Find(node, key)
+
+    if target == nil {
+        return false
+    }
+
+    target.Revoked = true
+
+    return true
+}
+
+func Clone(node *Node) *Node {
+    if node == nil {
+        return nil
+    }
+
+    copy := *node
+
+    copy.Left = Clone(node.Left)
+    copy.Right = Clone(node.Right)
+
+    return &copy
+}
+```
+
+```
+// ============================================================
+// 11. GO — ATOMIC ROOT / CONTROL PLANE
+// ============================================================
+//
+// Snapshot publication:
+// Old root -> New root
+//
+// A nil root prevents new traversals.
+// Existing traversals retain their previous snapshot.
+// Cancel their contexts separately to request runtime stop.
+
+type ControlPlane struct {
+    root atomic.Pointer[Tree]
+}
+
+func (c *ControlPlane) Publish(tree *Tree) {
+    c.root.Store(tree)
+}
+
+func (c *ControlPlane) Load() *Tree {
+    return c.root.Load()
+}
+
+func (c *ControlPlane) DetachRoot() {
+    c.root.Store(nil)
+}
+
+func (c *ControlPlane) Update(
+    mutate func(*Tree),
+) bool {
+
+    for {
+        old := c.root.Load()
+
+        if old == nil {
+            return false
+        }
+
+        next := &Tree{
+            Root: Clone(old.Root),
+            RootACL: old.RootACL,
+        }
+
+        mutate(next)
+        next.Rebuild()
+
+        if c.root.CompareAndSwap(old, next) {
+            return true
+        }
+    }
+}
+
+// mutate must be retry-safe.
+// Published snapshots must remain immutable.
+```
+
+```
+// ============================================================
+// 12. RUST — TRAVERSAL MODES
+// ============================================================
+//
+// DFS:
+//     NIL terminates one branch.
+//
+// BFS:
+//     NIL does not terminate pending queue.
+//
+// SINGLE CONTINUATION:
+//     NIL terminates the current execution.
+//
+// Therefore:
+//     NIL != GLOBAL HALT
+//     unless pending continuations == 0.
+
+pub enum TraversalMode {
+    DepthFirst,
+    BreadthFirst,
+    SingleContinuation,
+}
+
+pub fn dfs(node: Option<&Node>, visit: &mut impl FnMut(&Node)) {
+    let Some(n) = node else {
+        return;
+    };
+
+    visit(n);
+
+    dfs(n.left.as_deref(), visit);
+    dfs(n.right.as_deref(), visit);
+}
+
+pub fn bfs(node: Option<&Node>, visit: &mut impl FnMut(&Node)) {
+    use std::collections::VecDeque;
+
+    let mut queue = VecDeque::new();
+
+    if let Some(root) = node {
+        queue.push_back(root);
+    }
+
+    while let Some(n) = queue.pop_front() {
+        visit(n);
+
+        if let Some(left) = n.left.as_deref() {
+            queue.push_back(left);
+        }
+
+        if let Some(right) = n.right.as_deref() {
+            queue.push_back(right);
+        }
+    }
+}
+
+// DFS / BFS above are inspection traversals.
+// They are not authorized execution traversals.
+```
+
+```
+// ============================================================
+// 13. ZIG — LOW LEVEL REPRESENTATION
+// ============================================================
+//
+// Rust and Go can implement the same logical architecture.
+//
+// Zig is used here for:
+// - Explicit nullable pointers.
+// - Packed ACL representation.
+// - Manual memory ownership.
+// - Arena allocation.
+// - Explicit binary layout where required.
+//
+// No garbage collector.
+// No implicit tree ownership.
+
+const std = @import("std");
+
+pub const Key = u64;
+
+pub const Opcode = enum(u8) {
+    root,
+    nop,
+    read,
+    write,
+    execute,
+    tool,
+    delegate,
+    branch,
+    halt,
+};
+
+pub const ACL = packed struct(u64) {
+    read: bool = false,
+    write: bool = false,
+    execute: bool = false,
+    tool: bool = false,
+    delegate: bool = false,
+    reserved: u59 = 0,
+
+    pub fn intersect(a: ACL, b: ACL) ACL {
+        const x: u64 = @bitCast(a);
+        const y: u64 = @bitCast(b);
+
+        return @bitCast(x & y);
+    }
+
+    pub fn allows(self: ACL, required: ACL) bool {
+        const x: u64 = @bitCast(self);
+        const y: u64 = @bitCast(required);
+
+        return (x & y) == y;
+    }
+};
+
+pub fn requiredACL(op: Opcode) ACL {
+    return switch (op) {
+        .read => .{ .read = true },
+        .write => .{ .write = true },
+        .execute => .{ .execute = true },
+        .tool => .{ .tool = true },
+        .delegate => .{ .delegate = true },
+        else => .{},
+    };
+}
+```
+
+```
+// ============================================================
+// 14. ZIG — NULLABLE CONTINUATION POINTER
+// ============================================================
+
+pub const Augmentation = struct {
+    effective_acl: ACL = .{},
+    subtree_acl: ACL = .{},
+    subtree_size: usize = 0,
+    subtree_height: usize = 0,
+    reachable: bool = false,
+};
+
+pub const Node = struct {
+    key: Key,
+    opcode: Opcode,
+    acl: ACL,
+
+    cost: u64 = 1,
+    revoked: bool = false,
+
+    left: ?*Node = null,
+    right: ?*Node = null,
+
+    aug: Augmentation = .{},
+};
+
+pub const Tree = struct {
+    root: ?*Node = null,
+    root_acl: ACL = .{},
+};
+
+pub const Stop = enum {
+    nil,
+    halt,
+    denied,
+    revoked,
+    budget_exhausted,
+    cancelled,
+    fault,
+};
+
+pub const Direction = enum {
+    left,
+    right,
+    nil,
+};
+
+pub const AgentState = struct {
+    authority: ACL,
+    budget: u64,
+    steps: u64 = 0,
+    branch: bool = false,
+};
+```
+
+```
+// ============================================================
+// 15. ZIG — AUGMENTATION
+// ============================================================
+
+pub fn augment(
+    node: ?*Node,
+    inherited: ACL,
+    parent_reachable: bool,
+) Augmentation {
+
+    const n = node orelse return .{};
+
+    const effective = ACL.intersect(inherited, n.acl);
+
+    const reachable =
+        parent_reachable and
+        !n.revoked and
+        effective.allows(requiredACL(n.opcode));
+
+    const descend = reachable and n.opcode != .halt;
+
+    const l = augment(n.left, effective, descend);
+    const r = augment(n.right, effective, descend);
+
+    const local: u64 =
+        if (reachable) @bitCast(effective) else 0;
+
+    const left_acl: u64 = @bitCast(l.subtree_acl);
+    const right_acl: u64 = @bitCast(r.subtree_acl);
+
+    n.aug = .{
+        .effective_acl = effective,
+        .subtree_acl = @bitCast(
+            local | left_acl | right_acl
+        ),
+        .subtree_size =
+            1 + l.subtree_size + r.subtree_size,
+        .subtree_height =
+            1 + @max(l.subtree_height, r.subtree_height),
+        .reachable = reachable,
+    };
+
+    return n.aug;
+}
+```
+
+```
+// ============================================================
+// 16. ZIG — NULL AS TERMINAL CONTINUATION
+// ============================================================
+
+pub const ExecuteFn = *const fn (
+    Opcode,
+    *AgentState,
+) anyerror!Direction;
+
+pub fn traverse(
+    tree: *const Tree,
+    state: *AgentState,
+    execute: ExecuteFn,
+    cancelled: *const std.atomic.Value(bool),
+) Stop {
+
+    var current: ?*const Node = tree.root;
+
+    state.authority = ACL.intersect(
+        state.authority,
+        tree.root_acl,
+    );
+
+    while (true) {
+        if (cancelled.load(.acquire))
+            return .cancelled;
+
+        // Null pointer = no continuation.
+        const node = current orelse return .nil;
+
+        if (node.revoked)
+            return .revoked;
+
+        state.authority = ACL.intersect(
+            state.authority,
+            node.acl,
+        );
+
+        if (!state.authority.allows(
+            requiredACL(node.opcode)
+        )) return .denied;
+
+        if (node.opcode == .halt)
+            return .halt;
+
+        if (state.budget < node.cost)
+            return .budget_exhausted;
+
+        state.budget -= node.cost;
+        state.steps += 1;
+
+        const authority = state.authority;
+        const budget = state.budget;
+
+        const direction =
+            execute(node.opcode, state)
+            catch return .fault;
+
+        state.authority = ACL.intersect(
+            authority,
+            state.authority,
+        );
+
+        state.budget = @min(budget, state.budget);
+
+        current = switch (direction) {
+            .left => node.left,
+            .right => node.right,
+            .nil => null,
+        };
+    }
+}
+```
+
+```
+// ============================================================
+// 17. ZIG — ARENA / POINTER DETACHMENT / MEMORY LIFETIME
+// ============================================================
+
+pub fn createNode(
+    allocator: std.mem.Allocator,
+    key: Key,
+    opcode: Opcode,
+    acl: ACL,
+) !*Node {
+
+    const node = try allocator.create(Node);
+
+    node.* = .{
+        .key = key,
+        .opcode = opcode,
+        .acl = acl,
+    };
+
+    return node;
+}
+
+pub fn detach(pointer: *?*Node) void {
+    pointer.* = null;
+}
+
+pub fn example() !void {
+    var arena = std.heap.ArenaAllocator.init(
+        std.heap.page_allocator,
+    );
+
+    defer arena.deinit();
+
+    const allocator = arena.allocator();
+
+    const root = try createNode(
+        allocator,
+        0,
+        .root,
+        .{ .read = true },
+    );
+
+    root.left = try createNode(
+        allocator,
+        1,
+        .read,
+        .{ .read = true },
+    );
+
+    // ROOT -> READ -> NULL
+
+    detach(&root.left);
+
+    // ROOT -> NULL
+
+    // Detachment is not memory deallocation.
+    // Arena memory remains valid until arena.deinit().
+    // Deinitialize only after all traversals finish.
+}
+```
+
+```
+// ============================================================
+// 18. FORMAL MODEL — WHAT DRIVES AND STOPS AN AGENT
+// ============================================================
+//
+// T = (V, E, root)
+//
+// V = {
+//     key,
+//     opcode,
+//     acl,
+//     continuation,
+//     augmentation
+// }
+//
+// S = {
+//     current_node,
+//     authority,
+//     budget,
+//     execution_state
+// }
+//
+// DRIVE:
+//
+//     current_node != NIL
+//     && authorized(current_node)
+//     && continuation_exists
+//
+// EXECUTE:
+//
+//     S(t+1) = opcode(S(t))
+//
+// TRAVERSE:
+//
+//     V(t+1) = delta(V(t), S(t+1))
+//
+// ACL:
+//
+//     A(t+1) = A(t) & ACL(V(t+1))
+//
+// MONOTONIC AUTHORITY:
+//
+//     A(t+1) subset_of A(t)
+//
+// TERMINATION:
+//
+//     delta(V, S) = NIL
+//     => STOP
+//
+// ABSORBING STATE:
+//
+//     delta(NIL, S) = NIL
+//
+//     HALT -> HALT
+//
+// No automatic resurrection.
+// No implicit root reset.
+// No agent-controlled pointer allocation.
+```
+
+```
+// ============================================================
+// 19. STRUCTURAL STOP TAXONOMY
+// ============================================================
+//
+// root == nil
+//     ENTRY_STOP
+//
+// current == nil
+//     TRAVERSAL_STOP
+//
+// current.Left == nil
+//     LEFT_CONTINUATION_STOP
+//
+// current.Right == nil
+//     RIGHT_CONTINUATION_STOP
+//
+// current.Revoked == true
+//     CAPABILITY_STOP
+//
+// effectiveACL & requiredACL != requiredACL
+//     AUTHORITY_STOP
+//
+// budget < cost
+//     RESOURCE_STOP
+//
+// ctx.Done()
+//     EXTERNAL_STOP
+//
+// opcode == OP_HALT
+//     INSTRUCTION_STOP
+//
+// pending_continuations == 0
+//     FRONTIER_STOP
+//
+// active_agents == 0 && pending_tasks == 0
+//     SYSTEM_QUIESCENCE
+```
+
+```
+// ============================================================
+// 20. COMPLEXITY / DATA STRUCTURE INVARIANTS
+// ============================================================
+//
+// n = number of nodes
+// h = tree height
+// w = maximum tree width
+//
+// Operation             Time       Auxiliary space
+// ------------------------------------------------
+// Single continuation   O(h)       O(1)*
+// DFS                   O(n)       O(h)
+// BFS                   O(n)       O(w)
+// Augmentation rebuild  O(n)       O(h)
+// Key lookup            O(n)       O(h)
+// Prune by key          O(n)       O(h)
+// Detach known pointer  O(1)**     O(1)
+//
+// * Excluding execution trace and executor state.
+// ** Excluding subtree destruction or reclamation.
+//
+// KEY IS NOT NECESSARILY A BST KEY.
+//
+// A continuation tree encodes control flow.
+// BST / AVL / Red-Black rotations may change its semantics.
+//
+// For fast key lookup:
+//
+//     HashMap<Key, NodeId>
+//
+// For ordered lookup:
+//
+//     BTreeMap<Key, NodeId>
+//
+// Keep lookup topology separate from execution topology.
+//
+// Augmentation must be recomputed after mutation.
+// Top-down ACL changes may affect an entire subtree.
+```
+
+```
+// ============================================================
+// 21. ARCHITECTURAL BOUNDARIES / IMPLEMENTATION NOTES
+// ============================================================
+//
+// DESIGN CHOICES:
+//
+// [1] Binary continuation tree.
+// [2] Monotonically decreasing authority.
+// [3] NIL as terminal execution state.
+// [4] No implicit backtracking.
+// [5] Immutable published control topology.
+// [6] Separate executor and control plane.
+//
+// LIMITATIONS:
+//
+// These are reference implementations, not tested binaries.
+//
+// Rust, Go and Zig can all implement this architecture.
+// Zig is not required for any of the logical operations.
+//
+// Key is a node identifier, not a cryptographic credential.
+//
+// ACL bitmasks are permissions, not authentication.
+//
+// subtree_acl is a permission summary, not proof that
+// every opcode in a subtree is executable.
+//
+// Go/Zig require validation against cyclic pointers
+// and unintended shared mutable nodes.
+//
+// NULL is not a CPU halt instruction.
+//
+// NULL does not cancel:
+//     threads
+//     goroutines
+//     network requests
+//     tool calls
+//     delegated agents
+//     already committed side effects
+//
+// External execution requires a trusted reference monitor,
+// cancellation propagation and authorization at tool-call time.
+//
+// The executor must not be treated as a security boundary.
+//
+// ============================================================
+//
+// FINAL INVARIANT:
+//
+//     NO AUTHORIZED CONTINUATION
+//                  ==
+//                 NIL
+//                  ==
+//         NO NEXT AGENT STEP
+//
+// ============================================================
+```
