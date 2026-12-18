@@ -1,0 +1,51 @@
+* SCH-K3 / NGSPICE / IDLE I/O LIST  IN = input verify unknown  OUT = idle
+.PARAM VHIGH = 1.8
+.PARAM VLOW  = 0
+.PARAM VT    = 0.9
+VHI hi 0 {VHIGH}
+VLO lo 0 {VLOW}
+.SUBCKT K3IDLE input verify unknown idle
+BROOT       root       0 V={VHIGH}*
++ (V(input)>{VT})*
++ (V(verify)>{VT})*
++ (V(unknown)<{VT})
+BNOT_ROOT   not_root   0 V={VHIGH}*(V(root)<{VT})
+BACTIVATION activation 0 V={VHIGH}*(V(not_root)<{VT})
+BIDLE       idle       0 V={VHIGH}*(V(activation)<{VT})
+.ENDS K3IDLE
+X00  hi  lo  hi   idle00  K3IDLE
+X01  lo  lo  lo   idle01  K3IDLE
+X02  lo  lo  lo   idle02  K3IDLE
+X03  lo  lo  lo   idle03  K3IDLE
+X04  lo  lo  lo   idle04  K3IDLE
+X05  lo  lo  lo   idle05  K3IDLE
+X06  lo  lo  lo   idle06  K3IDLE
+X07  lo  lo  lo   idle07  K3IDLE
+X08  lo  lo  lo   idle08  K3IDLE
+X09  lo  lo  lo   idle09  K3IDLE
+X10  lo  lo  lo   idle10  K3IDLE
+X11  lo  lo  lo   idle11  K3IDLE
+X12  lo  lo  lo   idle12  K3IDLE
+X13  lo  lo  lo   idle13  K3IDLE
+X14  lo  lo  lo   idle14  K3IDLE
+X15  lo  lo  lo   idle15  K3IDLE
+X16  lo  lo  lo   idle16  K3IDLE
+X17  lo  lo  lo   idle17  K3IDLE
+X18  lo  lo  lo   idle18  K3IDLE
+X19  lo  lo  lo   idle19  K3IDLE
+X20  lo  lo  lo   idle20  K3IDLE
+X21  lo  lo  lo   idle21  K3IDLE
+X22  lo  lo  lo   idle22  K3IDLE
+X23  lo  lo  lo   idle23  K3IDLE
+X24  lo  lo  lo   idle24  K3IDLE
+.CONTROL
+OP
+PRINT V(idle00)
+PRINT V(idle01) V(idle02) V(idle03) V(idle04) V(idle05) V(idle06)
+PRINT V(idle07) V(idle08) V(idle09) V(idle10) V(idle11) V(idle12)
+PRINT V(idle13) V(idle14) V(idle15) V(idle16) V(idle17)
+PRINT V(idle18)
+PRINT V(idle19) V(idle20)
+PRINT V(idle21) V(idle22) V(idle23) V(idle24)
+.ENDC
+.END

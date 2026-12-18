@@ -1,0 +1,68 @@
+* SCH-K3 / IDLES / BASE85 / NOT BASE15 / NGSPICE  IDENT = 8  MODE = AUDIT_ONLY
+.PARAM VHIGH = 1.8
+.PARAM VLOW  = 0
+.PARAM VT    = 0.9
+.PARAM IDENT = 8
+.PARAM BASE_IDLE = 85
+.PARAM BASE_NOT  = 15
+.MODEL NM NMOS (LEVEL=1 VTO=0.45 KP=120u)
+.MODEL PM PMOS (LEVEL=1 VTO=-0.45 KP=60u)
+VDD vdd 0 {VHIGH}
+.SUBCKT NOT_GATE i o vdd gnd
+MP0 o i vdd vdd PM W=2u L=180n
+MN0 o i gnd gnd NM W=1u L=180n
+.ENDS NOT_GATE
+.SUBCKT NAND2 i0 i1 o vdd gnd
+MP0 o i0 vdd vdd PM W=2u L=180n
+MP1 o i1 vdd vdd PM W=2u L=180n
+MN0 o  i0 nx  gnd NM W=2u L=180n
+MN1 nx i1 gnd gnd NM W=2u L=180n
+.ENDS NAND2
+.SUBCKT AND2 i0 i1 o vdd gnd
+XNAND i0 i1 nx vdd gnd NAND2
+XNOT nx o vdd gnd NOT_GATE
+.ENDS AND2
+VVALID valid 0 {VLOW}
+VWAKE  wake  0 {VLOW}
+XNOT_WAKE wake not_wake vdd 0 NOT_GATE
+XIDLE valid not_wake idle vdd 0 AND2
+XACTIVE valid wake active vdd 0 AND2
+XUNKNOWN valid unknown vdd 0 NOT_GATE
+XROOT valid active root vdd 0 AND2
+MP_NOT not_root root vdd vdd PM W=2u L=180n
+MN_NOT not_root root 0   0   NM W=1u L=180n
+MP_ACT activation not_root vdd vdd PM W=2u L=180n
+MN_ACT activation not_root 0   0   NM W=1u L=180n
+.CONTROL
+OP
+LET threshold = 0.9
+LET valid_code      = (V(valid)>threshold)
+LET wake_code       = (V(wake)>threshold)
+LET idle_code       = (V(idle)>threshold)
+LET active_code     = (V(active)>threshold)
+LET unknown_code    = (V(unknown)>threshold)
+LET base85_register = idle_code + 2*active_code + 4*unknown_code
+LET root_code       = (V(root)>threshold)
+LET not15_code      = (V(not_root)>threshold)
+LET complement15   = 14 - root_code
+LET activation_code = (V(activation)>threshold)
+LET onehot_check    = (idle_code + active_code + unknown_code = 1)
+LET ident = 8
+LET idle_radix = 85
+LET not_radix = 15
+PRINT ident
+PRINT valid_code
+PRINT wake_code
+PRINT idle_radix
+PRINT idle_code
+PRINT active_code
+PRINT unknown_code
+PRINT base85_register
+PRINT onehot_check
+PRINT root_code
+PRINT not_radix
+PRINT not15_code
+PRINT complement15
+PRINT activation_code
+.ENDC
+.END

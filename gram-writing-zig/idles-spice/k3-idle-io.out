@@ -1,0 +1,37 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: * sch-k3 / ngspice / idle i/o list  in = input verify unknown  out = idle
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+v(idle00) = 1.800000e+00
+v(idle01) = 1.800000e+00
+v(idle02) = 1.800000e+00
+v(idle03) = 1.800000e+00
+v(idle04) = 1.800000e+00
+v(idle05) = 1.800000e+00
+v(idle06) = 1.800000e+00
+v(idle07) = 1.800000e+00
+v(idle08) = 1.800000e+00
+v(idle09) = 1.800000e+00
+v(idle10) = 1.800000e+00
+v(idle11) = 1.800000e+00
+v(idle12) = 1.800000e+00
+v(idle13) = 1.800000e+00
+v(idle14) = 1.800000e+00
+v(idle15) = 1.800000e+00
+v(idle16) = 1.800000e+00
+v(idle17) = 1.800000e+00
+v(idle18) = 1.800000e+00
+v(idle19) = 1.800000e+00
+v(idle20) = 1.800000e+00
+v(idle21) = 1.800000e+00
+v(idle22) = 1.800000e+00
+v(idle23) = 1.800000e+00
+v(idle24) = 1.800000e+00
+Note: Simulation executed from .control section 

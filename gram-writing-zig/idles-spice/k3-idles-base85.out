@@ -1,0 +1,72 @@
+Using SPARSE 1.3 as Direct Linear Solver
+PPerror: syntax error in line segment
+   (v(valid)
+near
+   (v(valid)
+Error: RHS "(v(valid)" invalid
+PPerror: syntax error in line segment
+   (v(wake)
+near
+   (v(wake)
+Error: RHS "(v(wake)" invalid
+PPerror: syntax error in line segment
+   (v(idle)
+near
+   (v(idle)
+Error: RHS "(v(idle)" invalid
+PPerror: syntax error in line segment
+   (v(active)
+near
+   (v(active)
+Error: RHS "(v(active)" invalid
+PPerror: syntax error in line segment
+   (v(unknown)
+near
+   (v(unknown)
+Error: RHS "(v(unknown)" invalid
+Warning from checkvalid: vector idle_code is not available or has zero length.
+Error: RHS "idle_code + 2*active_code + 4*unknown_code" invalid
+PPerror: syntax error in line segment
+   (v(root)
+near
+   (v(root)
+Error: RHS "(v(root)" invalid
+PPerror: syntax error in line segment
+   (v(not_root)
+near
+   (v(not_root)
+Error: RHS "(v(not_root)" invalid
+Warning from checkvalid: vector root_code is not available or has zero length.
+Error: RHS "14 - root_code" invalid
+PPerror: syntax error in line segment
+   (v(activation)
+near
+   (v(activation)
+Error: RHS "(v(activation)" invalid
+Warning from checkvalid: vector idle_code is not available or has zero length.
+Error: RHS "(idle_code + active_code + unknown_code=1)" invalid
+Warning from checkvalid: vector valid_code is not available or has zero length.
+Warning from checkvalid: vector wake_code is not available or has zero length.
+Warning from checkvalid: vector idle_code is not available or has zero length.
+Warning from checkvalid: vector active_code is not available or has zero length.
+Warning from checkvalid: vector unknown_code is not available or has zero length.
+Warning from checkvalid: vector base85_register is not available or has zero length.
+Warning from checkvalid: vector onehot_check is not available or has zero length.
+Warning from checkvalid: vector root_code is not available or has zero length.
+Warning from checkvalid: vector not15_code is not available or has zero length.
+Warning from checkvalid: vector complement15 is not available or has zero length.
+Warning from checkvalid: vector activation_code is not available or has zero length.
+
+Note: No compatibility mode selected!
+
+
+Circuit: * sch-k3 / idles / base85 / not base15 / ngspice  ident = 8  mode = audit_only
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+ident = 8.000000e+00
+idle_radix = 8.500000e+01
+not_radix = 1.500000e+01
+Note: Simulation executed from .control section 
