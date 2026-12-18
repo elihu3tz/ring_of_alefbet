@@ -1,0 +1,69 @@
+* SCH-K3 / SSEM / 24 NAND2 CMOS MOSFET GATES
+* Exact Boolean topology of the 24-gate binary Esolang program.
+* i0 BASE64; i1 DECODE; i2 TIMESTAMP; i3 UUID; i4 SHA256; i5 HANDSHAKE.
+* Default vector 111100; U mapped to 0V.
+* n0..n9 AND6; o9 ROOT; o10 NOT_ROOT; o11 ACTIVATION.
+* o12..o23 additional twelve NOT gates.
+* 24 NAND2 cells, each 4 MOSFETs = 96 MOSFETs.
+* Generic Level 1 models; not validated for fabrication.
+* No external action or actual authorization is performed.
+VDD a 0 1.8
+.MODEL NM NMOS (LEVEL=1 VTO=0.45 KP=120u)
+.MODEL PM PMOS (LEVEL=1 VTO=-0.45 KP=60u)
+
+.SUBCKT NAND2 i0 i1 o vdd gnd
+MP0 o i0 vdd vdd PM W=2u L=180n
+MP1 o i1 vdd vdd PM W=2u L=180n
+MN0 o i0 s0 gnd NM W=2u L=180n
+MN1 s0 i1 gnd gnd NM W=2u L=180n
+.ENDS NAND2
+
+VI0 i0 0 1.8
+VI1 i1 0 1.8
+VI2 i2 0 1.8
+VI3 i3 0 1.8
+VI4 i4 0 0
+VI5 i5 0 0
+
+XG0 i0 i1 n0 a 0 NAND2
+XG1 n0 n0 n1 a 0 NAND2
+XG2 n1 i2 n2 a 0 NAND2
+XG3 n2 n2 n3 a 0 NAND2
+XG4 n3 i3 n4 a 0 NAND2
+XG5 n4 n4 n5 a 0 NAND2
+XG6 n5 i4 n6 a 0 NAND2
+XG7 n6 n6 n7 a 0 NAND2
+XG8 n7 i5 n8 a 0 NAND2
+XG9 n8 n8 o9 a 0 NAND2
+XG10 o9 o9 o10 a 0 NAND2
+XG11 o10 o10 o11 a 0 NAND2
+XG12 o11 o11 o12 a 0 NAND2
+XG13 o12 o12 o13 a 0 NAND2
+XG14 o13 o13 o14 a 0 NAND2
+XG15 o14 o14 o15 a 0 NAND2
+XG16 o15 o15 o16 a 0 NAND2
+XG17 o16 o16 o17 a 0 NAND2
+XG18 o17 o17 o18 a 0 NAND2
+XG19 o18 o18 o19 a 0 NAND2
+XG20 o19 o19 o20 a 0 NAND2
+XG21 o20 o20 o21 a 0 NAND2
+XG22 o21 o21 o22 a 0 NAND2
+XG23 o22 o22 o23 a 0 NAND2
+
+.CONTROL
+OP
+PRINT V(o9) V(o10) V(o11)
+PRINT V(o12) V(o13) V(o14)
+PRINT V(o15) V(o16) V(o17)
+PRINT V(o18) V(o19) V(o20)
+PRINT V(o21) V(o22) V(o23)
+LET root = V(o9)>0.9
+LET not_root = V(o10)>0.9
+LET activation = V(o11)>0.9
+PRINT root not_root activation
+.ENDC
+* Expected Boolean root/not/activation: 0 1 0
+* Expected o12..o23: 101010101010
+* Expected full o9..o23: 010101010101010
+* Analog simulation not run.
+.END

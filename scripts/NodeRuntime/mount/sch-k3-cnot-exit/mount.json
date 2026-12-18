@@ -1,0 +1,16 @@
+{
+  "schema": "ma/node-mount/1",
+  "name": "sch-k3-cnot-exit",
+  "mounted_under": "scripts/NodeRuntime",
+  "reference": {"path": "scripts/Node.jl", "mode": "integrity", "executed": false},
+  "container": {"file": "sch-k3-cnot-exit.cnot", "format": "CNOT/2 ZIP", "sha256": "db4e5064455530b524cbe2a5912dc768a9b56d587ce07ee149f3dc5d25ad89fc"},
+  "unpacked": "the nine members of the container, byte-identical (manifest.json sha256: 8/8 OK)",
+  "observed": {
+    "verilog": "T: iverilog 12.0 -g2012 -DSCH_K3_TESTBENCH, vvp: PASS 64 CNOT vectors, 960 gate comparisons, 256 exit values, K3 recovery/fail-closed",
+    "c_24_gates": "T: cc -std=c11 -Wall -Wextra -Werror -O2, default 111100 -> ROOT=0 NOT_ROOT=1 ACTIVATION=0",
+    "ams": "U: no Verilog-AMS simulator",
+    "spice": "U: no SPICE runtime"
+  },
+  "activation": "U: model only; no plugin, process, push or agent ACK is driven by these files",
+  "execution": "NOT_RUN by Node.jl; nothing here is wired into a workflow"
+}
