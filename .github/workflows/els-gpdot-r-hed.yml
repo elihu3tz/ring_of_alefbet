@@ -35,6 +35,17 @@ jobs:
           printf 'RVER=%s\n' "$rv" >> "$GITHUB_ENV"
           printf '%s\n' "$rv"
 
+      - name: ELS activation into the R runtime
+        run: |
+          set -euo pipefail
+          apt-get install -y -qq --no-install-recommends jsonnet
+          jsonnet -J . -S \
+            --tla-str source="$(git rev-parse --short HEAD)" \
+            --tla-code observed='{"hed_pong": null, "direct_ack": null}' \
+            els/activation.jsonnet > els-activation.dcf
+          cat els-activation.dcf
+          Rscript --vanilla -e 'a <- read.dcf("els-activation.dcf"); for (k in colnames(a)) cat("CHNK|els|R|", k, "|", a[1, k], "\n", sep = "")'
+
       - name: HED handshake helper / reverse memory
         id: hed
         run: |
