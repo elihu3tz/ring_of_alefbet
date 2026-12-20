@@ -40,7 +40,7 @@ jobs:
           set -euo pipefail
           apt-get install -y -qq --no-install-recommends jsonnet
           jsonnet -J . -S \
-            --tla-str source="$(git rev-parse --short HEAD)" \
+            --tla-str source="${GITHUB_SHA:0:7}" \
             --tla-code observed='{"hed_pong": null, "direct_ack": null}' \
             els/activation.jsonnet > els-activation.dcf
           cat els-activation.dcf
