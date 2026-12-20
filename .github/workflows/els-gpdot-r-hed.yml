@@ -35,17 +35,6 @@ jobs:
           printf 'RVER=%s\n' "$rv" >> "$GITHUB_ENV"
           printf '%s\n' "$rv"
 
-      - name: ELS activation into the R runtime
-        run: |
-          set -euo pipefail
-          apt-get install -y -qq --no-install-recommends jsonnet
-          jsonnet -J . -S \
-            --tla-str source="${GITHUB_SHA:0:7}" \
-            --tla-code observed='{"hed_pong": null, "direct_ack": null}' \
-            els/activation.jsonnet > els-activation.dcf
-          cat els-activation.dcf
-          Rscript --vanilla -e 'a <- read.dcf("els-activation.dcf"); for (k in colnames(a)) cat("CHNK|els|R|", k, "|", a[1, k], "\n", sep = "")'
-
       - name: HED handshake helper / reverse memory
         id: hed
         run: |
@@ -103,6 +92,22 @@ jobs:
           cat(paste0("live_head=", live), "owner_pong=T", "direct_ack=U",
               file=Sys.getenv("GITHUB_OUTPUT"), sep="\n", append=TRUE)
           RS
+
+      - name: ELS activation into the R runtime (observed = HED results)
+        env:
+          HED_OWNER_PONG: ${{ steps.hed.outputs.owner_pong }}
+          HED_DIRECT_ACK: ${{ steps.hed.outputs.direct_ack }}
+        run: |
+          set -euo pipefail
+          apt-get install -y -qq --no-install-recommends jsonnet
+          observed="$(python3 -I -c 'import json,os; print(json.dumps({"hed_pong": os.environ.get("HED_OWNER_PONG") or None, "direct_ack": os.environ.get("HED_DIRECT_ACK") or None}))')"
+          printf 'observed=%s\n' "$observed"
+          jsonnet -J . -S \
+            --tla-str source="${GITHUB_SHA:0:7}" \
+            --tla-code observed="$observed" \
+            els/activation.jsonnet > els-activation.dcf
+          cat els-activation.dcf
+          Rscript --vanilla -e 'a <- read.dcf("els-activation.dcf"); for (k in colnames(a)) cat("CHNK|els|R|", k, "|", a[1, k], "\n", sep = "")'
 
       - name: unzigo (CRC32 + SHA256 per member)
         run: |
