@@ -1,0 +1,5 @@
+directory = '/ymlc/.ELS/.els/union'
+gate = '/ymlc/.ELS/.x'
+source = '/ymlc/.ELS/.els/union/namespace.jsonnet'
+runtime = '/ymlc/.ELS/els/runtime/run'
+available_in_cloud = false
