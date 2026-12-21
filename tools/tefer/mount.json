@@ -1,0 +1,9 @@
+{
+        "_what": "תפר.bidi is mounted on launcher/frame.ts channel 3 (SEAM.BIDI); frame.ts is read, never changed (RAW_MUTATION = F)",
+        "repo": "elihu3tz/ring_of_alefbet",
+        "ref": "bb412da1a5faf3b835196912f37351d41bad754c",
+        "path": "launcher/frame.ts",
+        "blob": "10b4858",
+        "sha256": "82c6352d4a4455dfd48395dd99e6f473081a3ef65440ebdf6343cfa2bac991fc",
+        "seam": "a2b14344676bb86fc44dc9d7634d6e4be0b7f010"
+}
