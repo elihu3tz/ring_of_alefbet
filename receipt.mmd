@@ -1,0 +1,29 @@
+flowchart LR
+    DB[("memory.db")] --- IDX["sparse.index"]
+
+    X[".x"] --> POST["post.gate"]
+    POST --> GREP["grep"]
+    GREP --> IDX
+
+    IDX --> OBS["Observed cells"]
+    OBS --> MD5["MD5"]
+    MD5 --- SHA2["SHA256"]
+    SHA2 --- SHA3["SHA3"]
+
+    SHA3 --- XOF[".xof"]
+    XOF --> S128["SHAKE128"]
+    XOF --> S256["SHAKE256"]
+
+    S128 -.-> IDX
+    S256 -.-> IDX
+
+    OBS --> RECEIPT["Memory receipt"]
+    RECEIPT -.-> X
+
+    classDef memory fill:#d6efdf,stroke:#39966a,color:#18382a
+    classDef gate fill:#fbe4c9,stroke:#d59143,color:#633d18
+    classDef hash fill:#ded9f4,stroke:#8575c1,color:#302650
+
+    class DB,IDX,OBS,RECEIPT memory
+    class X,POST,GREP gate
+    class MD5,SHA2,SHA3,XOF,S128,S256 hash
