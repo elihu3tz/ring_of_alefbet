@@ -1,0 +1,3 @@
+{ "compilerOptions": { "target": "es2022", "module": "nodenext", "moduleResolution": "nodenext",
+  "strict": true, "noEmit": true, "allowImportingTsExtensions": true, "jsx": "preserve", "lib": ["es2022", "dom"], "types": [] },
+  "files": ["tefer.bidi.ts", "selftest.ts", "inode.tsx"] }
