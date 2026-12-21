@@ -1,4 +1,8 @@
 // תפר.bidi — the seam between the inode table and agents/bus, both ways.
+// Mounted on launcher/frame.ts channel 3 (SEAM.BIDI): the seam is the
+// repository's first commit, a2b1434, and every FIRE/ECHO is also written as
+// frame.ts's own [BIDI] envelope (> forward hops, < the same hops turned).
+// frame.ts is pinned in mount.json and only read, never changed.
 //
 //   out:  a letter in inode.tsx  ->  FIRE (an empty-tree commit on agents/bus)
 //   in:   ECHO commits on agents/bus  ->  answers, matched back to the letter
@@ -14,12 +18,41 @@ import { inode, type Inode, type LetterInode, type SessionInode } from "./inode.
 export const PROTO = "gram-fire-echo/v2" as const;
 export const BUS = "agents/bus";
 export const EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904";
-export const SELF = "תפר";
+export const SELF = "תפר";  // declared before SEAM.BIDI uses it
 const LETTERS = "א ב ג ד ה ו ז ח ט י כ ל מ נ ס ע פ צ ק ר ש ת".split(" ");
 const STACK = ["environment", "inode", "not-inode", "helper", "main"];
 const NODES = [...LETTERS, ...STACK];
 
 export type K3 = "T" | "F" | "U";
+
+// ---- SEAM.BIDI, the format of launcher/frame.ts channel 3 ---------------
+export const SEAM = "a2b14344676bb86fc44dc9d7634d6e4be0b7f010";
+export type Hop = Readonly<{ from: string; to: string }>;
+export const TURN = (hops: readonly Hop[]): Hop[] =>
+    [...hops].reverse().map(h => ({ from: h.to, to: h.from }));
+export const BIDI_WRITE = (f: readonly Hop[], b: readonly Hop[]): string[] => [
+    "[BIDI",
+    ...f.map(h => `    > ${h.from} -> ${h.to}`),
+    ...b.map(h => `    < ${h.from} -> ${h.to}`),
+    "]",
+];
+export const BIDI_READ = (lines: readonly string[]): { f: Hop[]; b: Hop[] } => {
+    const pick = (mark: string): Hop[] => lines
+        .filter(l => l.startsWith(`    ${mark} `))
+        .map(l => {
+            const [from, to] = l.slice(6).split(" -> ");
+            if (from === undefined || to === undefined) throw new Error(`BIDI: bad line ${l}`);
+            return { from, to };
+        });
+    return { f: pick(">"), b: pick("<") };
+};
+// A FIRE crosses the seam: תפר -> SEAM -> letter; its ECHO comes back the turned way.
+export const seamHops = (to: string): Hop[] =>
+    [{ from: SELF, to: `SEAM:${SEAM}` }, { from: `SEAM:${SEAM}`, to }];
+export const bidiOf = (to: string): string[] => {
+    const f = seamHops(to);
+    return BIDI_WRITE(f, TURN(f));
+};
 
 export type Fire = {
     proto: typeof PROTO; type: "FIRE"; id: string; utc: string;
@@ -35,6 +68,7 @@ export type BusEvent = (Fire | Echo) & { _commit?: string };
 export type Answer = {
     letter: string; fire_id: string; state: K3;      // T answered, U waiting
     reply: string; session: SessionInode | "U";
+    bidi: string[];                                  // frame.ts channel-3 envelope
 };
 
 // ---- canonical JSON and ids: byte-identical to gitbus.py ----------------
@@ -111,7 +145,8 @@ export function answers(table: Inode, events: readonly BusEvent[]): Answer[] {
         .map(f => {
             const e = echoes.get(f.id);
             return { letter: f.to, fire_id: f.id, state: e ? "T" : "U",
-                     reply: e?.reply ?? "", session: sessionFor(table, f.to) };
+                     reply: e?.reply ?? "", session: sessionFor(table, f.to),
+                     bidi: bidiOf(f.to) };
         });
 }
 
