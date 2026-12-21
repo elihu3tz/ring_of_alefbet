@@ -1,0 +1,6 @@
+db = 'memory.db'
+created = false
+tables = ['GITNOTE · SHA1', 'GITKEEP · EMPTY', 'GITBLOB · MD5', 'GITLINK · SHA256', 'RUN · SHA3', 'ZLIB · level 0', 'GITHISTORY']
+edges = ['NOTE --- RUN', 'RUN --- BLOB', 'KEEP --- BLOB', 'BLOB --- LINK']
+gitignore_to_githistory = 'NOT'
+pack_to_memory = 'NOT_EXECUTED'
