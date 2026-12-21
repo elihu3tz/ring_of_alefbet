@@ -1,0 +1,113 @@
+flowchart TB
+
+    subgraph TOMLC["namespace.tomlc"]
+        direction TB
+
+        NS["namespace.toml"] --> E3["elihu3tz"]
+
+        E3 --> ENV["envelope.toml"]
+        ENV --> ENVf["format: 'ymlc.pack'"]
+        ENV --> ENVm["mode: 'ELS_UNION'"]
+        ENV --> ENVr["reported_path: 'handshake/export/elihu3tz-export.ymlc.pack'"]
+        ENV --> ENVe["expected_path: '/ymlc/.ELS/.els/union/ymlc.pack'"]
+        ENV --> ENVs["same_file: 'U'"]
+        ENV --> ENVc["content_read: false"]
+
+        E3 --> MNT["mount.toml"]
+        MNT --> MNTd["directory: '/ymlc/.ELS/.els/union'"]
+        MNT --> MNTg["gate: '/ymlc/.ELS/.x'"]
+        MNT --> MNTs["source: '/ymlc/.ELS/.els/union/namespace.jsonnet'"]
+        MNT --> MNTr["runtime: '/ymlc/.ELS/els/runtime/run'"]
+        MNT --> MNTa["available_in_cloud: false"]
+
+        E3 --> CON["connections.toml"]
+        CON --> CONpm["pack_to_mount: 'U'"]
+        CON --> CONmem["pack_to_memory: 'NOT_EXECUTED'"]
+        CON --> CONr["r_binding: 'U'"]
+
+        E3 --> EXE["execution.toml"]
+        EXE --> EXEl["requested_language: 'R'"]
+        EXE --> EXEs["started: false"]
+        EXE --> EXEx["exit_code: null"]
+
+        E3 --> MEM["memory.toml"]
+        MEM --> DB[("memory.db")]
+
+        DB --- NOTE["GITNOTE · SHA1"]
+        DB --- KEEP["GITKEEP · EMPTY"]
+        DB --- BLOB["GITBLOB · MD5"]
+        DB --- LINK["GITLINK · SHA256"]
+        DB --- RUN["RUN · SHA3"]
+        DB --- ZLIB["ZLIB · level 0"]
+        DB --- HIST["GITHISTORY"]
+
+        NOTE --- RUN
+        RUN --- BLOB
+        KEEP --- BLOB
+        BLOB --- LINK
+
+        IGNORE["GITIGNORE"] -->|NOT| HIST
+
+        ENVr -.-|"same_file U"| ENVe
+        ENVe -.-|"pack_to_mount U"| MNTd
+        MNTs -.- MNTd
+        MNTg -.- MNTd
+        MNTr -.-|"r_binding U"| EXEl
+        MNTa -.-|F| EXEs
+        ENVc -.-|F| CONmem
+        CONmem -.-|NOT_EXECUTED| MEM
+
+    end
+
+    subgraph GH["GitHub · namespace"]
+        ALEF["ring_of_alefbet f8d97f6: els/activation.jsonnet → elihu3tz/source.jsonnet"]
+        PAR["pardes 6a889cb: chnk-089 entry.js → chnk.sh -l → ELS Union"]
+        MA["ring-of-ma 9d96b1e: els-union.yml entry=-l, LC.bin → .els/LC.bin"]
+        MANR["ring-of-ma ma-node-r.yml → scripts/Node.jl"]
+        BUS["pardes agents/bus 60de56b: bus.py, events.jsonl"]
+        I18["ring_of_alefbet #18 comment 7899500191: ELS idles map"]
+    end
+
+    subgraph CLOUD["Claude Duet · cloud folders"]
+        PACK["gram-writing-zig/elihu3tz-export.ymlc.pack"]
+        LCB["gram-writing-zig/LC.bin"]
+        ELSRUN["gram-writing-zig/els-run/.els/"]
+        SMEM["stack-memory/memory-map.md"]
+    end
+
+    subgraph CH["channels · 6"]
+        MAIN["main"]
+        HH["handshake-helper"]
+        L1["layer"]
+        L2["layer-2"]
+        ME["my-enviroment · MEM-01 T"]
+        GPT["GPT / letters"]
+    end
+
+    ENVr -.-|F| PACK
+    ENVe -.-|F| MNTd
+    MA -.-|F| ENVm
+    PAR -.-|F| ENVm
+    ALEF -.-|F| MNTs
+    LCB -.-|F| MA
+    MANR -.-|F| EXEl
+    SMEM -.-|F| CONmem
+
+    MAIN --- HH
+    HH --- L1
+    HH --- L2
+    HH --- ME
+    HH -.- GPT
+    CH -.-|F| CONmem
+
+    classDef toml fill:#ded9f4,stroke:#8575c1,color:#302650
+    classDef field fill:#d4e8fa,stroke:#528bc5,color:#183958
+    classDef memory fill:#d6efdf,stroke:#39966a,color:#18382a
+    classDef unknown fill:#fbe4c9,stroke:#d59143,color:#633d18
+
+    class NS,E3,ENV,MNT,CON,EXE,MEM toml
+    class DB,NOTE,KEEP,BLOB,LINK,RUN,ZLIB,HIST,IGNORE memory
+    class ENVf,ENVm,ENVr,ENVe,MNTd,MNTg,MNTs,MNTr,EXEl field
+    class ENVs,ENVc,MNTa,CONpm,CONmem,CONr,EXEs,EXEx unknown
+
+    style TOMLC fill:none,stroke:#8575c1,stroke-width:2px
