@@ -1,0 +1,35 @@
+# .mos · letter ק · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ק
+@ADDR tel:///ק
+@CODE F7 247
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 A7
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd7a7
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ק",
+      "address": "tel:///ק",
+      "letter_code": {
+        "hex": "F7",
+        "dec": 247
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3NryTqB2m1Xc66p1X4XS",
+          "name": "Aק · node · letter 100",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-20T23:57:00Z",
+          "pending": "Approve or deny AskUserQuestion"
+        }
+      ]
+    }
+  ]
+}
+@END

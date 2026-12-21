@@ -1,0 +1,9 @@
+{
+  // JSONL validation in the working directory.
+  "file": "events.jsonl",
+  "mode": "READ_ONLY",
+  "valid": 264,
+  "invalid": 0,
+  "file_changed": false,
+  "push": false
+}

@@ -1,0 +1,70 @@
+CHNK|CHAIN
+CHNK|ERROR|444|CUSTOM
+CHNK|LINK|run_namespace.pyc|frame.shc|STATIC
+CHNK|PYC|READABLE|T
+CHNK|PYC|MAGIC_MATCH|F
+CHNK|PYC|ERROR|444
+CHNK|SHC|READABLE|T
+CHNK|SHC|ERROR_444|F
+CHNK|UNREADABLE_BYTE_OVERLAP|0
+CHNK|SOURCE_MUTATION|F
+CHNK|EXECUTION|NOT_RUN
+
+CHNK|NODE|run_namespace.pyc|BYTES=350
+from pathlib import Path
+from types import SimpleNamespace
+import subprocess
+
+def activate_namespace():
+    return subprocess.run(
+        ["bash", "-l", str(Path(__file__).with_name("frame.shc"))]
+    ).returncode
+
+namespace = SimpleNamespace(
+    activate=activate_namespace
+)
+
+if __name__ == "__main__":
+    raise SystemExit(namespace.activate())
+
+CHNK|NODE|frame.shc|BYTES=705
+#!/bin/bash -l
+# [frame.std.in](https://frame.std.in)
+# DIRECTION: STDOUT -> STDIN
+
+manual_output() {
+    cat <<'RAW'
+DOMAIN = [0,255]
+REVERSE(status) = 255-status
+
+STDIN=2   STDOUT=EXIT_CODE=253
+STDIN=128 STDOUT=EXIT_CODE=127
+
+EXECUTED=256
+RAW_EQUAL=0
+NUMERIC_EQUAL=0
+
+STDIN==STDOUT : SAT
+RAW
+}
+
+reverse_to_input() {
+    while IFS= read -r line; do
+        if [[ "$line" =~ STDOUT=EXIT_CODE=([0-9]{1,3})$ ]]; then
+            status="${BASH_REMATCH[1]}"
+
+            (( 10#$status <= 255 )) || return 2
+
+            printf 'STDIN=%d\n' "$((255 - 10#$status))"
+        fi
+    done
+}
+
+manual_output | reverse_to_input
+
+# EXPECTED:
+# STDIN=$status
+# STDIN=exit code - $status
+#
+# SAT = supplied frame label
+

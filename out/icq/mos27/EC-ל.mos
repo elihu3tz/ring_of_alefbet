@@ -1,0 +1,42 @@
+# .mos · letter ל · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ל
+@ADDR tel:///ל
+@CODE EC 236
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 9C
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd79c
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ל",
+      "address": "tel:///ל",
+      "letter_code": {
+        "hex": "EC",
+        "dec": 236
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3Nrxj89Q16H55azPaCvx",
+          "name": "Aל · node · letter 30",
+          "location": "ענן",
+          "status": "ממתין",
+          "updated_utc": "2026-12-20T23:55:00Z",
+          "pending": "Approve or deny claude-code-remote — Send Message"
+        },
+        {
+          "id": "session_01Hk3Nrzkxq9BJhCbG3VXqNP",
+          "name": "Aל · node · letter 30",
+          "location": "מחשב",
+          "status": "הושלם",
+          "updated_utc": "2026-12-18T07:55:00Z"
+        }
+      ]
+    }
+  ]
+}
+@END

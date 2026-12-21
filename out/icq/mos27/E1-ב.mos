@@ -1,0 +1,35 @@
+# .mos · letter ב · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ב
+@ADDR tel:///ב
+@CODE E1 225
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 91
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd791
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ב",
+      "address": "tel:///ב",
+      "letter_code": {
+        "hex": "E1",
+        "dec": 225
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3Ns1VL1xLYXnhz2pu9E7",
+          "name": "Aב · letter 2 · derived from main's load",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-20T23:56:00Z",
+          "pending": "Should ב push its own commits to talk/plumbing, or keep sending its bits to ל for ל to add?"
+        }
+      ]
+    }
+  ]
+}
+@END

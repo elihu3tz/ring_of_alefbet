@@ -1,0 +1,26 @@
+# .mos · letter ז · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ז
+@ADDR tel:///ז
+@CODE E6 230
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 96
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd796
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ז",
+      "address": "tel:///ז",
+      "letter_code": {
+        "hex": "E6",
+        "dec": 230
+      },
+      "sessions": []
+    }
+  ]
+}
+@END

@@ -1,0 +1,58 @@
+# .mos · letter א · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER א
+@ADDR tel:///א
+@CODE E0 224
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 90
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd790
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "א",
+      "address": "tel:///א",
+      "letter_code": {
+        "hex": "E0",
+        "dec": 224
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3Ns13n7UtGfoj6dNFRRL",
+          "name": "Aא · reg · seed 01",
+          "location": "מחשב (bridge)",
+          "status": "ממתין",
+          "updated_utc": "2026-12-20T23:56:00Z",
+          "pending": "answer the pending request in linked session [n]"
+        },
+        {
+          "id": "session_01Hk3Ns1dfpHpvqHPRZJ6Jt6",
+          "name": "Aא·n · derivative mount n",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-17T05:03:00Z",
+          "pending": "לפתוח את refs/talk/n ולדחוף אליו, או לא עכשיו?"
+        },
+        {
+          "id": "session_01Hk3NrwzQdMU2Z6EoujZN7j",
+          "name": "Aא·tmp · derivative mount tmp",
+          "location": "מחשב",
+          "status": "מוכן לבדיקה",
+          "updated_utc": "2026-12-18T07:51:00Z"
+        },
+        {
+          "id": "session_01Hk3NrzZ4iwznxDoW3faAFd",
+          "name": "Aא·tn · third agent from tmp Δ n",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-17T05:03:00Z",
+          "pending": "Should I copy bus.py into Downloads so that session can find it there?"
+        }
+      ]
+    }
+  ]
+}
+@END

@@ -1,0 +1,7 @@
+namespace: elihu3tz
+export: 2026-12-21T00:20Z
+contents:
+  uploads: 5 files from Elihu, unchanged
+  out: entrypoint, els-jsonnet, idles-view, icq (oscar, hf, mos27, api)
+pyc: excluded (not in pack)
+signature: F

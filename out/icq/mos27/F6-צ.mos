@@ -1,0 +1,26 @@
+# .mos · letter צ · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER צ
+@ADDR tel:///צ
+@CODE F6 246
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 A6
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd7a6
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "צ",
+      "address": "tel:///צ",
+      "letter_code": {
+        "hex": "F6",
+        "dec": 246
+      },
+      "sessions": []
+    }
+  ]
+}
+@END

@@ -1,0 +1,82 @@
+{
+   "METHOD": {
+      "AND": "A ⊙ B",
+      "GITBLOB": {
+         "core_sha": "9150a3180bfcd77d8e9e40d085de8f60a292d7c0",
+         "identity": "object_sha",
+         "remainder_sha": "4bfeb54e89d5a43422638ad678a5529737dc1d7e",
+         "role": "CONTENT"
+      },
+      "GITKEEP": {
+         "blob_sha": null,
+         "preserve": "EMPTY",
+         "role": "STRUCTURE"
+      },
+      "GITLINK": {
+         "commit_sha": null,
+         "mode": "160000",
+         "role": "CONNECTION"
+      },
+      "GITNOTE": {
+         "observed": {
+            "ref": "refs/notes/stdout",
+            "ref_sha": "814147a077814100b799df273cc12ff1f5aad31b"
+         },
+         "ref": "refs/notes/",
+         "role": "METADATA",
+         "target": "object_sha",
+         "target_sha": null
+      },
+      "HADAMARD": "A ⊙ B",
+      "HEAD": {
+         "observed": {
+            "commit_sha": "463c00a3f8f1ed4fa96b3cf23f8677e2356f1a89",
+            "ref": "refs/heads/els/gpdot-r-hed",
+            "tree_sha": "4814ffe53087d858c3d23b1e5d1241d0654d25ca"
+         },
+         "preserve": "T",
+         "role": "COORDINATION"
+      },
+      "NAND": "J - (A ⊙ B)",
+      "NOT": {
+         "GITHISTORY": "GITIGNORE",
+         "GITIGNORE": "GITHISTORY"
+      },
+      "XOR": "A + 2*(-(A ⊙ B)) + B",
+      "core": {
+         "blob_sha": "9150a3180bfcd77d8e9e40d085de8f60a292d7c0",
+         "path": "ledger/ran/.gitignore"
+      },
+      "distinct_repositories": "T",
+      "eligibility": {
+         "AND": "T",
+         "NAND": "T",
+         "NOT": "DISTINCT_REPOSITORIES(A,B)",
+         "XOR": "T"
+      },
+      "ident": 2,
+      "operands": [
+         "A",
+         "B"
+      ],
+      "remainder": {
+         "blob_sha": "4bfeb54e89d5a43422638ad678a5529737dc1d7e",
+         "path": "ledger/ran/.githistory"
+      }
+   },
+   "source": {
+      "commit_sha": "463c00a3f8f1ed4fa96b3cf23f8677e2356f1a89",
+      "core": {
+         "blob_sha": "9150a3180bfcd77d8e9e40d085de8f60a292d7c0",
+         "path": "ledger/ran/.gitignore"
+      },
+      "owner": "elihu3tz",
+      "ref": "refs/heads/els/gpdot-r-hed",
+      "remainder": {
+         "blob_sha": "4bfeb54e89d5a43422638ad678a5529737dc1d7e",
+         "path": "ledger/ran/.githistory"
+      },
+      "repository": "ring_of_alefbet",
+      "tree_sha": "4814ffe53087d858c3d23b1e5d1241d0654d25ca"
+   }
+}

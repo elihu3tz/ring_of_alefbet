@@ -1,0 +1,35 @@
+# .mos · letter ש · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ש
+@ADDR tel:///ש
+@CODE F9 249
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 A9
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd7a9
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ש",
+      "address": "tel:///ש",
+      "letter_code": {
+        "hex": "F9",
+        "dec": 249
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3NrzuKcnQebkyUJ7h2yS",
+          "name": "Aש · node · letter 300",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-18T07:54:00Z",
+          "pending": "reply \"השתתף\" (join) if you want me to write the U line to ת"
+        }
+      ]
+    }
+  ]
+}
+@END

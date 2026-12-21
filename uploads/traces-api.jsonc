@@ -1,0 +1,101 @@
+{
+  // Read-only observations acquired on 2026-12-21.
+  // Counters do not demonstrate individual human views.
+  "namespace": "elihu3tz",
+  "observed_date_utc": "2026-12-21",
+  "baseline_date_utc": "2026-12-20",
+
+  "huggingface": {
+    "api": "https://huggingface.co/api/models/Elihu3tz/ring-of-alefbet",
+    "id": "Elihu3tz/ring-of-alefbet",
+    "private": false,
+    "pipeline_tag": "any-to-any",
+    "sha": "6e377fad673f040ac454412b73922ef42e75d1b1",
+    "lastModified": "2026-11-18T12:29:29.000Z",
+    "createdAt": "2026-11-17T23:21:29.000Z",
+    "hashAlgorithm": "sha1",
+    "license": "cc-by-4.0",
+    "downloads": 0,
+    "likes": 2,
+    "discussions": {
+      "api": "https://huggingface.co/api/models/Elihu3tz/ring-of-alefbet/discussions",
+      "count": 0,
+      "numClosedDiscussions": 0
+    },
+    "account": {
+      "url": "https://huggingface.co/Elihu3tz",
+      "models": 1,
+      "datasets": 0,
+      "spaces": 0
+    },
+    "delta": {
+      "downloads": 0,
+      "likes": 0,
+      "discussions": 0,
+      "sha_changed": false
+    }
+  },
+
+  "github": {
+    "repositories": {
+      "ring_of_alefbet": {
+        "api": "https://api.github.com/repos/elihu3tz/ring_of_alefbet",
+        "notes_api": "https://api.github.com/repos/elihu3tz/ring_of_alefbet/git/matching-refs/notes",
+        "notes_count": 34,
+        "notes_count_delta": 0,
+        "latest_observed_default_branch_commit_sha": "bb412da1a5faf3b835196912f37351d41bad754c",
+        "latest_observed_commit_utc": "2026-12-17T23:51:40Z"
+      },
+      "ring-of-ma": {
+        "api": "https://api.github.com/repos/elihu3tz/ring-of-ma",
+        "notes_api": "https://api.github.com/repos/elihu3tz/ring-of-ma/git/matching-refs/notes",
+        "notes_count": 11,
+        "notes_count_delta": 0,
+        "latest_observed_default_branch_commit_sha": "9d96b1eaee902d75cbbdd24ad37b45c4253f43e9",
+        "latest_observed_commit_utc": "2026-12-02T01:50:04Z"
+      },
+      "pardes": {
+        "api": "https://api.github.com/repos/elihu3tz/pardes",
+        "latest_observed_default_branch_commit_sha": "dbe10a897259540e141219e7843ca5fafdccf0ec",
+        "latest_observed_commit_utc": "2026-12-16T19:00:29Z"
+      }
+    },
+    "code_search": {
+      "query": "huggingface.co",
+      "returned_matches": {
+        "ring_of_alefbet": 0,
+        "ring-of-ma": 0,
+        "pardes": 0
+      },
+      "exhaustive": false
+    },
+    "traffic": null
+  },
+
+  "external_traces": [
+    {
+      "source": "HF//RADAR",
+      "url": "https://radar-huggingface.686f6c61.dev/models/elihu3tz-ring-of-alefbet",
+      "type": "public_third_party_index",
+      "first_observed_in_this_report": "2026-12-21",
+      "published_at": null,
+      "reported_downloads": 0,
+      "reported_likes": 2,
+      "human_view_verified": null,
+      "independent_evaluation_verified": null
+    }
+  ],
+
+  "interpretation": {
+    "newly_observed_external_trace": true,
+    "cross_platform_causality_verified": null,
+    "individual_visitors_identified": false
+  },
+
+  "operations": {
+    "mode": "READ_ONLY",
+    "push": false,
+    "workflow_started": false,
+    "remote_write": false
+  }
+}

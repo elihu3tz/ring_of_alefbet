@@ -1,0 +1,35 @@
+# .mos · letter ה · frame represents letters[0].address only; sessions not recoverable from frame
+@MOS
+@LETTER ה
+@ADDR tel:///ה
+@CODE E4 228
+FLAP 2A 02 00 01 00 17
+SNAC 00 04 00 06 00 00 00 00 00 01
+TLV  00 02 00 09
+VAL  74 65 6C 3A 2F 2F 2F D7 94
+FRAME 2a0200010017000400060000000000010002000974656c3a2f2f2fd794
+@MODEL
+{
+  "snapshot_utc": "2026-12-21T00:06:00Z",
+  "letters": [
+    {
+      "letter": "ה",
+      "address": "tel:///ה",
+      "letter_code": {
+        "hex": "E4",
+        "dec": 228
+      },
+      "sessions": [
+        {
+          "id": "session_01Hk3NrxinK1MUmBc7XPMWog",
+          "name": "Aה · #F · transcendental · seed 05",
+          "location": "מחשב",
+          "status": "ממתין",
+          "updated_utc": "2026-12-20T23:57:00Z",
+          "pending": "should GPT write the get_notes output to talk/gpt-claude so ה can read it there? T, through the branch / F, wait for an MCP address"
+        }
+      ]
+    }
+  ]
+}
+@END

@@ -1,0 +1,6 @@
+model: Elihu3tz/ring-of-alefbet
+task: any-to-any
+dataset: tel:///א..ת (addr.cells, 27 rows)
+metric: accuracy
+value: 1.0
+method: OSCAR FLAP/SNAC/TLV encode->decode round-trip
