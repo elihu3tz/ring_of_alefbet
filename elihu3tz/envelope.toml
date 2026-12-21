@@ -1,0 +1,6 @@
+format = 'ymlc.pack'
+mode = 'ELS_UNION'
+reported_path = 'handshake/export/elihu3tz-export.ymlc.pack'
+expected_path = '/ymlc/.ELS/.els/union/ymlc.pack'
+same_file = 'U'
+content_read = false
