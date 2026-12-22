@@ -1,0 +1,48 @@
+# ring-clock.yml — the ring clock on the namespace: one tick per hour, minute 08 UTC.
+# At the owner's words: "כבר יש שעון אז שהוא ירה" / "להעביר ל־els" / "על הnamespace".
+# GitHub runs `schedule` only from the default branch, so this file goes on @elihu3tz (as bus-wake.yml does).
+# Each run appends exactly one line to ring.cells on state, edits no other line or file, and pushes.
+# A push made with GITHUB_TOKEN starts no push-triggered run, so the clock then dispatches ring.yml on state.
+name: ring clock · fire the pulse
+on:
+  schedule:
+    - cron: "8 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: ring-state-writer
+  cancel-in-progress: false
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: append one tick to ring.cells on state, then fire ring.yml
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git init -q c && cd c
+          git config user.name "ring-clock"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          for try in 1 2 3 4; do
+            git fetch -q --depth=1 "$url" "+refs/heads/state:refs/heads/state"
+            s=$(git rev-parse refs/heads/state)
+            utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            { git show "$s:ring.cells"; echo "ring=א→ב→…→ת→א|by=clock|utc=${utc}"; } > ../ring.cells
+            b=$(git hash-object -w ../ring.cells)
+            t=$( { git ls-tree "$s" | grep -v $'\tring.cells$' || true; printf '100644 blob %s\tring.cells\n' "$b"; } | git mktree )
+            c=$(git commit-tree "$t" -p "$s" -m "ring.cells: clock tick ${utc}")
+            if git push -q "$url" "$c:refs/heads/state"; then
+              echo "CHNK|clock|tick|push|T|${c:0:7}|utc=${utc}"
+              gh workflow run ring.yml --repo "$REPO" --ref state
+              echo "CHNK|clock|ring.yml|dispatch|exit=$?"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "CHNK|clock|tick|push|U|four tries"
+          exit 1
