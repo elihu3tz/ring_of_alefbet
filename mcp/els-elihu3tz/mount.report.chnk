@@ -1,0 +1,20 @@
+CHNK|root|@elihu3tz
+CHNK|namespace|.ymlc
+CHNK|pack|ymlc.pack
+CHNK|HEAD|42d9e0c5a492ade0d7c1b9561d121a26df427f38
+CHNK|radix-pack|OK
+CHNK|objects|blob=19|commit=1|tree=5
+CHNK|SPEC_CONSISTENT|T
+CHNK|KNOT_involution|T
+CHNK|KAND_commutative|T
+CHNK|KOR_commutative|T
+CHNK|DE_MORGAN|T
+CHNK|TRUTH_TABLE|T
+CHNK|NOT_MATRIX|T
+CHNK|IDENT_MASK|T
+CHNK|NOT_restore|T
+CHNK|SCH-K3.circuit.u8|==|sch_k3.cu output
+CHNK|LIVE_PARALLEL|U
+CHNK|origin|owner_report
+CHNK|runtime|.els|U
+CHNK|mount|NOT_EXECUTED

@@ -1,0 +1,6 @@
+CHNK|mount|source|artifact:17586919709
+CHNK|mount|target|.els/ymlc.pack
+CHNK|root|@elihu3tz
+CHNK|MCP|T
+CHNK|mount|NOT_EXECUTED
+CHNK|reason|NODE_ADAPTER_TUNNEL_NOT_BOUND
