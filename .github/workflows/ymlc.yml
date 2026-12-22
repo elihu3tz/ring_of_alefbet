@@ -74,6 +74,10 @@ jobs:
       - name: SCH-K3 in the R runtime
         id: sch_k3
         run: Rscript --version && Rscript ymlc/sch_k3.R out/r
+      - name: "gitblob gate/channel.x in the R runtime"
+        id: gitblob
+        continue-on-error: true
+        run: Rscript gate/gitblob.R
       - name: "@elihu3tz"
         id: cachemf
         env:
@@ -115,6 +119,7 @@ jobs:
           echo "CHNK|step|root|${{ steps.root.outcome }}"
           echo "CHNK|step|gate|${{ steps.gate.outcome }}"
           echo "CHNK|step|gate444|${{ steps.gate444.outcome }}"
+          echo "CHNK|step|gitblob|${{ steps.gitblob.outcome }}"
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
           echo "CHNK|step|pip|${{ steps.pip.outcome }}"
           echo "CHNK|step|spec|${{ steps.spec.outcome }}"
