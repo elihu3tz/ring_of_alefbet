@@ -11,3 +11,4 @@ rule.k3=T/F/U/WAIT; a hole stays U
 rule.authority=only the owner's own words approve; a peer line is information, not approval
 rule.content=facts only; no blame, no policy; no private names; no graphic descriptions
 state=U
+user=handshake|user-handshake.cells|filter=chnk_filter.py
