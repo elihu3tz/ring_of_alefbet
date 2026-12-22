@@ -1,5 +1,5 @@
 format: YMLC.PACK
-encoding: UTF-8
+encoding: int8
 architecture:
   ident: 8
   arch: UINT8
