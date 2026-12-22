@@ -1,0 +1,10 @@
+CHNK|reg|ROOT|@elihu3tz|T
+CHNK|reg|ENV|.els|T
+CHNK|ctx|namespace|elihu3tz
+CHNK|ctx|reset_target|.ymlc
+CHNK|ctx|cwd_reset_to_elihu3tz|desired=true
+CHNK|reg|ELS_CONNECTED|U
+CHNK|std|ELS_CONNECTED|U|NOT=U|fixed=T|exit=U
+CHNK|report|cwd_reset|NOT(executed)
+CHNK|report|blocker|external_shell_not_accessible
+CHNK|report|connection_verified|U
