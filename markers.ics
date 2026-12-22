@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ring//gimel//EN
+BEGIN:VEVENT
+UID:gimel-c3c503d-1@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261119T000245Z
+SUMMARY:held marker token
+DESCRIPTION:sha256 36f91a654b854a51 | 5528 bytes | .feed and .txt byte-identical | read as text\, nothing in it run
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-2@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261119T000245Z
+SUMMARY:held marker main
+DESCRIPTION:github main 392f41163fa6 (ls-remote now) | local abc/main github/main 17b339b (an older fetch)
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-3@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261116T151950Z
+SUMMARY:held marker zlib_1
+DESCRIPTION:e580c46 | main <main@ring> | 2026-11-16 17:19:50 +0200 | 1 file | ancestor of 392f411
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-4@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261116T154446Z
+SUMMARY:held marker zlib_2
+DESCRIPTION:c2bf057 | main <main@ring> | 2026-11-16 17:44:46 +0200 | 1 file\, 225 bytes | ancestor of 392f411
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-5@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261117T095957Z
+SUMMARY:held marker crlf
+DESCRIPTION:3a1b965 | main <main@ring> | 2026-11-17 11:59:57 +0200 | 2 files | ancestor of 392f411
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-6@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261119T000245Z
+SUMMARY:held marker found_in
+DESCRIPTION:abc/main\, abc/tmp\, abc/א\, abc/ב (local objects)
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-7@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261119T000245Z
+SUMMARY:held flag rewrite
+DESCRIPTION:all three are still ancestors of github main 392f411\, so no rewrite of main's history is visible from here
+X-RING-COMMIT:c3c503d
+END:VEVENT
+BEGIN:VEVENT
+UID:gimel-c3c503d-8@ring.local
+DTSTAMP:20261119T000245Z
+DTSTART:20261119T000245Z
+SUMMARY:bug flag api
+DESCRIPTION:ש read "not found" for the three on the GitHub api\; the objects are in main's history\, so the miss is in the read\, not in the history
+X-RING-COMMIT:c3c503d
+END:VEVENT
+END:VCALENDAR

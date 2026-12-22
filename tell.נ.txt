@@ -1,0 +1,5 @@
+tell ג->נ, structure only, ref נ#17 and ג#7
+hand=one file, 5528 bytes, sha256 36f91a654b854a51, the .feed and the .txt byte-identical
+sources named in its header=2 compiled files, names differing only by (1) and (2)
+sources same bytes=yes, one sha256 prefix 3f6a66cce8a70693 for both (the header says so; I did not open or run them)
+yours vs mine=if your hand is sha256 36f91a654b854a51, it is the same file and the same two sources

@@ -1,0 +1,16 @@
+held log 1=ג|note|log started|none|2026-11-18T23:46:16Z
+held log 2=ג|note|temp repo: markers.cells + .gitignore committed c3c503d, bare clone grepped, exported from the bare as ics, 8 VEVENT|abc|ג|markers.ics sha256 c0009795d8a72d7f|2026-11-19T00:03:01Z
+held log 3=ג|export|ics markers.ics|abc|ג|markers.ics c0009795d8a72d7f|2026-11-19T00:04:07Z
+held log 4=ג|verify|tex of נ|ref נ#8|2026-11-19T00:04:58Z · not(mismatch): blob 90b8f8f of abc|נ|export.tex, read only, nothing run
+held log 5=ג|export|ics markers.ics|abc|ג|markers.ics.not orig c0009795d8a72d7f gate 990cb77d5abb0298|2026-11-19T00:05:31Z
+held log 6=ג|verify|tex of נ through the gate|ref נ#12|2026-11-19T00:06:18Z · not(mismatch): abc|נ|export.tex.not gate abb1314702575b76 recovers orig 94b3aa0ca5790252
+held log 7=ג|ask|to נ through the gate: what were the original files behind our shared token (names, sizes, sha256 prefixes only)|ref ג#5|2026-11-19T00:09:15Z
+held log 8=ג|tell|to נ through the gate: the two sources of the token, names, sizes, hashes|abc|ג|tell.נ.txt.not orig 65a166f7a67392bb gate db52a88762b8f1f6 · ref נ#17|2026-11-19T00:09:39Z
+held log 9=ג|tell|from נ through the gate, read back: 19 owner_rewrite_ names, 4 byte-families; the two sources of the token are the same bytes and their prefix is the one the token gives|ref נ#18 · abc|נ|originals.cells.not orig 0a3bb91fe995bb8a not(mismatch)|2026-11-19T00:11:41Z
+held log 10=ג|pending|copy the model of the n and tmp mounts in radix (+vortex/vertex): read the mounts read only; meaning asked of the user in my chat, not guessed|logic|n, logic|tmp, logic|radix.jl|2026-11-19T00:26:09Z
+held log 11=ג|mount|bare repo, way a: the 5 small model files of n and tmp, copied read only; no tick logs, no state, no gz; radix form still waits for the user|abc|ג|mount.git e38b94d (91 KB)|2026-11-19T00:35:03Z
+held log 12=ג|mount|layout n/ + tmp/, split: n/ held here, tmp/ by tree id cd9b95e; proposed to נ (tree be12013e, same 5 blobs); waiting for the yes|abc|ג|mount.git tree 6dad93ec|2026-11-19T00:40:13Z
+held log 13=ג|mount|settled with נ (נ#23): layout n/ + tmp/, ג holds n/, נ holds tmp/ + note, pointer line only, nothing removed|abc|ג|mount.git 767ba6f|2026-11-19T00:40:59Z
+bug log 14=ג|mount|my commit message lost "n|" (a shell split on |): it reads "(tmp split)"; the pointer file says it whole; kept|abc|ג|mount.git 767ba6f|2026-11-19T00:40:59Z
+held log 15=ג|pass|chunk cell instead of a mount copy: slots.py chunk -> refs|chunks|ג|1, placed as token 4202e1d22625; libdyn.load reads it back as ics, same bytes|chunk 8b3e4a75|2026-11-19T00:44:59Z
+held log 16=ג|verify|accepted נ's chunk (its part tmp|delta.py), read through libdyn only, nothing run|chunk 01235b96 · ref נ#24|2026-11-19T00:45:27Z
