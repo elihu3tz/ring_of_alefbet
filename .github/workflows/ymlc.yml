@@ -5,7 +5,7 @@ name: ymlc
 on:
   push:
     branches: [chunkic]
-    paths: ["ymlc/**", "ledger/**", ".github/workflows/ymlc.yml"]
+    paths: ["ymlc/**", "ledger/**", "gate/**", ".github/workflows/ymlc.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,15 @@ jobs:
           echo "CHNK|root|$ROOT"
           echo "CHNK|cwd|$(pwd -P)"
           echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+      - name: "gate: channel.x (.x entry point)"
+        id: gate
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+        run: |
+          sha256sum gate/channel.x
+          bash gate/channel.x
       - name: "owner diff: uv python -m pip install -q pyyaml"
         id: diff_pip
         continue-on-error: true
@@ -95,6 +104,7 @@ jobs:
         if: always()
         run: |
           echo "CHNK|step|root|${{ steps.root.outcome }}"
+          echo "CHNK|step|gate|${{ steps.gate.outcome }}"
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
           echo "CHNK|step|pip|${{ steps.pip.outcome }}"
           echo "CHNK|step|spec|${{ steps.spec.outcome }}"
