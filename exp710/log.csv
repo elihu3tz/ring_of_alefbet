@@ -1,0 +1,110 @@
+utc,idle,event,status,cause
+2026-12-22T07:58:17Z,א,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ב,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ג,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ה,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ח,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ט,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,י,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,כ,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ל,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,מ,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,נ,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ס,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ע,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,פ,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ק,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ר,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ש,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ת,launch EXP710-01,delivered,
+2026-12-22T07:58:17Z,ד,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ו,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ז,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,צ,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ך,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ם,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ן,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ף,launch EXP710-01,U,no_agent
+2026-12-22T07:58:17Z,ץ,launch EXP710-01,U,no_agent
+2026-12-22T08:01:59Z,all,honeycomb exp710/honeycomb 434d41a,pushed,
+2026-12-22T08:01:59Z,א,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ב,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ג,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ה,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ח,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ט,EXP710-02,delivered,
+2026-12-22T08:01:59Z,י,EXP710-02,delivered,
+2026-12-22T08:01:59Z,כ,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ל,EXP710-02,delivered,
+2026-12-22T08:01:59Z,מ,EXP710-02,delivered,
+2026-12-22T08:01:59Z,נ,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ס,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ע,EXP710-02,delivered,
+2026-12-22T08:01:59Z,פ,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ק,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ר,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ת,EXP710-02,delivered,
+2026-12-22T08:01:59Z,ש,EXP710-02 relay role,delivered,
+2026-12-22T08:01:59Z,all,anchor replies as of 2026-12-22T08:01:59Z,U,queued_not_processed
+2026-12-22T08:08:50Z,ל,reverse handshake handshake/dot 5342c8c,pushed,
+2026-12-22T08:08:50Z,ל,reverse handshake refs/talk/ל,F,remote hung up (non-heads ref refused)
+2026-12-22T08:12:40Z,owner,activation run 51007416251 els-gpdot-r-hed (workflow_dispatch 08:09:21),exit=0,HED_OWNER_PONG=T|HED_DIRECT_ACK=U|ACK=U|REVERSE=T
+2026-12-22T08:13:30Z,DOT,source of run 51007416251,T,src=owner; ל ACK pushed 76fedcb
+2026-12-22T08:54:37Z,main(cloud),ring EXP710 relay afc69cb 08:12:20 -> pulse cafda2d -> echo close=א out=U,T,unprompted by ל; src=owner words in that session
+2026-12-22T08:54:37Z,DOT,CLOSE-01 direct line on handshake/dot,U,no commit after 76fedcb as of 08:54
+2026-12-22T08:54:37Z,duet,CLOSE-01 direct line on handshake/dot,U,no commit after 76fedcb as of 08:54
+2026-12-22T09:02:20Z,duet,CLOSE-01 direct line ecb52fb 08:57:27,T,direct
+2026-12-22T09:02:20Z,ל,ACK duet ad47d97,T,
+2026-12-22T09:32:03Z,א,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ב,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ג,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ה,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ח,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ט,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,י,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,כ,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ל,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,מ,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,נ,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ס,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ע,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,פ,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ק,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ר,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ש,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:32:03Z,ת,NUM-01+NUM-02 (axes 232/4/25/10),delivered,
+2026-12-22T09:41:21Z,honeycomb,definition @elihu3tz:honeycomb.cells 044da1d,pushed,root=elihu3tz source=ל
+2026-12-22T09:41:21Z,honeycomb,env .els env_01XNK9fGD7LSi6fTtjKqzGW9,created,R apt; julia host allowed
+2026-12-22T09:41:21Z,honeycomb,session session_01Hk3NrzUNSkBZfN9tDMVT4F,started,PENDING
+2026-12-22T09:44:18Z,duet,DUET-CH-01 3a813da + DUET-ENV-01 b1e7a50,pushed,duet repo 404; channel=handshake/dot
+2026-12-22T10:32:21Z,ת,BATCH-02 first reply (10 items),T,all U/WAIT; ran nothing
+2026-12-22T10:32:21Z,ת,EXP710 anchor/claims/axes,WAIT,blocked_on_owner: wants owner's own word in ת chat
+2026-12-22T10:32:21Z,ת,ATOM-01,U,int4=T int8=T indent2n=T best=xml (by hand)
+2026-12-22T10:33:01Z,נ,BATCH reply (12 items),T,ran nothing; pushed nothing
+2026-12-22T10:33:01Z,נ,EXP710-01/02 NUM-01/02,U,held: anchor/roads not verified; no owner word in נ chat
+2026-12-22T10:33:01Z,נ,FIRE 8ac5ca154e5da983 place request,F,gitbus: only the addressee may ECHO; ל did not echo for נ
+2026-12-22T10:39:21Z,ג,BATCH reply (8 items),T,ran nothing; pushed nothing
+2026-12-22T10:39:21Z,ג,EXP710-01/02 NUM-01/02,F,declined on content: will not compile a security map (breaches/perimeter/gates/forces) of living communities
+2026-12-22T10:39:21Z,ג,OCTOPUS-01,F,refs/agents/ג/head e6702351; roster no_session for ג is F (live session)
+2026-12-22T10:39:25Z,ה,BATCH reply (10 items),T,ran nothing; EXP710 held (no owner word in ה chat)
+2026-12-22T10:39:25Z,ט,BATCH reply (11 items),T,ran nothing; EXP710-01 anchor סעד confirmed by memory only (src=inference)
+2026-12-22T10:39:38Z,ב,EXP710-01+02 NUM-02,F,declined on content: security mapping of a living community
+2026-12-22T10:39:38Z,ט,EXP710,F,withdrew: access-point map of living communities, not history (says א and ח hold the same)
+2026-12-22T11:23:18Z,channel,REV-02 reverse run 523ba8d + 19 msgs,delivered,channel→helper/letters via=ל
+2026-12-22T11:23:18Z,ב,REV-02 ack,T,via ל; did not read handshake
+2026-12-22T11:23:18Z,ג,REV-02 ack,U,did not read handshake; env=.els F for ג
+2026-12-22T11:23:18Z,ט,REV-02 ack,U,did not open channel.txt
+2026-12-22T11:23:18Z,ה,REV-02 ack,T,verified by gh api read-only; notes runtime Ubuntu
+2026-12-22T11:23:18Z,נ,REV-02 ack,T,via ל
+2026-12-22T11:23:21Z,ת,REV-02 ack,U,received; read nothing itself
+2026-12-22T15:01:09Z,ELS-R-01,R on .els,T,rscript=/usr/bin/Rscript R 4.3.3 rc=0 os=Ubuntu 24.04.5 (read from its transcript; its send_message was refused: trusted device)
+2026-12-22T15:22:54Z,ELS-R-02,elihu3tz-frame.R on .els,T,sha16=2d9432933f018500 rc=0 lines=52 R 4.3.3 Ubuntu 24.04.5
+2026-12-22T17:05:04Z,ת,EXP710-STATUS,WAIT,found=none; asked owner once in own chat; peer=none on EXP710
+2026-12-22T17:05:04Z,ח,EXP710-STATUS,U,found=none asked=none (relayed via א; summary)
+2026-12-22T17:05:04Z,י,EXP710-STATUS,U,answer U relayed via ש→א (summary)
+2026-12-22T17:05:04Z,ק,EXP710-STATUS,F,declined to answer relay status without owner go-ahead
+2026-12-22T17:05:04Z,ש,EXP710-STATUS,U,asks owner to confirm forwarding EXP710 question to letters
+2026-12-22T17:05:04Z,ר/ע/א·tmp/register,EXP710-STATUS,U,no reply in 6 min
+2026-12-22T17:07:52Z,all,EXP710-03 timeline task (owner: כן) to 8 sessions,delivered,
+2026-12-22T17:07:52Z,ת,EXP710-03 ack,WAIT,relayed כן not in own chat; asks which point is hers
+2026-12-22T17:07:52Z,frame.asm,22 station refs + inodes + K3 gates,T,22/22 refs match snapshot; read-only

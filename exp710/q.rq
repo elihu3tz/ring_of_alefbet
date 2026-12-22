@@ -1,0 +1,12 @@
+SELECT ?item ?he ?en ?coord (GROUP_CONCAT(DISTINCT ?typeHe; separator="/") AS ?types) WHERE {
+  SERVICE wikibase:box {
+    ?item wdt:P625 ?coord .
+    bd:serviceParam wikibase:cornerSouthWest "Point(34.22 31.15)"^^geo:wktLiteral .
+    bd:serviceParam wikibase:cornerNorthEast "Point(34.70 31.62)"^^geo:wktLiteral .
+  }
+  ?item wdt:P17 wd:Q801 ; wdt:P31 ?type .
+  ?type wdt:P279* wd:Q486972 .
+  OPTIONAL { ?item rdfs:label ?he FILTER(lang(?he)="he") }
+  OPTIONAL { ?item rdfs:label ?en FILTER(lang(?en)="en") }
+  OPTIONAL { ?type rdfs:label ?typeHe FILTER(lang(?typeHe)="he") }
+} GROUP BY ?item ?he ?en ?coord
