@@ -35,3 +35,7 @@ CHNK|ל|all|FILE|talk/approve-frame.ts|approve = root ∧ env ∧ code (K3)|now=
 CHNK|env|channel runtime|Claude in cloud container|fixed|T
 CHNK|env|root=elihu3tz in channel|cannot be set|F
 CHNK|env|els in channel|cannot be set|F
+CHNK|ל|channel|reverse|REV-02|T|the owner: "נסה שנית בהרצה הפוכה". Information, not approval.
+CHNK|comm|channel→handshake-helper|via=ל|messages|executed by ל
+CHNK|comm|channel→letters|via=ל|messages|executed by ל
+CHNK|ל|all|RETURN|answer here (append) or by messages to ל: CHNK|<from>|channel|ack|REV-02|T/F/U
