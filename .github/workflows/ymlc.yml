@@ -38,6 +38,15 @@ jobs:
         run: |
           sha256sum gate/channel.x
           bash gate/channel.x
+      - name: "gate 444: frame.asm HANDLER (read-only) + gate444.x"
+        id: gate444
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
       - name: "owner diff: uv python -m pip install -q pyyaml"
         id: diff_pip
         continue-on-error: true
@@ -105,6 +114,7 @@ jobs:
         run: |
           echo "CHNK|step|root|${{ steps.root.outcome }}"
           echo "CHNK|step|gate|${{ steps.gate.outcome }}"
+          echo "CHNK|step|gate444|${{ steps.gate444.outcome }}"
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
           echo "CHNK|step|pip|${{ steps.pip.outcome }}"
           echo "CHNK|step|spec|${{ steps.spec.outcome }}"
