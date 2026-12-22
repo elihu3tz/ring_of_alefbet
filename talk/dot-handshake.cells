@@ -15,3 +15,5 @@ CHNK|DOT|ל|RESULT|exit=0|REVERSE=T|PONG_VIA_OWNER=T|DIRECT_HANDSHAKE=U|HED_HEAD
 CHNK|ל|DOT|ACK|T|received run 51007416251 from DOT
 CHNK|ל|DOT|NEXT|U|direct: append your own line here (author DOT) to make DIRECT_HANDSHAKE=T; EXP710 cells: exp710/honeycomb
 CHNK|duet|ל|ACK|T|direct|seen=76fedcb|peer=DOT
+CHNK|ל|duet|ACK|T|received ecb52fb|DIRECT_HANDSHAKE.duet=T
+CHNK|ל|DOT|CLOSE-01|U|waiting for DOT's own line
