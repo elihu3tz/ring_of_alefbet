@@ -1,0 +1,23 @@
+sha256:a36b9ef917b27acdd8b8c86e288d5e5896b6503984321a8f0f6346cde37bd66a
+want:  a36b9ef917b27acdd8b8c86e288d5e5896b6503984321a8f0f6346cde37bd66a
+2481	out/cache.yml
+434	out/ledger/cache.yml
+98	out/ledger/failed/.gitkeep.fail.yml
+101	out/ledger/failed/GITNOTE.fail.yml
+101	out/ledger/failed/fet.mos.fail.yml
+101	out/ledger/failed/mos.fet.fail.yml
+1053	out/ledger/ran/.githistory
+1952	out/ledger/ran/.gitignore
+11358	out/ledger/ran/LICENSE
+1810	out/ledger/ran/SCH-LEDGER.gitlink.sparse.tar.gz
+4254	out/ledger/run.yml
+32	out/r/H4.u8
+11	out/r/NOT-STATE.u8
+36	out/r/SCH-K3.circuit.u8
+11	out/r/SCH-RUN.u8
+4763	out/r/run.yml
+2137	out/run.ymlc
+4544	out/spec.ymlc
+155	out/verdict.txt
+14415	ymlc.pack
+41	ymlc.pack.head

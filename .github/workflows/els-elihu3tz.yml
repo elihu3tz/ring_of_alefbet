@@ -1,0 +1,79 @@
+# els-elihu3tz — the MCP server els-elihu3tz (Julia, stdio) run from the R runtime against the owner's resource_uri.
+# Read-only: no git writes. Runner: els (the owner: "שים לב שהruuner יהיה els").
+# Root and cwd fixed to the owner's namespace, as in ymlc.yml.
+name: els-elihu3tz
+on:
+  push:
+    branches: [chunkic]
+    paths: ["mcp/els-elihu3tz/**", ".github/workflows/els-elihu3tz.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  els-elihu3tz:
+    runs-on: els
+    timeout-minutes: 20
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: github.com/elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+      - name: root / cwd / namespace
+        run: |
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+          echo "CHNK|runner|$RUNNER_NAME|$RUNNER_OS|$RUNNER_ARCH"
+          sha256sum mcp/els-elihu3tz/*
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - uses: r-lib/actions/setup-r@v2
+      # The owner's mount lines (mcp/els-elihu3tz/mount.chnk): source artifact:17586919709, target .els/ymlc.pack.
+      # Artifact 17586919709 is "ymlc" of run 51155903781 (chunkic eb91390), zip sha256 a36b9ef9...d66a.
+      - name: "mount: artifact:17586919709 -> .els/ymlc.pack"
+        id: mount
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: ymlc
+          run-id: 51155903781
+          repository: ${{ github.repository }}
+          github-token: ${{ github.token }}
+          path: elihu3tz.ymlc/.els/ymlc.pack
+      - name: mount outcome
+        run: |
+          set +e
+          echo "CHNK|mount|source|artifact:17586919709|outcome=${{ steps.mount.outcome }}"
+          echo "CHNK|mount|target|$(pwd -P)/.els/ymlc.pack"
+          find .els/ymlc.pack -type f -printf '%s\t%P\n' 2>/dev/null | LC_ALL=C sort -k2 || true
+          # Check against the owner's report (mount.report.chnk): HEAD and object counts of ymlc.pack.
+          if [ -f .els/ymlc.pack/ymlc.pack ]; then
+            echo "CHNK|mount|ymlc.pack.head|$(cat .els/ymlc.pack/ymlc.pack.head 2>/dev/null)"
+            mkdir -p "$RUNNER_TEMP/vp" && cp .els/ymlc.pack/ymlc.pack "$RUNNER_TEMP/vp/p.pack"
+            git index-pack "$RUNNER_TEMP/vp/p.pack"; echo "CHNK|mount|index-pack|exit=$?"
+            git verify-pack -v "$RUNNER_TEMP/vp/p.idx" | awk '$2 ~ /^(blob|commit|tree|tag)$/ {c[$2]++} END {printf "CHNK|mount|objects|blob=%d|commit=%d|tree=%d\n", c["blob"], c["commit"], c["tree"]}'
+          else
+            echo "CHNK|mount|ymlc.pack|not present"
+          fi
+      - name: "MCP els-elihu3tz: Julia server, run from R"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          julia --version
+          Rscript --version
+          set +e
+          Rscript mcp/els-elihu3tz/run.R mcp/els-elihu3tz out/mcp
+          echo "CHNK|els-elihu3tz|run.R|exit=$?"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: els-elihu3tz
+          path: elihu3tz.ymlc/out/mcp
+          include-hidden-files: true
