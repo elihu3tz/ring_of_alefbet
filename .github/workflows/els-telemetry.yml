@@ -23,6 +23,8 @@ jobs:
         run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.cir out/original
       - name: Run SPICE (.gt file) and write OTLP telemetry
         run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.gt.cir out/gt
+      - name: Run SPICE (.not.gt file, 404 input bits inverted) and write OTLP telemetry
+        run: python3 -I telemetry/run_spice_otlp.py spice/sch-k3-http404-bit15.not.gt.cir out/not
       - name: Upload telemetry
         if: always()
         uses: actions/upload-artifact@v4
