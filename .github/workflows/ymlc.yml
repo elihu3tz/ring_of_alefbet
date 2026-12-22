@@ -29,6 +29,15 @@ jobs:
           echo "CHNK|root|$ROOT"
           echo "CHNK|cwd|$(pwd -P)"
           echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+      - name: "owner command: ghc / shc probe (gate/ghc-probe.sh, as given)"
+        id: ghcprobe
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          echo "CHNK|cwd|before|$(pwd -P)"
+          bash gate/ghc-probe.sh; rc=$?
+          echo "CHNK|ghcprobe|exit=$rc"
+          exit $rc
       - name: "gate: channel.x (.x entry point)"
         id: gate
         continue-on-error: true
@@ -118,6 +127,7 @@ jobs:
         run: |
           echo "CHNK|step|root|${{ steps.root.outcome }}"
           echo "CHNK|step|gate|${{ steps.gate.outcome }}"
+          echo "CHNK|step|ghcprobe|${{ steps.ghcprobe.outcome }}"
           echo "CHNK|step|gate444|${{ steps.gate444.outcome }}"
           echo "CHNK|step|gitblob|${{ steps.gitblob.outcome }}"
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
