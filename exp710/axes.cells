@@ -1,0 +1,8 @@
+file=axes
+exp=EXP710
+by=honeycomb
+rule=filled only from letters' own cell lines (src=<letter cell line>); nothing of the collector's own; a hole stays U
+axis=232|cells=U|order=U
+axis=4|cells=U|order=U
+axis=25|cells=U|order=U
+axis=10|cells=U|order=U
