@@ -38,6 +38,31 @@ jobs:
           bash gate/ghc-probe.sh; rc=$?
           echo "CHNK|ghcprobe|exit=$rc"
           exit $rc
+      - name: "ymlc/lc: chmod-xor-chown-nand.sh (from pardes dbe10a8)"
+        id: lc_sh
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          sha256sum ymlc/lc/chmod-xor-chown-nand.sh
+          t0=$(date +%s%N); bash ymlc/lc/chmod-xor-chown-nand.sh; rc=$?; t1=$(date +%s%N)
+          echo "CHNK|lc|chmod-xor-chown-nand.sh|exit=$rc|$(( (t1-t0)/1000000 ))ms"
+          exit $rc
+      - name: "ymlc/lc: ChmodXorChownNand.hs (ghc from ghcup)"
+        id: lc_hs
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          export PATH="/usr/local/.ghcup/bin:$PATH"
+          sha256sum ymlc/lc/ChmodXorChownNand.hs
+          echo "CHNK|ghc|$(command -v ghc)|$(ghc --numeric-version 2>&1)"
+          b="$RUNNER_TEMP/lc-hs"; mkdir -p "$b"
+          ghc -O -outputdir "$b" -o "$b/ChmodXorChownNand" ymlc/lc/ChmodXorChownNand.hs; bc=$?
+          echo "CHNK|lc|ghc -O ChmodXorChownNand.hs|exit=$bc"
+          rc=U
+          if [ $bc -eq 0 ]; then "$b/ChmodXorChownNand"; rc=$?; fi
+          echo "CHNK|lc|ChmodXorChownNand|exit=$rc"
+          [ "$rc" = U ] && exit $bc
+          exit $rc
       - name: "gate: channel.x (.x entry point)"
         id: gate
         continue-on-error: true
@@ -128,6 +153,8 @@ jobs:
           echo "CHNK|step|root|${{ steps.root.outcome }}"
           echo "CHNK|step|gate|${{ steps.gate.outcome }}"
           echo "CHNK|step|ghcprobe|${{ steps.ghcprobe.outcome }}"
+          echo "CHNK|step|lc_sh|${{ steps.lc_sh.outcome }}"
+          echo "CHNK|step|lc_hs|${{ steps.lc_hs.outcome }}"
           echo "CHNK|step|gate444|${{ steps.gate444.outcome }}"
           echo "CHNK|step|gitblob|${{ steps.gitblob.outcome }}"
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
