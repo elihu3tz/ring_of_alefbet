@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   ymlc:
-    runs-on: ubuntu-latest
+    runs-on: els
     env:
       ROOT: "@elihu3tz"
       NAMESPACE: elihu3tz
