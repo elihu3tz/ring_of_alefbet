@@ -1,0 +1,83 @@
+# sch-k3-triphasic — runs Elihu's four steps on talk/plumbing, in this order:
+#   git fetch origin talk/plumbing
+#   git show FETCH_HEAD:triphasic/sch-k3-triphasic.cnot > sch-k3-triphasic.cnot
+#   unzip sch-k3-triphasic.cnot
+#   Rscript runtime.R
+# Each step's exit is recorded as communicated (a nonzero exit is not a failure).
+# Read-only: no git writes.
+name: sch-k3-triphasic
+on:
+  push:
+    branches: [talk/plumbing]
+    paths: ["triphasic/**", ".github/workflows/sch-k3-triphasic.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  triphasic:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: talk/plumbing
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4"
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.14.1
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11"
+      - name: versions
+        run: |
+          Rscript --version
+          zig version
+          julia --version
+      - name: "1 git fetch origin talk/plumbing"
+        id: s1
+        continue-on-error: true
+        run: |
+          set +e
+          git fetch origin talk/plumbing
+          rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "2 git show FETCH_HEAD:triphasic/sch-k3-triphasic.cnot > sch-k3-triphasic.cnot"
+        id: s2
+        continue-on-error: true
+        run: |
+          set +e
+          git show FETCH_HEAD:triphasic/sch-k3-triphasic.cnot > sch-k3-triphasic.cnot
+          rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"
+          ls -l sch-k3-triphasic.cnot; sha256sum sch-k3-triphasic.cnot; exit $rc
+      - name: "3 unzip sch-k3-triphasic.cnot"
+        id: s3
+        continue-on-error: true
+        run: |
+          set +e
+          unzip sch-k3-triphasic.cnot
+          rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "4 Rscript runtime.R"
+        id: s4
+        continue-on-error: true
+        run: |
+          set +e
+          set -o pipefail
+          Rscript runtime.R 2>&1 | tee runtime.out
+          rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: CHNK
+        if: always()
+        run: |
+          {
+            echo "CHNK|run|${GITHUB_RUN_ID}|${GITHUB_SHA}"
+            echo "CHNK|step|1|git fetch origin talk/plumbing|exit=${{ steps.s1.outputs.rc }}"
+            echo "CHNK|step|2|git show FETCH_HEAD:triphasic/sch-k3-triphasic.cnot|exit=${{ steps.s2.outputs.rc }}"
+            echo "CHNK|step|3|unzip sch-k3-triphasic.cnot|exit=${{ steps.s3.outputs.rc }}"
+            echo "CHNK|step|4|Rscript runtime.R|exit=${{ steps.s4.outputs.rc }}"
+          } | tee run.chnk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sch-k3-triphasic
+          path: |
+            run.chnk
+            runtime.out
