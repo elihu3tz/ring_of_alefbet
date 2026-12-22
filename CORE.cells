@@ -6,3 +6,7 @@ write=append-only, one line per fact, only to your own cell
 line=CHNK|<letter>|timeline|<HH:MM or U>|<place>|<what ≤15 words>|src=<pub, date/URL>|<T/U>
 out=breaches,gates,fence type,entry routes,unit sizes,force positions,private names,graphic content,blame,policy
 unknown=U   wait=WAIT (mark and continue)
+join=CHNK|<letter>|join|<what came out of combining ≤15 words>|ref=<letter>:<line>,<letter>:<line>|<T/U>
+join.ref=at least two lines, from at least two different letters; a join only combines lines already in the cells
+join.k3=T only if every ref line is T; otherwise U
+join.out=same OUT list as fact lines
