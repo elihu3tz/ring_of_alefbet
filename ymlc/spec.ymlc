@@ -189,7 +189,7 @@ EVALUATION:
       state: U
 
     GITHISTORY:
-      expression: "KOR(WORKS(XOR),WORKS(AND))"
+      expression: "NAND(WORKS(XOR),WORKS(AND))"
       state: U
 
 
@@ -199,7 +199,7 @@ EVALUATION:
       expression: >
         KAND(
           WORKS(NAND),
-          KOR(WORKS(XOR),WORKS(AND))
+          NAND(WORKS(XOR),WORKS(AND))
         )
 
     mutually_exclusive: F
@@ -220,24 +220,24 @@ TRUTH_TABLE:
 
   rows:
 
-    - [2, T, F, F, T, F, F]
+    - [2, T, F, F, T, T, T]
     - [2, F, T, F, F, T, F]
     - [2, F, F, T, F, T, F]
 
     - [2, T, T, F, T, T, T]
     - [2, T, F, T, T, T, T]
-    - [2, T, T, T, T, T, T]
+    - [2, T, T, T, T, F, F]
 
-    - [2, F, T, T, F, T, F]
-    - [2, F, F, F, F, F, F]
+    - [2, F, T, T, F, F, F]
+    - [2, F, F, F, F, T, F]
 
     - [2, U, U, U, U, U, U]
     - [2, T, U, U, T, U, U]
     - [2, U, T, F, U, T, U]
 
-    - ["!=2", T, F, F, T, F, F]
-    - ["!=2", F, F, F, F, F, F]
-    - ["!=2", U, F, F, U, F, F]
+    - ["!=2", T, F, F, T, T, T]
+    - ["!=2", F, F, F, F, T, F]
+    - ["!=2", U, F, F, U, T, U]
 
 
 ADJACENCY:
@@ -315,7 +315,7 @@ ASSERT:
 
   - "WORKS(NAND) == GITIGNORE"
 
-  - "KOR(WORKS(XOR),WORKS(AND)) == GITHISTORY"
+  - "NAND(WORKS(XOR),WORKS(AND)) == GITHISTORY"
 
   - "GITIGNORE and GITHISTORY may coexist"
 
