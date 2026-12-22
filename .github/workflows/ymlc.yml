@@ -1,5 +1,6 @@
 # ymlc — runs ymlc/spec.ymlc by its own K3 tables and exports spec + run as a YMLC artifact.
 # Read-only: no git writes, no gate activation (EXECUTION: EXPLICIT_ONLY).
+# Root and cwd fixed to the owner's namespace: checkout in elihu3tz.ymlc, every run step works there.
 name: ymlc
 on:
   push:
@@ -11,14 +12,41 @@ permissions:
 jobs:
   ymlc:
     runs-on: ubuntu-latest
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: github.com/elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m pip install -q pyyaml
+        with:
+          path: elihu3tz.ymlc
+      - name: root / cwd / namespace
+        id: root
+        run: |
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: uv python -m pip install -q pyyaml
+      - id: pip
+        run: python3 -m pip install -q pyyaml
       - name: run spec.ymlc
+        id: spec
         run: |
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: "owner diff: R ymlc/ledgerc py ledger out/ledger"
+        id: diff_ledger
+        continue-on-error: true
+        timeout-minutes: 3
+        run: R ymlc/ledgerc py ledger out/ledger
       - name: run ledger (ran / failed)
         id: ledger
         run: python3 ymlc/ledger.py ledger out/ledger
@@ -26,11 +54,12 @@ jobs:
         with:
           r-version: "4.4"
       - name: SCH-K3 in the R runtime
+        id: sch_k3
         run: Rscript --version && Rscript ymlc/sch_k3.R out/r
-      - name: yml cache manifest
+      - name: "@elihu3tz"
         id: cachemf
         env:
-          KEY: ymlc-${{ hashFiles('ymlc/**', 'ledger/**', '.github/workflows/ymlc.yml') }}
+          KEY: ymlc-${{ hashFiles('elihu3tz.ymlc/ymlc/**', 'elihu3tz.ymlc/ledger/**', 'elihu3tz.ymlc/.github/workflows/ymlc.yml') }}
         run: |
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           {
@@ -39,7 +68,9 @@ jobs:
             echo "  key: $KEY"
             echo "  restore-keys: [ymlc-]"
             echo "  path: [out/]"
-            echo "  source: {repository: $GITHUB_REPOSITORY, ref: $GITHUB_REF_NAME, sha: $GITHUB_SHA, run: $GITHUB_RUN_ID}"
+            echo "  root: '$ROOT'"
+            echo "  cwd: $(pwd -P)"
+            echo "  source: {namespace: $GITHUB_REPOSITORY_OWNER, repository: $GITHUB_REPOSITORY, ref: $GITHUB_REF_NAME, sha: $GITHUB_SHA, run: $GITHUB_RUN_ID}"
             echo "  files:"
             (cd out && find . -type f ! -name cache.yml -printf '%P\n' | LC_ALL=C sort | while IFS= read -r f; do
               echo "    - {path: '$f', bytes: $(stat -c %s "$f"), sha256: $(sha256sum "$f" | cut -c1-64)}"; done)
@@ -50,8 +81,9 @@ jobs:
         uses: actions/cache/save@v4
         with:
           key: ${{ steps.cachemf.outputs.key }}
-          path: out/
+          path: elihu3tz.ymlc/out/
       - name: pack as ymlc.pack (git packfile of the run tree)
+        id: pack
         run: |
           P="$RUNNER_TEMP/pk"; git init -q "$P"; cp -a out/. "$P"/
           git -C "$P" add -A
@@ -59,12 +91,24 @@ jobs:
           git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects --stdout > ymlc.pack
           git -C "$P" rev-parse HEAD > ymlc.pack.head
           ls -l ymlc.pack; cat ymlc.pack.head
+      - name: CHNK
+        if: always()
+        run: |
+          echo "CHNK|step|root|${{ steps.root.outcome }}"
+          echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
+          echo "CHNK|step|pip|${{ steps.pip.outcome }}"
+          echo "CHNK|step|spec|${{ steps.spec.outcome }}"
+          echo "CHNK|step|diff_ledger|${{ steps.diff_ledger.outcome }}"
+          echo "CHNK|step|ledger|${{ steps.ledger.outcome }}"
+          echo "CHNK|step|sch_k3|${{ steps.sch_k3.outcome }}"
+          echo "CHNK|step|cachemf|${{ steps.cachemf.outcome }}"
+          echo "CHNK|step|pack|${{ steps.pack.outcome }}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ymlc
           include-hidden-files: true
           path: |
-            out/
-            ymlc.pack
-            ymlc.pack.head
+            elihu3tz.ymlc/out/
+            elihu3tz.ymlc/ymlc.pack
+            elihu3tz.ymlc/ymlc.pack.head
