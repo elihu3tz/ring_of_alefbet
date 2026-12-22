@@ -1,0 +1,22 @@
+# probe-runtime: the owner's probe line (2026-12-22 20:54Z), run on a GitHub runner. Read-only.
+# Each part of the line runs as written, followed by its exit.
+name: probe-runtime
+on:
+  push:
+    branches: [talk/plumbing]
+    paths: [".github/workflows/probe-runtime.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe Rscript, julia, conda, julialang-s3
+        shell: bash
+        run: |
+          set +e
+          command -v Rscript julia; echo "exit=$?"
+          Rscript -e 'cat(R.version.string,"\n")' 2>&1; echo "exit=$?"
+          curl -s -o /dev/null -w 'conda %{http_code}\n' --max-time 20 https://conda.anaconda.org/conda-forge/linux-64/current_repodata.json; echo "exit=$?"
+          curl -s -o /dev/null -w 'jl-s3 %{http_code}\n' --max-time 10 https://julialang-s3.julialang.org/ 2>&1 | tail -1; echo "exit=${PIPESTATUS[0]} tail=${PIPESTATUS[1]}"
