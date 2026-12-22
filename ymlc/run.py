@@ -15,6 +15,7 @@ def tab(name):
     return lambda a, b: t[a][c.index(b)]
 KAND, KOR = tab('KAND'), tab('KOR')
 KNOT = lambda a: K['KNOT'][a]
+NAND = lambda a, b: KNOT(KAND(a, b))
 def kall(xs):
     r = 'T'
     for x in xs: r = KAND(r, x)
@@ -35,7 +36,7 @@ for r in S['TRUTH_TABLE']['rows']:
     xor = v['XOR'] if two else 'F'
     and_ = v['AND'] if two else 'F'
     gi = v['NAND']
-    gh = KOR(xor, and_)
+    gh = NAND(xor, and_)
     par = KAND(gi, gh)
     got = [v['IDENT'], v['NAND'], xor, and_, gi, gh, par]
     ok = 'T' if got == [v[c] for c in cols] else 'F'
@@ -56,7 +57,7 @@ res['NOT_restore'] = kall('T' if C[C[f]] == f else 'F' for f in C)
 # 6. the live gates: WORKS = KAND(ENABLED, VERIFIED); nothing is verified by this runner
 W = S['EVALUATION']['works']
 works = {g: W[g] for g in ('NAND', 'XOR', 'AND', 'NOT')}
-gi = works['NAND']; gh = KOR(works['XOR'], works['AND'])
+gi = works['NAND']; gh = NAND(works['XOR'], works['AND'])
 spec_ok = kall(res.values())
 run = {
     '.WRITING': 'YMLC',
