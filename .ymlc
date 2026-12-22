@@ -8,3 +8,12 @@ CHNK|std|ELS_CONNECTED|U|NOT=U|fixed=T|exit=U
 CHNK|report|cwd_reset|NOT(executed)
 CHNK|report|blocker|external_shell_not_accessible
 CHNK|report|connection_verified|U
+CHNK|link|root|@elihu3tz|default_branch=@elihu3tz|owner=https://github.com/elihu3tz|T
+CHNK|link|namespace|elihu3tz/*|T
+CHNK|link|envelope|ymlc.pack|upload/main-channel-20261218:gram/meta/inputs/ymlc.pack|els/export-1f35ab1b:uploads/icq_ymlc.pack|T
+CHNK|link|spec|chunkic:ymlc/spec.ymlc|els/gpdot-acku:spec.ymlc|els/gpdot-acku:run.ymlc|T
+CHNK|link|runtime|R|chunkic:ymlc/sch_k3.R|chunkic:.github/workflows/ymlc.yml (ubuntu-latest, R 4.4)|T
+CHNK|link|target|Node.jl|elihu3tz/ring-of-ma:scripts/Node.jl|U
+CHNK|link|environment|.els|env_01XNK9fGD7LSi6fTtjKqzGW9|T
+CHNK|link|channel|handshake/dot:talk/channel.txt|talk/env-ids.txt|T
+CHNK|link|r_runtime_declared|U|until an els run id on GitHub runtime
