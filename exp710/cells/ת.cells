@@ -1,0 +1,17 @@
+cell=ת
+inode=FA
+tel=tel:///ת
+anchor=כרם שלום|קיבוץ
+wgs84=31.2277,34.2846
+utm36n=622348 3455548
+itm=131814 571049
+geohash=sv83shv
+secondary=-
+line_n=ש
+line_s=-
+hex=ש:4.0km ק:5.5km ר:7.0km פ:14.4km צ:15.7km ע:15.9km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ת|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

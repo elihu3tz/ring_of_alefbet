@@ -1,0 +1,17 @@
+cell=ש
+inode=F9
+tel=tel:///ש
+anchor=חולית|קיבוץ
+wgs84=31.2301,34.3266
+utm36n=626345 3455862
+itm=135818 571283
+geohash=sv83tj7
+secondary=-
+line_n=ר
+line_s=ת
+hex=ק:1.6km ר:3.0km ת:4.0km פ:11.4km צ:12.2km ע:13.4km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ש|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

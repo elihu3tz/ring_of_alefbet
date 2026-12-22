@@ -1,0 +1,17 @@
+cell=מ
+inode=EE
+tel=tel:///מ
+anchor=כיסופים|קיבוץ
+wgs84=31.37417,34.39944
+utm36n=633081 3471916
+itm=142875 587204
+geohash=sv86qz2
+secondary=-
+line_n=ל
+line_s=נ
+hex=נ:2.4km ס:2.7km ע:4.4km ל:5.9km פ:7.1km צ:8.7km
+final=ם
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|מ|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

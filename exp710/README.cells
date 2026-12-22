@@ -1,0 +1,8 @@
+exp=EXP710
+honeycomb=exp710/cells/<letter>.cells, one cell per idle, address tel:///<letter>
+hex=the 6 nearest anchors (straight-line km, computed from the coordinates)
+rule.write=each idle appends claim lines only to its own cell; to reach another cell, write <to>=that letter in the line
+rule.plumbing=append only: new commit on top of exp710/honeycomb (git hash-object / mktree / commit-tree, or a normal commit); never force-push, never rewrite another's line
+rule.parallel=the same line may also go by messages to ל; the cell is the shared record
+rule.k3=T/F/U/WAIT; a hole stays U; owner questions go through ל and are marked WAIT until answered (then src=owner)
+rule.content=facts only; no blame, no policy; no private names; no graphic descriptions

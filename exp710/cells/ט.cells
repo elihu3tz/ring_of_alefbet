@@ -1,0 +1,17 @@
+cell=ט
+inode=E8
+tel=tel:///ט
+anchor=סעד|קיבוץ
+wgs84=31.4704,34.5349
+utm36n=645815 3482756
+itm=155827 597789
+geohash=sv8e1c5
+secondary=אופיר (יישוב) (יישוב); שובה (מושב); זמרת (מושב)
+line_n=ח
+line_s=י
+hex=ז:1.5km י:2.9km ח:3.5km ו:4.5km כ:6.7km ה:7.0km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ט|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

@@ -1,0 +1,17 @@
+cell=א
+inode=E0
+tel=tel:///א
+anchor=זיקים|קיבוץ
+wgs84=31.6079,34.5218
+utm36n=644358 3497981
+itm=154677 613043
+geohash=sv8ecd4
+secondary=-
+line_n=-
+line_s=ב
+hex=ב:2.0km ג:4.1km ד:6.8km ה:11.3km ו:12.4km ז:13.8km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|א|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

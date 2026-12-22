@@ -1,0 +1,17 @@
+cell=ח
+inode=E7
+tel=tel:///ח
+anchor=נחל עוז|קיבוץ
+wgs84=31.4725,34.4978
+utm36n=642287 3482940
+itm=152303 598044
+geohash=sv8e112
+secondary=-
+line_n=ז
+line_s=ט
+hex=י:2.8km ט:3.5km ז:3.7km כ:5.5km ו:7.1km ה:9.5km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ח|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

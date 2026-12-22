@@ -1,0 +1,17 @@
+cell=צ
+inode=F6
+tel=tel:///צ
+anchor=מגן|קיבוץ
+wgs84=31.29972,34.42639
+utm36n=635750 3463697
+itm=145381 578931
+geohash=sv86p3u
+secondary=כפר הנוער ביכורים (יישוב)
+line_n=פ
+line_s=ק
+hex=פ:2.6km ע:4.9km ס:6.1km נ:6.4km מ:8.7km ר:9.6km
+final=ץ
+agent=none
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|צ|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

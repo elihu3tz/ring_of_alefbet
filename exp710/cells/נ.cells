@@ -1,0 +1,17 @@
+cell=נ
+inode=F0
+tel=tel:///נ
+anchor=נוה יאיר|קיבוץ
+wgs84=31.35297,34.40136
+utm36n=633293 3469569
+itm=143041 584853
+geohash=sv86qgd
+secondary=-
+line_n=מ
+line_s=ס
+hex=ס:0.3km ע:2.1km מ:2.4km פ:4.7km צ:6.4km ל:6.7km
+final=ן
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|נ|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

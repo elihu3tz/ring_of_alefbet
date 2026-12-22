@@ -1,0 +1,17 @@
+cell=ד
+inode=E3
+tel=tel:///ד
+anchor=ארז|קיבוץ
+wgs84=31.5599,34.5661
+utm36n=648637 3492719
+itm=158850 607695
+geohash=sv8ed96
+secondary=-
+line_n=ג
+line_s=ה
+hex=ג:3.3km ה:4.7km ב:5.4km ו:6.4km א:6.8km ז:9.0km
+final=-
+agent=none
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ד|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

@@ -1,0 +1,17 @@
+cell=ע
+inode=F2
+tel=tel:///ע
+anchor=נירים|קיבוץ
+wgs84=31.335,34.39583
+utm36n=632793 3467571
+itm=142500 582864
+geohash=sv86q8q
+secondary=-
+line_n=ס
+line_s=פ
+hex=ס:1.8km נ:2.1km פ:2.8km מ:4.4km צ:4.9km ל:8.3km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ע|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

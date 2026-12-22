@@ -1,0 +1,17 @@
+cell=ר
+inode=F8
+tel=tel:///ר
+anchor=ניר יצחק|קיבוץ
+wgs84=31.2373,34.3571
+utm36n=629241 3456695
+itm=138730 572059
+geohash=sv83tyd
+secondary=פרי גן (מושב)
+line_n=ק
+line_s=ש
+hex=ק:1.5km ש:3.0km ת:7.0km פ:9.2km צ:9.6km ע:11.5km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ר|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

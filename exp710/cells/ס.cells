@@ -1,0 +1,17 @@
+cell=ס
+inode=F1
+tel=tel:///ס
+anchor=עין השלושה|קיבוץ
+wgs84=31.3503,34.4026
+utm36n=633415 3469275
+itm=143156 584556
+geohash=sv86qg5
+secondary=-
+line_n=נ
+line_s=ע
+hex=נ:0.3km ע:1.8km מ:2.7km פ:4.5km צ:6.1km ל:6.8km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ס|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

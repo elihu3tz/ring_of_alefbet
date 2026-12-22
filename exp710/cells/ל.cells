@@ -1,0 +1,17 @@
+cell=ל
+inode=EC
+tel=tel:///ל
+anchor=רעים|קיבוץ
+wgs84=31.3861,34.4603
+utm36n=638851 3473314
+itm=148674 588487
+geohash=sv8d81t
+secondary=-
+line_n=כ
+line_s=מ
+hex=כ:5.0km מ:5.9km נ:6.7km ס:6.8km ע:8.3km י:8.9km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ל|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

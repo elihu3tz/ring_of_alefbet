@@ -1,0 +1,17 @@
+cell=ז
+inode=E6
+tel=tel:///ז
+anchor=כפר עזה|קיבוץ
+wgs84=31.4837,34.534
+utm36n=645708 3484229
+itm=155750 599264
+geohash=sv8e1g6
+secondary=-
+line_n=ו
+line_s=ח
+hex=ט:1.5km ו:3.5km ח:3.7km י:4.1km ה:6.0km כ:7.9km
+final=-
+agent=none
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ז|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

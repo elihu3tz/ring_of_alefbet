@@ -1,0 +1,17 @@
+cell=ו
+inode=E5
+tel=tel:///ו
+anchor=מפלסים|קיבוץ
+wgs84=31.5019,34.5644
+utm36n=648567 3486287
+itm=158651 601264
+geohash=sv8e4w9
+secondary=-
+line_n=ה
+line_s=ז
+hex=ה:2.5km ז:3.5km ט:4.5km ד:6.4km ח:7.1km י:7.4km
+final=-
+agent=none
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ו|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

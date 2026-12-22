@@ -1,0 +1,17 @@
+cell=כ
+inode=EB
+tel=tel:///כ
+anchor=בארי|קיבוץ
+wgs84=31.42389,34.48972
+utm36n=641592 3477541
+itm=151500 592658
+geohash=sv8dbbd
+secondary=שוקדה (מושב)
+line_n=י
+line_s=ל
+hex=י:3.8km ל:5.0km ח:5.5km ט:6.7km ז:7.9km מ:10.2km
+final=ך
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|כ|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

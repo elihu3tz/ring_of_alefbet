@@ -1,0 +1,17 @@
+cell=ק
+inode=F7
+tel=tel:///ק
+anchor=סופה|קיבוץ
+wgs84=31.2373,34.3414
+utm36n=627745 3456677
+itm=137235 572070
+geohash=sv83tqw
+secondary=-
+line_n=צ
+line_s=ר
+hex=ר:1.5km ש:1.6km ת:5.5km פ:9.9km צ:10.6km ע:12.0km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ק|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

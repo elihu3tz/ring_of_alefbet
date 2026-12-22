@@ -1,0 +1,17 @@
+cell=ה
+inode=E4
+tel=tel:///ה
+anchor=ניר עם|קיבוץ
+wgs84=31.5194,34.5809
+utm36n=650107 3488250
+itm=160229 603196
+geohash=sv8e6cv
+secondary=-
+line_n=ד
+line_s=ו
+hex=ו:2.5km ד:4.7km ז:6.0km ט:7.0km ג:8.0km ח:9.5km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ה|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

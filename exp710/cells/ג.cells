@@ -1,0 +1,17 @@
+cell=ג
+inode=E2
+tel=tel:///ג
+anchor=יד מרדכי|קיבוץ
+wgs84=31.58861,34.55833
+utm36n=647855 3495891
+itm=158131 610883
+geohash=sv8edqs
+secondary=נתיב העשרה (מושב)
+line_n=ב
+line_s=ד
+hex=ב:2.3km ד:3.3km א:4.1km ה:8.0km ו:9.6km ז:11.9km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ג|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

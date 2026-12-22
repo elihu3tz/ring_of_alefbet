@@ -1,0 +1,17 @@
+cell=פ
+inode=F4
+tel=tel:///פ
+anchor=ניר עוז|קיבוץ
+wgs84=31.3102,34.4021
+utm36n=633424 3464829
+itm=143076 580109
+geohash=sv86ngf
+secondary=-
+line_n=ע
+line_s=צ
+hex=צ:2.6km ע:2.8km ס:4.5km נ:4.7km מ:7.1km ר:9.2km
+final=ף
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|פ|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

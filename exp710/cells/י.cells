@@ -1,0 +1,17 @@
+cell=י
+inode=E9
+tel=tel:///י
+anchor=עלומים|קיבוץ
+wgs84=31.4516,34.5136
+utm36n=643819 3480643
+itm=153789 595716
+geohash=sv8dcms
+secondary=תושיה (מושב); כפר מימון (מושב)
+line_n=ט
+line_s=כ
+hex=ח:2.8km ט:2.9km כ:3.8km ז:4.1km ו:7.4km ל:8.9km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|י|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>

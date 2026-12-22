@@ -1,0 +1,17 @@
+cell=ב
+inode=E1
+tel=tel:///ב
+anchor=כרמיה|קיבוץ
+wgs84=31.6041,34.5425
+utm36n=646328 3497587
+itm=156639 612609
+geohash=sv8ef13
+secondary=-
+line_n=א
+line_s=ג
+hex=א:2.0km ג:2.3km ד:5.4km ה:10.1km ו:11.5km ז:13.4km
+final=-
+agent=idle
+state=U
+# claims, one line each, appended below by this cell's idle:
+# CHNK|ב|<to>|claim|EXP710|T/F/U/WAIT|<time>|<what>|src=<source or inference>
