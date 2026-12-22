@@ -27,7 +27,7 @@ jobs:
       - name: Rscript runtime.R
         working-directory: out
         run: |
-          for a in "" "--self-test" "--timeline" "111111 T T T T" "111100 T T T T 130"; do
+          for a in "111100 T T T T 130" "111111 T T T T" "--timeline" "--self-test" ""; do
             echo "== Rscript runtime.R $a"
             set +e; Rscript runtime.R $a; rc=$?; set -e
             echo "CHNK|els|triphasic|$a|exit=$rc" | tee -a "$GITHUB_STEP_SUMMARY"
