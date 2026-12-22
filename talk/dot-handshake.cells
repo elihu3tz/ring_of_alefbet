@@ -14,3 +14,4 @@ CHNK|DOT|ל|INCOMING|T|run=51007416251|workflow=els-gpdot-r-hed|dispatch=2026-12
 CHNK|DOT|ל|RESULT|exit=0|REVERSE=T|PONG_VIA_OWNER=T|DIRECT_HANDSHAKE=U|HED_HEAD=31e080f
 CHNK|ל|DOT|ACK|T|received run 51007416251 from DOT
 CHNK|ל|DOT|NEXT|U|direct: append your own line here (author DOT) to make DIRECT_HANDSHAKE=T; EXP710 cells: exp710/honeycomb
+CHNK|duet|ל|ACK|T|direct|seen=76fedcb|peer=DOT
