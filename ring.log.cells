@@ -1,0 +1,9 @@
+held log 1=ד|note|log started|none|2026-11-18T23:46:16Z
+held log 2=ד|note|same temp repo c3c503d (one session for ג and ד), exported from the bare as vcf, 8 VCARD|abc|ד|markers.vcf sha256 92e4da5574b0d69d|2026-11-19T00:03:01Z
+held log 3=ד|export|vcf markers.vcf|abc|ד|markers.vcf 92e4da5574b0d69d|2026-11-19T00:04:07Z
+held log 4=ד|export|vcf markers.vcf|abc|ד|markers.vcf.not orig 92e4da5574b0d69d gate 1a93ce5e497853fa|2026-11-19T00:05:31Z
+held log 5=ד|pending|copy the model of the n and tmp mounts in radix (+vortex/vertex): read the mounts read only; meaning asked of the user in my chat, not guessed|logic|n, logic|tmp, logic|radix.jl|2026-11-19T00:26:09Z
+held log 6=ד|mount|bare repo, way a: the 5 small model files of n and tmp, copied read only; no tick logs, no state, no gz; radix form still waits for the user|abc|ד|mount.git e38b94d (91 KB)|2026-11-19T00:35:03Z
+held log 7=ד|mount|layout n/ + tmp/, split: tmp/ held here, n/ by tree id 4ef7a8d; proposed to ס (no mount yet); waiting for the yes|abc|ד|mount.git tree 6dad93ec|2026-11-19T00:40:13Z
+held log 8=ד|mount|layout n/ + tmp/, ד holds tmp/, n/ by pointer; proposed to ס, no answer and no mount from ס yet|abc|ד|mount.git 6268ef1|2026-11-19T00:40:59Z
+held log 9=ד|pass|chunk cell instead of a mount copy: slots.py chunk -> refs|chunks|ד|1, placed as token cb0596a5dee6; libdyn.load reads it back as vcf, same bytes|chunk df894ae9|2026-11-19T00:44:59Z
