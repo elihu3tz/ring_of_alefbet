@@ -1,0 +1,10 @@
+# user-handshake channel environment, set by hand on Elihu's word (2026-12-22 10:57Z):
+# "אז שנה ידנית ל.els כי זה מה שהוגדר ואת הroot ל@elihu3tz"
+# Values as defined in his Frame.reg.dsl.
+root: "@elihu3tz"
+environment: ".els"
+namespace: ".ymlc"
+runtime: "Ubuntu 24.04.5 container (unchanged)"
+# Elihu 2026-12-22 11:02Z: "הוסף R Runtime declared רק לאחר הרצה של הels על זמן ההרצה בגיטהאב"
+r_runtime_declared: U   # becomes true only with the run id of an els run on GitHub runtime
+els_github_run_id: U
