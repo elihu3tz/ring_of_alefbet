@@ -1,0 +1,147 @@
+.WRITING: YMLC
+RUNTIME: R
+R_VERSION: 'R version 4.4.3 (2025-02-28)'
+STATE:
+  ident: 2
+  buffer: [1, 2, 1, 1, 1, 2, 1, 128, 0, 0, 4]
+  ran: [1, 1, 1, 1, 0]
+  failed: [1, 1, 1, 1, 0]
+  innerProduct: 4
+  stages:
+    - ['<הקטע כלשונו ב־bash>', 1, 2, '<שגיאת תחביר בשורה 1>', 'F']
+    - ['<Python>', 1, 1, '<ymlc.yml לא נמצא>', 'F']
+    - ['<grep>', 1, 2, '<אותו קובץ חסר>', 'F']
+    - ['<git add>', 1, 128, '<ledger לא תואם לאף קובץ>', 'F']
+    - ['<git commit>', 0, null, '<לא רץ, בגלל &&>', 'U']
+  bytes:
+    - [0, '<01>', 1, '<רץ>']
+    - [1, '<02>', 2, '<קוד יציאה>']
+    - [2, '<01>', 1, '<רץ>']
+    - [3, '<01>', 1, '<קוד יציאה>']
+    - [4, '<01>', 1, '<רץ>']
+    - [5, '<02>', 2, '<קוד יציאה>']
+    - [6, '<01>', 1, '<רץ>']
+    - [7, '<80>', 128, '<קוד יציאה>']
+    - [8, '<00>', 0, '<לא רץ>']
+    - [9, '<00>', 0, '<ריק, לא "הצליח">']
+    - [10, '<04>', 4, '<מכפלה פנימית>']
+  numbers:
+    - ['<בתים בקובץ>', 11]
+    - ['<שלבים>', 5]
+    - ['<שלבים שרצו>', 4]
+    - ['<שלבים שנכשלו>', 4]
+    - ['<commits שנוצרו>', 0]
+    - ['<קבצים שנוצרו במאגר>', 0]
+    - ['<תיקונים שעשיתי בקטע>', 0]
+NOT_STATE:
+  ident: 4
+  logical: ['T', 'T', 'T', 'T', 'U']
+  binary: [254, 253, 254, 254, 254, 253, 254, 127, 255, 255, 251]
+  execution: '<NOT_RUN>'
+CHNK:
+  - ['CHNK', 2, 'stage', '<הקטע כלשונו ב־bash>', 'F', 2]
+  - ['CHNK', 2, 'stage', '<Python>', 'F', 1]
+  - ['CHNK', 2, 'stage', '<grep>', 'F', 2]
+  - ['CHNK', 2, 'stage', '<git add>', 'F', 128]
+  - ['CHNK', 2, 'stage', '<git commit>', 'U', '<אין>']
+  - ['CHNK', 4, 'NOT(stage)', '<הקטע כלשונו ב־bash>', 'T', 2]
+  - ['CHNK', 4, 'NOT(stage)', '<Python>', 'T', 1]
+  - ['CHNK', 4, 'NOT(stage)', '<grep>', 'T', 2]
+  - ['CHNK', 4, 'NOT(stage)', '<git add>', 'T', 128]
+  - ['CHNK', 4, 'NOT(stage)', '<git commit>', 'U', '<אין>']
+  - ['CHNK', 8, 'H4', 'NAND⊕XOR=NOR', 'F', 'declared=T']
+  - ['CHNK', 8, 'H4', 'NOT(NAND)=AND', 'T', 'declared=T']
+  - ['CHNK', 8, 'H4', 'NOT(XOR)=XNOR', 'T', 'declared=T']
+  - ['CHNK', 8, 'H4', 'NOT(XOR)=AND', 'F', 'declared=F']
+  - ['CHNK', 8, 'H4', 'NOT_INVOLUTION', 'T', 'declared=T']
+  - ['CHNK', 8, 'H4', 'INACTIVE_GATE', 'U', 'declared=U']
+SPECTRAL:
+  bytes: 11
+  ratio: 0.0366666666666667
+  result: F
+CIRCUITS:
+  columns: [AND, XOR, NAND, NAND_NAND, NAND_XOR, OR, ALT]
+  BASH: ['T', 'F', 'F', 'T', 'T', 'T', 'U']
+  PYTHON: ['T', 'F', 'F', 'T', 'T', 'T', 'U']
+  GREP: ['T', 'F', 'F', 'T', 'T', 'T', 'U']
+  GIT_ADD: ['T', 'F', 'F', 'T', 'T', 'T', 'U']
+  GIT_COMMIT: ['F', 'U', 'T', 'F', 'U', 'T', 'U']
+  AND_SUM: 4
+  AND_SUM_U8: '00000100'
+  AND_SUM_NOT: '11111011'
+  expected_output: T
+H4:
+  buffer: [2, 1, 0, 3, 1, 1, 1, 1, 0, 1, 0, 1, 3, 1, 1, 3, 1, 2, 0, 3, 2, 1, 0, 3, 0, 0, 0, 1, 3, 3, 1, 3]
+  matrix:
+    AND:
+      - ['T', 'F', 'U', 'B']
+      - ['F', 'F', 'F', 'F']
+      - ['U', 'F', 'U', 'F']
+      - ['B', 'F', 'F', 'B']
+    NAND:
+      - ['F', 'T', 'U', 'B']
+      - ['T', 'T', 'T', 'T']
+      - ['U', 'T', 'U', 'T']
+      - ['B', 'T', 'T', 'B']
+    OR:
+      - ['T', 'T', 'T', 'T']
+      - ['T', 'F', 'U', 'B']
+      - ['T', 'U', 'U', 'T']
+      - ['T', 'B', 'T', 'B']
+    NOR:
+      - ['F', 'F', 'F', 'F']
+      - ['F', 'T', 'U', 'B']
+      - ['F', 'U', 'U', 'F']
+      - ['F', 'B', 'F', 'B']
+    XOR:
+      - ['F', 'T', 'U', 'B']
+      - ['T', 'F', 'U', 'B']
+      - ['U', 'U', 'U', 'F']
+      - ['B', 'B', 'F', 'B']
+    XNOR:
+      - ['T', 'F', 'U', 'B']
+      - ['F', 'T', 'U', 'B']
+      - ['U', 'U', 'U', 'T']
+      - ['B', 'B', 'T', 'B']
+    NAND_XOR:
+      - ['F', 'F', 'U', 'B']
+      - ['F', 'T', 'U', 'B']
+      - ['U', 'U', 'U', 'T']
+      - ['B', 'B', 'T', 'B']
+  spectral_AND: [0.5, 0.5, 0.5, -0.5]
+  spectral_XOR: [0.5, -0.5, -0.5, 0.5]
+  evidence:
+    - {op: 'NAND⊕XOR=NOR', declared: T, verified: F}
+    - {op: 'NOT(NAND)=AND', declared: T, verified: T}
+    - {op: 'NOT(XOR)=XNOR', declared: T, verified: T}
+    - {op: 'NOT(XOR)=AND', declared: F, verified: F}
+    - {op: 'NOT_INVOLUTION', declared: T, verified: T}
+    - {op: 'INACTIVE_GATE', declared: U, verified: U}
+  counterexamples:
+    - ['T', 'U', 'U', 'F']
+    - ['T', 'B', 'B', 'F']
+    - ['U', 'T', 'U', 'F']
+    - ['U', 'B', 'T', 'F']
+    - ['B', 'T', 'B', 'F']
+    - ['B', 'U', 'T', 'F']
+  all: {declared: T, verified: F}
+ASSERT:
+  BYTES: T
+  INNER_PRODUCT: T
+  COMMIT_NOT_RUN: T
+  EMPTY_SLOT: T
+  NOT_EXIT_ZERO: T
+  UNKNOWN: T
+  NOT_UNKNOWN: T
+  IDENT_4: T
+  IDENT_8: T
+  NOT_NOT_STATE: T
+  SRC_NOT_EMBEDDED: T
+  NO_ACTIVATION: T
+  CIRCUIT_EXPECTED_OUTPUT: T
+  NAND(NAND)=AND: T
+  NAND(XOR)=NOT(XOR): T
+ROOT:
+  authorization: U
+  autoActivate: 0
+.END: YMLC

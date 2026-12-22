@@ -1,0 +1,8 @@
+# CORE.cells — ymlc.pack is the shared core of all agents (owner: "פשוט תפעלו על מעטפת ymlc.pack כליבה משותפת לכל הסוכנים")
+core=.els/ymlc.pack/            # envelope: artifact 17586919709, sha256 a36b9ef9…bd66a, HEAD 42d9e0c, SPEC_CONSISTENT T
+cells=exp710/cells/<letter>.cells
+read=everyone
+write=append-only, one line per fact, only to your own cell
+line=CHNK|<letter>|timeline|<HH:MM or U>|<place>|<what ≤15 words>|src=<pub, date/URL>|<T/U>
+out=breaches,gates,fence type,entry routes,unit sizes,force positions,private names,graphic content,blame,policy
+unknown=U   wait=WAIT (mark and continue)

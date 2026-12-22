@@ -1,0 +1,27 @@
+.WRITING: YMLC
+cache:
+  key: ymlc-4cb5c5b7a4df50f7e5a2a902b741f0db434b473a174bfd06783f80f399cf339a
+  restore-keys: [ymlc-]
+  path: [out/]
+  root: '@elihu3tz'
+  cwd: /home/runner/work/ring_of_alefbet/ring_of_alefbet/elihu3tz.ymlc
+  source: {namespace: elihu3tz, repository: elihu3tz/ring_of_alefbet, ref: chunkic, sha: eb9139027cd663b8b426a7bb308160310eae9483, run: 51155903781}
+  files:
+    - {path: 'ledger/failed/.gitkeep.fail.yml', bytes: 98, sha256: 7f4d1c148d191037fe0db5d6637e293c00d282bac957df885379292028747ab7}
+    - {path: 'ledger/failed/GITNOTE.fail.yml', bytes: 101, sha256: 07f43c4ae31946784722ff78675e24227139433ad0674eba95fc06255ea9a08c}
+    - {path: 'ledger/failed/fet.mos.fail.yml', bytes: 101, sha256: e1675ba6838ab2c9e1471da0652d618c211b257a7403143184e5aaad06fbb1a6}
+    - {path: 'ledger/failed/mos.fet.fail.yml', bytes: 101, sha256: 723874cbb5a14602b6e7e4cc0232bd8316e7517bbacb10a7b2e6aa38bbbccbc8}
+    - {path: 'ledger/ran/.githistory', bytes: 1053, sha256: 2ac9cd2f52ad7ef750d9b3aa143e13ec6ebdf7f7ce14aacdd421c82fe786db22}
+    - {path: 'ledger/ran/.gitignore', bytes: 1952, sha256: 48145fd6be7641e3575b3cd60c6b7308e077a794093d27b6126ce4318496d9b0}
+    - {path: 'ledger/ran/LICENSE', bytes: 11358, sha256: cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30}
+    - {path: 'ledger/ran/SCH-LEDGER.gitlink.sparse.tar.gz', bytes: 1810, sha256: 90e8e90954eb384238b69337e21d4c465ce1b70bb171a3c8cc9dd8dc89c1486c}
+    - {path: 'ledger/run.yml', bytes: 4254, sha256: 0b01775aee957105570838746def92e16656bc3e27d0972ad8fbaba9ea50989d}
+    - {path: 'r/H4.u8', bytes: 32, sha256: 1e08a319801c10fc2a9072ba2608746479e1df3d09a857cd22012de8d1b52107}
+    - {path: 'r/NOT-STATE.u8', bytes: 11, sha256: e9366a248d0589c2cfae9d86851ef3b8fa6658f68a1a20e568df92ac3d7240b6}
+    - {path: 'r/SCH-K3.circuit.u8', bytes: 36, sha256: 12fd79931fa0acc10d0cd213ee0dbfe857d3b5ff0219d11cbe65a0aa2afc3ce8}
+    - {path: 'r/SCH-RUN.u8', bytes: 11, sha256: b7c90b09592ba7e59d3d9f95f78875c46ff3bcbb776566a1f37d5b9381726260}
+    - {path: 'r/run.yml', bytes: 4763, sha256: b2709e8e1443ffd28be9e38d7a6c0c14c9f631c4d571c5bd1d94ce12406ef9df}
+    - {path: 'run.ymlc', bytes: 2137, sha256: 8b375a8b951916e49e130d4ea3ce8b4167a5640efcf97eb6167bbdda08637a0f}
+    - {path: 'spec.ymlc', bytes: 4544, sha256: a2298a9ee0aaff2ec9b48bf556d9ae2858591e2aa3f7a69eb08a2758160a1c2f}
+    - {path: 'verdict.txt', bytes: 155, sha256: ff932578550b7c4b7d519cdf37a35a2be8fc2c8fc9d4fd39fe1c6a09ce3457e2}
+.END: YMLC

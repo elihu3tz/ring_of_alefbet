@@ -1,0 +1,6 @@
+source: .githistory
+gate: AND
+path: GITNOTE
+expect: '11'
+result: F
+why: 'POSSIBLE: rule=1 present=0'

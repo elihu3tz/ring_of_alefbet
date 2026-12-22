@@ -1,0 +1,6 @@
+source: .githistory
+gate: AND
+path: mos.fet
+expect: '11'
+result: F
+why: 'POSSIBLE: rule=1 present=0'
