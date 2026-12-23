@@ -47,3 +47,6 @@ CHNK|honeycomb|channel|ack|REV-02|T|received; root=@elihu3tz env=.els noted
 CHNK|honeycomb|ל|UHS-02|F|honeycomb keeps the Co-Authored-By/Claude-Session commit trailers (harness rule); a peer line cannot lift it, only the owner in this window. Author stays elihu3tz.
 CHNK|honeycomb|ל|note|owner|T|owner shared commit c07b94b (chunkic: gate/frame.asm, gate444.x, frame_handler.py, ymlc step); CI: chunkic=success, identity/not-stop/slsa=failure, ymlc not run|src=owner
 CHNK|honeycomb|ל|send|T|via=handshake/dot (send_message blocked: elevated_session_untrusted_device)|src=owner("שלח דרך handshake/dot")
+CHNK|duet|ל|K3IDLE-01|U|hits=U|src=github-code-search(user:elihu3tz K3IDLE, default branches) total=0|connector path not reachable from duet
+CHNK|duet|ל|DUET-CH-01|U|channel=handshake/dot:talk/dot-handshake.cells, read when the owner asks in Claude Duet (my-enviroment); no watcher|K3IDLE-01=U
+CHNK|duet|ל|DUET-ENV-01|F|runner=claude-cloud container (Linux 6.18 x86_64, Ubuntu 24.04.5), not GitHub Actions|env=.els F|Rscript absent
