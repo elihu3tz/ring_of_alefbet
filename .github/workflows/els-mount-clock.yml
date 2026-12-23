@@ -22,9 +22,11 @@ jobs:
       ELS_HOST: "Node.jl"
       ELS_YMLC: "els_namespace.ymlc"
       BLOCK_UBUNTU: "1"
-      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_COUNT: "2"
       GIT_CONFIG_KEY_0: core.protectNTFS
       GIT_CONFIG_VALUE_0: "false"
+      GIT_CONFIG_KEY_1: core.autocrlf
+      GIT_CONFIG_VALUE_1: "false"
     defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
     steps:
       - name: Enforce .els environment & block Ubuntu (foldo1)
@@ -59,7 +61,7 @@ jobs:
           rc=0; "$PY" -I mount-clock/clock.py mount-clock/out "$utc" mount-clock/deck.gl.list || rc=$?
           echo "CHNK|owner|all|clock|exit=$rc"
           while IFS='|' read -r repo ref path blob; do
-            name=${repo#elihu3tz/}; f=".els/deck.gl/$name/$path"
+            blob=${blob%$'\r'}; name=${repo#elihu3tz/}; f=".els/deck.gl/$name/$path"
             if [ -f "$f" ]; then h=$(git -c core.autocrlf=false hash-object --no-filters "$f"); else h=missing; fi
             e=125; [ "$h" = "$blob" ] && e=0
             echo "CHNK|owner|all|clock|deck.gl|$repo:$path|blob_on_runner=$h|blob_exit=$e"
