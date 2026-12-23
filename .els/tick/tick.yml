@@ -17,6 +17,13 @@ TRIGGER:
   poll_seconds: 60
   max_polls: 35
 
+DIRS:
+  kind: DIFF
+  usage: "tick.py --dirs LEFT RIGHT"
+  compare: "sha256 per path; CHNK lines of note"
+  note: .gitnote
+  run_contents: F
+
 ON_TICK:
   diff: "origin/state~1..origin/state"
   emit: out/

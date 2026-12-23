@@ -47,13 +47,60 @@ def check(repo, src, last):
     }
 
 
+def sha256(path):
+    import hashlib
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def tree(root):
+    out = {}
+    for d, _, fs in os.walk(root):
+        for f in fs:
+            p = os.path.join(d, f)
+            out[os.path.relpath(p, root)] = p
+    return out
+
+
+def dir_tick(spec, left, right):
+    """DIRS trigger: tick = T when the two folders differ. Never runs files from them."""
+    a, b = tree(left), tree(right)
+    only_l, only_r = sorted(set(a) - set(b)), sorted(set(b) - set(a))
+    changed, same = [], []
+    for k in sorted(set(a) & set(b)):
+        (same if sha256(a[k]) == sha256(b[k]) else changed).append(k)
+    note = spec["DIRS"]["note"]
+    chnk = {}
+    for k in sorted(set(a) & set(b)):
+        if os.path.basename(k) != note:
+            continue
+        la = [l for l in open(a[k], encoding="utf-8").read().splitlines() if l.startswith("CHNK|")]
+        lb = [l for l in open(b[k], encoding="utf-8").read().splitlines() if l.startswith("CHNK|")]
+        chnk[k] = {"left_only": [l for l in la if l not in lb],
+                   "right_only": [l for l in lb if l not in la],
+                   "shared": [l for l in la if l in lb]}
+    k3 = "T" if (only_l or only_r or changed) else "F"
+    doc = {".WRITING": "YMLC", "TICK": k3, "trigger": "DIRS", "checked": now(),
+           "left": left, "right": right, "only_left": only_l, "only_right": only_r,
+           "changed": changed, "same": same, "chnk": chnk, "execution": "NOT_EXECUTED"}
+    out_dir = os.path.join(HERE, spec["ON_TICK"]["emit"])
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"tick-dirs-{doc['checked'].replace(':', '')}.yml")
+    yaml.safe_dump(doc, open(path, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False)
+    print(yaml.safe_dump(doc, allow_unicode=True, sort_keys=False), end="")
+    print(f"# written: {path}")
+    return 0 if k3 == "T" else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--repo", default=os.path.abspath(os.path.join(HERE, "..", "..")))
+    ap.add_argument("--dirs", nargs=2, metavar=("LEFT", "RIGHT"))
     a = ap.parse_args()
 
     spec = yaml.safe_load(open(SPEC, encoding="utf-8"))
+    if a.dirs:
+        return dir_tick(spec, *a.dirs)
     src, trig = spec["SOURCE"], spec["TRIGGER"]
     last = trig["last"]
     if os.path.exists(STATE):
