@@ -1,0 +1,109 @@
+# els-mount-haskell: the owner's ELS Runtime Bridge (18:34, runghc) after the mount, on foldo1's runner.
+# File saved byte for byte from his message: mount-haskell/ElsRuntimeBridge.hs
+name: els-mount-haskell
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - chunkic
+    paths:
+    - mount-haskell/**
+    - .github/workflows/els-mount-haskell.yml
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+      ACTIVE_ENV: .els
+      ELS_ENFORCED: '1'
+      ELS_NAMESPACE: github.com/elihu3tz
+      ELS_RUNTIME: R
+      ELS_ACCEL: TPU
+      ELS_HOST: Node.jl
+      ELS_YMLC: els_namespace.ymlc
+      BLOCK_UBUNTU: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: bash
+    steps:
+    - name: Enforce .els environment & block Ubuntu (foldo1)
+      shell: pwsh
+      working-directory: .
+      run: 'if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+
+        if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+
+        Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
+
+        '
+    - name: '@elihu3tz'
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+        sparse-checkout: 'mount-1223
+
+          mount-haskell'
+    - name: station foldo1
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/foldo1
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/foldo1
+    - name: station ring-of-ma
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring-of-ma
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring-of-ma
+    - name: station ring_of_alefbet
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+        sparse-checkout-cone-mode: false
+        sparse-checkout: '/*
+
+          !*:*
+
+          '
+    - name: namespace listing
+      shell: pwsh
+      run: '$r = Invoke-RestMethod "https://api.github.com/search/repositories?q=user:$env:NS&per_page=100"
+
+        $r.items | ForEach-Object { $_.name } | Set-Content -Encoding ascii .els/names.txt
+
+        Write-Host "CHNK|owner|all|mount|NAMES|$((Get-Content .els/names.txt).Count)"
+
+        '
+    - name: entry (regex)
+      run: "RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'\nmkdir -p .els/entry\ntr -d '\\r' < .els/names.txt | grep -E \"$RE\" | while read -r r; do\n  git clone -q --depth 1 \"https://github.com/${NS}/${r}\" \".els/entry/${r}\"; rc=$?\n  echo \"CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)\"\ndone\n"
+    - name: mount user.std.in + mnt.tar
+      run: "for t in user.std.in mnt.tar; do\n  mkdir -p \".els/mount/$t\"; tar -xf \"mount-1223/$t\" -C \".els/mount/$t\"; rc=$?\n  echo \"CHNK|owner|all|mount|TAR|$t|exit=$rc\"\ndone\n"
+    - name: runghc (ghc on the runner, else haskell-actions/setup)
+      id: ghc
+      run: 'if command -v runghc >/dev/null; then echo "CHNK|owner|all|haskell|runghc|$(command -v runghc)|preinstalled"; echo have=1 >> "$GITHUB_OUTPUT"; else echo "CHNK|owner|all|haskell|runghc|not found|F"; echo have=0 >> "$GITHUB_OUTPUT"; fi
+
+        '
+    - if: steps.ghc.outputs.have != '1'
+      uses: haskell-actions/setup@v2
+      with:
+        ghc-version: latest
+    - name: runghc mount-haskell/ElsRuntimeBridge.hs (owner 18:34, verbatim)
+      run: 'ghc --version || true
+
+        echo "CHNK|owner|all|haskell|file|sha256=$(sha256sum mount-haskell/ElsRuntimeBridge.hs | cut -c1-64)"
+
+        rc=0; runghc mount-haskell/ElsRuntimeBridge.hs || rc=$?
+
+        echo "CHNK|owner|all|haskell|runghc|exit=$rc"
+
+        '
