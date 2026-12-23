@@ -95,6 +95,12 @@ jobs:
         continue-on-error: true
         run: |
           bash ymlc-marshal/inner.sh; status=$?; echo "exit $status"; echo "CHNK|uvpy|exit=$status|b85=$(b85 $status)"
+      - name: "read mos.binc in base85 / base15 (read_b85_b15.py, uv run python)"
+        id: readb
+        continue-on-error: true
+        run: |
+          sha256sum ymlc-marshal/read_b85_b15.py inputs/mos.binc
+          uv run python ymlc-marshal/read_b85_b15.py inputs/mos.binc; status=$?; echo "exit $status"; echo "CHNK|readb|exit=$status|b85=$(b85 $status)"
       - name: CHNK
         if: always()
         run: |
@@ -102,3 +108,4 @@ jobs:
           echo "CHNK|step|nsdiff|${{ steps.nsdiff.outcome }}|b15=$(b15 '${{ steps.nsdiff.outcome }}')"
           echo "CHNK|step|mos|${{ steps.mos.outcome }}|b15=$(b15 '${{ steps.mos.outcome }}')"
           echo "CHNK|step|uvpy|${{ steps.uvpy.outcome }}|b15=$(b15 '${{ steps.uvpy.outcome }}')"
+          echo "CHNK|step|readb|${{ steps.readb.outcome }}|b15=$(b15 '${{ steps.readb.outcome }}')"
