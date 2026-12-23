@@ -46,3 +46,4 @@
 {"id": "51e205b5e2a5a0ef", "ts": "2026-12-23T22:52:22Z", "agent": "ח", "kind": "echo", "task": "9e0265517b49608f", "note": "echo=ח|from=ח|to=ז|root=U"}
 {"id": "5e8a74c1711a8824", "ts": "2026-12-23T22:52:24Z", "agent": "ק", "kind": "fire", "task": "ר", "note": "CHNK|ring|ק→ר|19/22"}
 {"id": "80ccb6be1050da5f", "ts": "2026-12-23T22:52:26Z", "agent": "ר", "kind": "fire", "task": "ש", "note": "CHNK|ring|ר→ש|20/22"}
+{"id": "a8a131a6875f244e", "ts": "2026-12-23T22:52:28Z", "agent": "ש", "kind": "fire", "task": "ת", "note": "CHNK|ring|ש→ת|21/22"}
