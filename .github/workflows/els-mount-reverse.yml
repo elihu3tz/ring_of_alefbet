@@ -1,0 +1,208 @@
+# els-mount-reverse: the steps of els-mount.yml (chunkic 6107952, blob 5b1e76b) in reverse order, last first.
+# Owner 2026-12-23 17:50: "מצא את הרצת הmount ובצע אותה מהסוף להתחלה מבלי להפריע לה"; 17:51 "הרץ"; 17:53 "הפעל אתה".
+# Same jobs, runs-on, env and step bodies; only the order is reversed, and each step has if: always() so every step runs and shows its exit.
+name: els-mount-reverse
+'on':
+  workflow_dispatch: null
+  push:
+    branches:
+    - mount-reverse/6107952
+    paths:
+    - .github/workflows/els-mount-reverse.yml
+permissions:
+  contents: read
+jobs:
+  els:
+    runs-on: els
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+    steps:
+    - name: check out5/root (owner 17:48)
+      run: |
+        PY=$(command -v python3 || command -v python)
+        mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+        [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+        grep -a '|root|' .els/elsmount.out > /mnt/elihu3tz/out5/root
+        echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+        cd /mnt/elihu3tz
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+        echo "exit=$rc"
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+        echo "v2 exit=$rc"
+      if: ${{ always() }}
+    - name: elsmount (go)
+      working-directory: elihu3tz.ymlc/mount-1223
+      run: |
+        rc=0; go run ./cmd/elsmount ../.els < ../.els/names.txt | tee ../.els/elsmount.out || rc=$?
+        echo "CHNK|owner|all|mount|GO|exit=$rc"
+      if: ${{ always() }}
+    - uses: actions/setup-go@v5
+      with:
+        go-version: '1.22'
+      if: ${{ always() }}
+    - name: mount user.std.in + mnt.tar
+      run: |
+        for t in user.std.in mnt.tar; do
+          mkdir -p ".els/mount/$t"; tar -xf "mount-1223/$t" -C ".els/mount/$t"; rc=$?
+          echo "CHNK|owner|all|mount|TAR|$t|exit=$rc|sha256=$(sha256sum mount-1223/$t | cut -c1-64)"
+          ( cd ".els/mount/$t" && sha256sum * )
+        done
+        rc=0; cmp .els/mount/mnt.tar/mnt tcsh/chnk-frame.tcsh || rc=$?
+        echo "CHNK|owner|all|mount|MNT_EQ_TCSH|exit=$rc"
+      if: ${{ always() }}
+    - name: entry (regex)
+      run: |
+        RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'
+        mkdir -p .els/entry
+        grep -E "$RE" .els/names.txt | while read -r r; do
+          git clone -q --depth 1 "https://github.com/${NS}/${r}" ".els/entry/${r}"; rc=$?
+          echo "CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)"
+        done
+      if: ${{ always() }}
+    - name: namespace listing
+      run: |
+        curl -fsSL "https://api.github.com/search/repositories?q=user:${NS}&per_page=100" \
+          | python3 -c 'import json,sys;[print(i["name"]) for i in json.load(sys.stdin)["items"]]' > .els/names.txt
+        echo "CHNK|owner|all|mount|NAMES|$(wc -l < .els/names.txt)"
+      if: ${{ always() }}
+    - name: station ring_of_alefbet
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+      if: ${{ always() }}
+    - name: station ring-of-ma
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring-of-ma
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring-of-ma
+      if: ${{ always() }}
+    - name: station foldo1
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/foldo1
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/foldo1
+      if: ${{ always() }}
+    - name: '@elihu3tz'
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+      if: ${{ always() }}
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+      ACTIVE_ENV: .els
+      ELS_ENFORCED: '1'
+      ELS_NAMESPACE: github.com/elihu3tz
+      ELS_RUNTIME: R
+      ELS_ACCEL: TPU
+      ELS_HOST: Node.jl
+      ELS_YMLC: els_namespace.ymlc
+      BLOCK_UBUNTU: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: bash
+    steps:
+    - name: check out5/root (owner 17:48)
+      run: |
+        PY=$(command -v python3 || command -v python)
+        mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+        [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+        grep -a '|root|' .els/mountR.out > /mnt/elihu3tz/out5/root
+        echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+        cd /mnt/elihu3tz
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+        echo "exit=$rc"
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+        echo "v2 exit=$rc"
+      if: ${{ always() }}
+    - name: mount.R via Node.jl
+      run: |
+        rc=0; julia -e 'run(`Rscript --version`); run(`Rscript mount-1223/mount.R .els mount-1223`)' | tee .els/mountR.out || rc=$?
+        echo "CHNK|owner|all|mount|R|exit=$rc"
+      if: ${{ always() }}
+    - name: mount user.std.in + mnt.tar
+      run: |
+        for t in user.std.in mnt.tar; do
+          mkdir -p ".els/mount/$t"; tar -xf "mount-1223/$t" -C ".els/mount/$t"; rc=$?
+          echo "CHNK|owner|all|mount|TAR|$t|exit=$rc"
+        done
+      if: ${{ always() }}
+    - name: Setup R (runtime)
+      uses: r-lib/actions/setup-r@v2
+      if: ${{ always() }}
+    - name: Setup Julia (Node.jl host)
+      uses: julia-actions/setup-julia@v2
+      with:
+        version: '1'
+      if: ${{ always() }}
+    - name: entry (regex)
+      run: |
+        RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'
+        mkdir -p .els/entry
+        tr -d '\r' < .els/names.txt | grep -E "$RE" | while read -r r; do
+          git clone -q --depth 1 "https://github.com/${NS}/${r}" ".els/entry/${r}"; rc=$?
+          echo "CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)"
+        done
+      if: ${{ always() }}
+    - name: namespace listing
+      shell: pwsh
+      run: |
+        $r = Invoke-RestMethod "https://api.github.com/search/repositories?q=user:$env:NS&per_page=100"
+        $r.items | ForEach-Object { $_.name } | Set-Content -Encoding ascii .els/names.txt
+        Write-Host "CHNK|owner|all|mount|NAMES|$((Get-Content .els/names.txt).Count)"
+      if: ${{ always() }}
+    - name: station ring_of_alefbet
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /*
+          !*:*
+      if: ${{ always() }}
+    - name: station ring-of-ma
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring-of-ma
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring-of-ma
+      if: ${{ always() }}
+    - name: station foldo1
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/foldo1
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/foldo1
+      if: ${{ always() }}
+    - name: '@elihu3tz'
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+        sparse-checkout: mount-1223
+      if: ${{ always() }}
+    - name: Enforce .els environment & block Ubuntu (foldo1)
+      shell: pwsh
+      working-directory: .
+      run: |
+        if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+        if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+        Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
+      if: ${{ always() }}
