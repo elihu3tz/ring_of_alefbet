@@ -21,3 +21,4 @@
 {"id": "8d2ca1c730f5d11b", "ts": "2026-12-18T08:22:57Z", "agent": "ת", "kind": "echo", "task": "61ef5dfb8caceb5b", "note": "echo=*|from=ת|to=elihu3tz|root=UUUUUUUUUUUUUUUUUUUUUUUUU"}
 {"id": "2c8cb773584c7c95", "ts": "2026-12-18T08:23:05Z", "agent": "ש", "kind": "echo", "task": "61ef5dfb8caceb5b", "note": "echo=*|from=ש|to=elihu3tz|root=UUUUUUUUUUUUUUUUUUUUUUUUU"}
 {"id": "8f9f4d02074b573c", "ts": "2026-12-18T08:23:08Z", "agent": "ר", "kind": "echo", "task": "61ef5dfb8caceb5b", "note": "echo=*|from=ר|to=elihu3tz|root=UUUUUUUUUUUUUUUUUUUUUUUUU"}
+{"id": "6e0fa09ace74b312", "ts": "2026-12-23T22:51:30Z", "agent": "א", "kind": "fire", "task": "ב", "note": "CHNK|ring|א→ב|1/22"}
