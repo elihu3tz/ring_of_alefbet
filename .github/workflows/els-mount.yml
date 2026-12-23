@@ -1,0 +1,122 @@
+# els-mount: mount user.std.in and mnt.tar on .els with three docking stations
+# and the regex-matched entry repos. Shape: mount-1223/mount.zig (owner, 2026-12-23).
+# Owner 17:44: "דחוף והפעל את הmount המצורפים בו זמנית בסביבת els ועל R"
+# Owner 17:45: "הrunner שבfoldo1 לאחר mount"
+# Two jobs with no needs: between them, so they start together.
+# els: runs-on els. r: the runner in foldo1 (.github/workflows/label.ymlc.tcs @elihu3tz):
+#   runs-on windows-latest, env ACTIVE_ENV .els / ELS_RUNTIME R / ELS_HOST Node.jl / BLOCK_UBUNTU 1,
+#   setup-julia + setup-r, Julia calls Rscript. R runs after the mount steps of its own job.
+# mnt (tcsh) is already tcsh/chnk-frame.tcsh, run by chnk-frame-tcsh.yml; here it is mounted and compared only.
+name: els-mount
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-1223/**", ".github/workflows/els-mount.yml"]
+permissions:
+  contents: read
+jobs:
+  els:
+    runs-on: els
+    env: { ROOT: "@elihu3tz", NS: elihu3tz }
+    defaults: { run: { working-directory: elihu3tz.ymlc } }
+    steps:
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc }
+      - name: station foldo1
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/foldo1, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/foldo1 }
+      - name: station ring-of-ma
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring-of-ma, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring-of-ma }
+      - name: station ring_of_alefbet
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring_of_alefbet, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring_of_alefbet }
+      - name: namespace listing
+        run: |
+          curl -fsSL "https://api.github.com/search/repositories?q=user:${NS}&per_page=100" \
+            | python3 -c 'import json,sys;[print(i["name"]) for i in json.load(sys.stdin)["items"]]' > .els/names.txt
+          echo "CHNK|owner|all|mount|NAMES|$(wc -l < .els/names.txt)"
+      - name: entry (regex)
+        run: |
+          RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'
+          mkdir -p .els/entry
+          grep -E "$RE" .els/names.txt | while read -r r; do
+            git clone -q --depth 1 "https://github.com/${NS}/${r}" ".els/entry/${r}"; rc=$?
+            echo "CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)"
+          done
+      - name: mount user.std.in + mnt.tar
+        run: |
+          for t in user.std.in mnt.tar; do
+            mkdir -p ".els/mount/$t"; tar -xf "mount-1223/$t" -C ".els/mount/$t"; rc=$?
+            echo "CHNK|owner|all|mount|TAR|$t|exit=$rc|sha256=$(sha256sum mount-1223/$t | cut -c1-64)"
+            ( cd ".els/mount/$t" && sha256sum * )
+          done
+          rc=0; cmp .els/mount/mnt.tar/mnt tcsh/chnk-frame.tcsh || rc=$?
+          echo "CHNK|owner|all|mount|MNT_EQ_TCSH|exit=$rc"
+      - uses: actions/setup-go@v5
+        with: { go-version: "1.22" }
+      - name: elsmount (go)
+        working-directory: elihu3tz.ymlc/mount-1223
+        run: |
+          go run ./cmd/elsmount ../.els < ../.els/names.txt
+          echo "CHNK|owner|all|mount|GO|exit=$?"
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      NS: elihu3tz
+      ACTIVE_ENV: ".els"
+      ELS_ENFORCED: "1"
+      ELS_NAMESPACE: "github.com/elihu3tz"
+      ELS_RUNTIME: "R"
+      ELS_ACCEL: "TPU"
+      ELS_HOST: "Node.jl"
+      ELS_YMLC: "els_namespace.ymlc"
+      BLOCK_UBUNTU: "1"
+    defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
+    steps:
+      - name: Enforce .els environment & block Ubuntu (foldo1)
+        shell: pwsh
+        working-directory: .
+        run: |
+          if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+          if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+          Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc }
+      - name: station foldo1
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/foldo1, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/foldo1 }
+      - name: station ring-of-ma
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring-of-ma, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring-of-ma }
+      - name: station ring_of_alefbet
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring_of_alefbet, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring_of_alefbet }
+      - name: namespace listing
+        shell: pwsh
+        run: |
+          $r = Invoke-RestMethod "https://api.github.com/search/repositories?q=user:$env:NS&per_page=100"
+          $r.items | ForEach-Object { $_.name } | Set-Content -Encoding ascii .els/names.txt
+          Write-Host "CHNK|owner|all|mount|NAMES|$((Get-Content .els/names.txt).Count)"
+      - name: entry (regex)
+        run: |
+          RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'
+          mkdir -p .els/entry
+          tr -d '\r' < .els/names.txt | grep -E "$RE" | while read -r r; do
+            git clone -q --depth 1 "https://github.com/${NS}/${r}" ".els/entry/${r}"; rc=$?
+            echo "CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)"
+          done
+      - name: Setup Julia (Node.jl host)
+        uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
+      - name: Setup R (runtime)
+        uses: r-lib/actions/setup-r@v2
+      - name: mount.R via Node.jl
+        shell: pwsh
+        run: |
+          julia -e 'run(`Rscript --version`); run(`Rscript mount-1223/mount.R .els mount-1223`)'
+          Write-Host "CHNK|owner|all|mount|R|exit=$LASTEXITCODE"
