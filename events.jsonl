@@ -30,3 +30,4 @@
 {"id": "9e0265517b49608f", "ts": "2026-12-23T22:51:45Z", "agent": "ז", "kind": "fire", "task": "ח", "note": "CHNK|ring|ז→ח|7/22"}
 {"id": "51b9209f1b676f68", "ts": "2026-12-23T22:51:47Z", "agent": "ח", "kind": "fire", "task": "ט", "note": "CHNK|ring|ח→ט|8/22"}
 {"id": "d5ffe3ba67d3f3e0", "ts": "2026-12-23T22:51:50Z", "agent": "ט", "kind": "fire", "task": "י", "note": "CHNK|ring|ט→י|9/22"}
+{"id": "d18835d158de5ae6", "ts": "2026-12-23T22:51:52Z", "agent": "י", "kind": "fire", "task": "כ", "note": "CHNK|ring|י→כ|10/22"}
