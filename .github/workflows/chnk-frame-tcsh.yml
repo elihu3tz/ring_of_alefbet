@@ -1,0 +1,40 @@
+# chnk-frame-tcsh — runs the owner's tcsh/chnk-frame.tcsh unchanged with `tcsh -f`.
+# Owner 2026-12-23: "הרץ כעת על .els בהרצת #!/bin/tcsh -f". Runner: els. Read-only: no git writes.
+# The script only sets variables; its output is its exit code.
+name: chnk-frame-tcsh
+on:
+  push:
+    branches: [chunkic]
+    paths: ["tcsh/chnk-frame.tcsh", ".github/workflows/chnk-frame-tcsh.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chnk-frame-tcsh:
+    runs-on: els
+    timeout-minutes: 10
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+      - name: root / cwd / runner
+        run: |
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|runner|$RUNNER_NAME|$RUNNER_OS|$RUNNER_ARCH"
+          echo "CHNK|tcsh|$(command -v tcsh || echo F)"
+          sha256sum tcsh/chnk-frame.tcsh
+      - name: tcsh -f tcsh/chnk-frame.tcsh
+        shell: bash
+        run: |
+          set +e
+          tcsh -f tcsh/chnk-frame.tcsh
+          rc=$?
+          echo "CHNK|exit|$rc"
+          exit $rc
