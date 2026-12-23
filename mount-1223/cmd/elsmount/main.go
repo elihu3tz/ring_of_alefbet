@@ -7,9 +7,12 @@ package main
 import (
 	"bufio"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
+	"strconv"
 
 	mount "elihu3tz.ymlc/mount"
 )
@@ -53,6 +56,49 @@ func main() {
 		fmt.Printf("CHNK|owner|all|mount|MISSING|%s|regex_exit=%d\n", m, e)
 	}
 	fmt.Printf("CHNK|owner|all|mount|ENTRY_MATCHED|%d\n", n)
+	rootLines(els)
 	fmt.Printf("CHNK|owner|all|mount|EXEC|repo=%s|runner=%s|push=%t|status=%s\n",
 		mount.Execution.Repo, mount.Execution.RunnerLabel, mount.Execution.Push, mount.Execution.Status)
+}
+
+// rootLines: owner 17:47, root.ident8 —
+// "root: author elihu3tz" for every base, "root: agent|base=64|base=256|base=16".
+// Bases are the base=/base:/read= numbers found in the files mounted under <els>/mount.
+func rootLines(els string) {
+	reBase := regexp.MustCompile(`base\s*[=:]\s*(\d+)`)
+	reRead := regexp.MustCompile(`read\s*[=:]\s*\[?\s*(\d+)\s*,\s*(\d+)`)
+	agent := map[int]bool{64: true, 256: true, 16: true}
+	seen := map[int]bool{}
+	filepath.WalkDir(filepath.Join(els, "mount"), func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return nil
+		}
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return nil
+		}
+		for _, m := range reBase.FindAllSubmatch(b, -1) {
+			n, _ := strconv.Atoi(string(m[1]))
+			seen[n] = true
+		}
+		for _, m := range reRead.FindAllSubmatch(b, -1) {
+			for _, x := range m[1:] {
+				n, _ := strconv.Atoi(string(x))
+				seen[n] = true
+			}
+		}
+		return nil
+	})
+	var bases []int
+	for n := range seen {
+		bases = append(bases, n)
+	}
+	sort.Ints(bases)
+	fmt.Printf("CHNK|owner|all|root|u8|ident=8|bases=%d\n", len(bases))
+	for _, n := range bases {
+		fmt.Printf("CHNK|owner|all|root|base=%d|author=elihu3tz\n", n)
+		if agent[n] {
+			fmt.Printf("CHNK|owner|all|root|base=%d|agent\n", n)
+		}
+	}
 }

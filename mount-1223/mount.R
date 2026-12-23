@@ -30,3 +30,15 @@ for (t in c("user.std.in", "mnt.tar")) {
   cat(sprintf("CHNK|owner|all|mount|R_TAR|%s|members=%d|untar_exit=%d\n", t, length(l), as.integer(rc)))
 }
 cat(sprintf("CHNK|owner|all|mount|R_ENTRY_MATCHED|%d\n", length(hit)))
+# owner 17:47, root.ident8: author elihu3tz for every base; agent for base 64, 256, 16.
+fs <- list.files(file.path(els, "mount"), recursive = TRUE, full.names = TRUE)
+txt <- unlist(lapply(fs, function(f) tryCatch(readLines(f, warn = FALSE), error = function(e) character())))
+b1 <- regmatches(txt, gregexpr("base\\s*[=:]\\s*[0-9]+", txt, perl = TRUE))
+b2 <- regmatches(txt, gregexpr("read\\s*[=:]\\s*\\[?\\s*[0-9]+\\s*,\\s*[0-9]+", txt, perl = TRUE))
+nums <- function(v) as.integer(unlist(regmatches(v, gregexpr("[0-9]+", v))))
+bases <- sort(unique(c(nums(unlist(b1)), nums(unlist(b2)))))
+cat(sprintf("CHNK|owner|all|root|u8|ident=8|bases=%d\n", length(bases)))
+for (n in bases) {
+  cat(sprintf("CHNK|owner|all|root|base=%d|author=elihu3tz\n", n))
+  if (n %in% c(64L, 256L, 16L)) cat(sprintf("CHNK|owner|all|root|base=%d|agent\n", n))
+}
