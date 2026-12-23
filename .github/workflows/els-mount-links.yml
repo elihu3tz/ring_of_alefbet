@@ -1,0 +1,92 @@
+# els-mount-links: owner 18:40 idles hardlinked to every .mos (each link also .zlib and gitblob),
+# 18:42 md5/sha2/sha1/sha256 checks, 18:44 port444 and port404 as mounting points. Runner: foldo1's (windows-latest, .els).
+name: els-mount-links
+on:
+  workflow_dispatch:
+  push:
+    branches:
+    - chunkic
+    paths:
+    - mount-links/**
+    - .github/workflows/els-mount-links.yml
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+      ACTIVE_ENV: .els
+      ELS_ENFORCED: '1'
+      ELS_NAMESPACE: github.com/elihu3tz
+      ELS_RUNTIME: R
+      ELS_ACCEL: TPU
+      ELS_HOST: Node.jl
+      ELS_YMLC: els_namespace.ymlc
+      BLOCK_UBUNTU: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: 'false'
+      PYTHONUTF8: '1'
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: bash
+    steps:
+    - name: Enforce .els environment & block Ubuntu (foldo1)
+      shell: pwsh
+      working-directory: .
+      run: 'if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+
+        if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+
+        Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
+
+        '
+    - name: '@elihu3tz'
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+        sparse-checkout: 'mount-1223
+
+          mount-haskell
+
+          mount-links
+
+          mcp
+
+          gate'
+    - name: station ring_of_alefbet (RadixMount .mos)
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /main/RadixMount_Node.fet.i.mos.shc.ghc
+    - name: mount on .els
+      run: 'mkdir -p .els/gate .els/mount
+
+        cp gate/channel.x .els/gate/
+
+        for t in user.std.in mnt.tar; do mkdir -p .els/mount/$t; tar -xf mount-1223/$t -C .els/mount/$t; echo "CHNK|owner|all|mount|TAR|$t|exit=$?"; done
+
+        '
+    - name: idles hardlinks to every .mos (owner 18:40, 18:42)
+      run: 'PY=$(command -v python3 || command -v python)
+
+        rc=0; "$PY" -I mount-links/links.py .els mount-links/idles.rs mount-1223/user.std.in mount-1223/mnt.tar -- mount-links/els.mos mount-links/els.mos.fet mount-links/mos.fet.mos mcp/els-elihu3tz/els-elihu3tz.mos.fet mount-haskell/ElsRuntimeBridge.mos .els/stations/ring_of_alefbet/main/RadixMount_Node.fet.i.mos.shc.ghc || rc=$?
+
+        echo "CHNK|owner|all|links|exit=$rc"
+
+        '
+    - name: port444 and port404 as mounting points (owner 18:44)
+      run: 'PY=$(command -v python3 || command -v python)
+
+        rc=0; "$PY" -I mount-links/ports.py .els || rc=$?
+
+        echo "CHNK|owner|all|ports|exit=$rc"
+
+        '
