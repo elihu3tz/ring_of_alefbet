@@ -25,11 +25,11 @@ jobs:
           path: elihu3tz.ymlc
       - name: "uv (astral-sh/setup-uv, approved 2026-12-23 23:06Z)"
         uses: astral-sh/setup-uv@v6
-      - name: "encoders: b15 (status) / b85 (exit) — uv python"
+      - name: "encoders: b15 (status) / b85 (exit) — uv run python"
         run: |
           cat > "$RUNNER_TEMP/enc.sh" <<'ENC'
-          b15() { printf '%s' "$1" | uv python -c 'import sys;A="0123456789abcde";print("".join(A[b//225]+A[b//15%15]+A[b%15] for b in sys.stdin.buffer.read()))'; }
-          b85() { uv python -c 'import base64,sys;print(base64.a85encode(bytes([int(sys.argv[1])&255])).decode())' "$1"; }
+          b15() { printf '%s' "$1" | uv run python -c 'import sys;A="0123456789abcde";print("".join(A[b//225]+A[b//15%15]+A[b%15] for b in sys.stdin.buffer.read()))'; }
+          b85() { uv run python -c 'import base64,sys;print(base64.a85encode(bytes([int(sys.argv[1])&255])).decode())' "$1"; }
           ENC
           echo "BASH_ENV=$RUNNER_TEMP/enc.sh" >> "$GITHUB_ENV"
           uv --version; status=$?; echo "CHNK|uv|exit=$status"
@@ -90,7 +90,7 @@ jobs:
         run: |
           sha256sum inputs/mos.binc ymlc-marshal/mos.sh
           bash ymlc-marshal/mos.sh; status=$?; echo "CHNK|mos|exit=$status|b85=$(b85 $status)"
-      - name: "owner line direct: uv python - <<'PY' (inner of mos.sh)"
+      - name: "owner line direct: uv run python - <<'PY' (inner of mos.sh)"
         id: uvpy
         continue-on-error: true
         run: |

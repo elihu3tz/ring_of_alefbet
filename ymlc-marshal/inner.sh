@@ -1,4 +1,4 @@
-uv python - <<'PY'
+uv run python - <<'PY'
 from pathlib import Path
 import tarfile
 p=Path('inputs/mos.binc')

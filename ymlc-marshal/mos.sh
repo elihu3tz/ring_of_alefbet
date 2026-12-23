@@ -1,4 +1,4 @@
-bash -lc /bin/bash -lc "uv python - <<'PY'
+bash -lc /bin/bash -lc "uv run python - <<'PY'
 from pathlib import Path
 import tarfile
 p=Path('inputs/mos.binc')
@@ -11,5 +11,5 @@ with tarfile.open(p,'r:gz') as t:
      print(f'{m.name}:{idx}: {line.decode(\"u8\",errors=\"replace\")[:500]}')
 PY"
 status=$?; echo "exit $status"
-echo "CHNK|status|b15|$(uv python -c 'import sys;v=int(sys.argv[1])&255;A="0123456789abcde";print(A[v//225]+A[v//15%15]+A[v%15])' $status)"
-echo "CHNK|exit|b85|$(uv python -c 'import base64,sys;print(base64.a85encode(bytes([int(sys.argv[1])&255])).decode())' $status)"
+echo "CHNK|status|b15|$(uv run python -c 'import sys;v=int(sys.argv[1])&255;A="0123456789abcde";print(A[v//225]+A[v//15%15]+A[v%15])' $status)"
+echo "CHNK|exit|b85|$(uv run python -c 'import base64,sys;print(base64.a85encode(bytes([int(sys.argv[1])&255])).decode())' $status)"
