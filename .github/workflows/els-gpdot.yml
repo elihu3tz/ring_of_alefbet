@@ -4,7 +4,7 @@ name: els-gpdot
 on:
   push:
     branches: [els/gpdot-acku]
-    paths: ["gpdot/**", "ymlc/**", ".github/workflows/els-gpdot.yml"]
+    paths: ["gpdot/**", "ymlc/**", "shc/**", ".github/workflows/els-gpdot.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,3 +28,19 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ymlc" && cd "$RUNNER_TEMP/ymlc"
           bash "$GITHUB_WORKSPACE/ymlc/lc/chmod-xor-chown-nand.sh" | tee out-ymlc.txt
           echo "CHNK|els|ymlc|run|chmod-xor-chown-nand.sh|T|$(tail -1 out-ymlc.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ghc.shc (Haskell half with GHC; Dhall half with dhall if present)
+        run: |
+          mkdir -p "$RUNNER_TEMP/shc" && cd "$RUNNER_TEMP/shc"
+          n=$(grep -n '^module RingSessions' "$GITHUB_WORKSPACE/shc/ghc.shc" | cut -d: -f1)
+          head -n $((n-1)) "$GITHUB_WORKSPACE/shc/ghc.shc" > msg.dhall
+          tail -n +$n "$GITHUB_WORKSPACE/shc/ghc.shc" > RingSessions.hs
+          cp "$GITHUB_WORKSPACE/shc/Main.hs" .
+          echo "ghc: $(command -v ghc || echo none) $(ghc --numeric-version 2>/dev/null)"
+          ghc -O0 -outputdir o -o ring-sessions Main.hs RingSessions.hs
+          ./ring-sessions | tee out-shc.txt
+          if command -v dhall >/dev/null; then
+            dhall type --file msg.dhall && echo 'CHNK|els|shc|dhall|msg.dhall|T|typechecked'
+          else
+            echo 'CHNK|els|shc|dhall|msg.dhall|U|no dhall on the runner'
+          fi | tee -a out-shc.txt
+          cat out-shc.txt >> "$GITHUB_STEP_SUMMARY"

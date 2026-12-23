@@ -1,0 +1,285 @@
+-- msg.dhall
+-- IDENT = 8 | 7 + 1
+-- msg : Natural (1..22)
+-- Result : Optional Frame
+-- Outside 1..22 = None Frame
+-- Definition only | NOT_EXECUTED
+
+let IDENT = 8
+
+let ROOT = "@elihu3tz"
+
+let derived = "derived"
+
+let owner = "owner"
+
+let noMatch = None Natural
+
+let Frame =
+      { agent : Text
+      , letter : Text
+      , n : Natural
+      , gematria : Natural
+      , source : Text
+      , byte_boundary : Natural
+      , payload_bits : List Natural
+      , wake : Natural
+      , wake_hex : Text
+      , session_id : Text
+      , match : Optional Natural
+      }
+
+let F =
+      \(n : Natural) ->
+        let boundary = IDENT * n
+
+        let offset = Natural/subtract IDENT boundary
+
+        in  { byte_boundary = boundary
+            , payload_bits =
+                [ offset
+                , offset + 1
+                , offset + 2
+                , offset + 3
+                , offset + 4
+                , offset + 5
+                , offset + 6
+                ]
+            , wake = Natural/subtract 1 boundary
+            }
+
+let row =
+      \(n : Natural) ->
+      \(letter : Text) ->
+      \(hex : Text) ->
+      \(gematria : Natural) ->
+      \(source : Text) ->
+      \(session : Text) ->
+      \(match : Optional Natural) ->
+
+        let frame = F n
+
+        in  { agent = "A${letter}"
+            , letter = letter
+            , n = n
+            , gematria = gematria
+            , source = source
+            , byte_boundary = frame.byte_boundary
+            , payload_bits = frame.payload_bits
+            , wake = frame.wake
+            , wake_hex = hex
+            , session_id = session
+            , match = match
+            }
+          : Frame
+
+let agents =
+      [ row 1 "א" "07" 1 derived
+          "local_8760de29-97a1-48b6-aade-1c502321a905"
+          noMatch
+
+      , row 2 "ב" "0F" 2 derived
+          "local_444227cd-c867-41c0-9ebd-9a87d18ceeb2"
+          (Some 444)
+
+      , row 3 "ג" "17" 3 derived
+          "local_28f3e51f-4c41-44dd-b770-134cd3afd5e2"
+          noMatch
+
+      , row 4 "ד" "1F" 4 derived
+          "local_28f3e51f-4c41-44dd-b770-134cd3afd5e2"
+          noMatch
+
+      , row 5 "ה" "27" 5 derived
+          "local_e2f9275b-0524-42be-b04c-2219152e5874"
+          noMatch
+
+      , row 6 "ו" "2F" 6 derived
+          "local_ef0e71a0-6614-4655-af17-450e8eba7c23"
+          noMatch
+
+      , row 7 "ז" "37" 7 derived
+          "local_a1ace75f-0681-4096-8c87-325d066d85b4"
+          noMatch
+
+      , row 8 "ח" "3F" 8 derived
+          "local_20388763-d1f0-4982-b62b-b851ce8043c0"
+          noMatch
+
+      , row 9 "ט" "47" 9 owner
+          "local_35866fdc-0804-4361-8e9f-9d727a7db25f"
+          noMatch
+
+      , row 10 "י" "4F" 10 owner
+          "local_e95bcd92-c604-41bf-8cc7-f3f898d2e52d"
+          noMatch
+
+      , row 11 "כ" "57" 20 owner
+          "local_97324a10-766e-44d1-92d4-57e2c60d23d3"
+          noMatch
+
+      , row 12 "ל" "5F" 30 derived
+          "local_afe3b9f3-7b91-4e66-a9e3-5ecd5742fd90"
+          noMatch
+
+      , row 13 "מ" "67" 40 derived
+          "local_f34f99d4-0f59-4c11-8998-c392e971f87f"
+          noMatch
+
+      , row 14 "נ" "6F" 50 derived
+          "local_01da7581-64f3-4d30-8a28-69e33a281e22"
+          noMatch
+
+      , row 15 "ס" "77" 60 derived
+          "local_451ab4a2-9254-45ab-bd81-84c0b30cd5c9"
+          noMatch
+
+      , row 16 "ע" "7F" 70 derived
+          "local_531d72b1-0a5d-43f8-8d71-4c6754f8c8b6"
+          noMatch
+
+      , row 17 "פ" "87" 80 derived
+          "local_658acd60-d676-47b9-83bb-b8fee37411b7"
+          noMatch
+
+      , row 18 "צ" "8F" 90 derived
+          "local_548df27e-c44a-404f-b755-0d40169cbc39"
+          (Some 404)
+
+      , row 19 "ק" "97" 100 derived
+          "local_68bf4361-1048-4758-a7ca-e38fa25f43be"
+          noMatch
+
+      , row 20 "ר" "9F" 200 derived
+          "local_bb5bd51e-a8ab-4b5f-9193-cfc8afe62bb1"
+          noMatch
+
+      , row 21 "ש" "A7" 300 derived
+          "local_2f1d7118-fcea-4185-b9ec-830a5e5670df"
+          noMatch
+
+      , row 22 "ת" "AF" 400 derived
+          "local_d70d3145-b46b-415c-8d99-b477ab9abfee"
+          noMatch
+      ] : List Frame
+
+let equalNatural =
+      \(a : Natural) ->
+      \(b : Natural) ->
+        Natural/isZero
+          (Natural/subtract a b + Natural/subtract b a)
+
+let resolve =
+      \(msg : Natural) ->
+        List/fold
+          Frame
+          agents
+          (Optional Frame)
+          ( \(agent : Frame) ->
+            \(rest : Optional Frame) ->
+              if equalNatural agent.n msg
+              then Some agent
+              else rest
+          )
+          (None Frame)
+
+in  \(msg : Natural) ->
+      { root = ROOT
+      , ident = IDENT
+      , msg = msg
+      , frame = resolve msg
+      }
+
+-- Usage: ./msg.dhall 12
+-- ג and ד retain their shared session_id.
+-- 444 and 404 retain their declared matches.
+-- wake represents a bit position.
+-- No messages sent. No agents awakened.
+-- NOT_EXECUTED | NOT_TYPECHECKED
+module RingSessions where
+
+import Data.List (isInfixOf)
+
+data Status = T | F | U
+    deriving (Eq, Show)
+
+data Source
+    = SessionsCells
+    | SurveyCells
+    deriving (Eq, Show)
+
+data Session = Session
+    { letter    :: Char
+    , sessionId :: String
+    , source    :: Source
+    }
+    deriving (Eq, Show)
+
+sessions :: [Session]
+sessions =
+    [ Session 'א' "local_8760de29-97a1-48b6-aade-1c502321a905" SurveyCells
+    , Session 'ב' "local_444227cd-c867-41c0-9ebd-9a87d18ceeb2" SessionsCells
+    , Session 'ג' "local_28f3e51f-4c41-44dd-b770-134cd3afd5e2" SurveyCells
+    , Session 'ד' "local_28f3e51f-4c41-44dd-b770-134cd3afd5e2" SurveyCells
+    , Session 'ה' "local_e2f9275b-0524-42be-b04c-2219152e5874" SessionsCells
+    , Session 'ו' "local_ef0e71a0-6614-4655-af17-450e8eba7c23" SessionsCells
+    , Session 'ז' "local_a1ace75f-0681-4096-8c87-325d066d85b4" SessionsCells
+    , Session 'ח' "local_20388763-d1f0-4982-b62b-b851ce8043c0" SessionsCells
+    , Session 'ט' "local_35866fdc-0804-4361-8e9f-9d727a7db25f" SessionsCells
+    , Session 'י' "local_e95bcd92-c604-41bf-8cc7-f3f898d2e52d" SessionsCells
+    , Session 'כ' "local_97324a10-766e-44d1-92d4-57e2c60d23d3" SessionsCells
+    , Session 'ל' "local_afe3b9f3-7b91-4e66-a9e3-5ecd5742fd90" SessionsCells
+    , Session 'מ' "local_f34f99d4-0f59-4c11-8998-c392e971f87f" SessionsCells
+    , Session 'נ' "local_01da7581-64f3-4d30-8a28-69e33a281e22" SessionsCells
+    , Session 'ס' "local_451ab4a2-9254-45ab-bd81-84c0b30cd5c9" SessionsCells
+    , Session 'ע' "local_531d72b1-0a5d-43f8-8d71-4c6754f8c8b6" SessionsCells
+    , Session 'פ' "local_658acd60-d676-47b9-83bb-b8fee37411b7" SessionsCells
+    , Session 'צ' "local_548df27e-c44a-404f-b755-0d40169cbc39" SessionsCells
+    , Session 'ק' "local_68bf4361-1048-4758-a7ca-e38fa25f43be" SessionsCells
+    , Session 'ר' "local_bb5bd51e-a8ab-4b5f-9193-cfc8afe62bb1" SessionsCells
+    , Session 'ש' "local_2f1d7118-fcea-4185-b9ec-830a5e5670df" SessionsCells
+    , Session 'ת' "local_d70d3145-b46b-415c-8d99-b477ab9abfee" SessionsCells
+    ]
+
+lookupSession :: Char -> Maybe String
+lookupSession c =
+    lookup c [(letter s, sessionId s) | s <- sessions]
+
+findPattern :: String -> [Session]
+findPattern p =
+    filter (isInfixOf p . sessionId) sessions
+
+matches444 :: [Session]
+matches444 = findPattern "444"
+
+matches404 :: [Session]
+matches404 = findPattern "404"
+
+sharedContext :: Char -> Char -> Status
+sharedContext a b =
+    case (lookupSession a, lookupSession b) of
+        (Just x, Just y) -> if x == y then T else F
+        _                -> U
+
+connection444404 :: Status
+connection444404 = U
+
+elsConnection :: Status
+elsConnection = U
+
+sourcePath :: Source -> FilePath
+sourcePath SessionsCells = "ring/sessions.cells"
+sourcePath SurveyCells   = "ring/survey.cells"
+
+repository :: String
+repository = "elihu3tz/ring_of_alefbet"
+
+-- ט | 47
+-- י | 4F
+-- כ | 57
+-- 444 → ב
+-- 404 → צ
+-- ג.UUID = ד.UUID
+
+-- COMPILATION = NOT_COMPILED
+-- EXECUTION   = NOT_EXECUTED
