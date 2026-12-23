@@ -10,3 +10,7 @@ join=CHNK|<letter>|join|<what came out of combining ≤15 words>|ref=<letter>:<l
 join.ref=at least two lines, from at least two different letters; a join only combines lines already in the cells
 join.k3=T only if every ref line is T; otherwise U
 join.out=same OUT list as fact lines
+clock=UTC                       # one clock for every agent, so lines from different letters can be joined
+clock.local=Asia/Jerusalem 7–9 Oct 2023 = IDT = UTC+3 (06:29 local = 03:29Z)
+time=HH:MMZ (UTC) or HH:MM+03 (local, marked) or U; an unmarked HH:MM has zone U
+join.time=compare times only after converting to UTC
