@@ -1,0 +1,48 @@
+# els-mount-chnk: mount on the owner's CHNK lines (17:55), mount-chnk/mount.chnk.
+# Runner: foldo1's (windows-latest, .els env, Julia calls Rscript), as for the R job of els-mount.
+# Nothing is bound: ports TCP/404, TCP/444, tunnel, binding, execution stay as he wrote them.
+name: els-mount-chnk
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      ELS_ENFORCED: "1"
+      ELS_NAMESPACE: "github.com/elihu3tz"
+      ELS_RUNTIME: "R"
+      ELS_ACCEL: "TPU"
+      ELS_HOST: "Node.jl"
+      ELS_YMLC: "els_namespace.ymlc"
+      BLOCK_UBUNTU: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
+    steps:
+      - name: Enforce .els environment & block Ubuntu (foldo1)
+        shell: pwsh
+        working-directory: .
+        run: |
+          if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+          if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: "mount-chnk\ngate\nmcp" }
+      - name: mount on .els
+        run: |
+          mkdir -p .els/ns .els/entry/gate .els/mcp
+          git ls-remote "https://github.com/elihu3tz/ring_of_alefbet" "refs/heads/@elihu3tz" > .els/ns/HEAD.ref; echo "CHNK|owner|all|mount|NS|@elihu3tz|exit=$?|$(cut -c1-7 .els/ns/HEAD.ref)"
+          cp gate/channel.x .els/entry/gate/channel.x; echo "CHNK|owner|all|mount|ENTRY|gate/channel.x|exit=$?|sha256=$(sha256sum gate/channel.x | cut -c1-64)"
+          cp -r mcp/els-elihu3tz .els/mcp/; echo "CHNK|owner|all|mount|MCP|mcp/els-elihu3tz|exit=$?|files=$(ls .els/mcp/els-elihu3tz | wc -l)"
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
+      - uses: r-lib/actions/setup-r@v2
+      - name: mount-chnk.R via Node.jl
+        run: |
+          rc=0; julia -e 'run(`Rscript mount-chnk/mount-chnk.R .els mount-chnk`)' || rc=$?
+          echo "CHNK|owner|all|mount|R|exit=$rc"

@@ -1,0 +1,9 @@
+CHNK|namespace|@elihu3tz|T
+CHNK|entry|gate/channel.x|T
+CHNK|MCP|server|T
+CHNK|environment|.els|U
+CHNK|port|TCP/404|U
+CHNK|port|TCP/444|U
+CHNK|tunnel|NODE_ADAPTER_TUNNEL_NOT_BOUND
+CHNK|binding|NOT_EXECUTED
+CHNK|execution|NOT_EXECUTED
