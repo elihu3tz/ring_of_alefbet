@@ -1,0 +1,35 @@
+# els-envelope-bash: owner 21:37 "הפעל bash על המעטפת מבחוץ" — bash on the elihu3tz.ymlc envelope from outside,
+# activation only ("לא בקריאה או כתיבה" / "בהפעלה בלבד"): no checkout of it, no file read from it, nothing written to it.
+name: els-envelope-bash
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-envelope/**", ".github/workflows/els-envelope-bash.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      ELS_HOST: "Node.jl"
+      ELS_RUNTIME: "R"
+      BLOCK_UBUNTU: "1"
+      GIT_TERMINAL_PROMPT: "0"
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: mount-envelope }
+      - name: bash on the envelope from outside (refs only)
+        run: |
+          rc=0; bash -c 'git -c credential.helper= ls-remote --symref https://github.com/elihu3tz/elihu3tz.ymlc HEAD refs/heads/@elihu3tz' || rc=$?
+          echo "CHNK|owner|all|envelope|elihu3tz/elihu3tz.ymlc|bash git ls-remote|exit=$rc"
+      - name: owner command with /home/claude -> elihu3tz
+        run: |
+          export ELIHU3TZ="$GITHUB_WORKSPACE/elihu3tz"
+          rc=0; bash elihu3tz.ymlc/mount-envelope/owner-rev.sh || rc=$?
+          echo "CHNK|owner|all|envelope|owner-rev.sh|exit=$rc"
+          [ -d "$ELIHU3TZ" ] && e=0 || e=125; echo "CHNK|owner|all|envelope|ELIHU3TZ=$ELIHU3TZ|dir_exit=$e"
