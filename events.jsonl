@@ -39,3 +39,4 @@
 {"id": "39c486ef554553ec", "ts": "2026-12-23T22:52:06Z", "agent": "ס", "kind": "fire", "task": "ע", "note": "CHNK|ring|ס→ע|15/22"}
 {"id": "9109031988bbc2be", "ts": "2026-12-23T22:52:09Z", "agent": "ע", "kind": "fire", "task": "פ", "note": "CHNK|ring|ע→פ|16/22"}
 {"id": "718f1fb331c074a1", "ts": "2026-12-23T22:52:11Z", "agent": "פ", "kind": "fire", "task": "צ", "note": "CHNK|ring|פ→צ|17/22"}
+{"id": "4512d5452061835c", "ts": "2026-12-23T22:52:13Z", "agent": "צ", "kind": "fire", "task": "ק", "note": "CHNK|ring|צ→ק|18/22"}
