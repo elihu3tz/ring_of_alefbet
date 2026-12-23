@@ -1,0 +1,56 @@
+# els-node-launcher: owner's ELS Node.jl Launcher (18:53, unchanged), "חפש כאן והרץ .els".
+# Runner: foldo1's (windows-latest, .els env); els-label jobs only queue.
+name: els-node-launcher
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-launcher/**", ".github/workflows/els-node-launcher.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      ELS_ENFORCED: "1"
+      ELS_NAMESPACE: "github.com/elihu3tz"
+      ELS_RUNTIME: "R"
+      ELS_ACCEL: "TPU"
+      ELS_HOST: "Node.jl"
+      ELS_YMLC: "els_namespace.ymlc"
+      BLOCK_UBUNTU: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
+    steps:
+      - name: Enforce .els environment & block Ubuntu (foldo1)
+        shell: pwsh
+        working-directory: .
+        run: |
+          if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+          if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
+      - uses: r-lib/actions/setup-r@v2
+      - name: search for els_runtime_bridge.*
+        run: |
+          n=$(find . -path ./.git -prune -o -type f -iname 'els_runtime_bridge*' -print | tee /dev/stderr | wc -l)
+          echo "CHNK|owner|all|launcher|search|els_runtime_bridge.*|found=$n"
+          PY=$(command -v python3 || command -v python)
+          "$PY" -I mount-haskell/mos.py unpack mount-haskell/ElsRuntimeBridge.mos .els/mos/ElsRuntimeBridge > /dev/null
+      - name: julia launcher (cwd mount-launcher)
+        working-directory: elihu3tz.ymlc/mount-launcher
+        run: |
+          rc=0; julia els_node_launcher.jl || rc=$?
+          echo "CHNK|owner|all|launcher|cwd=mount-launcher|exit=$rc"
+      - name: julia launcher (cwd .els/mos/ElsRuntimeBridge, the bridge .mos)
+        working-directory: elihu3tz.ymlc/.els/mos/ElsRuntimeBridge
+        run: |
+          rc=0; julia "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-launcher/els_node_launcher.jl" || rc=$?
+          echo "CHNK|owner|all|launcher|cwd=.els/mos/ElsRuntimeBridge|exit=$rc"
