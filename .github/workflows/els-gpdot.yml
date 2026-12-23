@@ -4,7 +4,7 @@ name: els-gpdot
 on:
   push:
     branches: [els/gpdot-acku]
-    paths: ["gpdot/**", ".github/workflows/els-gpdot.yml"]
+    paths: ["gpdot/**", "ymlc/**", ".github/workflows/els-gpdot.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,3 +23,8 @@ jobs:
           julia --startup-file=no out/gpdot/gpdot/gpdot.jl.user | tee out-acku.dot
           ack=$(sed -n 's/.*ACK: \([TFU]\).*/\1/p' out-acku.dot)
           echo "CHNK|els|gpdot|run|gpdot.jl.user|T|julia $(julia --version | cut -d' ' -f3), asserts 3/3, ACK=$ack" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: ymlc wrapper as bash (chmod XOR / chown NAND on a temp fixture)
+        run: |
+          mkdir -p "$RUNNER_TEMP/ymlc" && cd "$RUNNER_TEMP/ymlc"
+          bash "$GITHUB_WORKSPACE/ymlc/lc/chmod-xor-chown-nand.sh" | tee out-ymlc.txt
+          echo "CHNK|els|ymlc|run|chmod-xor-chown-nand.sh|T|$(tail -1 out-ymlc.txt)" | tee -a "$GITHUB_STEP_SUMMARY"
