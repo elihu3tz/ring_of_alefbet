@@ -24,3 +24,4 @@
 {"id": "6e0fa09ace74b312", "ts": "2026-12-23T22:51:30Z", "agent": "א", "kind": "fire", "task": "ב", "note": "CHNK|ring|א→ב|1/22"}
 {"id": "04f20b635933214a", "ts": "2026-12-23T22:51:33Z", "agent": "ב", "kind": "fire", "task": "ג", "note": "CHNK|ring|ב→ג|2/22"}
 {"id": "e1175e2723bfbc46", "ts": "2026-12-23T22:51:35Z", "agent": "ג", "kind": "fire", "task": "ד", "note": "CHNK|ring|ג→ד|3/22"}
+{"id": "8ce39290a26923f1", "ts": "2026-12-23T22:51:38Z", "agent": "ד", "kind": "fire", "task": "ה", "note": "CHNK|ring|ד→ה|4/22"}
