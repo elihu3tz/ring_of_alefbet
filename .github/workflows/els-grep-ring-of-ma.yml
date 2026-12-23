@@ -1,0 +1,48 @@
+# els-grep-ring-of-ma: owner 22:54 "תריץ על כל הענפים": his git grep over every branch of elihu3tz/ring-of-ma.
+# Read-only on ring-of-ma (fetch into an empty repo, no checkout, nothing pushed). Runner: foldo1's (windows-latest, .els).
+name: els-grep-ring-of-ma
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-grep/**", ".github/workflows/els-grep-ring-of-ma.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      ELS_HOST: "Node.jl"
+      ELS_RUNTIME: "R"
+      BLOCK_UBUNTU: "1"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: mount-grep }
+      - name: fetch every branch of ring-of-ma into refs/remotes/origin
+        run: |
+          git init -q rom && cd rom
+          git remote add origin https://github.com/elihu3tz/ring-of-ma
+          rc=0; git fetch -q --depth 1 origin '+refs/heads/*:refs/remotes/origin/*' || rc=$?
+          echo "CHNK|owner|all|grep|ring-of-ma|fetch_exit=$rc|refs=$(git for-each-ref --format='%(refname)' refs/remotes/origin | wc -l)"
+          git ls-remote --heads origin | wc -l | sed 's/^/CHNK|owner|all|grep|ring-of-ma|ls-remote heads=/'
+      - name: owner command, as written
+        working-directory: rom
+        run: |
+          rc=0; bash "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-grep/owner-grep.sh" || rc=$?
+          echo "CHNK|owner|all|grep|owner command|script_exit=$rc"
+      - name: uncut hits with git grep's own exit
+        working-directory: rom
+        run: |
+          rc=0; git grep -nE 'asdk_app_sites|link_6b2ad80b|els_status' $(git for-each-ref --format='%(refname)' refs/remotes/origin) > ../hits.txt 2> ../grep.err || rc=$?
+          echo "CHNK|owner|all|grep|git_grep_exit=$rc|hits=$(wc -l < ../hits.txt)"
+          cut -c1-300 ../hits.txt
+          cut -d: -f1 ../hits.txt | sort | uniq -c | sed 's/^/CHNK|owner|all|grep|per-ref|/'
+          head -5 ../grep.err
