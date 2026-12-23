@@ -1,0 +1,38 @@
+.WRITING: YMLC
+
+ENGINE: TICK
+RUNNER: tick.py
+
+SOURCE:
+  remote: origin
+  branch: state
+  file: ring.cells
+  match: "by=clock"
+  stamp: "utc="
+
+TRIGGER:
+  kind: DIFF
+  last: "2026-12-23T18:17:57Z"
+  compare: "stamp(tail(match(file))) > last"
+  poll_seconds: 60
+  max_polls: 35
+
+ON_TICK:
+  diff: "origin/state~1..origin/state"
+  emit: out/
+  record:
+    - line
+    - stamp
+    - commit
+    - stat
+    - changes
+  advance_last: T
+
+ON_TIMEOUT:
+  emit: F
+  exit: 1
+
+K3:
+  NEW: T
+  NONE: F
+  FETCH_FAILED: U
