@@ -22,7 +22,7 @@ for line in open(decks, encoding="utf-8"):
     line = line.strip()
     if not line: continue
     repo, ref, path, b = line.split("|")
-    chnk.append("CHNK|deck.gl|%s@%s:%s|blob=%s|link=utc-clock.mos|T" % (repo, ref, path, b))
+    chnk.append("CHNK|deck.gl|%s@%s:%s|blob=%s|link=utc-clock.mos" % (repo, ref, path, b))
 clipy = {"schema": "ring-of-ma/clipy/1", "version": "0.1.0", "source": "user-handshake", "target": ["@elihu3tz"],
          "state": "PROPOSED", "root": "@elihu3tz", "environment": ".els",
          "view": {"format": "clipy JSON UTF-8", "observer": "user-handshake", "fields": ["chnk", "clock", "deck.gl"]},
