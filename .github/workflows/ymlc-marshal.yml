@@ -23,6 +23,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: elihu3tz.ymlc
+      - name: "uv (astral-sh/setup-uv, approved 2026-12-23 23:06Z)"
+        uses: astral-sh/setup-uv@v6
       - name: "encoders: b15 (status) / b85 (exit) — uv run python"
         run: |
           cat > "$RUNNER_TEMP/enc.sh" <<'ENC'
