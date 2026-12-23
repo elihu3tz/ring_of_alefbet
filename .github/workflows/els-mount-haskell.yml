@@ -1,7 +1,8 @@
 # els-mount-haskell: the owner's ELS Runtime Bridge (18:34, runghc) after the mount, on foldo1's runner.
 # File saved byte for byte from his message: mount-haskell/ElsRuntimeBridge.hs
+# 18:36 owner: "עטוף ב.mos ותתאם סביבת els וRuntime R בNode.jl בfoldo1 / חבר לריפו": mount-haskell/ElsRuntimeBridge.mos (MOS1), Node.jl runs bridge.R runs runghc.
 name: els-mount-haskell
-on:
+true:
   workflow_dispatch:
   push:
     branches:
@@ -105,5 +106,29 @@ jobs:
         rc=0; runghc mount-haskell/ElsRuntimeBridge.hs || rc=$?
 
         echo "CHNK|owner|all|haskell|runghc|exit=$rc"
+
+        '
+    - name: Setup Julia (Node.jl host)
+      uses: julia-actions/setup-julia@v2
+      with:
+        version: '1'
+    - name: Setup R (runtime)
+      uses: r-lib/actions/setup-r@v2
+    - name: unpack ElsRuntimeBridge.mos onto .els
+      run: 'PY=$(command -v python3 || command -v python)
+
+        echo "CHNK|owner|all|mos|file|sha256=$(sha256sum mount-haskell/ElsRuntimeBridge.mos | cut -c1-64)"
+
+        "$PY" -I mount-haskell/mos.py unpack mount-haskell/ElsRuntimeBridge.mos .els/mos/ElsRuntimeBridge
+
+        rc=0; cmp .els/mos/ElsRuntimeBridge/ElsRuntimeBridge.hs mount-haskell/ElsRuntimeBridge.hs || rc=$?
+
+        echo "CHNK|owner|all|mos|hs_eq_checkout|exit=$rc"
+
+        '
+    - name: Node.jl -> R -> runghc (from the .mos)
+      run: 'rc=0; julia .els/mos/ElsRuntimeBridge/Node.jl .els/mos/ElsRuntimeBridge || rc=$?
+
+        echo "CHNK|owner|all|mos|Node.jl|exit=$rc"
 
         '
