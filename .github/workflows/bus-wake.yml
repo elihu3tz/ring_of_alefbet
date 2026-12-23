@@ -1,0 +1,93 @@
+name: bus-wake
+# Wake by logic, not by time.
+# A push to agents/bus that adds FIRE events wakes only the letters that bus.py's who_wakes()
+# picks for them (default: the FIRE's addressee; '*' = every letter but the sender).
+# That rule's status is F until Elihu defines it; it may later come from the handshake channel.
+# This file has to live on agents/bus itself: GitHub reads a push workflow from the pushed branch.
+on:
+  push:
+    branches: [agents/bus]
+    paths: [events.jsonl]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "file or empty"
+        default: file
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    # Loop guards:
+    # 1. a push made with GITHUB_TOKEN (the wake's own ECHO commits) starts no new workflow run;
+    # 2. a push by the Actions bot is skipped here as well;
+    # 3. wake-plan counts only FIRE, so a push that adds only ECHO plans no letter.
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    outputs:
+      letters: ${{ steps.p.outputs.letters }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/bus
+          fetch-depth: 0
+      - id: p
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            L=$(python3 -I bus.py wake-plan --before "$BEFORE" --after "$AFTER")
+          else
+            # manual run: wake only letters that still have a FIRE waiting for their echo
+            L=$(python3 -I bus.py wake-plan --pending)
+          fi
+          echo "letters=$L" >> "$GITHUB_OUTPUT"
+          echo "CHNK|bus|wake-plan|$EVENT|$L" >> "$GITHUB_STEP_SUMMARY"
+
+  wake:
+    needs: plan
+    if: needs.plan.outputs.letters != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        letter: ${{ fromJSON(needs.plan.outputs.letters) }}
+    env:
+      BUS_MODE: ${{ inputs.mode || 'file' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/bus
+          fetch-depth: 0
+      - name: status
+        run: python3 -I bus.py status --from "${{ matrix.letter }}"
+      - name: tick (the letter's ECHO commit is the trace of this wake)
+        run: |
+          out=$(python3 -I bus.py tick --from "${{ matrix.letter }}")
+          echo "$out"
+          echo "CHNK|bus|wake|${{ matrix.letter }}|$out" >> "$GITHUB_STEP_SUMMARY"
+
+  relay:
+    needs: [plan, wake]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    env:
+      PARDES_BUS_TOKEN: ${{ secrets.PARDES_BUS_TOKEN }}
+      BUS_MODE: ${{ inputs.mode || 'file' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents/bus
+          fetch-depth: 0
+      - name: relay with pardes
+        run: |
+          if [ -z "$PARDES_BUS_TOKEN" ]; then
+            echo "CHNK|bus|relay|pardes|PARDES_BUS_TOKEN=U" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git remote add pardes "https://x-access-token:${PARDES_BUS_TOKEN}@github.com/elihu3tz/pardes"
+          out=$(python3 -I bus.py relay --peer pardes)
+          echo "CHNK|bus|relay|pardes|$out" >> "$GITHUB_STEP_SUMMARY"
