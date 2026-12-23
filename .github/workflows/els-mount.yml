@@ -87,6 +87,10 @@ jobs:
       ELS_HOST: "Node.jl"
       ELS_YMLC: "els_namespace.ymlc"
       BLOCK_UBUNTU: "1"
+      # ':' in a path is invalid on NTFS; lets checkout read the tree, sparse checkout leaves those paths out
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
     defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
     steps:
       - name: Enforce .els environment & block Ubuntu (foldo1)
