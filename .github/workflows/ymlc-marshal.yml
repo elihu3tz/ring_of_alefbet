@@ -1,0 +1,81 @@
+# ymlc-marshal — owner's m.sh block (2026-12-23 20:19Z) run as given in the ymlc root, then namespace vs ymlc listing.
+# Read-only: no git writes. Same root/cwd as ymlc.yml; runs-on ubuntu-latest because ymlc.yml (runs-on els) stays queued.
+name: ymlc-marshal
+on:
+  push:
+    branches: [claude/project-thread-awssrt]
+    paths: [".github/workflows/ymlc-marshal.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  marshal:
+    runs-on: ubuntu-latest
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: github.com/elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: bash --noprofile --norc {0}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+      - name: root / cwd / namespace
+        run: |
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+      - name: "owner command: m.sh (as given)"
+        id: msh
+        continue-on-error: true
+        run: |
+          cd /tmp && cat > m.sh <<'EOF'
+          printf '%s\n' \
+            '[MARSHAL.VERIFY]' \
+            'root=@elihu3tz' \
+            'artifact=metadata.std.in' \
+            'unit=uint8[int8]' \
+            'ident=8' \
+            'encoding=UTF-8' \
+            'bytes=1740' \
+            'lines=62' \
+            'sha1=6178d42e2d40ffdfe97ae45ccf959482c9a22b64' \
+            'stdin_fd=0' \
+            'roundtrip=T' \
+            'INI_parse=T' \
+            'source_sha1=U' \
+            'source_read=F' \
+            'clone=F' \
+            'git_write=F' \
+            'mount_attempted=F' \
+            'mount_success=U' \
+            'execution=NOT_EXECUTED' \
+            '[MARSHAL.END]'
+          EOF
+          sh m.sh > m.out; echo "exit $?"; wc -lc m.out; sha1sum m.out | cut -d' ' -f1; LC_ALL=C grep -c '[^ -~]' m.out; (command -v dash >/dev/null && dash m.sh | cmp - m.out && echo dash-same); ls /mnt/user-data/uploads | grep -i 'metadata' | head
+          echo "CHNK|msh|last_exit=$?"
+      - name: "m.out (raw)"
+        continue-on-error: true
+        run: cat /tmp/m.out; echo "---"; sha1sum /tmp/m.sh /tmp/m.out
+      - name: "namespace elihu3tz/* vs ymlc"
+        id: nsdiff
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "users/$NAMESPACE/repos?per_page=100&type=owner" --jq '.[].full_name' | LC_ALL=C sort -u > "$RUNNER_TEMP/namespace.txt"; echo "CHNK|namespace.list|exit=${PIPESTATUS[0]}"
+          grep -ohE "$NAMESPACE/[A-Za-z0-9._*-]+" .ymlc letters.ymlc ymlc/* .github/workflows/ymlc.yml 2>/dev/null | sed 's/[.]$//' | LC_ALL=C sort -u > "$RUNNER_TEMP/ymlc.txt"
+          echo "== namespace ($(wc -l < "$RUNNER_TEMP/namespace.txt"))"; cat "$RUNNER_TEMP/namespace.txt"
+          echo "== ymlc refs ($(wc -l < "$RUNNER_TEMP/ymlc.txt"))"; cat "$RUNNER_TEMP/ymlc.txt"
+          echo "== diff namespace ymlc"; diff "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"; echo "CHNK|diff|exit=$?"
+          echo "== comm -23 (namespace only)"; LC_ALL=C comm -23 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
+          echo "== comm -13 (ymlc only)"; LC_ALL=C comm -13 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
+          echo "== comm -12 (both)"; LC_ALL=C comm -12 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
+      - name: CHNK
+        if: always()
+        run: |
+          echo "CHNK|step|msh|${{ steps.msh.outcome }}"
+          echo "CHNK|step|nsdiff|${{ steps.nsdiff.outcome }}"
