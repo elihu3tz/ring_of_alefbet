@@ -10,6 +10,8 @@
 name: els-mount
 on:
   workflow_dispatch:
+    inputs:
+      only_r: { description: "R job only (owner 17:53)", type: boolean, default: false }
   push:
     branches: [chunkic]
     paths: ["mount-1223/**", ".github/workflows/els-mount.yml"]
@@ -17,6 +19,7 @@ permissions:
   contents: read
 jobs:
   els:
+    if: ${{ !inputs.only_r }}
     runs-on: els
     env: { ROOT: "@elihu3tz", NS: elihu3tz }
     defaults: { run: { working-directory: elihu3tz.ymlc } }
