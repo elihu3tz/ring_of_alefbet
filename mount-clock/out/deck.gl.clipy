@@ -18,8 +18,8 @@
     ]
   },
   "clock": {
-    "utc": "2026-12-23T19:06:47Z",
-    "u8": "323032362d31322d32335431393a30363a34375a",
+    "utc": "2026-12-23T19:08:07Z",
+    "u8": "323032362d31322d32335431393a30383a30375a",
     "int8": [
       50,
       48,
@@ -36,14 +36,14 @@
       57,
       58,
       48,
-      54,
+      56,
       58,
-      52,
+      48,
       55,
       90
     ],
     "mos": "utc-clock.mos",
-    "mos_sha256": "f19c54cba171c689791b604d436be0170b38c295145d5978ad0b4c2d55f9d869"
+    "mos_sha256": "7bd595bbe765af4a4d72ea5be8c20f3e06edb75fe8fb31bc38652bb88132c9a9"
   },
   "deck.gl": [
     {
@@ -60,10 +60,10 @@
     }
   ],
   "chnk": [
-    "CHNK|clock|utc|2026-12-23T19:06:47Z|u8[20]|blob=d9a74f4404537e11b5bac87d3f18c1e2f7ea9238",
-    "CHNK|clock|mos|utc-clock.mos|sha256=f19c54cba171c689791b604d436be0170b38c295145d5978ad0b4c2d55f9d869",
-    "CHNK|deck.gl|elihu3tz/foldo1@@elihu3tz:bindings/pydeck-carto/examples/notebooks/carto_layer.ipycnb|blob=afa748519683432b5eb921415ea58897f374029d|link=utc-clock.mos|T",
-    "CHNK|deck.gl|elihu3tz/ring-map@main:source/saved/סידור בגיטהאב.txt|blob=fa0750d3c602cfe32e3c803048a13e3ad412ce73|link=utc-clock.mos|T"
+    "CHNK|clock|utc|2026-12-23T19:08:07Z|u8[20]|blob=3d1a57e6ea58391f669a9df4ecfaf53425b6745c",
+    "CHNK|clock|mos|utc-clock.mos|sha256=7bd595bbe765af4a4d72ea5be8c20f3e06edb75fe8fb31bc38652bb88132c9a9",
+    "CHNK|deck.gl|elihu3tz/foldo1@@elihu3tz:bindings/pydeck-carto/examples/notebooks/carto_layer.ipycnb|blob=afa748519683432b5eb921415ea58897f374029d|link=utc-clock.mos",
+    "CHNK|deck.gl|elihu3tz/ring-map@main:source/saved/סידור בגיטהאב.txt|blob=fa0750d3c602cfe32e3c803048a13e3ad412ce73|link=utc-clock.mos"
   ],
   "actual_access_changes": false
 }
