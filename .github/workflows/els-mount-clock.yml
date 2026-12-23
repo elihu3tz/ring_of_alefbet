@@ -1,0 +1,73 @@
+# els-mount-clock: owner 19:04, UTC clock in u8[int8] wrapped in .mos, every deck.gl part linked to it in .clipy.
+# Runner: foldo1's (windows-latest, .els). The outputs are committed to chunkic mount-clock/out/.
+name: els-mount-clock
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-clock/*.py", "mount-clock/deck.gl.list", ".github/workflows/els-mount-clock.yml"]
+permissions:
+  contents: write
+concurrency: { group: els-mount-clock, cancel-in-progress: false }
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      ELS_ENFORCED: "1"
+      ELS_NAMESPACE: "github.com/elihu3tz"
+      ELS_RUNTIME: "R"
+      ELS_ACCEL: "TPU"
+      ELS_HOST: "Node.jl"
+      ELS_YMLC: "els_namespace.ymlc"
+      BLOCK_UBUNTU: "1"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
+    steps:
+      - name: Enforce .els environment & block Ubuntu (foldo1)
+        shell: pwsh
+        working-directory: .
+        run: |
+          if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+          if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: mount-clock }
+      - name: deck.gl foldo1
+        uses: actions/checkout@v4
+        with:
+          repository: elihu3tz/foldo1
+          ref: "@elihu3tz"
+          path: elihu3tz.ymlc/.els/deck.gl/foldo1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /bindings/pydeck-carto/examples/notebooks/carto_layer.ipycnb
+      - name: deck.gl ring-map
+        uses: actions/checkout@v4
+        with:
+          repository: elihu3tz/ring-map
+          ref: main
+          path: elihu3tz.ymlc/.els/deck.gl/ring-map
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /source/saved/
+      - name: UTC clock -> u8[int8] -> .mos, deck.gl -> .clipy
+        run: |
+          utc=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          PY=$(command -v python3 || command -v python)
+          rc=0; "$PY" -I mount-clock/clock.py mount-clock/out "$utc" mount-clock/deck.gl.list || rc=$?
+          echo "CHNK|owner|all|clock|exit=$rc"
+          while IFS='|' read -r repo ref path blob; do
+            name=${repo#elihu3tz/}; f=".els/deck.gl/$name/$path"
+            if [ -f "$f" ]; then h=$(git -c core.autocrlf=false hash-object --no-filters "$f"); else h=missing; fi
+            e=125; [ "$h" = "$blob" ] && e=0
+            echo "CHNK|owner|all|clock|deck.gl|$repo:$path|blob_on_runner=$h|blob_exit=$e"
+          done < mount-clock/deck.gl.list
+      - name: commit mount-clock/out to chunkic
+        run: |
+          git config user.name elihu3tz; git config user.email elihu3tz@users.noreply.github.com
+          git add mount-clock/out
+          git commit -q -m "mount-clock/out: UTC clock $(cat mount-clock/out/clock.u8) in u8[int8], utc-clock.mos, deck.gl.clipy (owner 19:04)"
+          for i in 1 2 3; do git pull -q --rebase origin chunkic && git push -q origin HEAD:chunkic && break; sleep 3; done
+          echo "CHNK|owner|all|clock|push|$(git rev-parse --short HEAD)|exit=$?"
