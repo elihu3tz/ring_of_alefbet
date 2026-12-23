@@ -4,7 +4,7 @@ name: core-check
 on:
   push:
     branches: [core/ymlc.pack]
-    paths: ["CORE.cells", "exp710/cells/**", "tools/core-check.R", ".github/workflows/core-check.yml"]
+    paths: [".els/ymlc.pack/**", "CORE.cells", "exp710/cells/**", "tools/core-check.R", ".github/workflows/core-check.yml"]
   workflow_dispatch:
   repository_dispatch:
     types: [ipycnb-activation]
@@ -22,6 +22,21 @@ jobs:
       - uses: actions/checkout@v4
       - name: R runtime
         run: command -v Rscript || (sudo apt-get update -q && sudo apt-get install -y -q r-base-core); Rscript --version
+      - name: ymlc.pack envelope
+        run: |
+          E=.els/ymlc.pack; set -o pipefail
+          head=$(cat $E/ymlc.pack.head); magic=$(head -c 4 $E/ymlc.pack)
+          trailer=$(tail -c 20 $E/ymlc.pack | od -An -tx1 | tr -d ' \n'); body=$(head -c -20 $E/ymlc.pack | sha1sum | cut -c1-40)
+          git init -q --bare /tmp/ymlc.git && git -C /tmp/ymlc.git index-pack --stdin < $E/ymlc.pack > /dev/null
+          objs=$(git -C /tmp/ymlc.git cat-file --batch-all-objects --batch-check | wc -l)
+          has=$(git -C /tmp/ymlc.git cat-file -t $head 2>/dev/null || echo none)
+          v=$(git -C /tmp/ymlc.git show $head:verdict.txt | cut -d' ' -f1-2)
+          { echo "CHNK|ymlc|magic|$magic"
+            echo "CHNK|ymlc|trailer|$([ "$trailer" = "$body" ] && echo T || echo F)"
+            echo "CHNK|ymlc|objects|$objs"
+            echo "CHNK|ymlc|HEAD|${head::7}|$has"
+            echo "CHNK|ymlc|verdict|$v"; } | tee ymlc.chnk
+          [ "$magic" = PACK ] && [ "$trailer" = "$body" ] && [ "$has" = commit ]
       - name: core-check.R (UTC)
         run: |
           echo "CHNK|core-check|activation|$ACTIVATION|els=$ELS|root=$ROOT|sha=${GITHUB_SHA::7}"
@@ -30,9 +45,11 @@ jobs:
       - name: Summary
         if: always()
         run: |
-          { echo '```'; cat core-check.chnk 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo '```'; cat ymlc.chnk core-check.chnk 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: core-check
-          path: core-check.chnk
+          path: |
+            ymlc.chnk
+            core-check.chnk
