@@ -72,6 +72,8 @@ jobs:
           cd /mnt/elihu3tz
           rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
           echo "exit=$rc"
+          rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+          echo "v2 exit=$rc"
   r:
     runs-on: windows-latest
     env:
@@ -152,3 +154,5 @@ jobs:
           cd /mnt/elihu3tz
           rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
           echo "exit=$rc"
+          rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+          echo "v2 exit=$rc"
