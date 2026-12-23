@@ -2,7 +2,7 @@
 # File saved byte for byte from his message: mount-haskell/ElsRuntimeBridge.hs
 # 18:36 owner: "עטוף ב.mos ותתאם סביבת els וRuntime R בNode.jl בfoldo1 / חבר לריפו": mount-haskell/ElsRuntimeBridge.mos (MOS1), Node.jl runs bridge.R runs runghc.
 name: els-mount-haskell
-true:
+on:
   workflow_dispatch:
   push:
     branches:
