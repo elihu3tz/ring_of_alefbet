@@ -60,8 +60,18 @@ jobs:
       - name: elsmount (go)
         working-directory: elihu3tz.ymlc/mount-1223
         run: |
-          go run ./cmd/elsmount ../.els < ../.els/names.txt
-          echo "CHNK|owner|all|mount|GO|exit=$?"
+          rc=0; go run ./cmd/elsmount ../.els < ../.els/names.txt | tee ../.els/elsmount.out || rc=$?
+          echo "CHNK|owner|all|mount|GO|exit=$rc"
+      - name: check out5/root (owner 17:48)
+        run: |
+          PY=$(command -v python3 || command -v python)
+          mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+          [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+          grep -a '|root|' .els/elsmount.out > /mnt/elihu3tz/out5/root
+          echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+          cd /mnt/elihu3tz
+          rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+          echo "exit=$rc"
   r:
     runs-on: windows-latest
     env:
@@ -86,7 +96,7 @@ jobs:
           Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
       - name: "@elihu3tz"
         uses: actions/checkout@v4
-        with: { ref: chunkic, path: elihu3tz.ymlc }
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: mount-1223 }
       - name: station foldo1
         uses: actions/checkout@v4
         with: { repository: elihu3tz/foldo1, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/foldo1 }
@@ -95,7 +105,14 @@ jobs:
         with: { repository: elihu3tz/ring-of-ma, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring-of-ma }
       - name: station ring_of_alefbet
         uses: actions/checkout@v4
-        with: { repository: elihu3tz/ring_of_alefbet, ref: "@elihu3tz", path: elihu3tz.ymlc/.els/stations/ring_of_alefbet }
+        with:
+          repository: elihu3tz/ring_of_alefbet
+          ref: "@elihu3tz"
+          path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*:*
       - name: namespace listing
         shell: pwsh
         run: |
@@ -115,8 +132,23 @@ jobs:
         with: { version: "1" }
       - name: Setup R (runtime)
         uses: r-lib/actions/setup-r@v2
-      - name: mount.R via Node.jl
-        shell: pwsh
+      - name: mount user.std.in + mnt.tar
         run: |
-          julia -e 'run(`Rscript --version`); run(`Rscript mount-1223/mount.R .els mount-1223`)'
-          Write-Host "CHNK|owner|all|mount|R|exit=$LASTEXITCODE"
+          for t in user.std.in mnt.tar; do
+            mkdir -p ".els/mount/$t"; tar -xf "mount-1223/$t" -C ".els/mount/$t"; rc=$?
+            echo "CHNK|owner|all|mount|TAR|$t|exit=$rc"
+          done
+      - name: mount.R via Node.jl
+        run: |
+          rc=0; julia -e 'run(`Rscript --version`); run(`Rscript mount-1223/mount.R .els mount-1223`)' | tee .els/mountR.out || rc=$?
+          echo "CHNK|owner|all|mount|R|exit=$rc"
+      - name: check out5/root (owner 17:48)
+        run: |
+          PY=$(command -v python3 || command -v python)
+          mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+          [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+          grep -a '|root|' .els/mountR.out > /mnt/elihu3tz/out5/root
+          echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+          cd /mnt/elihu3tz
+          rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+          echo "exit=$rc"
