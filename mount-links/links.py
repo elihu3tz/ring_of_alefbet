@@ -2,6 +2,7 @@
 # owner 18:42: md5 per link (else sha3 with sha1 before it), sha2 per connected pair,
 # sha1 over a cycle, then sha256 with the complete mount.
 # Usage: links.py <els dir> <idles.rs> <mount file>... -- <mos file>...
+import sys; sys.stdout.reconfigure(encoding="utf-8")
 import hashlib, os, re, sys, zlib
 a = sys.argv[1:]; els, idles_rs = a[0], a[1]; k = a.index("--")
 mount, mos = a[2:k], a[k + 1:]

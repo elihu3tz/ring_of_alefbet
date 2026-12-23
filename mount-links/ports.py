@@ -2,6 +2,7 @@
 # For each port: mounting point dir; TCP to github.com:<port> (channel.x uses github.com:444);
 # git ls-remote over it (as channel.x, 24 s); local: serve <els> on 127.0.0.1:<port>
 # (<host> of srcAsdk is undefined, 127.0.0.1 is this run's choice) and GET /gate/channel.x.
+import sys; sys.stdout.reconfigure(encoding="utf-8")
 import hashlib, http.server, os, socket, subprocess, sys, threading, urllib.request, functools
 els = sys.argv[1]
 want = hashlib.sha256(open(os.path.join(els, "gate", "channel.x"), "rb").read()).hexdigest()
