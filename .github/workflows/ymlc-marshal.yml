@@ -1,5 +1,5 @@
 # ymlc-marshal — owner's m.sh block (2026-12-23 20:19Z) run as given in the ymlc root, then namespace vs ymlc listing.
-# Read-only: no git writes. Same root/cwd as ymlc.yml; runs-on ubuntu-latest because ymlc.yml (runs-on els) stays queued.
+# Read-only: no git writes. status -> base15 (B15 alphabet 0-9a-e, 3 digits/byte, pardes verify_ymlc.py); exit -> base85 (ascii85, one u8 byte). Same root/cwd as ymlc.yml; runs-on ubuntu-latest because ymlc.yml (runs-on els) stays queued.
 name: ymlc-marshal
 on:
   push:
@@ -23,6 +23,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: elihu3tz.ymlc
+      - name: "encoders: b15 (status) / b85 (exit) — uv run python"
+        run: |
+          cat > "$RUNNER_TEMP/enc.sh" <<'ENC'
+          b15() { printf '%s' "$1" | uv run --no-project python -c 'import sys;A="0123456789abcde";print("".join(A[b//225]+A[b//15%15]+A[b%15] for b in sys.stdin.buffer.read()))'; }
+          b85() { uv run --no-project python -c 'import base64,sys;print(base64.a85encode(bytes([int(sys.argv[1])&255])).decode())' "$1"; }
+          ENC
+          echo "BASH_ENV=$RUNNER_TEMP/enc.sh" >> "$GITHUB_ENV"
+          uv --version; status=$?; echo "CHNK|uv|exit=$status"
       - name: root / cwd / namespace
         run: |
           echo "CHNK|root|$ROOT"
@@ -39,7 +47,7 @@ jobs:
             'artifact=metadata.std.in' \
             'unit=uint8[int8]' \
             'ident=8' \
-            'encoding=UTF-8' \
+            'encoding=u8[int8]' \
             'bytes=1740' \
             'lines=62' \
             'sha1=6178d42e2d40ffdfe97ae45ccf959482c9a22b64' \
@@ -55,8 +63,8 @@ jobs:
             'execution=NOT_EXECUTED' \
             '[MARSHAL.END]'
           EOF
-          sh m.sh > m.out; echo "exit $?"; wc -lc m.out; sha1sum m.out | cut -d' ' -f1; LC_ALL=C grep -c '[^ -~]' m.out; (command -v dash >/dev/null && dash m.sh | cmp - m.out && echo dash-same); ls /mnt/user-data/uploads | grep -i 'metadata' | head
-          echo "CHNK|msh|last_exit=$?"
+          sh m.sh > m.out; status=$?; echo "exit $status"; echo "CHNK|exit|b85|$(b85 $status)"; wc -lc m.out; sha1sum m.out | cut -d' ' -f1; LC_ALL=C grep -c '[^ -~]' m.out; (command -v dash >/dev/null && dash m.sh | cmp - m.out && echo dash-same); ls /mnt/user-data/uploads | grep -i 'metadata' | head
+          status=$?; echo "CHNK|msh|last_exit=$status|b85=$(b85 $status)"
       - name: "m.out (raw)"
         continue-on-error: true
         run: cat /tmp/m.out; echo "---"; sha1sum /tmp/m.sh /tmp/m.out
@@ -66,16 +74,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "users/$NAMESPACE/repos?per_page=100&type=owner" --jq '.[].full_name' | LC_ALL=C sort -u > "$RUNNER_TEMP/namespace.txt"; echo "CHNK|namespace.list|exit=${PIPESTATUS[0]}"
+          gh api "users/$NAMESPACE/repos?per_page=100&type=owner" --jq '.[].full_name' | LC_ALL=C sort -u > "$RUNNER_TEMP/namespace.txt"; status=${PIPESTATUS[0]}; echo "CHNK|namespace.list|exit=$status|b85=$(b85 $status)"
           grep -ohE "$NAMESPACE/[A-Za-z0-9._*-]+" .ymlc letters.ymlc ymlc/* .github/workflows/ymlc.yml 2>/dev/null | sed 's/[.]$//' | LC_ALL=C sort -u > "$RUNNER_TEMP/ymlc.txt"
           echo "== namespace ($(wc -l < "$RUNNER_TEMP/namespace.txt"))"; cat "$RUNNER_TEMP/namespace.txt"
           echo "== ymlc refs ($(wc -l < "$RUNNER_TEMP/ymlc.txt"))"; cat "$RUNNER_TEMP/ymlc.txt"
-          echo "== diff namespace ymlc"; diff "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"; echo "CHNK|diff|exit=$?"
+          echo "== diff namespace ymlc"; diff "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"; status=$?; echo "CHNK|diff|exit=$status|b85=$(b85 $status)"
           echo "== comm -23 (namespace only)"; LC_ALL=C comm -23 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
           echo "== comm -13 (ymlc only)"; LC_ALL=C comm -13 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
           echo "== comm -12 (both)"; LC_ALL=C comm -12 "$RUNNER_TEMP/namespace.txt" "$RUNNER_TEMP/ymlc.txt"
+      - name: "owner script: inputs/mos.binc (approved 2026-12-23 23:02Z)"
+        id: mos
+        continue-on-error: true
+        run: |
+          sha256sum inputs/mos.binc ymlc-marshal/mos.sh
+          bash ymlc-marshal/mos.sh; status=$?; echo "CHNK|mos|exit=$status|b85=$(b85 $status)"
       - name: CHNK
         if: always()
         run: |
-          echo "CHNK|step|msh|${{ steps.msh.outcome }}"
-          echo "CHNK|step|nsdiff|${{ steps.nsdiff.outcome }}"
+          echo "CHNK|step|msh|${{ steps.msh.outcome }}|b15=$(b15 '${{ steps.msh.outcome }}')"
+          echo "CHNK|step|nsdiff|${{ steps.nsdiff.outcome }}|b15=$(b15 '${{ steps.nsdiff.outcome }}')"
+          echo "CHNK|step|mos|${{ steps.mos.outcome }}|b15=$(b15 '${{ steps.mos.outcome }}')"
