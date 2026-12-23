@@ -4,6 +4,9 @@
 name: els-mount-chnk
 on:
   workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-chnk/**", ".github/workflows/els-mount-chnk.yml"]
 permissions:
   contents: read
 jobs:
