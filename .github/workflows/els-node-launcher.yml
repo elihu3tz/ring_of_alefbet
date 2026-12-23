@@ -40,7 +40,7 @@ jobs:
       - uses: r-lib/actions/setup-r@v2
       - name: search for els_runtime_bridge.*
         run: |
-          n=$(find . -path ./.git -prune -o -type f -iname 'els_runtime_bridge*' -print | tee /dev/stderr | wc -l)
+          find . -path ./.git -prune -o -type f -iname 'els_runtime_bridge*' -print > found.txt; cat found.txt; n=$(wc -l < found.txt)
           echo "CHNK|owner|all|launcher|search|els_runtime_bridge.*|found=$n"
           PY=$(command -v python3 || command -v python)
           "$PY" -I mount-haskell/mos.py unpack mount-haskell/ElsRuntimeBridge.mos .els/mos/ElsRuntimeBridge > /dev/null
