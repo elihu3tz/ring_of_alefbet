@@ -94,6 +94,18 @@ jobs:
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: "tcsh RECURSION: ymlc/recursion v1 + v2, forward / reverse / KNOT"
+        id: recursion
+        continue-on-error: true
+        timeout-minutes: 10
+        run: |
+          if ! command -v tcsh >/dev/null; then
+            echo "CHNK|tcsh|absent|$RUNNER_ENVIRONMENT"
+            if [ "$RUNNER_ENVIRONMENT" = github-hosted ]; then sudo apt-get install -y -q tcsh >/dev/null || { sudo apt-get update -q >/dev/null && sudo apt-get install -y -q tcsh >/dev/null; }; fi
+          fi
+          command -v tcsh >/dev/null || { echo "CHNK|tcsh|exit=127"; exit 127; }
+          echo "CHNK|tcsh|$(tcsh --version)"
+          bash ymlc/recursion/run.sh out/recursion
       - name: "owner diff: R ymlc/ledgerc py ledger out/ledger"
         id: diff_ledger
         continue-on-error: true
@@ -160,6 +172,7 @@ jobs:
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
           echo "CHNK|step|pip|${{ steps.pip.outcome }}"
           echo "CHNK|step|spec|${{ steps.spec.outcome }}"
+          echo "CHNK|step|recursion|${{ steps.recursion.outcome }}"
           echo "CHNK|step|diff_ledger|${{ steps.diff_ledger.outcome }}"
           echo "CHNK|step|ledger|${{ steps.ledger.outcome }}"
           echo "CHNK|step|sch_k3|${{ steps.sch_k3.outcome }}"
