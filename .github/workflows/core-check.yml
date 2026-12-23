@@ -1,0 +1,37 @@
+# core-check — the activation of the shared core, on the same trigger kinds as .ipycnb (dispatch / push / event).
+# Runs tools/core-check.R in R, on the UTC clock. Read-only: no git writes.
+name: core-check
+on:
+  push:
+    branches: [core/ymlc.pack]
+    paths: ["CORE.cells", "exp710/cells/**", "tools/core-check.R", ".github/workflows/core-check.yml"]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ipycnb-activation]
+permissions:
+  contents: read
+jobs:
+  core-check:
+    runs-on: ubuntu-latest
+    env:
+      TZ: UTC
+      ROOT: "@elihu3tz"
+      ELS: ".els"
+      ACTIVATION: ${{ github.event_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: R runtime
+        run: command -v Rscript || (sudo apt-get update -q && sudo apt-get install -y -q r-base-core); Rscript --version
+      - name: core-check.R (UTC)
+        run: |
+          echo "CHNK|core-check|activation|$ACTIVATION|els=$ELS|root=$ROOT|sha=${GITHUB_SHA::7}"
+          set -o pipefail
+          Rscript tools/core-check.R . | tee core-check.chnk
+      - name: Summary
+        if: always()
+        run: { echo '```'; cat core-check.chnk 2>/dev/null; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-check
+          path: core-check.chnk
