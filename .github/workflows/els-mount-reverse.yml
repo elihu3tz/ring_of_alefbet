@@ -1,0 +1,289 @@
+# els-mount-reverse: the els-mount steps in reverse order (last step first), as a separate run.
+# Hub relay 17:50/17:51 quoting the owner: "מצא את הרצת הmount ובצע אותה מהסוף להתחלה מבלי להפריע לה", "הרץ".
+# Every step continue-on-error, so each step reports its outcome; workflow_dispatch only.
+name: els-mount-reverse
+on:
+  workflow_dispatch:
+    inputs:
+      only_r: { description: "R job only (owner 17:53)", type: boolean, default: false }
+permissions:
+  contents: read
+jobs:
+  els:
+    if: ${{ !inputs.only_r }}
+    runs-on: els
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+    steps:
+    - name: 10 check out5/root (owner 17:48)
+      run: 'PY=$(command -v python3 || command -v python)
+
+        mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+
+        [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+
+        grep -a ''|root|'' .els/elsmount.out > /mnt/elihu3tz/out5/root
+
+        echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+
+        cd /mnt/elihu3tz
+
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+
+        echo "exit=$rc"
+
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+
+        echo "v2 exit=$rc"
+
+        '
+      id: s10
+      continue-on-error: true
+    - name: 09 elsmount (go)
+      working-directory: elihu3tz.ymlc/mount-1223
+      run: 'rc=0; go run ./cmd/elsmount ../.els < ../.els/names.txt | tee ../.els/elsmount.out || rc=$?
+
+        echo "CHNK|owner|all|mount|GO|exit=$rc"
+
+        '
+      id: s09
+      continue-on-error: true
+    - uses: actions/setup-go@v5
+      with:
+        go-version: '1.22'
+      id: s08
+      continue-on-error: true
+      name: 08 actions/setup-go@v5
+    - name: 07 mount user.std.in + mnt.tar
+      run: "for t in user.std.in mnt.tar; do\n  mkdir -p \".els/mount/$t\"; tar -xf \"mount-1223/$t\" -C \".els/mount/$t\"; rc=$?\n  echo \"CHNK|owner|all|mount|TAR|$t|exit=$rc|sha256=$(sha256sum mount-1223/$t | cut -c1-64)\"\n  ( cd \".els/mount/$t\" && sha256sum * )\ndone\nrc=0; cmp .els/mount/mnt.tar/mnt tcsh/chnk-frame.tcsh || rc=$?\necho \"CHNK|owner|all|mount|MNT_EQ_TCSH|exit=$rc\"\n"
+      id: s07
+      continue-on-error: true
+    - name: 06 entry (regex)
+      run: "RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'\nmkdir -p .els/entry\ngrep -E \"$RE\" .els/names.txt | while read -r r; do\n  git clone -q --depth 1 \"https://github.com/${NS}/${r}\" \".els/entry/${r}\"; rc=$?\n  echo \"CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)\"\ndone\n"
+      id: s06
+      continue-on-error: true
+    - name: 05 namespace listing
+      run: "curl -fsSL \"https://api.github.com/search/repositories?q=user:${NS}&per_page=100\" \\\n  | python3 -c 'import json,sys;[print(i[\"name\"]) for i in json.load(sys.stdin)[\"items\"]]' > .els/names.txt\necho \"CHNK|owner|all|mount|NAMES|$(wc -l < .els/names.txt)\"\n"
+      id: s05
+      continue-on-error: true
+    - name: 04 station ring_of_alefbet
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+      id: s04
+      continue-on-error: true
+    - name: 03 station ring-of-ma
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring-of-ma
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring-of-ma
+      id: s03
+      continue-on-error: true
+    - name: 02 station foldo1
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/foldo1
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/foldo1
+      id: s02
+      continue-on-error: true
+    - name: 01 @elihu3tz
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+      id: s01
+      continue-on-error: true
+    - name: reverse summary
+      if: always()
+      shell: bash
+      working-directory: .
+      run: 'echo "CHNK|owner|all|reverse|els|10 check out5/root (owner 17:48)|outcome=${{ steps.s10.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|09 elsmount (go)|outcome=${{ steps.s09.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|08 actions/setup-go@v5|outcome=${{ steps.s08.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|07 mount user.std.in + mnt.tar|outcome=${{ steps.s07.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|06 entry (regex)|outcome=${{ steps.s06.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|05 namespace listing|outcome=${{ steps.s05.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|04 station ring_of_alefbet|outcome=${{ steps.s04.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|03 station ring-of-ma|outcome=${{ steps.s03.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|02 station foldo1|outcome=${{ steps.s02.outcome }}"
+
+        echo "CHNK|owner|all|reverse|els|01 @elihu3tz|outcome=${{ steps.s01.outcome }}"
+
+        '
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: '@elihu3tz'
+      NS: elihu3tz
+      ACTIVE_ENV: .els
+      ELS_ENFORCED: '1'
+      ELS_NAMESPACE: github.com/elihu3tz
+      ELS_RUNTIME: R
+      ELS_ACCEL: TPU
+      ELS_HOST: Node.jl
+      ELS_YMLC: els_namespace.ymlc
+      BLOCK_UBUNTU: '1'
+      GIT_CONFIG_COUNT: '1'
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: 'false'
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: bash
+    steps:
+    - name: 12 check out5/root (owner 17:48)
+      run: 'PY=$(command -v python3 || command -v python)
+
+        mkdir -p /mnt/elihu3tz/out5 2>/dev/null || sudo mkdir -p /mnt/elihu3tz/out5
+
+        [ -w /mnt/elihu3tz/out5 ] || sudo chown -R "$(id -u)" /mnt/elihu3tz
+
+        grep -a ''|root|'' .els/mountR.out > /mnt/elihu3tz/out5/root
+
+        echo "CHNK|owner|all|root|out5/root|bytes=$(wc -c < /mnt/elihu3tz/out5/root)"
+
+        cd /mnt/elihu3tz
+
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.py")" || rc=$?
+
+        echo "exit=$rc"
+
+        rc=0; "$PY" -Ic "$(cat "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-1223/check-root.v2.py")" || rc=$?
+
+        echo "v2 exit=$rc"
+
+        '
+      id: s12
+      continue-on-error: true
+    - name: 11 mount.R via Node.jl
+      run: 'rc=0; julia -e ''run(`Rscript --version`); run(`Rscript mount-1223/mount.R .els mount-1223`)'' | tee .els/mountR.out || rc=$?
+
+        echo "CHNK|owner|all|mount|R|exit=$rc"
+
+        '
+      id: s11
+      continue-on-error: true
+    - name: 10 mount user.std.in + mnt.tar
+      run: "for t in user.std.in mnt.tar; do\n  mkdir -p \".els/mount/$t\"; tar -xf \"mount-1223/$t\" -C \".els/mount/$t\"; rc=$?\n  echo \"CHNK|owner|all|mount|TAR|$t|exit=$rc\"\ndone\n"
+      id: s10
+      continue-on-error: true
+    - name: 09 Setup R (runtime)
+      uses: r-lib/actions/setup-r@v2
+      id: s09
+      continue-on-error: true
+    - name: 08 Setup Julia (Node.jl host)
+      uses: julia-actions/setup-julia@v2
+      with:
+        version: '1'
+      id: s08
+      continue-on-error: true
+    - name: 07 entry (regex)
+      run: "RE='^h(a|u)(s|b|c)h?[-.](git)?(lib|core)$'\nmkdir -p .els/entry\ntr -d '\\r' < .els/names.txt | grep -E \"$RE\" | while read -r r; do\n  git clone -q --depth 1 \"https://github.com/${NS}/${r}\" \".els/entry/${r}\"; rc=$?\n  echo \"CHNK|owner|all|mount|ENTRY_CLONE|${r}|exit=${rc}|head=$(git -C .els/entry/${r} rev-parse --short HEAD)\"\ndone\n"
+      id: s07
+      continue-on-error: true
+    - name: 06 namespace listing
+      shell: pwsh
+      run: '$r = Invoke-RestMethod "https://api.github.com/search/repositories?q=user:$env:NS&per_page=100"
+
+        $r.items | ForEach-Object { $_.name } | Set-Content -Encoding ascii .els/names.txt
+
+        Write-Host "CHNK|owner|all|mount|NAMES|$((Get-Content .els/names.txt).Count)"
+
+        '
+      id: s06
+      continue-on-error: true
+    - name: 05 station ring_of_alefbet
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring_of_alefbet
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring_of_alefbet
+        sparse-checkout-cone-mode: false
+        sparse-checkout: '/*
+
+          !*:*
+
+          '
+      id: s05
+      continue-on-error: true
+    - name: 04 station ring-of-ma
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/ring-of-ma
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/ring-of-ma
+      id: s04
+      continue-on-error: true
+    - name: 03 station foldo1
+      uses: actions/checkout@v4
+      with:
+        repository: elihu3tz/foldo1
+        ref: '@elihu3tz'
+        path: elihu3tz.ymlc/.els/stations/foldo1
+      id: s03
+      continue-on-error: true
+    - name: 02 @elihu3tz
+      uses: actions/checkout@v4
+      with:
+        ref: chunkic
+        path: elihu3tz.ymlc
+        sparse-checkout: mount-1223
+      id: s02
+      continue-on-error: true
+    - name: 01 Enforce .els environment & block Ubuntu (foldo1)
+      shell: pwsh
+      working-directory: .
+      run: 'if ($IsLinux) { throw "BLOCKED: ubuntu/linux runner is disabled. Use .els on windows-latest." }
+
+        if ($env:ACTIVE_ENV -ne ".els" -or $env:ELS_HOST -ne "Node.jl" -or $env:BLOCK_UBUNTU -ne "1") { throw "BLOCKED: .els / Node.jl environment invariants failed." }
+
+        Write-Host "CHNK|owner|all|mount|R_RUNNER|windows-latest|ENV=$env:ACTIVE_ENV|RUNTIME=$env:ELS_RUNTIME|HOST=$env:ELS_HOST"
+
+        '
+      id: s01
+      continue-on-error: true
+    - name: reverse summary
+      if: always()
+      shell: bash
+      working-directory: .
+      run: 'echo "CHNK|owner|all|reverse|r|12 check out5/root (owner 17:48)|outcome=${{ steps.s12.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|11 mount.R via Node.jl|outcome=${{ steps.s11.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|10 mount user.std.in + mnt.tar|outcome=${{ steps.s10.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|09 Setup R (runtime)|outcome=${{ steps.s09.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|08 Setup Julia (Node.jl host)|outcome=${{ steps.s08.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|07 entry (regex)|outcome=${{ steps.s07.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|06 namespace listing|outcome=${{ steps.s06.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|05 station ring_of_alefbet|outcome=${{ steps.s05.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|04 station ring-of-ma|outcome=${{ steps.s04.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|03 station foldo1|outcome=${{ steps.s03.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|02 @elihu3tz|outcome=${{ steps.s02.outcome }}"
+
+        echo "CHNK|owner|all|reverse|r|01 Enforce .els environment & block Ubuntu (foldo1)|outcome=${{ steps.s01.outcome }}"
+
+        '
