@@ -42,3 +42,4 @@
 {"id": "4512d5452061835c", "ts": "2026-12-23T22:52:13Z", "agent": "צ", "kind": "fire", "task": "ק", "note": "CHNK|ring|צ→ק|18/22"}
 {"id": "0e8f97281dc86378", "ts": "2026-12-23T22:52:16Z", "agent": "ג", "kind": "echo", "task": "04f20b635933214a", "note": "echo=ג|from=ג|to=ב|root=U"}
 {"id": "f5cbb4accd8be95f", "ts": "2026-12-23T22:52:18Z", "agent": "ו", "kind": "echo", "task": "0a41a31bc5c7b030", "note": "echo=ו|from=ו|to=ה|root=U"}
+{"id": "d6fc6212ebd7d638", "ts": "2026-12-23T22:52:20Z", "agent": "ט", "kind": "echo", "task": "51b9209f1b676f68", "note": "echo=ט|from=ט|to=ח|root=U"}
