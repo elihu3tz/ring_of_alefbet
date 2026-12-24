@@ -64,7 +64,11 @@ jobs:
           tag=$(jq -r .tag "$MANIFEST")
           cp "$MANIFEST" dl/manifest.json
           if gh release view "$tag" >/dev/null 2>&1; then
-            gh release upload "$tag" dl/*.zip dl/manifest.json --clobber
+            # immutable release: assets cannot be replaced, so check them by name instead of --clobber
+            echo "release $tag exists (immutable), no upload"
+            for f in dl/*.zip dl/manifest.json; do
+              gh release view "$tag" --json assets --jq '.assets[].name' | grep -qx "$(basename "$f")" || { echo "MISSING $(basename "$f")"; exit 1; }
+            done
           else
             gh release create "$tag" dl/*.zip dl/manifest.json \
               --target "$GITHUB_SHA" \
