@@ -1,0 +1,20 @@
+{
+  "$schema": "https://api.coinversa.ai/schemas/HLMarketOverviewBody.json",
+  "globalStats": {
+    "totalVolume24h": 5904984446.7631235,
+    "totalOpenInterest": 10577474736.975313,
+    "totalUsers": 1000,
+    "totalTrades24h": 0
+  },
+  "markets": [],
+  "dex": null,
+  "search": "ELS",
+  "includeInactive": true,
+  "offset": 0,
+  "inactiveHidden": 0,
+  "totalCount": 0,
+  "truncated": false,
+  "count": 0,
+  "hasMore": false,
+  "nextOffset": null
+}

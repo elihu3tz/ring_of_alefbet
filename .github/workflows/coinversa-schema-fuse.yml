@@ -1,0 +1,19 @@
+name: Coinversa schema fuse
+on:
+  push:
+    branches: [els/schema-fuse]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  schema-fuse:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 fuse-schema/not_gate.py check
+      - run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
+      - run: '"$RUNNER_TEMP/v/bin/python" fuse-schema/schema_fuse.py fuse-schema/coinversa-body.json'
