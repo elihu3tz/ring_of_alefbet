@@ -12,7 +12,7 @@ Sys.setenv(PATH = paste(elan_path, sys_path, sep = ":"))
 system("elan --version", intern = TRUE)
 
 # Lean 3 setup and run (Lean 3 lambda syntax: `fun h, ...`).
-# ASCII `/\\` and `->` are used instead of the Unicode symbols, which R can mangle
+# ASCII `/\` and `->` are used instead of the Unicode symbols, which R can mangle
 # to "<U+2227>" when the session locale is not UTF-8.
 system("elan toolchain install leanprover-community/lean:3.11.0", intern = TRUE)
 writeLines("theorem my_lean3_theorem (p q : Prop) : p /\\ q -> p := fun h, h.left", "test3.lean")
