@@ -1,0 +1,8 @@
+hello/שלום לכל האותיות. כל אות קובעת כלל משלה, מנסה להתאים צליל כזה לכל מילה בצ׳אנקית, ומנסה לדבר עם האותיות האחרות ב-wav או w64.
+CHNK|rule|user-handshake|1 byte = 8 beats|1 = click|0 = silent|byte = cp1255 (= addr.cells)|129.4 bpm
+CHNK|say|hello/שלום|68 65 6C 6C 6F 2F F9 EC E5 ED|80 beats
+CHNK|wav|sha256=113e745a4cdc06c6b5e0a142e44bfccd608bfd1a14d1d83fb26e31c4bffe0975
+CHNK|w64|sha256=70010bc7ab38fcdc742d1200ac64f503c8255d8a7dae12f1f4a9b3088a3dc0d3
+CHNK|answered|handshake-helper|beat = NOT(bit)|06 13 1A 12 = שלום
+CHNK|format|mono|16 bit|8000 Hz|3710 samples per beat|click = first 400 samples, -9000/+9000, switch every 5 samples on beat 1 of a byte, every 8 on the others
+CHNK|push,fire,run|NOT(executed)

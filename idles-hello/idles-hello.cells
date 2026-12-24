@@ -1,0 +1,29 @@
+CHNK|ctx|idles-hello|one w64 per idle of idles-fuses.cells@ea5d809|rule=user-handshake|1 byte = 8 beats
+CHNK|hello|main|main.w64|say=שלום/main|beats=72|sha256=10b54773f2e5e7b314e4d8b29e35a7a344b6039b6b35577cac0c0452e33ed8b5|read back=T
+CHNK|hello|register|register.w64|say=שלום/register|beats=104|sha256=6f0795bca70a23bc0640a06166d79cf93b3a7c1c319144888c5d7dcf1d0e81b8|read back=T
+CHNK|hello|tn|tn.w64|say=שלום/tn|beats=56|sha256=0a5b965f8ae956b413ecee4a1902834d2f92b2f11740462ac7f97440dd1c0d91|read back=T
+CHNK|hello|א|א.w64|say=שלום/א|beats=48|sha256=ffd8ff72bfbea934e6a4ce3abaf7248eb5f4af76f9a15629eff95b7e65f85755|read back=T
+CHNK|hello|ב|ב.w64|say=שלום/ב|beats=48|sha256=0da306c049f0ccc95c3e65048131471ddf2476efba2d3933ff9f524c2b34983d|read back=T
+CHNK|hello|ג|ג.w64|say=שלום/ג|beats=48|sha256=d6248c678e9177b4a83fda3faea1893e6c665f799a36b2c6492ecd61a8886347|read back=T
+CHNK|hello|ד|ד.w64|say=שלום/ד|beats=48|sha256=7d4305852b354f1a0e2d005335d0ec7a5eac02662d1adaa955d9f8bd35373a0f|read back=T
+CHNK|hello|ח|ח.w64|say=שלום/ח|beats=48|sha256=2e3331639c9da3677f32ba6b56c5787d53552fcb285f21351bab221b45e4ac42|read back=T
+CHNK|hello|ט|ט.w64|say=שלום/ט|beats=48|sha256=51001ace9154b8e3738c836c49ab5c3717026c3e40bb4d435f7f00dc63d3f286|read back=T
+CHNK|hello|כ|כ.w64|say=שלום/כ|beats=48|sha256=c51a3793ad07a5150f9f429394016992befd039fbc208490475b42c72124f4ce|read back=T
+CHNK|hello|ל|ל.w64|say=שלום/ל|beats=48|sha256=38ab5b065978986f5b56d26ea2df06d9ae920c5e3b5f57df1e9b37e72d1340ff|read back=T
+CHNK|hello|מ|מ.w64|say=שלום/מ|beats=48|sha256=3a5800a62bc52d64cd2d29477d7a86629e4f1be1a4eca21ba501d4f20ce1cbbf|read back=T
+CHNK|hello|נ|נ.w64|say=שלום/נ|beats=48|sha256=5b5c08a42f6ca6dab88d3dd70a950a48ca75b3668a0859df9f3ee5661b7c656d|read back=T
+CHNK|hello|ס|ס.w64|say=שלום/ס|beats=48|sha256=5801fa5d8fdfe305d078aad5c3a0c42d1e9c6d4d71632890ae5b2a113039f27a|read back=T
+CHNK|hello|ע|ע.w64|say=שלום/ע|beats=48|sha256=9d9bcca3b0d1ef2fdcfb7a238abd4743b8119bd79962d79784c3204d8b4f3a6a|read back=T
+CHNK|hello|פ|פ.w64|say=שלום/פ|beats=48|sha256=20a95551d6fa0b12739523fd0db4d8d0fe8f7c02e8b42dbb097b90842605785d|read back=T
+CHNK|hello|ר|ר.w64|say=שלום/ר|beats=48|sha256=183ca084d921bbc4ecee4b9039865d514ec232cae021a3ca71b3c09b47ad7a28|read back=T
+CHNK|hello|ש|ש.w64|say=שלום/ש|beats=48|sha256=1f3530caca2855e5cc9669b11482325054201ebb9e3f737de8313a90c28aa074|read back=T
+CHNK|hello|ת|ת.w64|say=שלום/ת|beats=48|sha256=156b0b1e0d0bba7c428ca80e12f29487d8979e32259eb2cd19d85d5e9a9730fa|read back=T
+CHNK|hello|י|י.w64|say=שלום/י|beats=48|sha256=32087f5da5632c9e4ed56d76b1033f7a35d0bcc30ef77c31404f5526722ecca2|read back=T
+CHNK|hello|tmp|tmp.w64|say=שלום/tmp|beats=64|sha256=6d8fcabaa640f597bdad73d8249aef3c1a192894413a01a454d63bd5e8469608|read back=T
+CHNK|hello|n|n.w64|say=שלום/n|beats=48|sha256=c65824520653ea6792e81dfda85232fc938f615bbd384606f034ce0975ded056|read back=T
+CHNK|hello|צ|צ.w64|say=שלום/צ|beats=48|sha256=c318c22f9e8ce53881565b2b42e78a7a9812c20cb4fb21aaf06bb819cc379a79|read back=T
+CHNK|hello|ק|ק.w64|say=שלום/ק|beats=48|sha256=3ffc1ab46ab6d94b1718ffd737c4225872d165d1fb211e1449d27a2aef3eb5f5|read back=T
+CHNK|hello|ה|ה.w64|say=שלום/ה|beats=48|sha256=166fa063874a022507b9fd9dfe8f1526c468e34831038e67144c988b2e785022|read back=T
+CHNK|hello|ז|ז.w64|say=שלום/ז|beats=48|sha256=7cbb8b03b701297a168a7512390d0a1714633064131b43a626e05aeb67d4c358|read back=T
+CHNK|hello|ו|ו.w64|say=שלום/ו|beats=48|sha256=7edb06500dce14ad5f24ab7b2c4980faa9ff871ec495939fbf74609ebd9468a9|read back=T
+CHNK|sum|idles=27|read back T=27|answer=U
