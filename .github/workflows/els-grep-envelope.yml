@@ -24,7 +24,7 @@ jobs:
       - name: grep every branch for the envelope lines
         run: |
           P='^    - filepath: "|^  command: "'
-          for r in ring-of-ma foldo1 hub.gitlib hash-core; do
+          for r in ring-of-ma foldo1 hub.gitlib hash-core ring-map HashCli elihu3tz hybrid-frame kitmember reproperty field2desk runi-reminders ring-of-alefbet-architecture ring-of-alefbet-certificates keyprompt-mastery-lab pastel-greenhouse-vista blueberry-layout-lover blueberry-bloom-planner-pro blueberry-grove-viewer blueberry-gis blueberry-isometric-planner-pro berry-patch-planner-iso; do
             rm -rf "g-$r"; git init -q "g-$r"; cd "g-$r"
             git remote add origin "https://github.com/elihu3tz/$r"
             rc=0; git fetch -q --depth 1 origin '+refs/heads/*:refs/remotes/origin/*' || rc=$?
