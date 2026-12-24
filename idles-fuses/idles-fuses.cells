@@ -1,0 +1,31 @@
+CHNK|ctx|idles-fuses|root=elihu3tz|env=.els|runs-on=ubuntu-latest|target=TPU
+CHNK|ctx|rule|station = first folder of the fuse path in the pinned tree 9cd3674|reading by Claude|U
+CHNK|ctx|session|letters.ymlc@f81d4a7, snapshot 2026-12-22T13:18:11Z|now=U
+CHNK|idle|main|fuses=0..3|n=4|session=none in letters.ymlc|U
+CHNK|idle|register|fuses=4..6|n=3|session=none in letters.ymlc|U
+CHNK|idle|tn|fuses=7..9|n=3|session=local_a34ebddf|snapshot=live
+CHNK|idle|א|fuses=10..14|n=5|session=local_8760de29|snapshot=live
+CHNK|idle|ב|fuses=15..17|n=3|session=local_444227cd|snapshot=down
+CHNK|idle|ג|fuses=18..18|n=1|session=none in letters.ymlc|U
+CHNK|idle|ד|fuses=19..19|n=1|session=none in letters.ymlc|U
+CHNK|idle|ח|fuses=20..22|n=3|session=local_20388763|snapshot=live
+CHNK|idle|ט|fuses=23..25|n=3|session=local_35866fdc|snapshot=live
+CHNK|idle|כ|fuses=26..28|n=3|session=local_97324a10|snapshot=live
+CHNK|idle|ל|fuses=29..31|n=3|session=local_afe3b9f3|snapshot=live
+CHNK|idle|מ|fuses=32..34|n=3|session=local_f34f99d4|snapshot=live
+CHNK|idle|נ|fuses=35..37|n=3|session=local_01da7581|snapshot=down
+CHNK|idle|ס|fuses=38..40|n=3|session=local_451ab4a2|snapshot=live
+CHNK|idle|ע|fuses=41..43|n=3|session=local_531d72b1|snapshot=live
+CHNK|idle|פ|fuses=44..46|n=3|session=local_658acd60|snapshot=down
+CHNK|idle|ר|fuses=47..49|n=3|session=local_bb5bd51e|snapshot=live
+CHNK|idle|ש|fuses=50..52|n=3|session=local_2f1d7118|snapshot=live
+CHNK|idle|ת|fuses=53..55|n=3|session=local_d70d3145|snapshot=live
+CHNK|idle|י|fuses=none|session=local_e95bcd92|F
+CHNK|idle|tmp|fuses=none|session=local_295e1885|F
+CHNK|idle|n|fuses=none|session=local_5b0ef99a|F
+CHNK|idle|צ|fuses=none|session=local_548df27e|F
+CHNK|idle|ק|fuses=none|session=local_68bf4361|F
+CHNK|idle|ה|fuses=none|session=local_e2f9275b|F
+CHNK|idle|ז|fuses=none|session=local_a1ace75f|F
+CHNK|idle|ו|fuses=none|session=local_ef0e71a0|F
+CHNK|sum|stations=19|fuses=56|T

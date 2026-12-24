@@ -1,0 +1,36 @@
+name: idles to fuses, .els around ubuntu points
+on:
+  push:
+    branches: [els/idles-fuses]
+permissions:
+  contents: read
+jobs:
+  idle:
+    name: idle ${{ matrix.station }}
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        station: ["main", "register", "tn", "א", "ב", "ג", "ד", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת"]
+    env:
+      STATION: ${{ matrix.station }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with:
+          ref: 9cd3674e6756a511e65508b1722581e61989027b
+          path: pinned
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /${{ matrix.station }}/
+      - run: python3 -m pip install -q numpy
+      - name: fuses of this idle, CPU reference
+        run: python3 idles-fuses/station.py "$STATION" --repo pinned --backend cpu
+      - name: TPU, strict (reports its exit, never falls back)
+        run: |
+          rc=0; python3 idles-fuses/station.py "$STATION" --repo pinned --backend tpu || rc=$?
+          echo "CHNK|idle|$STATION|TPU|exit=$rc"
