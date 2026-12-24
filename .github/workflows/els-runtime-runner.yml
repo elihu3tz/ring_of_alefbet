@@ -1,0 +1,48 @@
+name: ELS Runtime Runner
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Execution direction (forward or reverse)"
+        required: true
+        default: "reverse"
+        type: choice
+        options:
+          - forward
+          - reverse
+  push:
+    branches: [els/runtime-runner]
+jobs:
+  els-run:
+    runs-on: ubuntu-latest
+    environment: .els
+    env:
+      ELS_ENV_ID: ${{ vars.ELS_ENV_ID || 'env_01XNK9fGD7LSi6fTtjKqzGW9' }}
+      ELS_ASDK_PATH: "/asdk_app_sites_83b74956ae44819185fbe5d4d17cd5b2/link_6b2ad80b57b481919a75986a226a7e0e/els_status"
+      ELS_EXECUTION_MODE: ${{ inputs.mode || 'reverse' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+      - name: Show environment summary
+        run: |
+          echo "Environment : .els"
+          echo "ELS_ENV_ID  : $ELS_ENV_ID"
+          echo "Mode        : $ELS_EXECUTION_MODE"
+          echo "ASDK Path   : $ELS_ASDK_PATH"
+      - name: Run ELS scripts (dry-run)
+        run: |
+          if [ "$ELS_EXECUTION_MODE" = "reverse" ]; then
+            if [ -f els_reverse_runner.R ]; then
+              Rscript els_reverse_runner.R
+            else
+              echo "els_reverse_runner.R not found in repo root"
+            fi
+          else
+            if [ -f els_runtime_bridge.R ]; then
+              Rscript els_runtime_bridge.R
+            else
+              echo "els_runtime_bridge.R not found in repo root"
+            fi
+          fi
