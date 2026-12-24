@@ -1,0 +1,50 @@
+# els-grep-envelope: owner 01:58 "זה מופיע בnamespace" (the envelope that his outer.sh reads).
+# Read-only: every branch of ring-of-ma, foldo1, hub.gitlib, hash-core is fetched into an empty repo
+# (no checkout, nothing pushed) and grepped for the envelope's own lines. Runner: foldo1's (windows-latest, .els).
+name: els-grep-envelope
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: [".github/workflows/els-grep-envelope.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: grep every branch for the envelope lines
+        run: |
+          P='^    - filepath: "|^  command: "'
+          for r in ring-of-ma foldo1 hub.gitlib hash-core; do
+            rm -rf "g-$r"; git init -q "g-$r"; cd "g-$r"
+            git remote add origin "https://github.com/elihu3tz/$r"
+            rc=0; git fetch -q --depth 1 origin '+refs/heads/*:refs/remotes/origin/*' || rc=$?
+            n=$(git for-each-ref --format='%(refname)' refs/remotes/origin | wc -l)
+            echo "CHNK|envelope|grep|$r|fetch_exit=$rc|branches=$n"
+            refs=$(git for-each-ref --format='%(refname)' refs/remotes/origin)
+            hits=0
+            if [ -n "$refs" ]; then
+              git grep -lE "$P" $refs > ../hits-$r.txt 2>/dev/null || true
+              hits=$(wc -l < ../hits-$r.txt)
+              while IFS= read -r h; do
+                ref=${h%%:*}; path=${h#*:}
+                fp=$(git show "$ref:$path" | grep -cE '^    - filepath: "')
+                cm=$(git show "$ref:$path" | grep -cE '^  command: "')
+                echo "CHNK|envelope|hit|$r|${ref#refs/remotes/origin/}|$path|blob=$(git rev-parse "$ref:$path")|filepath_lines=$fp|command_lines=$cm"
+                if [ "$fp" -gt 0 ] && [ "$cm" -gt 0 ]; then
+                  git show "$ref:$path" | grep -nE '^    - filepath: "|^  command: "'
+                fi
+              done < ../hits-$r.txt
+            fi
+            echo "CHNK|envelope|grep|$r|files_with_lines=$hits"
+            cd ..
+          done
