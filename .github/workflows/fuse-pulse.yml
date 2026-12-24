@@ -1,0 +1,29 @@
+name: fuse pulse · 56 fuses
+on:
+  push:
+    branches: [els/fuse-pulse]
+permissions:
+  contents: write
+concurrency:
+  group: fuse-pulse
+  cancel-in-progress: false
+jobs:
+  pulse:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      SOURCE_COMMIT: 9cd3674e6756a511e65508b1722581e61989027b
+      START_VALUE: "T"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pulse through the fuses, then push the chain (fast-forward, no force)
+        run: |
+          set -euo pipefail
+          git config user.name "fuse-pulse"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q --depth=1 origin "$SOURCE_COMMIT"
+          bash fuse-pulse/fuse_pulse.sh . fuse-pulse/fuses.chnk "$GITHUB_SHA" "$START_VALUE" | tee "$RUNNER_TEMP/pulse.out"
+          tip=$(sed -n 's/^TIP //p' "$RUNNER_TEMP/pulse.out")
+          git push -q origin "$tip:refs/heads/els/fuse-pulse"
+          echo "CHNK|fuse|pulse|push|els/fuse-pulse|${tip:0:7}|T"
