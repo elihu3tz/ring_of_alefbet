@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        station: ["main", "register", "tn", "א", "ב", "ג", "ד", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת"]
+        station: ["main", "register", "tn", "א", "ב", "ג", "ד", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "י", "tmp", "n", "צ", "ק", "ה", "ז", "ו"]
     env:
       STATION: ${{ matrix.station }}
     steps:
@@ -24,7 +24,9 @@ jobs:
         shell: bash idles-fuses/ymlc.sh {0}
         run: |
           python3 code/clock.py "$STATION"
-          python3 code/station.py "$STATION" --blobs blobs --backend cpu
+          rc=0; python3 code/station.py "$STATION" --blobs blobs --backend cpu || rc=$?
+          echo "CHNK|idle|$STATION|CPU|exit=$rc"
+          [ "$rc" = 0 ] || [ "$STATION" = n ]   # n has no .mos: carried as U, exit=2
       - name: jax devices, then TPU, strict (reports its exit, never falls back)
         shell: bash idles-fuses/ymlc.sh {0}
         run: |
@@ -48,7 +50,7 @@ jobs:
         shell: bash idles-fuses/ymlc.sh {0}
         run: python3 "$GITHUB_WORKSPACE/idles-fuses/arc_socket.py" --dir "$RUNNER_TEMP/els" --blobs blobs
   ring:
-    name: ring of the 56 fuses on the jax clock
+    name: ring of all the fuses on the jax clock
     needs: idle
     if: always()
     runs-on: ubuntu-latest
