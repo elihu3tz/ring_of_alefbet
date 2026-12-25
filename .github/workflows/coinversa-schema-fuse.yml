@@ -81,4 +81,4 @@ drwxr-xr-x 3 root root 4096 Dec 25 12:12 ..
     11	p = run(ignorestatus(`Rscript $(joinpath(dir, "bridge.R")) $dir`))
     12	println("CHNK|owner|all|mos|Node.jl|Rscript_exit=", p.exitcode)
     13	exit(p.exitcode)
-Shell cwd was reset to /home/user
+Shell cwd was reset to /elihu3tz.ymlc
