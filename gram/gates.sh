@@ -21,6 +21,7 @@ NAND() {
 }
 OR()    { NOT "$(NAND "$(NOT "$1")" "$(NOT "$2")")"; }
 NAND()  { NOT "$(NAND "$1" "$2")"; }
+NAND()  { NOT "$(NOT "$(case "$1$2" in *F*|UB|BU) echo F;; T*) echo "$2";; *) echo "$1";; esac)")"; }  # NOT over all of line 23, with line 14's table written out
 XOR()   { OR "$(NAND "$1" "$(NOT "$2")")" "$(NAND "$(NOT "$1")" "$2")"; }
 NOR()   { NOT "$(OR "$1" "$2")"; }
 XNOR()  { NOT "$(XOR "$1" "$2")"; }
