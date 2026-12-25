@@ -1,0 +1,31 @@
+name: SCH-K3 check (go)
+on:
+  push:
+    branches: [els/sch-k3-go]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: elihu3tz.ymlc/sch-k3/check
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: false
+      - name: go run
+        run: go run . -py ../in/sch_k3.py -mos ../in/SCH-K3.mos | tee check.chnk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sch-k3-go
+          path: elihu3tz.ymlc/sch-k3/check/check.chnk
