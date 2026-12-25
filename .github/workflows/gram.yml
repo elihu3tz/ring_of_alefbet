@@ -46,5 +46,5 @@ jobs:
                                 bash gram/flow-test.sh
                         - name: wave
                           run: bash gram/wave.sh
-                        - name: ring (recur)
-                          run: bash gram/gates.sh recur T T
+                        - name: ring (UTC seconds + JAX)
+                          run: python3 -m pip install -q jax && python3 gram/ring_utc.py
