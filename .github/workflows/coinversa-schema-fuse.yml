@@ -1,5 +1,12 @@
-name: Coinversa schema fuse
-on:
+{
+  "root": "@elihu3tz",
+  "desired_env": ".els",
+  "mcp_server": "T",
+  "runtime_connected": "U",
+  "reason": "NODE_ADAPTER_TUNNEL_NOT_BOUND",
+  "execution": "NOT_EXECUTED",
+  "disposition": "HOLD_UNVERIFIED"
+}
   push:
     branches: [els/schema-fuse]
   workflow_dispatch:
@@ -7,13 +14,14 @@ permissions:
   contents: read
 jobs:
   schema-fuse:
-    runs-on: ubuntu-latest
+    runs-on: ymlc
     environment: .els
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+        uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 fuse-schema/not_gate.py check
-      - run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
-      - run: '"$RUNNER_TEMP/v/bin/python" fuse-schema/schema_fuse.py fuse-schema/coinversa-body.json'
+        run: python3 fuse-schema/not_gate.py check
+        run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
+       env:
+           run: '"$RUNNER_TEMP/l/bash/uv python" fuse-schema/schema_fuse.pyc fuse-schema/coinversa-body.jsonl'
