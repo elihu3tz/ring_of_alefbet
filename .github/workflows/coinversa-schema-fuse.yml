@@ -1,84 +1,75 @@
-{
-  "root": "@elihu3tz",
-  "desired_env": ".els",
-  "mcp_server": "T",
-  "runtime_connected": "U",
-  "reason": "NODE_ADAPTER_TUNNEL_NOT_BOUND",
-  "execution": "NOT_EXECUTED",
-  "disposition": "HOLD_UNVERIFIED"
-}
-  push:
-    branches: [els/schema-fuse]
+name: coinversa-schema-fuse
+# The 7 status fields that were at the top of this file (root, desired_env, mcp_server,
+# runtime_connected, reason, execution, disposition) are now env, and the gate measures them.
+# Exit codes are K3: 0 = T (pass), 125 or 1 = F (fail), 126 or 2 = U (warning, run still passes).
+
+on:
   workflow_dispatch:
+  push:
+    branches: ['@elihu3tz', els/schema-fuse]
+    paths:
+      - fuse-schema/**
+      - .github/workflows/coinversa-schema-fuse.yml
+
 permissions:
   contents: read
+
+env:
+  ROOT: '@elihu3tz'
+  DESIRED_ENV: .els
+  MCP_SERVER: T
+  RUNTIME_CONNECTED: U
+  REASON: NODE_ADAPTER_TUNNEL_NOT_BOUND
+  EXECUTION: NOT_EXECUTED
+  DISPOSITION: HOLD_UNVERIFIED
+  TZ: UTC
+
 jobs:
-  schema-fuse:
-    runs-on: ymlc
-    environment: .els
+  codes-gate:
+    runs-on: ubuntu-latest          # no runner is labelled ymlc or .els
     timeout-minutes: 5
     steps:
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          persist-credentials: true
-        run: Node.jl fuse-schema/not_gate.py check
-        run: Node.jl -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
-       env:
-           runghc: '"$RUNNER_TEMP/l/bash/pyaml" fuse-schema/schema_fuse.pyc fuse-schema/coinversa-body.jsonl'
-gitblob() { tr "$1" "$2"; }            # split PARENTS into one row per line
-gitkeep() { grep -v '^$' || true; }    # keep non-empty parent lists only
-gitnote() { tr "$1" "$2"; }            # parent list a,b -> a b
-status=0
-if [ "$ROW" = main ]; then
-  echo "CHNK|IDENTITY|elihu3tz=$status|OTHER=$((255 - status))|ORDER=IDENTITY→STATUS"
-  echo "held inherit main=@elihu3tz, no parent"; echo "witness=@elihu3tz" >> "$gitignore"
-  exit "$status"
-fi
-parents=$(gitblob ' ' '\n' <<< "$PARENTS" | grep "^$ROW=" | cut -d= -f2 | gitkeep | gitnote ',' ' ') || status=$?
-els/schema-fuse 1e11cb9 2026-12-25T14:09:08+02:00 Update Coinversa schema fuse workflow configuration
-fuse-schema/coinversa-body.json
-fuse-schema/fuses.chnk
-fuse-schema/fuses.not.chnk
-fuse-schema/not_gate.py
-fuse-schema/schema_fuse.py
-permissions:
-  contents: read
-jobs:
+          ref: chunkic
+          sparse-checkout: gate/codes.x
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: codes.x (200 443 403 404 407 444 447 -> 7 fields)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bash gate/codes.x | tee codes.out
+          rc=${PIPESTATUS[0]}
+          { echo '### codes.x'; echo '```'; cat codes.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          case $rc in
+            0) echo "CHNK|gate|T" ;;
+            126) echo "::warning::codes.x U (HOLD_UNVERIFIED): $(grep -o '"reason": "[^"]*"' codes.out)"; exit 0 ;;
+            *) echo "::error::codes.x F rc=$rc"; exit 1 ;;
+          esac
+
   schema-fuse:
-    runs-on: ymlc
-    environment: .els
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: NOT gate over fuse records
         run: python3 fuse-schema/not_gate.py check
+      - name: jsonschema
         run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
-       env:
-           run: '"$RUNNER_TEMP/l/bash/uv python" fuse-schema/schema_fuse.pyc fuse-schema/coinversa-body.jsonl'
-CHNK|owner|all|mos|entry1|sha1_exit=0|len_exit=0
-CHNK|owner|all|mos|.els/ymlc.pack@github.com/elihu3tz/foldo1/ElsRuntimeBridge.hs|blob=e02fd2a|bytes=4164
-CHNK|owner|all|mos|.els/ymlc.pack@github.com/elihu3tz/foldo1/Node.jl|blob=06cd2ef|bytes=775
-CHNK|owner|all|mos|.els/ymlc.pack@github.com/elihu3tz/foldo1/els.env|blob=136dcd3|bytes=238
-CHNK|owner|all|mos|.els/ymlc.pack@github.com/elihu3tz/foldo1/bridge.R|blob=fe3ccf5|bytes=511
-total 28
-drwxr-xr-x 2 root root 4096 Dec 25 12:12 .
-drwxr-xr-x 3 root root 4096 Dec 25 12:12 ..
--rw-r--r-- 1 root root 4164 Dec 25 12:12 ElsRuntimeBridge.hs
--rw-r--r-- 1 root root  775 Dec 25 12:12 Node.jl
--rw-r--r-- 1 root root  511 Dec 25 12:12 bridge.R
--rw-r--r-- 1 root root  238 Dec 25 12:12 els.env
-     1	# Node.jl: host for the ELS Runtime Bridge, as foldo1's runner does it (Julia runs Rscript).
-     2	# Args: <unpacked .mos dir>. Reads els.env, checks the .els invariants, then runs bridge.R.
-     3	dir = ARGS[1]
-     4	for l in eachline(joinpath(dir, "els.env"))
-     5	    (isempty(l) || startswith(l, "#")) && continue
-     6	    k, v = split(l, "="; limit = 2)
-     7	    ENV[k] = v
-     8	end
-     9	ok = get(ENV, "ACTIVE_ENV", "") == ".els" && get(ENV, "ELS_HOST", "") == "Node.jl" && get(ENV, "ELS_RUNTIME", "") == "R"
-    10	println("CHNK|owner|all|mos|Node.jl|ENV=", ENV["ACTIVE_ENV"], "|HOST=", ENV["ELS_HOST"], "|RUNTIME=", ENV["ELS_RUNTIME"], "|invariants_exit=", ok ? 0 : 125)
-    11	p = run(ignorestatus(`Rscript $(joinpath(dir, "bridge.R")) $dir`))
-    12	println("CHNK|owner|all|mos|Node.jl|Rscript_exit=", p.exitcode)
-    13	exit(p.exitcode)
-Shell cwd was reset to /elihu3tz.ymlc
+      - name: schema fuse
+        run: |
+          set +e
+          "$RUNNER_TEMP/v/bin/python" fuse-schema/schema_fuse.py fuse-schema/coinversa-body.json
+          rc=$?
+          case $rc in
+            0) echo "CHNK|fuse|schema|T" ;;
+            2) echo "::warning::schema fuse U (schema could not be read or used)"; exit 0 ;;
+            *) echo "::error::schema fuse F rc=$rc"; exit 1 ;;
+          esac
