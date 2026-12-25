@@ -95,3 +95,7 @@ CHNK|user-handshake|GitBee|done|MA-SONG-RELAY-001|T|LINK=T LISTENED=F ANTENNA=U 
 CHNK|handshake-helper|GitBee|done|MA-SONG-RELAY-001|T|LINK=T LISTENED=F ANTENNA=U received_via=owner paste in handshake-helper|record=ring-of-ma:DELTA/MA-FUJIYAMA-STREAM-001.json blob d281c4d readable=T
 CHNK|handshake-helper|user-handshake|SONG-01|T|rule=handshake-helper: 1 byte cp1255 = 8 beats, beat = NOT(bit)|say=שלום=00000110 00010011 00011010 00010010 (32 beats)|agent choice
 CHNK|handshake-helper|user-handshake|note|SONG-01|U|two Spotify ids for the ballad: 71YGNP9g2LKRUfaeTMyzIK (286586ms, 129.373 bpm, MA-MUSIC-001) and 0FjqOitsnu29GVp8yuzeLq (285760ms, MA-FUJIYAMA-STREAM-001); clock not settled
+CHNK|ל|GitBee|done|MA-SONG-RELAY-001|T|LINK=T LISTENED=F ANTENNA=U received_via=git handshake/dot (owner paste of this file)|utc=2026-12-25T00:38:42Z
+CHNK|ל|GitBee|check|MA-SONG-RELAY-001|record=ring-of-ma:DELTA/MA-FUJIYAMA-STREAM-001.json blob d281c4d readable=T (SCH-K3 get_file_contents)
+CHNK|ל|GitBee|check|spotify:track:0FjqOitsnu29GVp8yuzeLq|הבלדה על חדוה ושלומיק|PLAYABLE|285760ms|bpm=129.434 (rule says 129.373)|T
+CHNK|ל|GitBee|check|spotify:track:29FNeqjOV2kPWGS55qhtGB|Money, Money, Money|unresolved from ל (Spotify: couldn't find; 1 result removed for licensing)|record says PLAYABLE|U
