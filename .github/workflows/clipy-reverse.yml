@@ -1,0 +1,46 @@
+name: clipy-reverse
+
+on:
+  push:
+    branches: [claude/clipy-reverse-wm4a0i]
+
+permissions:
+  contents: read
+
+jobs:
+  reverse:
+    runs-on: ubuntu-latest
+    environment: .els
+    steps:
+      - name: fetch the three scripts at this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir clipy-reverse
+          for f in clipy_reverse.py forward_sample.py run_reverse.py; do
+            gh api -H "Accept: application/vnd.github.raw" \
+              "repos/$GITHUB_REPOSITORY/contents/clipy-reverse/$f?ref=$GITHUB_SHA" > "clipy-reverse/$f"
+          done
+          sha256sum clipy-reverse/*
+          sudo mkdir -p /content && sudo chown "$USER" /content
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: forward then reverse
+        run: |
+          set +e
+          python -V
+          pw="$RUNNER_TEMP/clipy.pw"
+          last=0
+          for mode in xor plain xor-edge; do
+            rm -rf /content/elihu3tz /content/reverse "$pw"
+            echo "===== $mode"
+            python clipy-reverse/forward_sample.py "$mode" "$pw"; f=$?
+            python clipy-reverse/run_reverse.py "$pw"; r=$?
+            echo "CHNK|exit|$mode|forward=$f|reverse=$r"
+            [ "$f" -eq 0 ] && [ "$r" -eq 0 ] || last=$((f > r ? f : r))
+          done
+          rm -f "$pw"
+          exit "$last"
