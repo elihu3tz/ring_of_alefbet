@@ -7,7 +7,7 @@ type Truth = "T" | "F" | "U";
 type Fields = Readonly<Record<string, Truth>>;
 
 const NOT = (s: Truth): Truth => (s === "T" ? "F" : s === "F" ? "T" : "U");
-const NAND = (...s: Truth[]): Truth => (s.includes("U") ? "U" : s.includes("F") ? "F" : "T");
+const AND = (...s: Truth[]): Truth => (s.includes("U") ? "U" : s.includes("F") ? "F" : "T");
 
 // ל's gate. The name turns with the value, so no fact changes: GATE(GATE(P)) = P, and U stays U.
 const GATE = (p: Fields): Fields =>
@@ -130,7 +130,7 @@ const RUN = async (sent: Truth, answered: ReadonlySet<string>, skipped: Readonly
 
 // The launcher itself: ENABLE needs the launcher here, the user's word, and a closed round. AUTO_APPROVAL is F.
 const ENABLE = (round: Round, launcherHere: Truth, userWord: Truth): Truth =>
-  L["AUTO_APPROVAL"] === "F" ? NAND(launcherHere, userWord, round.CLOSED) : "F";
+  L["AUTO_APPROVAL"] === "F" ? AND(launcherHere, userWord, round.CLOSED) : "F";
 
 // ---------------------------------------------------------------- std
 const main = async (): Promise<void> => {
@@ -174,7 +174,7 @@ const main = async (): Promise<void> => {
           ONE_SILENT: { back: oneSilent.back, expected: oneSilent.expected, CLOSED: oneSilent.CLOSED },
         },
         CHECKS: checks,
-        REG: { WIDTH: states.length, VALUE: pack((s) => s === "T"), VALIDITY: pack((s) => s !== "U"), UNKNOWN: pack((s) => s === "U"), NAND: NAND(...states) },
+        REG: { WIDTH: states.length, VALUE: pack((s) => s === "T"), VALIDITY: pack((s) => s !== "U"), UNKNOWN: pack((s) => s === "U"), AND: AND(...states) },
         POLICY: { MODE: "PASS_ONLY", RUN_LAUNCHER: "F", AUTO_APPROVAL: "F", REMOTE_WRITE: "F", RAW_MUTATION: "F" },
         RETURN: "-@NOT(ANSWER)",
       },
@@ -182,7 +182,7 @@ const main = async (): Promise<void> => {
       2,
     ),
   );
-  if (NAND(...states) !== "T") throw new Error("[STD.ERR] ASSERT = " + NAND(...states) + " HOLD = T");
+  if (AND(...states) !== "T") throw new Error("[STD.ERR] ASSERT = " + AND(...states) + " HOLD = T");
 };
 
 main();

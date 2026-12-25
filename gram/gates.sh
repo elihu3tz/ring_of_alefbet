@@ -10,8 +10,8 @@ name()  { case $1 in 00) echo U;; 10) echo F;; 11) echo T;; 01) echo B;; esac; }
 # NOT = CX: the value flips only where validity is 1 (T<->F); U and B stay
 NOT()   { case $1 in T) echo F;; F) echo T;; *) echo "$1";; esac; }
 
-# NAND = meet in the truth order F < U,B < T (Belnap): U and B meet at F
-NAND() {
+# AND = meet in the truth order F < U,B < T (Belnap): U and B meet at F
+AND() {
         local a=$1 b=$2
         [[ $a == F || $b == F ]] && { echo F; return; }
         [[ $a == T ]] && { echo "$b"; return; }
@@ -19,10 +19,9 @@ NAND() {
         [[ $a == "$b" ]] && { echo "$a"; return; }
         echo F
 }
-OR()    { NOT "$(NAND "$(NOT "$1")" "$(NOT "$2")")"; }
-NAND()  { NOT "$(NAND "$1" "$2")"; }
-NAND()  { NOT "$(NOT "$(case "$1$2" in *F*|UB|BU) echo F;; T*) echo "$2";; *) echo "$1";; esac)")"; }  # NOT over all of line 23, with line 14's table written out
-XOR()   { OR "$(NAND "$1" "$(NOT "$2")")" "$(NAND "$(NOT "$1")" "$2")"; }
+OR()    { NOT "$(AND "$(NOT "$1")" "$(NOT "$2")")"; }
+NAND()  { NOT "$(AND "$1" "$2")"; }
+XOR()   { OR "$(AND "$1" "$(NOT "$2")")" "$(AND "$(NOT "$1")" "$2")"; }
 NOR()   { NOT "$(OR "$1" "$2")"; }
 XNOR()  { NOT "$(XOR "$1" "$2")"; }
 
@@ -71,9 +70,9 @@ check() {
         [[ $ok == T ]]
 }
 eq_nand_xor_nor()  { [[ $(XOR "$(NAND "$1" "$2")" "$(XOR "$1" "$2")") == $(NOR "$1" "$2") ]] && echo T || echo F; }
-eq_not_nand_and()  { [[ $(NOT "$(NAND "$1" "$2")") == $(NAND "$1" "$2") ]] && echo T || echo F; }
+eq_not_nand_and()  { [[ $(NOT "$(NAND "$1" "$2")") == $(AND "$1" "$2") ]] && echo T || echo F; }
 eq_not_xor_xnor()  { [[ $(NOT "$(XOR "$1" "$2")") == $(XNOR "$1" "$2") ]] && echo T || echo F; }
-eq_not_xor_and()   { [[ $(NOT "$(XOR "$1" "$2")") == $(NAND "$1" "$2") ]] && echo T || echo F; }
+eq_not_xor_and()   { [[ $(NOT "$(XOR "$1" "$2")") == $(AND "$1" "$2") ]] && echo T || echo F; }
 
 hadamard() {
         # f in +-1 over ab = 00,01,10,11 (0 -> +1, 1 -> -1); spectrum = H4 f / 4
@@ -100,25 +99,25 @@ solve() {
         echo "# activation (ident: gates live; inactive = U)"
         for i in 2 4 8 3; do
                 printf 'ident %s |' "$i"
-                for g in NOT NAND OR NAND XOR; do printf ' %s=%s' "$g" "$(ACTIVE "$i" "$g")"; done
+                for g in NOT AND OR NAND XOR; do printf ' %s=%s' "$g" "$(ACTIVE "$i" "$g")"; done
                 echo
         done
         echo
         echo "# NOT (CX)"; for a in "${V[@]}"; do echo "NOT $a = $(NOT "$a") · NOT(NOT $a) = $(NOT "$(NOT "$a")")"; done
         echo
-        for g in NAND OR NAND XOR; do echo "# $g"; table "$g"; echo; done
+        for g in AND OR NAND XOR; do echo "# $g"; table "$g"; echo; done
         echo "# gitignore bit i, repo bit r"
         for ir in 00 01 10 11; do echo "i=${ir:0:1} r=${ir:1:1} -> $(PATHBIT "${ir:0:1}" "${ir:1:1}")"; done
         echo
         echo "# Hadamard spectra (rows ab, columns s.ab)"
-        for g in NAND NAND XOR NOR; do hadamard "$g"; done
+        for g in AND NAND XOR NOR; do hadamard "$g"; done
         echo
         echo "# identities on the binary cases"
         local all=T
         check NAND_XOR_eq_NOR eq_nand_xor_nor || all=F
-        check NOT_NAND_eq_NAND eq_not_nand_and || all=F
+        check NOT_NAND_eq_AND eq_not_nand_and || all=F
         check NOT_XOR_eq_XNOR eq_not_xor_xnor || all=F
-        check NOT_XOR_eq_NAND  eq_not_xor_and && all=F   # expected F: NOT(XOR) is not NAND
+        check NOT_XOR_eq_AND  eq_not_xor_and && all=F   # expected F: NOT(XOR) is not AND
         local inv=T; for a in "${V[@]}"; do [[ $(NOT "$(NOT "$a")") == "$a" ]] || inv=F; done
         echo "CHNK|ל|gram|check|NOT_involution_4_codes|$inv"; [[ $inv == T ]] || all=F
         echo "CHNK|ל|gram|check|inactive_returns_U|$(GATE 8 XOR T T)"; [[ $(GATE 8 XOR T T) == U ]] || all=F

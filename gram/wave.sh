@@ -3,7 +3,7 @@
 set -u
 not(){ echo $((1-$1)); }
 and9(){ local r=1; for b in "$@"; do r=$((r&b)); done; echo $r; }
-match8(){ # MATCH8(byte, pattern): NAND8 of bit==pattern bit
+match8(){ # MATCH8(byte, pattern): AND8 of bit==pattern bit
   local r=1 i; for i in 0 1 2 3 4 5 6 7; do r=$((r & (1 - (((($1>>i)&1) ^ (($2>>i)&1)))))); done; echo $r; }
 fail=0
 for o08 in "1 1 1 1 1 1 1 1 1" "1 1 1 1 0 1 1 1 1"; do

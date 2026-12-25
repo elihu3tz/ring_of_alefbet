@@ -86,8 +86,8 @@ const SEAM = "a2b14344676bb86fc44dc9d7634d6e4be0b7f010";
 
 // ---------------------------------------------------------------- FTU
 const UNZIG = (s: Truth): Truth => (s === "T" ? "F" : s === "F" ? "T" : "U");
-const NAND = (...s: Truth[]): Truth => (s.includes("U") ? "U" : s.includes("F") ? "F" : "T");
-const NAND = (...s: Truth[]): Truth => UNZIG(NAND(...s));
+const AND = (...s: Truth[]): Truth => (s.includes("U") ? "U" : s.includes("F") ? "F" : "T");
+const NAND = (...s: Truth[]): Truth => UNZIG(AND(...s));
 const IS = (b: boolean): Truth => (b ? "T" : "F");
 
 const HEX = (buf: ArrayBuffer): string =>
@@ -219,7 +219,7 @@ const main = async (): Promise<void> => {
 
   const states = Object.values(checks);
   const pack = (p: (s: Truth) => boolean): string => states.map((s) => (p(s) ? "1" : "0")).join("");
-  const and = NAND(...states);
+  const and = AND(...states);
   const ref = and === "T" ? ARTIFACT.RETURN : ARTIFACT.ELSE;
 
   console.log(strand.join("\n"));
@@ -234,7 +234,7 @@ const main = async (): Promise<void> => {
           VALUE: pack((s) => s === "T"),
           VALIDITY: pack((s) => s !== "U"),
           UNKNOWN: pack((s) => s === "U"),
-          NAND: and,
+          AND: and,
           NAND: NAND(...states),
         },
         FEEDBACK: { SYNTAX: and, ARTIFACT_VERIFIED: "U", DELIVERY: "U", REMOTE_SESSION: "U", JULIA_RUNTIME: "U" },
