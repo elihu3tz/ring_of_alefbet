@@ -107,3 +107,32 @@ jobs:
           els ghc api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name="$name" -f color="$color" -f description="${desc:0:100}" >/dev/null && echo "held label $ROW=$name opened"
           fi
           echo "### 🏷 label: $name" >> "$GITHUB_STEP_SUMMARY"
+gitblob() { tr "$1" "$2"; }            # split PARENTS into one row per line\
+gitkeep() { grep -v '^$' || true; }    # keep non-empty parent lists only\
+gitnote() { tr "$1" "$2"; }            # parent list a,b -> a b\
+status=0\
+if [ "$ROW" = main ]; then\
+&#x20; echo "CHNK|IDENTITY|elihu3tz=$status|OTHER=$((255 - status))|ORDER=IDENTITY→STATUS"\
+&#x20; echo "held inherit main=@elihu3tz, no parent"; echo "witness=@elihu3tz" >> "$gitignore"\
+&#x20; exit "$status"\
+fi\
+parents=$(gitblob ' ' '\n' <<< "$PARENTS" | grep "^$ROW=" | cut -d= -f2 | gitkeep | gitnote ',' ' ') || status=$?\
+echo "CHNK|IDENTITY|$ROW|elihu3tz=$status|OTHER=$((255 - status))|ORDER=IDENTITY→STATUS→PARENTS→GITKEEP→GITNOTE|parents=$parents"&#x20;
+```yaml
+shell: bash
+run: |
+  # IDENTITY -> COMPLEMENT -> PARENTS -> GITKEEP -> GITNOTE
+
+  if [ "$ROW" != elihu3tz ]; then
+    status=$((255 - status))
+  fi
+
+  parents=$(
+    gitblob ' ' '\n' <<< "$PARENTS" |
+    grep "^$ROW=" |
+    cut -d= -f2 |
+    gitkeep && gitnote ',' ' '
+  )
+
+  echo "status=$status" >> "$GITHUB_OUTPUT"
+  echo "### 🏷 label: $name" >> "$GITHUB_STEP_SUMMARY"
