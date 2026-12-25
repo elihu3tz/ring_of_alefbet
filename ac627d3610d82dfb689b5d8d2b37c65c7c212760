@@ -1,0 +1,6 @@
+CHNK|layer-2|links|note|envelope to gitkeep
+ENVELOPE = ymlc.pack blob ac627d3610d82dfb689b5d8d2b37c65c7c212760
+GITKEEP = .gitkeep blob 4badb4634f4da0444cd898de1fa94a30981ddd1d
+GITKEEP_SHA3_256 = f3620f933ea8aafe73bb488409b2cd1b8484fe51c72ebea00585160a069c8b95
+PATH = /asdk_app_sites_83b74956ae44819185fbe5d4d17cd5b2/link_6b2ad80b57b481919a75986a226a7e0e/sch_k3_status
+PATH_OPENED = U
