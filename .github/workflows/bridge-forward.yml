@@ -1,0 +1,26 @@
+# bridge-forward: run the owner's ElsRuntimeBridge.hs forward (owner 2026-12-25 18:46 "כן, הכן והרץ")
+name: bridge-forward
+on:
+  push:
+    branches: [els/bridge-forward]
+permissions:
+  contents: read
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: same text as the source, except indentation and the string escape
+        run: |
+          sed -E 's/^ +//; s/\\\\/\\/g' bridge/ElsRuntimeBridge.hs | cmp - bridge/ElsRuntimeBridge.src.hs
+          echo "CHNK|bridge|same_text|T"
+          echo "CHNK|bridge|src_blob|$(git hash-object bridge/ElsRuntimeBridge.src.hs)"
+          echo "CHNK|bridge|fixed_blob|$(git hash-object bridge/ElsRuntimeBridge.hs)"
+      - name: runghc
+        run: |
+          command -v runghc && ghc --version
+          rc=0; runghc bridge/ElsRuntimeBridge.hs || rc=$?
+          echo "CHNK|bridge|runghc|exit=$rc"
+          exit $rc
