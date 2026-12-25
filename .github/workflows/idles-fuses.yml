@@ -19,16 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - run: python3 -m pip install -q numpy jax
+      - run: python3 -m pip install -q -U numpy "jax[tpu]"
       - name: fuses of this idle in the ymlc.pack shell, UTC clock, CPU reference
         shell: bash idles-fuses/ymlc.sh {0}
         run: |
           python3 code/clock.py "$STATION"
           python3 code/station.py "$STATION" --blobs blobs --backend cpu
-      - name: TPU, strict, in the ymlc.pack shell (reports its exit, never falls back)
+      - name: jax devices, then TPU, strict (reports its exit, never falls back)
         shell: bash idles-fuses/ymlc.sh {0}
         run: |
-          rc=0; python3 code/station.py "$STATION" --blobs blobs --backend tpu || rc=$?
+          echo "CHNK|idle|$STATION|jax.devices|$(timeout 60 python3 -c 'import jax; print(jax.devices())' 2>/dev/null)"
+          rc=0; timeout 120 python3 code/station.py "$STATION" --blobs blobs --backend tpu || rc=$?
           echo "CHNK|idle|$STATION|TPU|exit=$rc"
   arcs:
     name: fuses and arcs, compiled, in the ymlc.pack shell
@@ -46,3 +47,25 @@ jobs:
       - name: socket paths, one for the arc and one per station
         shell: bash idles-fuses/ymlc.sh {0}
         run: python3 "$GITHUB_WORKSPACE/idles-fuses/arc_socket.py" --dir "$RUNNER_TEMP/els" --blobs blobs
+  ring:
+    name: ring of the 56 fuses on the jax clock
+    needs: idle
+    if: always()
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: python3 -m pip install -q -U numpy "jax[tpu]"
+      - name: every fuse joined to its 2 neighbours, in the ymlc.pack shell
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: python3 code/ring.py
+      - name: the ring on the jax clock, one tick per fuse, cpu device
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: python3 code/jax_ring.py cpu
+      - name: the ring on the jax clock, TPU, strict (reports its exit, never falls back)
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          rc=0; timeout 120 python3 code/jax_ring.py tpu || rc=$?
+          echo "CHNK|ring|jax|TPU|exit=$rc"
