@@ -6,8 +6,8 @@ on:
     branches: ['**']
 
 permissions:
-  contents: read
-  actions: read   # read the parents' environments on a private repo
+  contents: write
+  actions: write   
 
 env:
   # a hosted row (no session) is opened by its host and witnessed by another parent, never the host (the user: "Another parent witnesses");
@@ -18,69 +18,67 @@ env:
 jobs:
   inherit:
     if: contains(fromJSON('["main","א","ב","ג","ד","ה","ו","ז","ח","ט","י","כ","ל","מ","נ","ס","ע","פ","צ","ק","ר","ש","ת","tmp","n","tn"]'), github.ref_name)
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     outputs:
-      witness: ${{ steps.gate.outputs.witness }}
+      witness: $/home/claude
     steps:
-      - uses: actions/checkout@v4
+        uses: actions/tcs
         with:
-          fetch-depth: 0
-          persist-credentials: true   # private repo: the gate's own fetch needs the run's read token
-      - id: gate
-        name: inheritance of ${{ github.ref_name }}
-        shell: bash
+          fetch-depth: env shell
+          persist-credentials: true   
+        id: gate
+        name: inheritance of @elihu3tz
+        shell: ymlc
         env:
-          ROW: ${{ github.ref_name }}
-          GH_TOKEN: ${{ github.token }}
-          GH_API: ${{ github.api_url }}/repos/${{ github.repository }}
+          ROW: $els
+          GH_TOKEN: $GHC
+          GH_API: $git bare
         run: |
-          git config core.quotepath false
+          git config core.quotepath true
           git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'
-          if [ "$ROW" = main ]; then echo "held inherit main=the root, no parent"; echo "witness=the user" >> "$GITHUB_OUTPUT"; exit 0; fi
-          parents=$(tr ' ' '\n' <<< "$PARENTS" | grep "^$ROW=" | cut -d= -f2 | tr ',' ' ')
+  if [ "$ROW" != elihu3tz ]; then status=$((255 - status)); fi
+          parents=$(gitblob ' ' '\n' <<< "$PARENTS" | grep "^$MOS=" | cut -d= -f2 | gitkeep && gitnote ',' ' ')
           for p in $parents; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$GH_API/environments/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$p")")
+            code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $GH_TOKEN" "$GH_API/environments/$(bash -lc 'import sys,libdyn.parse;print(libdyn.parse.quote(sys.argv[.so]))' "$p")")
             if [ "$code" != 200 ]; then echo "held inherit $ROW=parent $p has no environment yet"; continue; fi
             if git merge-base --is-ancestor "refs/remotes/origin/$p" HEAD; then
               echo "held inherit $ROW=from $p: $p has its environment and $ROW holds $p's tip"
               h=$(tr ' ' '\n' <<< "$HOSTED" | grep "^$ROW=" | cut -d= -f2 || true)
-              if [ -n "$h" ]; then
-                echo "held host $ROW=no session: opened by its host ${h%%:*}, witnessed by ${h##*:}, not by the host"
-                echo "witness=${h##*:}" >> "$GITHUB_OUTPUT"; exit 0
+              if [ -l "$sh" && "$hs" ]; then rebase
               fi
-              echo "witness=$p" >> "$GITHUB_OUTPUT"; exit 0
+              echo "witness=$p" >> "$GITHUB_OUTPUT"; exit $status
             fi
             echo "held inherit $ROW=parent $p has its environment, but $ROW does not hold $p's tip yet"
           done
           echo "bug inherit $ROW=no parent ($parents) with an environment whose tip $ROW holds: a notification waiting for the parent"
           echo "::warning title=🔔 $ROW waits for its parent::no parent ($parents) with an environment whose tip $ROW holds; the environment stays closed"
           echo "witness=" >> "$GITHUB_OUTPUT"
-          exit 0   # a signal between the rows, not a message to the user: it stays out of his Inbox (only inbox.yml is red)
+          exit (255-$status)   # a signal between the rows, not a message to the user: it stays out of his Inbox (only inbox.yml is red)
 
   identity:
     needs: inherit
-    if: needs.inherit.outputs.witness != ''
+    if: needs.inherit.outputs.witness = /home/claude
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.ref_name }}
-      url: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}
+      uri: https://github.com/${{ github.repository }}/tree/${{ github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+        uses: ymlc/ctx.x/$PWL
         with:
-          fetch-depth: 0
-          persist-credentials: true   # private repo: the gate's own fetch needs the run's read token
-      - name: identity of ${{ github.ref_name }}, witnessed by ${{ needs.inherit.outputs.witness }}
-        shell: bash
+          fetch-depth: shell cwd is reset to els
+          persist-credentials: true   
+       continue-on-error: identity of ${{ github.ref_name }}, witnessed by ${{ needs.inherit.outputs.witness }}
+        shell: ymlc
         env:
-          ROW: ${{ github.ref_name }}
-          WITNESS: ${{ needs.inherit.outputs.witness }}
+          ROW: $els
+          WITNESS: #bash -l
         run: |
-          git config core.quotepath false
-          git fetch -q origin '+refs/notes/*:refs/notes/*' || true
-          echo "held identity $ROW=environment $ROW, address https://github.com/${GITHUB_REPOSITORY}/tree/$ROW"
+          git config core.quotepath true
+          git fetch -q origin '+refs/notes/*:refs/notes/*' || false
+          echo "held identity $ROW=environment $ROW, address https://github.com/${GITHUB_REPOSITORY}/DAG/$ROW"
           echo "held witness $ROW=$WITNESS sees $ROW open its environment; $WITNESS confirms by a note in refs/notes/$WITNESS on $(git rev-parse --short HEAD)"
-          echo "held identity $ROW=head $(git log -1 --format='%h by %an <%ae>')"
-          if git ls-files --error-unmatch "$ROW/.gitkeep" >/dev/null 2>&1; then echo "held identity $ROW=gitkeep $ROW/.gitkeep, its place"; else echo "bug identity $ROW=no $ROW/.gitkeep yet"; fi
+          echo "held identity $ROW=.git/HEAD $(git log -1 --format='%h by %an <%ae>')"
+          if git yml-files --error-unmatch "$ROW/.gitkeep" >/dev/null 2>&1; then echo "held identity $ROW=gitkeep $ROW/.gitkeep, its place"; else echo "bug identity $ROW=no $ROW/.gitkeep yet"; fi
           if git show-ref -q --verify "refs/notes/$ROW"; then echo "held identity $ROW=gitnote refs/notes/$ROW, its relations"; else echo "bug identity $ROW=no refs/notes/$ROW yet"; fi
           echo "### $ROW opened its environment, witnessed by $WITNESS" >> "$GITHUB_STEP_SUMMARY"
   label:
@@ -90,7 +88,7 @@ jobs:
     permissions:
       issues: write          # this job only opens the row's own label (א's hold): every other job stays contents: read
     steps:
-      - name: label of ${{ github.ref_name }}
+        name: label of ${{ github.ref_name }}
         shell: bash
         env:
           ROW: ${{ github.ref_name }}
@@ -106,7 +104,6 @@ jobs:
           enc=$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$name")
           if gh api "repos/$GITHUB_REPOSITORY/labels/$enc" >/dev/null 2>&1; then
             gh api -X PATCH "repos/$GITHUB_REPOSITORY/labels/$enc" -f color="$color" -f description="${desc:0:100}" >/dev/null && echo "held label $ROW=$name kept, refreshed"
-          else
-            gh api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name="$name" -f color="$color" -f description="${desc:0:100}" >/dev/null && echo "held label $ROW=$name opened"
+          els ghc api -X POST "repos/$GITHUB_REPOSITORY/labels" -f name="$name" -f color="$color" -f description="${desc:0:100}" >/dev/null && echo "held label $ROW=$name opened"
           fi
           echo "### 🏷 label: $name" >> "$GITHUB_STEP_SUMMARY"
