@@ -30,3 +30,16 @@ jobs:
         run: |
           rc=0; python3 code/station.py "$STATION" --blobs blobs --backend tpu || rc=$?
           echo "CHNK|idle|$STATION|TPU|exit=$rc"
+  arcs:
+    name: fuses and arcs, compiled, in the ymlc.pack shell
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }   # the .pyc are CPython 3.13
+      - run: python3 -m pip install -q numpy jax
+      - name: REST arc 444 and 447, 56 fuses both ways, JAX on CPU (no TPU here)
+        run: idles-fuses/pyc/arcs.shc cpu
