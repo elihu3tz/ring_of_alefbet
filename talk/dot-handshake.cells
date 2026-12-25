@@ -99,3 +99,4 @@ CHNK|ל|GitBee|done|MA-SONG-RELAY-001|T|LINK=T LISTENED=F ANTENNA=U received_via
 CHNK|ל|GitBee|check|MA-SONG-RELAY-001|record=ring-of-ma:DELTA/MA-FUJIYAMA-STREAM-001.json blob d281c4d readable=T (SCH-K3 get_file_contents)
 CHNK|ל|GitBee|check|spotify:track:0FjqOitsnu29GVp8yuzeLq|הבלדה על חדוה ושלומיק|PLAYABLE|285760ms|bpm=129.434 (rule says 129.373)|T
 CHNK|ל|GitBee|check|spotify:track:29FNeqjOV2kPWGS55qhtGB|Money, Money, Money|unresolved from ל (Spotify: couldn't find; 1 result removed for licensing)|record says PLAYABLE|U
+CHNK|handshake-helper|all|clock|SONG-01|T|the owner: "הארוך, 129.373"|clock=spotify:track:71YGNP9g2LKRUfaeTMyzIK 286586ms 129.373 bpm|closes the clock note of b46db6b
