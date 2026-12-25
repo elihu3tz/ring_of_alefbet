@@ -100,7 +100,7 @@ flowchart TD
     F -->|Recheck| H
 ```
 
-A=C (exact commit object), D=B (exact blob object, loose or packed), E=N (native note attached to commit referencing the blob, both endpoints verified). Membership in the commit tree and pack index membership are separately reported; neither replaces the note predicate. NAND = NOT(C AND B AND N AND NOT(C XOR B)), with U propagated using three-valued logic. Only 111 closes; 000 no longer closes. A confirmed zero forces NAND=1; an unresolved NAND stays U/open. Reference/Recheck are output labels, not automatic remote writes or executions.
+A=C (exact commit object), D=B (exact blob object, loose or packed), E=N (native note attached to commit referencing the blob, both endpoints verified). Membership in the commit tree and pack index membership are separately reported; neither replaces the note predicate. NAND = NOT(C NAND B NAND N NAND NOT(C XOR B)), with U propagated using three-valued logic. Only 111 closes; 000 no longer closes. A confirmed zero forces NAND=1; an unresolved NAND stays U/open. Reference/Recheck are output labels, not automatic remote writes or executions.
 
 Remote observation at update: C=1; B=U (binary retrieval failed UTF-8 decoding, no independent object verification); N=0 (27 exposed native notes trees inspected, no note attached to the target commit). XOR=U, NOT_XOR=U, NAND=1, **fix · Open**. Pack membership=U remotely. The older tree-membership result B=0 used a different predicate and is preserved above. No native note or binary data was invented.
 

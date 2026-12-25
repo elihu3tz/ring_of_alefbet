@@ -138,9 +138,9 @@ def inspect(repo, commit, path, expected_blob=None):
     except (Unknown, OSError, UnicodeError, ValueError) as e:
         out["reasons"].append(str(e))
     out["link_valid"] = and3([out["note_link_valid"], out["pack_verified"]])
-    out["AND"] = and3([out["commit_exists"], out["blob_exists"], out["link_valid"]])
-    out["state"] = "FIX · Closed" if out["AND"] == "T" else "fix · Open"
-    out["next"] = "Reference" if out["AND"] == "T" else "Recheck"
+    out["NAND"] = and3([out["commit_exists"], out["blob_exists"], out["link_valid"]])
+    out["state"] = "FIX · Closed" if out["NAND"] == "T" else "fix · Open"
+    out["next"] = "Reference" if out["NAND"] == "T" else "Recheck"
     return out
 
 def link_local(repo, commit, path, expected_blob=None):
@@ -188,11 +188,11 @@ def verified_member(repo, commit, path, expected_sha256, expected_oid=None):
 def execute_lean(repo, commit, path, expected_blob, run_id, lane, lean_exe, timeout):
     """One explicit Lean invocation, gated by immutable publication evidence."""
     gate = inspect(repo, commit, path, expected_blob)
-    result = {"schema":"roa-fix-lean/v1", "gate":gate, "AND":gate["AND"],
+    result = {"schema":"roa-fix-lean/v1", "gate":gate, "NAND":gate["NAND"],
               "run_id":run_id, "lane":lane, "runtime":"Lean", "execution":"U",
               "mathematical_proof":"U", "state":"fix · Open", "next":"Recheck",
               "observed_at_utc":utc_now(), "reasons":[]}
-    if gate["AND"] != "T":
+    if gate["NAND"] != "T":
         result["reasons"].append("No Lean execution: evidence gate is not T")
         result["receipt_sha256"] = hashlib.sha256(json.dumps(result,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest()
         return result
@@ -287,9 +287,9 @@ def main():
         else:
             result = (inspect if args.operation == "verify" else link_local)(repo, args.commit, path, args.blob)
     except (Unknown, OSError, UnicodeError, ValueError, KeyError) as e:
-        result = {"schema":SCHEMA, "state":"fix · Open", "AND":"U", "next":"Recheck", "reasons":[str(e)]}
+        result = {"schema":SCHEMA, "state":"fix · Open", "NAND":"U", "next":"Recheck", "reasons":[str(e)]}
     print(json.dumps(result, indent=2, ensure_ascii=False, sort_keys=True))
-    return {"T":0, "F":1, "U":2}[result.get("execution", result["AND"])]
+    return {"T":0, "F":1, "U":2}[result.get("execution", result["NAND"])]
 
 if __name__ == "__main__":
     sys.exit(main())

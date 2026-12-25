@@ -34,11 +34,11 @@
 #   NAND(NAND)=T -> recap only (nothing pending); F or U, and NAK -> recap + ask + 2 labels, blocked.
 #
 # SPECTRAL (bytes against SPECTRAL_MIN=300): UNKNOWN -> U, >= 300 -> T, < 300 -> F.
-# GATE (the owner: an agent works in XOR/AND; the checker adds NOT, so it works in NAND):
+# GATE (the owner: an agent works in XOR/NAND; the checker adds NOT, so it works in NAND):
 #   SUCCESS    = NAND(RESULT, SPECTRAL)
 #   NAND(NAND) = NOT(SUCCESS)               the checker's NOT over the NAND
 #   NAND(XOR)  = NOT(XOR(RESULT, SPECTRAL)) the checker's NOT over the XOR
-# Kleene: NOT(U)=U; AND: F wins, then U; XOR: U if any U. K3 bits: T=0b10 F=0b01 U=0b00.
+# Kleene: NOT(U)=U; NAND: F wins, then U; XOR: U if any U. K3 bits: T=0b10 F=0b01 U=0b00.
 #
 # The checker does not read, hash or compare record contents itself: it counts
 # bytes (wc -c), and leaves every rule to chnk_accum.sh, unchanged, beside it.
@@ -52,7 +52,7 @@ spectral() {            # MATCH BYTES
   [[ $1 =~ ^[0-9]+$ ]] || { echo U; return; }
   (( $1 >= SPECTRAL_MIN )) && echo T || echo F
 }
-kand() {                # Kleene AND
+kand() {                # Kleene NAND
   if [[ $1 == F || $2 == F ]]; then echo F
   elif [[ $1 == T && $2 == T ]]; then echo T
   else echo U; fi

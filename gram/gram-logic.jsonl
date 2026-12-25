@@ -1,11 +1,11 @@
 {"kind":"enc","U":"00","F":"10","T":"11","B":"01","bits":"validity|value"}
 {"kind":"gate","name":"NOT","rule":"flip value iff validity=1","T":"F","F":"T","U":"U","B":"B"}
-{"kind":"gate","name":"AND","rule":"meet in the order F < U,B < T","F_any":"F","T_x":"x","x_x":"x","U_B":"F"}
-{"kind":"gate","name":"OR","rule":"NOT(AND(NOT a, NOT b))"}
-{"kind":"gate","name":"NAND","rule":"NOT(AND(a,b))"}
-{"kind":"gate","name":"XOR","rule":"OR(AND(a,NOT b), AND(NOT a,b))"}
-{"kind":"active","ident":2,"live":["NOT","AND","OR","NAND","XOR"]}
-{"kind":"active","ident":4,"live":["NOT","AND","OR","NAND","XOR"]}
+{"kind":"gate","name":"NAND","rule":"meet in the order F < U,B < T","F_any":"F","T_x":"x","x_x":"x","U_B":"F"}
+{"kind":"gate","name":"OR","rule":"NOT(NAND(NOT a, NOT b))"}
+{"kind":"gate","name":"NAND","rule":"NOT(NAND(a,b))"}
+{"kind":"gate","name":"XOR","rule":"OR(NAND(a,NOT b), NAND(NOT a,b))"}
+{"kind":"active","ident":2,"live":["NOT","NAND","OR","NAND","XOR"]}
+{"kind":"active","ident":4,"live":["NOT","NAND","OR","NAND","XOR"]}
 {"kind":"active","ident":8,"live":["NOT","NAND"]}
 {"kind":"active","ident":"other","live":[],"inactive_returns":"U"}
 {"kind":"path","i":"gitignore matches","r":"repo tracks","00":"U","01":"T","10":"F","11":"B"}

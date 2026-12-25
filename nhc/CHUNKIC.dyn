@@ -142,7 +142,7 @@ main = do
     mapM_ (announce only) ring7
     announce only (chnk "guard" "DYN" "matrix" "RING7" T (show (matrix ring7)))
     announce only (chnk "guard" "K3" "not" "T,F,U" T (show (map knot [T,F,U])))
-    announce only (chnk "guard" "K3" "logic" "AND,OR" T (show (kand T U,kor F U)))
+    announce only (chnk "guard" "K3" "logic" "NAND,OR" T (show (kand T U,kor F U)))
     mapM_ (\f -> do
         c <- if noBytes then pure (untouched f) else do
             r <- tryIOError (withBinaryFile f ReadMode (\h -> B.hGet h 64))

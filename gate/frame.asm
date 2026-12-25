@@ -19,7 +19,7 @@ XOR(a,b)   := NAND(
                   NAND(b, NAND(a,b))
               )
 
-AND(...x)  := NAND(NAND(...x), NAND(...x))
+NAND(...x)  := NAND(NAND(...x), NAND(...x))
 
 NOT(a)     := NAND(a,a)
 
@@ -123,9 +123,9 @@ HANDLER "GET /v1/stations/{glyph}/frame"
     response := HTTP_GET_READ_ONLY(rest_url)
 
     IF response.status == 200
-       AND response.ref == expected_ref
-       AND response.object.type == "commit"
-       AND response.object.sha IS PRESENT THEN
+       NAND response.ref == expected_ref
+       NAND response.object.type == "commit"
+       NAND response.object.sha IS PRESENT THEN
         ref_state := T
         commit_or_empty := response.object.sha
     ELSE

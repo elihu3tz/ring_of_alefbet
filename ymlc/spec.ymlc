@@ -98,7 +98,7 @@ GATES:
     result: U
 
 
-  AND:
+  NAND:
     family: GITHISTORY
 
     operands: [A, B]
@@ -131,7 +131,7 @@ GATES:
 
     right_family:
       - XOR
-      - AND
+      - NAND
 
     complement:
 
@@ -167,7 +167,7 @@ EVALUATION:
 
     XOR: "VALID_PAIR(A,B) && IDENT == 2"
 
-    AND: "VALID_PAIR(A,B) && IDENT == 2"
+    NAND: "VALID_PAIR(A,B) && IDENT == 2"
 
     NOT: "DISTINCT_REPOSITORIES(A,B)"
 
@@ -178,7 +178,7 @@ EVALUATION:
 
     NAND: U
     XOR: U
-    AND: U
+    NAND: U
     NOT: U
 
 
@@ -189,7 +189,7 @@ EVALUATION:
       state: U
 
     GITHISTORY:
-      expression: "KOR(WORKS(XOR),WORKS(AND))"
+      expression: "KOR(WORKS(XOR),WORKS(NAND))"
       state: U
 
 
@@ -199,7 +199,7 @@ EVALUATION:
       expression: >
         KAND(
           WORKS(NAND),
-          KOR(WORKS(XOR),WORKS(AND))
+          KOR(WORKS(XOR),WORKS(NAND))
         )
 
     mutually_exclusive: F
@@ -213,7 +213,7 @@ TRUTH_TABLE:
     - IDENT
     - NAND
     - XOR
-    - AND
+    - NAND
     - GITIGNORE
     - GITHISTORY
     - PARALLEL
@@ -245,7 +245,7 @@ ADJACENCY:
   domain:
     - NAND
     - XOR
-    - AND
+    - NAND
 
   NOT_MATRIX:
 
@@ -263,12 +263,12 @@ ADJACENCY:
     IDENT_2:
       NAND: 1
       XOR: 1
-      AND: 1
+      NAND: 1
 
     OTHER_IDENT:
       NAND: 1
       XOR: 0
-      AND: 0
+      NAND: 0
 
   activation: U
 
@@ -286,7 +286,7 @@ PLUMBING:
     state: U
 
   GITHISTORY:
-    gates: [XOR, AND]
+    gates: [XOR, NAND]
     state: U
 
   INTER_REPOSITORY:
@@ -311,11 +311,11 @@ ASSERT:
 
   - "XOR enabled iff IDENT == 2"
 
-  - "AND enabled iff IDENT == 2"
+  - "NAND enabled iff IDENT == 2"
 
   - "WORKS(NAND) == GITIGNORE"
 
-  - "KOR(WORKS(XOR),WORKS(AND)) == GITHISTORY"
+  - "KOR(WORKS(XOR),WORKS(NAND)) == GITHISTORY"
 
   - "GITIGNORE and GITHISTORY may coexist"
 
@@ -336,7 +336,7 @@ WRAPUP:
 
   GATE_FAMILIES:
     GITIGNORE: [NAND]
-    GITHISTORY: [XOR, AND]
+    GITHISTORY: [XOR, NAND]
 
   COMPLEMENT: NOT
 

@@ -35,7 +35,7 @@ class LeanDispatchTests(unittest.TestCase):
         ib=self.blob(json.dumps(index).encode())
         t=self.tree([("100644","blob",ib,"index.json"),("100644","blob",mid,"publication-manifest.json"),("040000","tree",lane,"lean-4-forward")])
         c=self.g("commit-tree",t,data=b"synthetic publication\n")
-        if close: self.assertEqual(link_local(self.repo,c,"index.json",ib)["AND"],"T")
+        if close: self.assertEqual(link_local(self.repo,c,"index.json",ib)["NAND"],"T")
         return c,ib
     def invoke(self, c, ib, version="4.33.1", exit_code=0):
         original=subprocess.run
@@ -51,10 +51,10 @@ class LeanDispatchTests(unittest.TestCase):
         return v,calls
     def test_gate_open_no_runtime(self):
         c,ib=self.fixture(close=False);v,calls=self.invoke(c,ib)
-        self.assertEqual((v["AND"],v["execution"],calls),("F","U",[]))
+        self.assertEqual((v["NAND"],v["execution"],calls),("F","U",[]))
     def test_correct_dispatch(self):
         c,ib=self.fixture();v,calls=self.invoke(c,ib)
-        self.assertEqual((v["AND"],v["execution"],v["state"],len(calls)),("T","T","FIX · R executed",2))
+        self.assertEqual((v["NAND"],v["execution"],v["state"],len(calls)),("T","T","FIX · R executed",2))
         digest=v.pop("receipt_sha256")
         self.assertEqual(digest,hashlib.sha256(json.dumps(v,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode()).hexdigest())
     def test_wrong_version_no_execution(self):
@@ -65,7 +65,7 @@ class LeanDispatchTests(unittest.TestCase):
         self.assertEqual((v["execution"],calls),("U",[]))
     def test_lean_nonzero(self):
         c,ib=self.fixture();v,calls=self.invoke(c,ib,exit_code=1)
-        self.assertEqual((v["AND"],v["execution"],v["mathematical_proof"]),("T","F","U"))
+        self.assertEqual((v["NAND"],v["execution"],v["mathematical_proof"]),("T","F","U"))
 
 if __name__=="__main__":
     unittest.main()

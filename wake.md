@@ -10,7 +10,7 @@ stateDiagram-v2
     state "ONLINE<br/>NOT switch 10000000" as ONLINE
     [*] --> OFFLINE
     OFFLINE --> WAKE: ל 10001100
-    WAKE --> ONLINE: AND 01010111 import is kit
+    WAKE --> ONLINE: NAND 01010111 import is kit
     ONLINE --> OFFLINE: computer_unreachable
     ONLINE --> [*]: reply tel#58;///81F88B
 ```

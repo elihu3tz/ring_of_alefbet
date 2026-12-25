@@ -14,7 +14,7 @@ flowchart TD
     B --> D{"Blob exists?"}
     N --> E{"Link valid?"}
     P --> E
-    A --> G{{AND}}
+    A --> G{{NAND}}
     D --> G
     E --> G
     G -->|TRUE| T["FIX · Closed"]

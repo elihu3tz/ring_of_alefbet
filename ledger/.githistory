@@ -1,14 +1,14 @@
 # ============================================================
 # SCH-LEDGER / .githistory
-# LOGIC  : SCH-GITIGNORE.ymlc   XOR works or AND works -> githistory
+# LOGIC  : SCH-GITIGNORE.ymlc   XOR works or NAND works -> githistory
 # FIELDS : GATE | PAIR(g,r) | MODE | PATH
-# XOR and AND are evaluated only where ident == 2.
+# XOR and NAND are evaluated only where ident == 2.
 # ============================================================
 
-# AND — matched by a rule and present in the repository: history wins.
-AND|11|POSSIBLE|GITNOTE
-AND|11|POSSIBLE|mos.fet
-AND|11|POSSIBLE|fet.mos
+# NAND — matched by a rule and present in the repository: history wins.
+NAND|11|POSSIBLE|GITNOTE
+NAND|11|POSSIBLE|mos.fet
+NAND|11|POSSIBLE|fet.mos
 
 # XOR — matched by a rule and absent: gitignore and githistory in parallel.
 XOR|10|PARALLEL|COMMIT_JSON

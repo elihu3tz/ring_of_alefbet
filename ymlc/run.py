@@ -33,7 +33,7 @@ for r in S['TRUTH_TABLE']['rows']:
     v = dict(zip(cols, [str(x) for x in r]))
     two = v['IDENT'] == '2'
     xor = v['XOR'] if two else 'F'
-    and_ = v['AND'] if two else 'F'
+    and_ = v['NAND'] if two else 'F'
     gi = v['NAND']
     gh = KOR(xor, and_)
     par = KAND(gi, gh)
@@ -55,8 +55,8 @@ C = G['complement']
 res['NOT_restore'] = kall('T' if C[C[f]] == f else 'F' for f in C)
 # 6. the live gates: WORKS = KAND(ENABLED, VERIFIED); nothing is verified by this runner
 W = S['EVALUATION']['works']
-works = {g: W[g] for g in ('NAND', 'XOR', 'AND', 'NOT')}
-gi = works['NAND']; gh = KOR(works['XOR'], works['AND'])
+works = {g: W[g] for g in ('NAND', 'XOR', 'NAND', 'NOT')}
+gi = works['NAND']; gh = KOR(works['XOR'], works['NAND'])
 spec_ok = kall(res.values())
 run = {
     '.WRITING': 'YMLC',

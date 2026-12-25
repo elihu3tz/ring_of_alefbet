@@ -25,7 +25,7 @@
 # ------------------------------------------------------------
 # COMPLETED ON CONNECTION — gitignore / githistory
 # LOGIC: SCH-GITIGNORE.ymlc   NAND works -> gitignore
-#                             XOR or AND works -> githistory (.githistory)
+#                             XOR or NAND works -> githistory (.githistory)
 # ident == 2 <=> matched by a rule below. ident is declared by that rule.
 # ------------------------------------------------------------
 

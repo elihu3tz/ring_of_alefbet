@@ -38,15 +38,15 @@ NODE_B=1
 NODE_C=2
 NODE_D=3
 NODE_OR=4
-NODE_AND=5
+NODE_NAND=5
 NODE_NOT=6
 NODE_RESULT=7
 
 # BOOLEAN EVALUATION
 
 OR=$(( C | D ))
-AND=$(( B & OR ))
-NOT=$(( ! AND ))
+NAND=$(( B & OR ))
+NOT=$(( ! NAND ))
 RESULT=$(( A & NOT ))
 
 NOT_BOOL=$(( ! RESULT ))
@@ -70,7 +70,7 @@ CWD=$(pwd -P) || exit 3
 
 export REF_MAIN IMPORT_KIT EXPORT_RAW IS_PRIME
 export A B C D
-export OR AND NOT RESULT NOT_BOOL
+export OR NAND NOT RESULT NOT_BOOL
 export CWD VERIFIED
 export head_identity ref_identity
 

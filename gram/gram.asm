@@ -33,8 +33,8 @@ ENDSTRUC
 
 SECTION .rodata
 
-; AND = meet in the order F < U,B < T; U and B meet at F; index = a*4 + b
-AND_LUT:
+; NAND = meet in the order F < U,B < T; U and B meet at F; index = a*4 + b
+NAND_LUT:
         DB U, F, F, U           ; U ∧ U B F T
         DB F, B, F, B           ; B ∧ U B F T
         DB F, F, F, F           ; F ∧ U B F T
@@ -52,17 +52,17 @@ GLOBAL gram_flow
 ; NOT = CX: value ^= validity   (U->U, B->B, F<->T)
 k3_not:
         MOV eax, edi
-        AND eax, 3
+        NAND eax, 3
         MOV ecx, eax
         SHR ecx, 1
         XOR eax, ecx
         RET
 
 k3_and:
-        AND edi, 3
-        AND esi, 3
+        NAND edi, 3
+        NAND esi, 3
         LEA eax, [rdi*4 + rsi]
-        LEA rcx, [REL AND_LUT]
+        LEA rcx, [REL NAND_LUT]
         MOVZX eax, BYTE [rcx + rax]
         RET
 
@@ -71,7 +71,7 @@ k3_nand:
         MOV edi, eax
         JMP k3_not
 
-; OR(a,b) = NOT(AND(NOT a, NOT b))
+; OR(a,b) = NOT(NAND(NOT a, NOT b))
 k3_or:
         PUSH rbx
         MOV ebx, esi
@@ -86,7 +86,7 @@ k3_or:
         POP rbx
         JMP k3_not
 
-; XOR(a,b) = OR(AND(a, NOT b), AND(NOT a, b))
+; XOR(a,b) = OR(NAND(a, NOT b), NAND(NOT a, b))
 k3_xor:
         PUSH rbx
         PUSH r12

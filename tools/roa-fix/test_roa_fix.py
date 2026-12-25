@@ -33,9 +33,9 @@ class GateTests(unittest.TestCase):
         return p.returncode,json.loads(p.stdout)
 
     def test_closed_and_idempotent(self):
-        self.assertEqual(self.call()[1]["AND"],"F")
+        self.assertEqual(self.call()[1]["NAND"],"F")
         code,v=self.call("link-local",self.blob)
-        self.assertEqual((code,v["AND"],v["pack_verified"]),(0,"T","T"))
+        self.assertEqual((code,v["NAND"],v["pack_verified"]),(0,"T","T"))
         note=v["note_blob"]
         self.assertEqual(self.call("link-local",self.blob)[1]["note_blob"],note)
         self.assertEqual(self.call()[1]["state"],"FIX · Closed")
@@ -47,28 +47,28 @@ class GateTests(unittest.TestCase):
 
     def test_missing_blob(self):
         code,v=self.call(blob="0"*40)
-        self.assertEqual((code,v["blob_exists"],v["AND"]),(1,"F","F"))
+        self.assertEqual((code,v["blob_exists"],v["NAND"]),(1,"F","F"))
 
     def test_missing_commit(self):
         code,v=self.call(commit="0"*40)
-        self.assertEqual((code,v["commit_exists"],v["AND"]),(1,"F","F"))
+        self.assertEqual((code,v["commit_exists"],v["NAND"]),(1,"F","F"))
 
     def test_wrong_note_refuses_overwrite(self):
         self.g("notes","--ref=refs/notes/roa-fix","add","-m","unrelated",self.commit)
         before=self.g("notes","--ref=refs/notes/roa-fix","list",self.commit)
         self.assertEqual(self.call()[1]["note_link_valid"],"F")
-        self.assertEqual(self.call("link-local")[1]["AND"],"U")
+        self.assertEqual(self.call("link-local")[1]["NAND"],"U")
         self.assertEqual(self.g("notes","--ref=refs/notes/roa-fix","list",self.commit),before)
 
     def test_missing_path(self):
-        self.assertEqual(self.call(path="no.json")[1]["AND"],"F")
+        self.assertEqual(self.call(path="no.json")[1]["NAND"],"F")
 
     def test_loose_blob_not_closed(self):
         from roa_fix import record
         note=record(self.repo,self.commit,"receipt.json",self.blob)
         self.g("notes","--ref=refs/notes/roa-fix","add","-m",json.dumps(note),self.commit)
         _,v=self.call()
-        self.assertEqual((v["note_link_valid"],v["pack_verified"],v["AND"]),("T","F","F"))
+        self.assertEqual((v["note_link_valid"],v["pack_verified"],v["NAND"]),("T","F","F"))
 
 if __name__=="__main__":
     unittest.main()
