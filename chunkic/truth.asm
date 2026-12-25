@@ -76,7 +76,7 @@ db NOT(null), null
 %define NODE_C 0b010
 %define NODE_D 0b011
 %define NODE_OR 0b100
-%define NODE_NAND 0b101
+%define NODE_AND 0b101
 %define NODE_NOT 0b110
 %define NODE_RESULT 0b111
 ; ==========================================
@@ -85,9 +85,9 @@ db NOT(null), null
 dag_edges:
 db NODE_C, NODE_OR
 db NODE_D, NODE_OR
-db NODE_B, NODE_NAND
-db NODE_OR, NODE_NAND
-db NODE_NAND, NODE_NOT
+db NODE_B, NODE_AND
+db NODE_OR, NODE_AND
+db NODE_AND, NODE_NOT
 db NODE_A, NODE_RESULT
 db NODE_NOT, NODE_RESULT
 dag_edges_end:

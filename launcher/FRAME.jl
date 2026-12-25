@@ -40,10 +40,10 @@ ZIG(s::Truth) = s
 UNZIG(s::Truth) =
     s == T ? F :
     s == F ? T : U
-NAND(states::Truth...) =
+AND(states::Truth...) =
     U in states ? U :
     F in states ? F : T
-NAND(states::Truth...) = UNZIG(NAND(states...))
+NAND(states::Truth...) = UNZIG(AND(states...))
 ENABLE(s::Truth) = s == T
 
 # EXP(BYTE)
@@ -241,7 +241,7 @@ function VERIFY(n::Integer, out)
         VALUE = pack(s -> s == T),
         VALIDITY = pack(s -> s != U),
         UNKNOWN = pack(s -> s == U),
-        NAND = NAND(states...),
+        AND = AND(states...),
         NAND = NAND(states...)
     )
 end
@@ -284,9 +284,9 @@ function STD(n::Integer = STD_IN)
     end
     out = BIND(n)
     reg = VERIFY(n, out)
-    if !ENABLE(reg.NAND)
+    if !ENABLE(reg.AND)
         println(stderr, "[STD.ERR]")
-        println(stderr, "ASSERT = ", reg.NAND)
+        println(stderr, "ASSERT = ", reg.AND)
         println(stderr, "ENABLE = F")
         println(stderr, "HOLD = T")
         return nothing
@@ -302,7 +302,7 @@ function STD(n::Integer = STD_IN)
             FLOWCHART = FLOWCHART
         ),
         FEEDBACK = (
-            MATH = reg.NAND,
+            MATH = reg.AND,
             ARTIFACT = U,
             SHA = U,
             GITHISTORY = U,
@@ -375,11 +375,11 @@ UNZIG(s::Truth) =
     s == T ? F :
     s == F ? T : U
 
-NAND(states::Truth...) =
+AND(states::Truth...) =
     U in states ? U :
     F in states ? F : T
 
-NAND(states::Truth...) = UNZIG(NAND(states...))
+NAND(states::Truth...) = UNZIG(AND(states...))
 
 EXP(byte::Integer) = big(0b10)^byte
 
@@ -432,7 +432,7 @@ function PACK(states::Tuple)
         VALUE = pack(s -> s == T),
         VALIDITY = pack(s -> s != U),
         UNKNOWN = pack(s -> s == U),
-        NAND = NAND(states...),
+        AND = AND(states...),
         NAND = NAND(states...)
     )
 end
@@ -466,7 +466,7 @@ function BIND(frame::AbstractString)
         INFORMATION = extracted,
         REG = PACK(values(checks)),
         FEEDBACK = (
-            SYNTAX = NAND(values(checks)...),
+            SYNTAX = AND(values(checks)...),
             ARTIFACT = U,
             SHA = U,
             GITHISTORY = U,
@@ -542,7 +542,7 @@ const ARTIFACT = (
 
 function REWIRE(frame::AbstractString)
     ctx = CTX_RE.BIND(frame)
-    state = ctx.REG.NAND
+    state = ctx.REG.AND
     ref = if state == CTX_RE.T
         ARTIFACT.RETURN
     else

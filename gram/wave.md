@@ -5,7 +5,7 @@ i0..i17 (inputs)        HELPER (env, ino, nin, 4×ACK, gate_ok)
       │                         │
       ▼                         ▼
  o0..o8         (as given by the owner)
- o9  ROOT       = NAND9(o0..o8)          ← all nine must be 1
+ o9  ROOT       = AND9(o0..o8)          ← all nine must be 1
  o10 NOT_ROOT   = NOT(o9)
  o11 ACTIVATION = NOT(o10) = o9
  o12..o18       = NOT(o11..o17)         ← wave: 7 steps, odd parity
@@ -19,7 +19,7 @@ i0..i17 (inputs)        HELPER (env, ino, nin, 4×ACK, gate_ok)
    ACTIVATION=0 → o18=1 → 00000001 → EXIT 1  GENERAL_FAILURE
       │
       ▼
- MATCH8 = NOT(NAND8) = NAND8 on bits or their complements → one indicator lights (e00, e01, …)
+ MATCH8 = NOT(NAND8) = AND8 on bits or their complements → one indicator lights (e00, e01, …)
 ```
 
 Check: `bash gram/wave.sh`

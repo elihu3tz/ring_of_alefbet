@@ -1,5 +1,5 @@
 // nand.runner.ts — NAND(ts, XOR): the two runners on one basis.
-// Every gate is NAND. NOT, NAND and XOR are built from it; nothing else decides.
+// Every gate is NAND. NOT, AND and XOR are built from it; nothing else decides.
 //   P      nasm's verdict: parity only (did the line come back as it should)
 //   TRACE  ל's verdict: every hop logged, gated, with the launcher's sha and the station's own id
 //   XOR    where the two verdicts part: T marks what parity alone cannot see
@@ -11,7 +11,7 @@ type K3 = "T" | "F" | "U";
 
 const NAND = (...x: K3[]): K3 => (x.includes("F") ? "T" : x.includes("U") ? "U" : "F");
 const NOT = (a: K3): K3 => NAND(a, a);
-const NAND = (...x: K3[]): K3 => NOT(NAND(...x));
+const AND = (...x: K3[]): K3 => NOT(NAND(...x));
 const XOR = (a: K3, b: K3): K3 => {
   const n = NAND(a, b);
   return NAND(NAND(a, n), NAND(b, n));
@@ -73,7 +73,7 @@ const SLOTS = (hops: readonly Hop[]): Slot[] =>
     if (h === undefined) return ["U", "U", "U"];
     return ["T", NOT(XOR(h.out, NOT(h.in))), h.sha === LAUNCHER.SHA256 ? "T" : "F"];
   });
-const TRACE = (slots: readonly Slot[]): K3 => NAND(...slots.flat());
+const TRACE = (slots: readonly Slot[]): K3 => AND(...slots.flat());
 
 // the 24th row of nand.mts: NAND down each column. 000 = every station 111.
 const NAND3 = (rows: readonly Slot[]): Slot => [
@@ -106,7 +106,7 @@ const main = (): void => {
     const t = TRACE(slots);
     const x = XOR(p, t);
     const ok: K3 = p === c.want[0] && t === c.want[1] && x === c.want[2] ? "T" : "F";
-    return { name: c.name, P: p, TRACE: t, XOR: x, CLOSED: NAND(p, t), NAND3: BITS(NAND3(slots)), ok };
+    return { name: c.name, P: p, TRACE: t, XOR: x, CLOSED: AND(p, t), NAND3: BITS(NAND3(slots)), ok };
   });
 
   const basis: Record<string, K3> = {
@@ -115,9 +115,9 @@ const main = (): void => {
     INVOLUTION: (["T", "F", "U"] as const).every((s) => NOT(NOT(s)) === s) ? "T" : "F",
     STATIONS_EVEN: STATIONS.length === 14 ? "T" : "F",
     RING_COVERED: RING.every((r) => STATIONS.some(([s]) => s === r) !== CARRIED.some((c) => c === r)) ? "T" : "F",
-    CASES: NAND(...table.map((r) => r.ok)),
+    CASES: AND(...table.map((r) => r.ok)),
   };
-  const ts = NAND(...Object.values(basis)); // the code is sound
+  const ts = AND(...Object.values(basis)); // the code is sound
   const out = table.map((r) => ({ ...r, GATE: NAND(ts, r.XOR) }));
 
   // all 22 letters as one register: the carried ones have no slot of their own, so the whole ring is U until they do
@@ -140,7 +140,7 @@ const main = (): void => {
           "XOR = T": "the trace sees what parity cannot: two skips that cancel, or other bytes under a gated hop",
           "XOR = U": "a station left no line; neither verdict is known",
           GATE: "NAND(ts, XOR): T = parity may stand alone, F = it may not, U = not known",
-          CLOSED: "NAND(P, TRACE): the round counts as closed only when both say T",
+          CLOSED: "AND(P, TRACE): the round counts as closed only when both say T",
         },
         POLICY: { MODE: "PASS_ONLY", RUN_LAUNCHER: "F", AUTO_APPROVAL: "F", REMOTE_WRITE: "F", RAW_MUTATION: "F" },
         RETURN: "-@NAND(ts,XOR)",

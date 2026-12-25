@@ -46,3 +46,5 @@ jobs:
                                 bash gram/flow-test.sh
                         - name: wave
                           run: bash gram/wave.sh
+                        - name: ring (recur, one minute)
+                          run: timeout 60 bash gram/gates.sh recur T T || [ $? -eq 124 ]

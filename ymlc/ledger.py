@@ -20,7 +20,7 @@ for bits, path in re.findall(r"^#\s+(0[01])\s+(\S.*?)\s*$", gi, re.M):
         f"expected {'present' if want else 'absent'}, {'present' if have else 'absent'}")
 # 2. .githistory lines GATE|PAIR|MODE|PATH ; PAIR = (gitignore-rule, in-repository)
 for line in open(f"{L}/.githistory"):
-    m = re.match(r"^(NAND|XOR)\|([01]{2})\|(\w+)\|(.+)$", line.strip())
+    m = re.match(r"^(AND|XOR)\|([01]{2})\|(\w+)\|(.+)$", line.strip())
     if not m: continue
     g, pair, mode, path = m.groups()
     rule, have = ignored(path), ex(path)

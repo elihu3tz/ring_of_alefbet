@@ -943,11 +943,11 @@ jobs:
           truth = ("T","F","U")
           neg = {"T":"F","F":"T","U":"U"}
           def NOT(a): return neg[a]
-          def NAND(*values):
+          def AND(*values):
               return "U" if "U" in values else "F" if "F" in values else "T"
           def XOR(a,b):
               return "U" if "U" in (a,b) else "F" if a==b else "T"
-          def NAND(*values): return NOT(NAND(*values))
+          def NAND(*values): return NOT(AND(*values))
           expected_and = (("T","F","U"),("F","F","U"),("U","U","U"))
           expected_xor = (("F","T","U"),("T","F","U"),("U","U","U"))
           tests = []
@@ -959,7 +959,7 @@ jobs:
               check("NOT_INVERSE",(a,),NOT(NOT(a)),a)
           for i,a in enumerate(truth):
               for j,b in enumerate(truth):
-                  check("NAND",(a,b),NAND(a,b),expected_and[i][j])
+                  check("AND",(a,b),AND(a,b),expected_and[i][j])
                   check("XOR",(a,b),XOR(a,b),expected_xor[i][j])
                   check("NOT_XOR",(a,b),NOT(XOR(a,b)),neg[expected_xor[i][j]])
                   check("NAND",(a,b),NAND(a,b),neg[expected_and[i][j]])

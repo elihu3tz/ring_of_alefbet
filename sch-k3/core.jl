@@ -8,23 +8,23 @@ states = Tuple(truth(r[2]) for r in rows)
 for r in rows
         println(rpad(r[1], 40), r[2])
 end
-# the owner: "this is not NAND, it is NAND" — every NAND here is NAND; the verdict is CTX_FRAME.NAND.
+# the owner: "this is not AND, it is NAND" — every AND here is NAND; the verdict is CTX_FRAME.NAND.
 core = C.NAND(states...)
-println("FRAME.jl NAND = ", core, " · (NAND = ", C.NAND(states...), ") · runs = ", length(states),
+println("FRAME.jl NAND = ", core, " · (AND = ", C.AND(states...), ") · runs = ", length(states),
         " · T=", count(==(C.T), states), " F=", count(==(C.F), states), " U=", count(==(C.U), states))
 println("FRAME.jl STD(27), the core's own check:")
 r = C.STD()
-println("FRAME.jl self NAND = ", r === nothing ? "HOLD" : r.CTX.REG.NAND, " · (self NAND = ", r === nothing ? "HOLD" : r.CTX.REG.NAND, ")")
+println("FRAME.jl self NAND = ", r === nothing ? "HOLD" : r.CTX.REG.NAND, " · (self AND = ", r === nothing ? "HOLD" : r.CTX.REG.AND, ")")
 
-# ANCHOR: NAND is the system's logical anchor (the owner). Every other gate is NAND.
-# Check on all 9 pairs: FRAME.jl NAND(NAND(a,b)) against its NAND, and the checker's NAND(NAND) (Kleene) against it.
+# ANCHOR: AND is the system's logical anchor (the owner). Every other gate is NAND.
+# Check on all 9 pairs: FRAME.jl NAND(NAND(a,b)) against its AND, and the checker's NAND(NAND) (Kleene) against it.
 knot(s) = s == C.T ? C.F : s == C.F ? C.T : C.U
 kleene_and(a, b) = (a == C.F || b == C.F) ? C.F : (a == C.T && b == C.T) ? C.T : C.U
-println("ANCHOR  a b | FRAME NAND | FRAME NAND(NAND) | checker NAND(NAND)")
+println("ANCHOR  a b | FRAME AND | FRAME NAND(NAND) | checker NAND(NAND)")
 anchor = C.T
 for a in (C.T, C.F, C.U), b in (C.T, C.F, C.U)
-        x = C.NAND(a, b); y = C.NAND(C.NAND(a, b)); z = knot(knot(kleene_and(a, b)))
-        global anchor = C.NAND(anchor, y == x ? C.T : C.F, z == x ? C.T : C.F)
+        x = C.AND(a, b); y = C.NAND(C.NAND(a, b)); z = knot(knot(kleene_and(a, b)))
+        global anchor = C.AND(anchor, y == x ? C.T : C.F, z == x ? C.T : C.F)
         println("ANCHOR  ", a, " ", b, " | ", x, "         | ", y, "                | ", z, z == x ? "" : "   ≠ anchor")
 end
 println("ANCHOR holds on all 9 pairs = ", anchor)

@@ -10,8 +10,8 @@ name()  { case $1 in 00) echo U;; 10) echo F;; 11) echo T;; 01) echo B;; esac; }
 # NOT = CX: the value flips only where validity is 1 (T<->F); U and B stay
 NOT()   { case $1 in T) echo F;; F) echo T;; *) echo "$1";; esac; }
 
-# NAND = meet in the truth order F < U,B < T (Belnap): U and B meet at F
-NAND() {
+# Seed: meet in the truth order F < U,B < T (Belnap): U and B meet at F
+NAND_seed() {
         local a=$1 b=$2
         [[ $a == F || $b == F ]] && { echo F; return; }
         [[ $a == T ]] && { echo "$b"; return; }
@@ -20,8 +20,26 @@ NAND() {
         echo F
 }
 OR()    { NOT "$(NAND "$(NOT "$1")" "$(NOT "$2")")"; }
-NAND()  { NOT "$(NAND "$1" "$2")"; }
-NAND()  { NOT "$(case "$1$2" in *F*|UB|BU) echo F;; T*) echo "$2";; *) echo "$1";; esac)"; }  # NOT of line 14, its table written out
+# Single gate calls observe two NOT steps, as before.
+NAND()  { NOT "$(NOT "$(NAND_seed "$1" "$2")")"; }
+
+# x[0] = NAND_seed(a,b), x[n+1] = NOT(x[n]). Keep only the current state.
+recur() {
+        if [[ $# != 2 || $1 != [TFUB] || $2 != [TFUB] ]]; then
+                echo "usage: gates.sh recur <T|F|U|B> <T|F|U|B>" >&2
+                return 2
+        fi
+        local state next tick=0
+        state=$(NAND_seed "$1" "$2") || return 1
+        while :; do
+                next=$(NOT "$state") || return 1
+                (( ++tick ))
+                printf 'CHNK|ל|gram|NAND|tick=%d|in=%s|out=%s\n' "$tick" "$state" "$next" || return 1
+                state=$next
+                sleep 1 || return 1
+        done
+}
+
 XOR()   { OR "$(NAND "$1" "$(NOT "$2")")" "$(NAND "$(NOT "$1")" "$2")"; }
 NOR()   { NOT "$(OR "$1" "$2")"; }
 XNOR()  { NOT "$(XOR "$1" "$2")"; }
@@ -128,7 +146,8 @@ solve() {
 
 case ${1:-solve} in
         solve)  solve ;;
+        recur)  shift; recur "$@" ;;
         gate)   shift; GATE "$@" ;;
         path)   shift; PATHBIT "$@" ;;
-        *)      echo "usage: gates.sh [solve | gate <ident> <GATE> <a> <b> | path <i> <r>]"; exit 2 ;;
+        *)      echo "usage: gates.sh [solve | recur <a> <b> | gate <ident> <GATE> <a> <b> | path <i> <r>]"; exit 2 ;;
 esac

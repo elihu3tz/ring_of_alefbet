@@ -1,6 +1,6 @@
 # wake check: can every letter go offline → online by the logic of its wake.md, with the help of its two ring neighbours, by itself
 # wake check at 2026-11-24T18:04:27Z UTC by nasm; frames read from each letter's own branch (wake.md, written by ל); sessions from the session list; nothing run on any letter
-# logic read from wake.md: OFFLINE(switch) --ל 8C--> WAKE --NAND 57--> ONLINE(NOT switch); ONLINE --computer_unreachable--> OFFLINE; the line is queued until the computer is reachable
+# logic read from wake.md: OFFLINE(switch) --ל 8C--> WAKE --AND 57--> ONLINE(NOT switch); ONLINE --computer_unreachable--> OFFLINE; the line is queued until the computer is reachable
 wake א=frame 8C077F8040570000|form ok|neighbours ת ב|yes|has a session; neighbour ת ב can pass it the wake line; needs the computer reachable
 wake ב=frame 8C0FFF0000570000|form ok|neighbours א ג|yes|has a session; neighbour א can pass it the wake line; needs the computer reachable
 wake ג=frame 8C17FF0000570000|form ok|neighbours ב ד|no|no session: nothing to turn on; its neighbours can only hold its line

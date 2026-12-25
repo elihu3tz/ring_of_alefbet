@@ -105,12 +105,12 @@ assert(ROOT$autoActivate == 0, "NO_ACTIVATION")
 
 # ── FIVE LOGIC CIRCUITS (the NASM frame, same tables, index = r*3+f, order U,F,T) ──
 CU <- 0L; CF <- 1L; CT <- 2L; NM <- c("U", "F", "T")
-NAND_T <- c(CU, CF, CU,  CF, CF, CF,  CU, CF, CT)
+AND_T <- c(CU, CF, CU,  CF, CF, CF,  CU, CF, CT)
 XOR_T <- c(CU, CU, CU,  CU, CF, CT,  CU, CT, CF)
 OR_T  <- c(CU, CU, CT,  CU, CF, CT,  CT, CT, CT)
 NOT_T <- c(CU, CT, CF)
 tb <- function(t) function(a, d) t[a * 3 + d + 1]
-KAND <- tb(NAND_T); KXOR <- tb(XOR_T); KOR <- tb(OR_T); KNOT <- function(a) NOT_T[a + 1]
+KAND <- tb(AND_T); KXOR <- tb(XOR_T); KOR <- tb(OR_T); KNOT <- function(a) NOT_T[a + 1]
 KNAND <- function(a, d) KNOT(KAND(a, d))
 KNAND_NAND <- function(a, d) { n <- KNAND(a, d); KNAND(n, n) }
 KNAND_XOR <- function(a, d) { x <- KXOR(a, d); KNAND(x, x) }
@@ -122,22 +122,22 @@ SCH_RUN <- t(vapply(STAGE_INPUT, function(p) {
   o <- c(KAND(r, f), KXOR(r, f), KNAND(r, f), KNAND_NAND(r, f), KNAND_XOR(r, f))
   c(o, KOR(o[3], o[5]), KCONS(o[3], o[5]))
 }, integer(7)))
-NAND_SUM <- sum(SCH_RUN[, 1] == CT)
+AND_SUM <- sum(SCH_RUN[, 1] == CT)
 EXPECTED <- rbind(c("T","F","F","T","T","T","U"), c("T","F","F","T","T","T","U"), c("T","F","F","T","T","T","U"),
                   c("T","F","F","T","T","T","U"), c("F","U","T","F","U","T","U"))
-CIRCUIT_MATCH <- if (all(matrix(NM[SCH_RUN + 1], 5) == EXPECTED) && NAND_SUM == 4) "T" else "F"
+CIRCUIT_MATCH <- if (all(matrix(NM[SCH_RUN + 1], 5) == EXPECTED) && AND_SUM == 4) "T" else "F"
 assert(CIRCUIT_MATCH == "T", "CIRCUIT_EXPECTED_OUTPUT")
-assert(all(vapply(0:2, function(a) all(vapply(0:2, function(d) KNAND_NAND(a, d) == KAND(a, d), TRUE)), TRUE)), "NAND(NAND)=NAND")
+assert(all(vapply(0:2, function(a) all(vapply(0:2, function(d) KNAND_NAND(a, d) == KAND(a, d), TRUE)), TRUE)), "NAND(NAND)=AND")
 assert(all(vapply(0:2, function(a) all(vapply(0:2, function(d) KNAND_XOR(a, d) == KNOT(KXOR(a, d)), TRUE)), TRUE)), "NAND(XOR)=NOT(XOR)")
 
 # ── H4 / IDENT 8 ───────────────────────────────────────
 H4_CODES <- c(U = 0L, F = 1L, T = 2L, B = 3L)
 H4_ORDER <- c("T", "F", "U", "B")
-H4_NAND <- rbind(c("T","F","U","B"), c("F","F","F","F"), c("U","F","U","F"), c("B","F","F","B"))
+H4_AND <- rbind(c("T","F","U","B"), c("F","F","F","F"), c("U","F","U","F"), c("B","F","F","B"))
 H4_XOR <- rbind(c("F","T","U","B"), c("T","F","U","B"), c("U","U","U","F"), c("B","B","F","B"))
 hix <- function(a) match(a, H4_ORDER)
 hnot <- function(a) c(T = "F", F = "T", U = "U", B = "B")[[a]]
-hand <- function(a, b) H4_NAND[hix(a), hix(b)]
+hand <- function(a, b) H4_AND[hix(a), hix(b)]
 hxor <- function(a, b) H4_XOR[hix(a), hix(b)]
 hnand <- function(a, b) hnot(hand(a, b))
 hnor <- function(a, b) hand(hnot(a), hnot(b))
@@ -145,21 +145,21 @@ hor <- function(a, b) hnot(hnor(a, b))
 hxnor <- function(a, b) hnot(hxor(a, b))
 hmatrix <- function(fn) t(vapply(H4_ORDER, function(a) vapply(H4_ORDER, function(b) fn(a, b), ""), character(4)))
 nandxor <- function(a, b) hxor(hnand(a, b), hxor(a, b))
-H4_MATRIX <- list(NAND = hmatrix(hand), NAND = hmatrix(hnand), OR = hmatrix(hor), NOR = hmatrix(hnor),
+H4_MATRIX <- list(AND = hmatrix(hand), NAND = hmatrix(hnand), OR = hmatrix(hor), NOR = hmatrix(hnor),
                   XOR = hmatrix(hxor), XNOR = hmatrix(hxnor), NAND_XOR = hmatrix(nandxor))
 H4H <- rbind(c(.5, .5, .5, .5), c(.5, -.5, .5, -.5), c(.5, .5, -.5, -.5), c(.5, -.5, -.5, .5))
 transform4 <- function(x) { if (length(x) != 4) stop("H4_DIMENSION"); as.vector(H4H %*% x) }
-SPEC_SRC <- list(NAND = c(.5, .5, .5, -.5), XOR = c(0, 0, 0, 1))
-SPECTRAL_H4 <- list(NAND = transform4(SPEC_SRC$NAND), XOR = transform4(SPEC_SRC$XOR))
-H4_BUFFER <- as.integer(c(H4_CODES[t(H4_NAND)], H4_CODES[t(H4_XOR)]))
+SPEC_SRC <- list(AND = c(.5, .5, .5, -.5), XOR = c(0, 0, 0, 1))
+SPECTRAL_H4 <- list(AND = transform4(SPEC_SRC$AND), XOR = transform4(SPEC_SRC$XOR))
+H4_BUFFER <- as.integer(c(H4_CODES[t(H4_AND)], H4_CODES[t(H4_XOR)]))
 equivalent <- function(f, g) if (all(hmatrix(f) == hmatrix(g))) "T" else "F"
 differences <- function(f, g) { o <- list(); for (x in H4_ORDER) for (y in H4_ORDER) if (f(x, y) != g(x, y)) o[[length(o) + 1]] <- c(x, y, f(x, y), g(x, y)); o }
 activeGate <- function(active, gate, a, b) if (active == 1) gate(a, b) else "U"
 H4_EVIDENCE <- list(
   c("NAND⊕XOR=NOR", "T", equivalent(nandxor, hnor)),
-  c("NOT(NAND)=NAND", "T", equivalent(function(a, b) hnot(hnand(a, b)), hand)),
+  c("NOT(NAND)=AND", "T", equivalent(function(a, b) hnot(hnand(a, b)), hand)),
   c("NOT(XOR)=XNOR", "T", equivalent(function(a, b) hnot(hxor(a, b)), hxnor)),
-  c("NOT(XOR)=NAND", "F", equivalent(function(a, b) hnot(hxor(a, b)), hand)),
+  c("NOT(XOR)=AND", "F", equivalent(function(a, b) hnot(hxor(a, b)), hand)),
   c("NOT_INVOLUTION", "T", if (all(vapply(H4_ORDER, function(x) hnot(hnot(x)) == x, TRUE))) "T" else "F"),
   c("INACTIVE_GATE", "U", activeGate(0, hand, "T", "T")))
 H4_COUNTEREXAMPLES <- differences(nandxor, hnor)
@@ -169,7 +169,7 @@ CHNK_H4 <- lapply(H4_EVIDENCE, function(e) list("CHNK", 8, "H4", e[1], e[3], pas
 # ── OUTPUT ─────────────────────────────────────────────
 wb <- function(name, v) writeBin(as.raw(v), file.path(OUT, name))
 wb("SCH-RUN.u8", BUFFER); wb("NOT-STATE.u8", NOT_STATE$binary); wb("H4.u8", H4_BUFFER)
-wb("SCH-K3.circuit.u8", c(as.vector(t(SCH_RUN)), NAND_SUM))
+wb("SCH-K3.circuit.u8", c(as.vector(t(SCH_RUN)), AND_SUM))
 q <- function(x) if (is.character(x)) paste0("'", gsub("'", "''", x), "'") else if (length(x) == 1 && is.na(x)) "null" else format(x)
 fl <- function(v) paste0("[", paste(vapply(as.list(v), q, ""), collapse = ", "), "]")
 Y <- c(".WRITING: YMLC", "RUNTIME: R", paste0("R_VERSION: ", q(R.version.string)),
@@ -182,21 +182,21 @@ Y <- c(".WRITING: YMLC", "RUNTIME: R", paste0("R_VERSION: ", q(R.version.string)
   paste0("  binary: ", fl(NOT_STATE$binary)), "  execution: '<NOT_RUN>'",
   "CHNK:", vapply(c(CHNK, CHNK_H4), function(c) paste0("  - ", fl(c)), ""),
   "SPECTRAL:", paste0("  bytes: ", SPECTRAL$bytes), paste0("  ratio: ", SPECTRAL$ratio), paste0("  result: ", SPECTRAL$result),
-  "CIRCUITS:", "  columns: [NAND, XOR, NAND, NAND_NAND, NAND_XOR, OR, ALT]",
+  "CIRCUITS:", "  columns: [AND, XOR, NAND, NAND_NAND, NAND_XOR, OR, ALT]",
   vapply(1:5, function(i) paste0("  ", SNAMES[i], ": ", fl(NM[SCH_RUN[i, ] + 1])), ""),
-  paste0("  NAND_SUM: ", NAND_SUM), paste0("  NAND_SUM_U8: '", paste(rev(as.integer(intToBits(NAND_SUM))[1:8]), collapse = ""), "'"),
-  paste0("  NAND_SUM_NOT: '", paste(rev(as.integer(intToBits(not8(NAND_SUM)))[1:8]), collapse = ""), "'"),
+  paste0("  AND_SUM: ", AND_SUM), paste0("  AND_SUM_U8: '", paste(rev(as.integer(intToBits(AND_SUM))[1:8]), collapse = ""), "'"),
+  paste0("  AND_SUM_NOT: '", paste(rev(as.integer(intToBits(not8(AND_SUM)))[1:8]), collapse = ""), "'"),
   paste0("  expected_output: ", CIRCUIT_MATCH),
   "H4:", paste0("  buffer: ", fl(H4_BUFFER)),
   "  matrix:", unlist(lapply(names(H4_MATRIX), function(n) c(paste0("    ", n, ":"), apply(H4_MATRIX[[n]], 1, function(r) paste0("      - ", fl(r)))))),
-  paste0("  spectral_NAND: ", fl(SPECTRAL_H4$NAND)), paste0("  spectral_XOR: ", fl(SPECTRAL_H4$XOR)),
+  paste0("  spectral_AND: ", fl(SPECTRAL_H4$AND)), paste0("  spectral_XOR: ", fl(SPECTRAL_H4$XOR)),
   "  evidence:", vapply(H4_EVIDENCE, function(e) paste0("    - {op: ", q(e[1]), ", declared: ", e[2], ", verified: ", e[3], "}"), ""),
   "  counterexamples:", if (length(H4_COUNTEREXAMPLES)) vapply(H4_COUNTEREXAMPLES, function(c) paste0("    - ", fl(c)), "") else "    []",
   paste0("  all: {declared: ", ALL_H4$declared, ", verified: ", ALL_H4$verified, "}"),
   "ASSERT:", vapply(ASSERTS, function(a) paste0("  ", a[[1]], ": ", a[[2]]), ""),
   "ROOT:", "  authorization: U", "  autoActivate: 0", ".END: YMLC")
 writeLines(enc2utf8(Y), file.path(OUT, "run.yml"), useBytes = TRUE)
-cat("SCH-K3 R  BUFFER", sprintf("%02X", BUFFER), " PRODUCT", PRODUCT, " NAND_SUM", NAND_SUM, " CIRCUITS", CIRCUIT_MATCH,
+cat("SCH-K3 R  BUFFER", sprintf("%02X", BUFFER), " PRODUCT", PRODUCT, " AND_SUM", AND_SUM, " CIRCUITS", CIRCUIT_MATCH,
     " H4 verified", ALL_H4$verified, " counterexamples", length(H4_COUNTEREXAMPLES), "\n")
 for (e in H4_EVIDENCE) cat("H4", e[1], "declared", e[2], "verified", e[3], "\n")
 for (a in ASSERTS) cat("ASSERT", a[[1]], a[[2]], "\n")
