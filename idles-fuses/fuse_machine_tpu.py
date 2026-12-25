@@ -493,9 +493,11 @@ def read_observations(base, mode):
                 with input_path(base,name).open("rb") as stream:
                     # A bound also accepts one extra byte to detect excess length.
                     raw = stream.read(r["bytes"]+1)
-                    if len(raw)>r["bytes"]:
-                        fail("oversized input: "+name)
-                cached[name] = observe(raw,r)
+                if len(raw)>r["bytes"]:
+                    # Only a prefix was read, so report no hash for it.
+                    cached[name] = {"size_match":False,"fuse":"F"}
+                else:
+                    cached[name] = observe(raw,r)
             except OSError:
                 cached[name] = {"fuse":"U"}
         out.update(cached[name])
@@ -540,7 +542,7 @@ def execute_tensor(backend, origins, targets, states):
     import numpy as np
     args = tuple(np.asarray(x,dtype=np.int32) for x in (origins,targets,states))
     if backend=="cpu":
-        chnk("backend","CPU_REFERENCE","fallback")
+        chnk("backend","CPU_REFERENCE","explicit")
         return tensor_ops(np,*args)
     import jax
     import jax.numpy as jnp
