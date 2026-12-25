@@ -19,18 +19,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
-      - uses: actions/checkout@v4
-        with:
-          ref: 9cd3674e6756a511e65508b1722581e61989027b
-          path: pinned
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /${{ matrix.station }}/
       - run: python3 -m pip install -q numpy
-      - name: fuses of this idle, CPU reference
-        run: python3 idles-fuses/station.py "$STATION" --repo pinned --backend cpu
-      - name: TPU, strict (reports its exit, never falls back)
+      - name: fuses of this idle in the ymlc.pack shell, UTC clock, CPU reference
+        shell: bash idles-fuses/ymlc.sh {0}
         run: |
-          rc=0; python3 idles-fuses/station.py "$STATION" --repo pinned --backend tpu || rc=$?
+          python3 code/clock.py "$STATION"
+          python3 code/station.py "$STATION" --blobs blobs --backend cpu
+      - name: TPU, strict, in the ymlc.pack shell (reports its exit, never falls back)
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          rc=0; python3 code/station.py "$STATION" --blobs blobs --backend tpu || rc=$?
           echo "CHNK|idle|$STATION|TPU|exit=$rc"
