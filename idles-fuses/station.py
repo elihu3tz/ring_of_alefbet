@@ -6,6 +6,7 @@ import argparse, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fuse_machine_tpu as m
+from rows import ROWS, STATIONS
 
 def main():
     ap = argparse.ArgumentParser()
@@ -15,7 +16,9 @@ def main():
     ap.add_argument("--backend", choices=("tpu", "cpu"), default="tpu")
     a = ap.parse_args()
     m.check_manifest()
-    rows = [r for r in m.ROW if r["path"].split("/")[0] == a.station]
+    rows = [r for r in ROWS if r["station"] == a.station]
+    if not rows and a.station in STATIONS:
+        m.chnk("idle", a.station, "fuses=none", "carried", "U"); return 2
     if not rows:
         m.fail("no fuse rows for station " + a.station)
     states = []
