@@ -1,0 +1,6 @@
+CHNK|zlib|md5 of .gitkeep|blob=87f52f3|zlib_bytes=48|zlib_sha256=195bdce7cccd785796f4cc9b834a0ac56e1c953b00cbcce9f21333609f10f477|inflate==blob|T
+CHNK|zlib|md5 of gitnote|blob=9c7adb9|zlib_bytes=48|zlib_sha256=08d5d7b428b84f9b0439caecbfe9ab69b6a6974171b3480c2728ec3747a2d744|inflate==blob|T
+CHNK|zlib|md5 of channel.x|blob=d0dd5a5|zlib_bytes=48|zlib_sha256=90984081377b7e0d19cc2738b0b8e368288b16766fb3ace2b17d9b716419cff2|inflate==blob|T
+CHNK|zlib3|sha256(z1+z2+z3)=bbc22c1b8ef1814b00b2b8c505b02de44f498dee52067cf04a3538b232a3db77
+CHNK|zlib3|md5(z1+z2+z3)=d6fd29d61ce681344b6b3d46b9a493f3
+CHNK|zlib^3|nested|bytes=118|sha256=34d895ee22ba05199ac98531c45b0788f93d6c19f35d4e4afd64cecae28983da|inflate^3==blob|T

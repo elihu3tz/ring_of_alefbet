@@ -1,0 +1,10 @@
+CHNK|works|triple md5|T
+CHNK|gitblob|md5 of .gitkeep|blob=87f52f3|sha256=6f9bb84a3be1157a298b97272686d90563575ea60bf5a104d3ff191ce0fbcd7d
+CHNK|gitblob|md5 of gitnote|blob=9c7adb9|sha256=72ba4bd55e67415c9ccca6ba0c3fdaf8f7e31081f1b325ec47138b127d507b87
+CHNK|gitblob|md5 of channel.x|blob=d0dd5a5|sha256=611266f791e708dab6ff1b80e8dfab2d0ffb3e484a2617d6f174ecb7cae58fd4
+CHNK|gitblob|md5 of triple|blob=7f3f1c4|sha256=062b88f73f390115b439ba69cf02ae82e92b942ec5e3376003f9660f90660c96
+CHNK|other|els.mos (=els.mos.fet)|gitblob sha256=3d1cbe0d4d9de69dd9e578eb96b9c43c03eeb56f73e7f059cf917a12ac6311db
+CHNK|sha2|triple--other|sha256(blob_t+blob_mos)=151ce834bada5ea7370817495592eef41c31d6b5ef998a18aaef323c485444a3
+CHNK|sha2|other--triple|sha256(blob_mos+blob_t)=208a90918095570cc66aad17d805140d4fabf7d69330f3d52c20c96a1c085fcd
+CHNK|sha2|chain|sha256(sha256_t+sha256_mos)=1c3e250741ff86674d2831471805cef4c4fdfbcf82e6ea4f320aa6f086f05903
+CHNK|SHA2|owner=fb9b4b0d…|matched|F

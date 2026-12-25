@@ -1,0 +1,8 @@
+CHNK|gitblob|gate/channel.x|blob=4e840fad00ad7d4195051091e692164daac67e25|md5=69e0bc30b2847f612a40b1e50dfec837
+CHNK|join|channel.x--mos/fet gitkeep+gitnote|md5=69e0bc30b2847f612a40b1e50dfec837|e90d4d5aa2479b0abf2151329032f427
+CHNK|sha2|sha256(md5_x+md5_kn)=5abb63d2a744ab113212ebe2a1c39a02e5623489d9fbbbbd449d7760da3ee0ac
+CHNK|sha2|sha256(md5_kn+md5_x)=0ebfa70d9dab4861df3b0d70e2525e6af323cc9ed3f974feab5469d06d8ebaab
+CHNK|sha2|channel.x|raw=9b4817f40b057eaf41db2413aacc6128d062def56e64ff6d87880b788f5ad21b
+CHNK|sha2|channel.x|gitblob=45a527d82419c127e1da6b478351b01cf157fc8d5b714a6915201ae307f4d82f
+CHNK|sha2|owner=fb9b4b0d149d5f04f0126192723088e4d941171cbbd021200a5baff38f56f758|matched|F|combos=4369x2
+CHNK|MD5_LEFT|owner=627a09e52fc2e0b5b4044090e2287023|matched|F

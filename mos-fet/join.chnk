@@ -1,0 +1,18 @@
+CHNK|mos|els.mos|bytes=8560|sha1=c866a6c4a77e0edd66267e9548a705fe6796cbae
+CHNK|fet|els.mos.fet|bytes=8560|sha3_256=d45a2ff9cbcd1045e05ec88a05040da418311d0d409afce3cd2d3489b791be89
+CHNK|mos==fet|same bytes|T
+CHNK|gitkeep|.gitkeep|blob=9442d0808acddd6d43d2fbd85bc1e51143cea2fc|md5=a89772eddc7795e4c577fbe1d7fcf685
+CHNK|gitnote|refs/notes/links|on=9442d08|head=1e77344|md5=9ae12c820b3b083e5b5978cf6e4ddb9c
+CHNK|gitkeep--gitnote|md5(md5+md5)=e90d4d5aa2479b0abf2151329032f427
+CHNK|sha2|els.mos|raw=2c1448915a3ac95fcf7251a6cfd1ee62f9da13a692a33c56dcb1c8ab4b5aa9e4
+CHNK|sha2|els.mos|gitblob=3d1cbe0d4d9de69dd9e578eb96b9c43c03eeb56f73e7f059cf917a12ac6311db
+CHNK|sha2|els.mos|raw==gitblob|F|gitblob==git sha256|T|unwrap==raw|T
+CHNK|sha2|els.mos.fet|raw=2c1448915a3ac95fcf7251a6cfd1ee62f9da13a692a33c56dcb1c8ab4b5aa9e4
+CHNK|sha2|els.mos.fet|gitblob=3d1cbe0d4d9de69dd9e578eb96b9c43c03eeb56f73e7f059cf917a12ac6311db
+CHNK|sha2|els.mos.fet|raw==gitblob|F|gitblob==git sha256|T|unwrap==raw|T
+CHNK|sha2|.gitkeep|raw=ed5b4f38ba156b283f6ca653f39170d5132c434883bcc79d1bfdbea0bd7b7cbb
+CHNK|sha2|.gitkeep|gitblob=28bdee7f692b4111c46550447cd625b803a872039d646caf53c98f0a7d183730
+CHNK|sha2|.gitkeep|raw==gitblob|F|gitblob==git sha256|T|unwrap==raw|T
+CHNK|sha2|gitnote|raw=eebae93b6e01bbec2a75e43f279fa2e9e1b9610dd163fc9a7a93ca7e4248ea67
+CHNK|sha2|gitnote|gitblob=f865244eb8a33a6257aefbabdc48045ac5bd9e8a31c9ede2e0f7e6909ca39d51
+CHNK|sha2|gitnote|raw==gitblob|F|gitblob==git sha256|T|unwrap==raw|T

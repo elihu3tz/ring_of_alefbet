@@ -1,0 +1,30 @@
+name: mos-fet fuse (Lean)
+on:
+  push:
+    branches: [els/mos-fet]
+permissions:
+  contents: read
+jobs:
+  fuse:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        direction: [forward, reverse]
+    steps:
+      - uses: actions/checkout@v4
+      - name: zlib inflate to the expected blob ids
+        run: |
+          for f in mos-fet/zlib3/*.zlib; do
+            python3 -c 'import sys,zlib,hashlib;o=zlib.decompress(open(sys.argv[1],"rb").read());print("CHNK|zlib|%s|blob=%s"%(sys.argv[1].split("/")[-1],hashlib.sha1(o).hexdigest()[:8]))' "$f"
+          done
+      - name: Lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean"
+          L="$RUNNER_TEMP/lean/lean-4.33.1-linux/bin/lean"; $L --version
+          rc=0; $L mos-fet/fuse/Certificate.${{ matrix.direction }}.lean || rc=$?
+          echo "CHNK|fuse|${{ matrix.direction }}|lean|exit=$rc"
+          exit $rc

@@ -1,0 +1,12 @@
+CHNK|fuse|forward|0|zlib3/gitkeep.md5.gitblob.zlib|87f52f35|32 B|T
+CHNK|fuse|forward|1|zlib3/gitnote.md5.gitblob.zlib|9c7adb94|32 B|T
+CHNK|fuse|forward|2|zlib3/channel.x.md5.gitblob.zlib|d0dd5a54|32 B|T
+CHNK|fuse|forward|3|blob/triple.md5|7f3f1c4a|32 B|T
+CHNK|fuse|forward|pass=4|fail=0|unknown=0|canonical_sha256=a3d7ce730021449154abd23319b165618ab7e2c64a72e876d8ea8121196eabd9
+CHNK|fuse|reverse|3|blob/triple.md5|7f3f1c4a|32 B|T
+CHNK|fuse|reverse|2|zlib3/channel.x.md5.gitblob.zlib|d0dd5a54|32 B|T
+CHNK|fuse|reverse|1|zlib3/gitnote.md5.gitblob.zlib|9c7adb94|32 B|T
+CHNK|fuse|reverse|0|zlib3/gitkeep.md5.gitblob.zlib|87f52f35|32 B|T
+CHNK|fuse|reverse|pass=4|fail=0|unknown=0|canonical_sha256=a3d7ce730021449154abd23319b165618ab7e2c64a72e876d8ea8121196eabd9
+CHNK|fuse|forward==reverse canonical|T
+CHNK|fuse|lean|NOT(executed)

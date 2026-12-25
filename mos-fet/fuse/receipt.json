@@ -1,0 +1,120 @@
+{
+  "forward": {
+    "direction": "forward",
+    "path_count": 4,
+    "canonical_sha256": "a3d7ce730021449154abd23319b165618ab7e2c64a72e876d8ea8121196eabd9",
+    "observations": [
+      {
+        "index": 0,
+        "path": "zlib3/gitkeep.md5.gitblob.zlib",
+        "expected_blob": "87f52f3576a072e2a999e26883270cec4cb9f32a",
+        "expected_size": 32,
+        "actual_blob": "87f52f3576a072e2a999e26883270cec4cb9f32a",
+        "sha256": "5a4da2cb189474ac3afd93e61c8a2f34a8f0446bb71849096c6de634e39c609a",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 1,
+        "path": "zlib3/gitnote.md5.gitblob.zlib",
+        "expected_blob": "9c7adb942a18a703311fe524e71ab814bb90082d",
+        "expected_size": 32,
+        "actual_blob": "9c7adb942a18a703311fe524e71ab814bb90082d",
+        "sha256": "89cac48fc0832cbb3571f0120c3f7292913ba28079c9b742af358025ae259bdc",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 2,
+        "path": "zlib3/channel.x.md5.gitblob.zlib",
+        "expected_blob": "d0dd5a5454804d340b703ba72dc03396b1c49933",
+        "expected_size": 32,
+        "actual_blob": "d0dd5a5454804d340b703ba72dc03396b1c49933",
+        "sha256": "b48b97ebb59a4b34b9543fbadb4e801b153fd284a138037bd065af59ad864708",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 3,
+        "path": "blob/triple.md5",
+        "expected_blob": "7f3f1c4ae9ac7d25ad263397d2b0e55db1a4a821",
+        "expected_size": 32,
+        "actual_blob": "7f3f1c4ae9ac7d25ad263397d2b0e55db1a4a821",
+        "sha256": "20f9026d6f529e65dcb53ec10bfe41ac9e75b66914568b95bc42bca3b32829f8",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      }
+    ]
+  },
+  "reverse": {
+    "direction": "reverse",
+    "path_count": 4,
+    "canonical_sha256": "a3d7ce730021449154abd23319b165618ab7e2c64a72e876d8ea8121196eabd9",
+    "observations": [
+      {
+        "index": 3,
+        "path": "blob/triple.md5",
+        "expected_blob": "7f3f1c4ae9ac7d25ad263397d2b0e55db1a4a821",
+        "expected_size": 32,
+        "actual_blob": "7f3f1c4ae9ac7d25ad263397d2b0e55db1a4a821",
+        "sha256": "20f9026d6f529e65dcb53ec10bfe41ac9e75b66914568b95bc42bca3b32829f8",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 2,
+        "path": "zlib3/channel.x.md5.gitblob.zlib",
+        "expected_blob": "d0dd5a5454804d340b703ba72dc03396b1c49933",
+        "expected_size": 32,
+        "actual_blob": "d0dd5a5454804d340b703ba72dc03396b1c49933",
+        "sha256": "b48b97ebb59a4b34b9543fbadb4e801b153fd284a138037bd065af59ad864708",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 1,
+        "path": "zlib3/gitnote.md5.gitblob.zlib",
+        "expected_blob": "9c7adb942a18a703311fe524e71ab814bb90082d",
+        "expected_size": 32,
+        "actual_blob": "9c7adb942a18a703311fe524e71ab814bb90082d",
+        "sha256": "89cac48fc0832cbb3571f0120c3f7292913ba28079c9b742af358025ae259bdc",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      },
+      {
+        "index": 0,
+        "path": "zlib3/gitkeep.md5.gitblob.zlib",
+        "expected_blob": "87f52f3576a072e2a999e26883270cec4cb9f32a",
+        "expected_size": 32,
+        "actual_blob": "87f52f3576a072e2a999e26883270cec4cb9f32a",
+        "sha256": "5a4da2cb189474ac3afd93e61c8a2f34a8f0446bb71849096c6de634e39c609a",
+        "bytes": 32,
+        "identity": true,
+        "size_match": true,
+        "zlib_roundtrip": true,
+        "fuse": "T"
+      }
+    ]
+  }
+}
