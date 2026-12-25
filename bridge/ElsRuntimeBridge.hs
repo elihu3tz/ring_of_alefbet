@@ -90,6 +90,7 @@ printBridge t rt steps = do
   putStrLn $ "ASDK Path      : " ++ framePath (rtFrame rt)
   putStrLn $ "IR Pipeline    : " ++ intercalate " -> " (map stepId steps)
   putStrLn $ "Execution      : " ++ executionMode t
+  putStrLn $ "Source ASDK    : " ++ srcAsdk
   putStrLn   "Status         : DRY_RUN (no external mount or host mutation performed)"
 main :: IO ()
 main = do

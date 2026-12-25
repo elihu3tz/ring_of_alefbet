@@ -12,15 +12,21 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: same text as the source, except indentation and the string escape
+      - name: same text as the source, except indentation, the string escape and the one added line
         run: |
-          sed -E 's/^ +//; s/\\\\/\\/g' bridge/ElsRuntimeBridge.hs | cmp - bridge/ElsRuntimeBridge.src.hs
+          test "$(grep -c 'Source ASDK' bridge/ElsRuntimeBridge.hs)" = 1
+          sed -E '/Source ASDK/d; s/^ +//; s/\\\\/\\/g' bridge/ElsRuntimeBridge.hs | cmp - bridge/ElsRuntimeBridge.src.hs
           echo "CHNK|bridge|same_text|T"
           echo "CHNK|bridge|src_blob|$(git hash-object bridge/ElsRuntimeBridge.src.hs)"
           echo "CHNK|bridge|fixed_blob|$(git hash-object bridge/ElsRuntimeBridge.hs)"
       - name: runghc
         run: |
           command -v runghc && ghc --version
-          rc=0; runghc bridge/ElsRuntimeBridge.hs || rc=$?
+          rc=0; runghc bridge/ElsRuntimeBridge.hs > out.txt || rc=$?
+          cat out.txt
           echo "CHNK|bridge|runghc|exit=$rc"
+          for c in 200 403 404 407 443 444; do
+            n=$(grep -oE "\b$c\b" out.txt | wc -l || true)
+            echo "CHNK|bridge|output|code=$c|hits=$n"
+          done
           exit $rc
