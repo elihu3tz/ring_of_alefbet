@@ -1,0 +1,31 @@
+# plumbing.yml: the plan of the hourly plumbing, read by PyYAML (plumb.py). Values the owner set are under `owner`;
+# everything under `reading` is Claude's reading where no definition was found in the namespace, and stays U until he sets it.
+owner:
+  words: >-
+    צור לי הפעלת plumbing מחזורית כל שעה, על Node.jl בהפעלת pyaml במעטפת הפעלה tcs או tsc, לצד הפעלה הפוכה
+    דרך channel.x על R runtime
+  current_mA: {els: 1, agent: 0}        # "1mA" between two mos inside, "0mA" in the outer agent environment
+  value: ln2                            # "וערכו ln2"
+  topology: series and parallel, Kirchhoff, .cir
+  code: build of the new ones, or main when there are none
+  root: claude = the envelope ymlc.pack, elihu3tz = .els; switched by XOR and NAND (2026-12-26)
+  time: like EXP710, time.cells
+  reverse: B                            # "כן, הפוך = B" (2026-12-25): a reverse run is repository B, so NOT swaps the family
+reading:
+  arc_volts: ln2                        # ln2 is the drop between two mos: one bit = ln2 nats
+  resistor_ohm: 1000*ln2                # chosen so that a fully conducting arc carries 1 mA: an input, not a finding
+  branches: pi and 2pi in parallel, two fets in series on each (results/LATEST-EXPERIMENTS.md, I_total = I_pi + I_2pi)
+  neighbours: order of (path, blob) over every ref, closed into a ring
+  envelope: tsc                         # tcs has no definition in the namespace
+  inner_shell: yml                      # pipyc has no definition in the namespace
+  tolerance_A: {laws: 1.0e-9, target: 1.0e-7}
+ledger: ledger/.gitignore               # the rules of the indicator, by ymlc/spec.ymlc
+channel: gate/channel.x
+# The inner shell: each step runs in the git bare directory. `communicate: true` = its exit is reported, not judged.
+inner:
+  - {id: bare, run: 'git rev-parse --is-bare-repository | grep -x true'}
+  - {id: gates, run: 'python3 "$PLUMB/plumb.py" gates --env els'}
+  - {id: channel.inverse, run: 'Rscript "$PLUMB/channel_inverse.R" "$ELS/channel.x" > "$OUT/channel.inverse.chnk"; rc=$?; cat "$OUT/channel.inverse.chnk"; exit $rc'}
+  - {id: channel.444, communicate: true, run: 'bash "$ELS/channel.gate.sh"'}
+  - {id: circuit, run: 'python3 "$PLUMB/plumb.py" cir --env els && cd "$OUT" && ngspice -b ring.els.cir > ring.els.log 2>&1 && Rscript "$PLUMB/kirchhoff.R" ring.els.cir ring.els.out 1'}
+  - {id: indicator, run: 'python3 "$PLUMB/plumb.py" indicate --dir B'}
