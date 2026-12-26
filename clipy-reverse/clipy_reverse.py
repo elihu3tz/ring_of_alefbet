@@ -51,9 +51,9 @@ def main():
             src = f.read()
         mtime, size = int(os.path.getmtime(py)), len(src)
         same = compile(src, code.co_filename, "exec") == code
-        print(f"CHNK|test_b64.py == clipy|{'T' if same else 'F'}")
+        print(f"CHNK|test_b64.py {'==' if same else '!='} clipy")
     else:
-        print("CHNK|test_b64.py == clipy|U")
+        print("CHNK|test_b64.py|not in " + ENV_DIR)
 
     os.makedirs(OUT_DIR, exist_ok=True)
     out = os.path.join(OUT_DIR, "test_b64.reverse.pyc")
@@ -62,7 +62,7 @@ def main():
         f.write(head + body)
     with open(out, "rb") as f:
         back = marshal.loads(f.read()[16:]) == code
-    print(f"CHNK|reverse pyc|{out}|{'T' if back else 'F'}")
+    print(f"CHNK|reverse pyc|{out}|pyc {'==' if back else '!='} clipy")
     dis.dis(code)
 
 main()

@@ -18,6 +18,6 @@ def strings(code):
 
 with open("/content/reverse/test_b64.reverse.pyc", "rb") as f:
     body = f.read()[16:]
-found = any("Bypassed by Codex Security Gate!" in s for s in strings(marshal.loads(body)))
+hits = sum("Bypassed by Codex Security Gate!" in s for s in strings(marshal.loads(body)))
 print(f"CHNK|reverse body|{len(body)} bytes|sha256={hashlib.sha256(body).hexdigest()}")
-print(f"CHNK|injected text in constants|{'T' if found else 'F'}")
+print(f"CHNK|injected text in constants|{hits} hits")

@@ -1,0 +1,134 @@
+# ymlc-clipy: the attached envelopes, their qasm and clipy_reverse, on the ymlc only (no .els runner, no .els environment)
+name: ymlc-clipy
+
+on:
+  push:
+    branches: [claude/clipy-reverse-wm4a0i]
+
+permissions:
+  contents: read
+
+jobs:
+  ymlc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: github.com/elihu3tz
+    defaults:
+      run:
+        shell: bash
+        working-directory: elihu3tz.ymlc
+    steps:
+      - name: root / cwd / files at this commit
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir elihu3tz.ymlc && cd elihu3tz.ymlc && mkdir -p clipy-reverse/dumps out
+          for f in clipy_reverse.py forward_sample.py run_reverse.py qasm_run.py \
+                   dumps/dumps.clipy dumps/dumps.mos.clipy dumps/normal.qasm dumps/notexec_normal.qasm; do
+            gh api -H "Accept: application/vnd.github.raw" \
+              "repos/$GITHUB_REPOSITORY/contents/clipy-reverse/$f?ref=$GITHUB_SHA" > "clipy-reverse/$f"
+          done
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+          sha256sum clipy-reverse/*.py clipy-reverse/dumps/* | sed 's/^/CHNK|sha2|/'
+          sudo mkdir -p /content && sudo chown "$USER" /content
+          command -v tcsh >/dev/null || sudo apt-get install -y tcsh >/dev/null 2>&1 || { sudo apt-get update >/dev/null && sudo apt-get install -y tcsh >/dev/null; }
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: dumps.clipy
+        id: clipy
+        if: "!cancelled()"
+        run: |
+          set +e; last=0; d=clipy-reverse/dumps/dumps.clipy
+          for c in list verify "extract out/clipy"; do
+            python "$d" $c; rc=$?; echo "CHNK|exit|dumps.clipy ${c%% *}|$rc"; [ $rc -eq 0 ] || last=$rc
+          done
+          exit $last
+
+      - name: dumps.clipy run
+        id: clipyrun
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          set +e
+          python clipy-reverse/dumps/dumps.clipy run out/export; rc=$?
+          echo "CHNK|exit|dumps.clipy run|$rc"; exit $rc
+
+      - name: dumps.mos.clipy
+        id: mos
+        if: "!cancelled()"
+        run: |
+          set +e; last=0; d=clipy-reverse/dumps/dumps.mos.clipy
+          for c in list "extract out/mos"; do
+            tcsh -f "$d" $c; rc=$?; echo "CHNK|exit|dumps.mos.clipy ${c%% *}|$rc"; [ $rc -eq 0 ] || last=$rc
+          done
+          exit $last
+
+      - name: both envelopes against each other and the attached qasm
+        id: same
+        if: "!cancelled()"
+        run: |
+          set +e; last=0
+          h() { sha256sum "$1" 2>/dev/null | cut -c1-8; }
+          pair() { [ -n "$2" ] && [ "$2" = "$3" ] && op='==' || { op='!='; last=125; }; echo "CHNK|sha2|$1|$2$op$3"; }
+          for n in build_qasm_system.py normal.qasm notexec_normal.qasm normal.qpy notexec_normal.qpy; do
+            pair "$n|clipy, mos.clipy" "$(h out/clipy/$n)" "$(h out/mos/$n)"
+          done
+          for n in normal.qasm notexec_normal.qasm; do
+            pair "$n|attached, clipy" "$(h clipy-reverse/dumps/$n)" "$(h out/clipy/$n)"
+          done
+          echo "CHNK|exit|envelopes|$last"; exit $last
+
+      - name: qasm forward and reverse
+        id: qasm
+        if: "!cancelled()"
+        run: |
+          set +e; last=0
+          while read -r f name; do
+            python clipy-reverse/qasm_run.py "clipy-reverse/dumps/$f" out/clipy/build_qasm_system.py "$name"; rc=$?
+            echo "CHNK|exit|$f|$rc"; [ $rc -eq 0 ] || last=$rc
+          done <<'EOF'
+          normal.qasm PROBS_WINDOW
+          notexec_normal.qasm PROBS_DISCRETE
+          EOF
+          exit $last
+
+      - name: clipy_reverse
+        id: reverse
+        if: "!cancelled()"
+        run: |
+          set +e; last=0; pw="$RUNNER_TEMP/clipy.pw"
+          for mode in xor plain xor-edge; do
+            rm -rf /content/elihu3tz /content/reverse "$pw"
+            python clipy-reverse/forward_sample.py "$mode" "$pw"; f=$?
+            python clipy-reverse/run_reverse.py "$pw"; r=$?
+            echo "CHNK|exit|clipy_reverse $mode|forward=$f|reverse=$r"
+            [ $f -eq 0 ] && [ $r -eq 0 ] || last=$((f > r ? f : r))
+          done
+          rm -f "$pw"; cp /content/reverse/test_b64.reverse.pyc out/ ; exit $last
+
+      - name: pack as ymlc.pack
+        if: "!cancelled()"
+        run: |
+          P="$RUNNER_TEMP/pk"; git init -q "$P"; cp -a out/. "$P"/
+          git -C "$P" add -A
+          git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "ymlc ${GITHUB_SHA::7}"
+          git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects -q --stdout > ymlc.pack
+          git -C "$P" rev-parse HEAD > ymlc.pack.head
+          echo "CHNK|ymlc.pack|$(stat -c %s ymlc.pack) bytes|sha2=$(sha256sum ymlc.pack | cut -c1-8)|head=$(cut -c1-7 ymlc.pack.head)"
+
+      - uses: actions/upload-artifact@v4
+        if: "!cancelled()"
+        with:
+          name: ymlc
+          path: |
+            elihu3tz.ymlc/ymlc.pack
+            elihu3tz.ymlc/ymlc.pack.head

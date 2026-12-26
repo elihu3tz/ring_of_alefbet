@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+# dumps.clipy -- CLI Python envelope, written by make_dumps_clipy.py; do not edit by hand.
+# python dumps.clipy list | verify | extract [dir] | run [dir] | cat <name>
+MANIFEST = {
+ "envelope": "dumps.clipy",
+ "format": "clipy 1",
+ "hex": "4E 4F 54 45 58 45 43 01",
+ "members": [
+  {
+   "name": "build_qasm_system.py",
+   "kind": "python source, builds QPY + OpenQASM 3.0 (needs qiskit numpy)",
+   "bytes": 3769,
+   "sha256": "9b3f010b5caf2220a21e49f7943cf332aa7ca899bb7834a4607e20240cf86f61"
+  },
+  {
+   "name": "normal.qasm",
+   "kind": "OpenQASM 3.0, normal over [mu-3sigma, mu+3sigma], measured",
+   "bytes": 428,
+   "sha256": "46055c2e4d0233c00565997f7c0629bdb4a5e3b4e4f44d9addafffb97386515f"
+  },
+  {
+   "name": "notexec_normal.qasm",
+   "kind": "OpenQASM 3.0, normal on byte positions, no measurement",
+   "bytes": 404,
+   "sha256": "5cea92532ad75f784d69b7d0f660cbbb2482e28aa9ece2401c512c57c53e7a06"
+  },
+  {
+   "name": "normal.qpy",
+   "kind": "qiskit QPY binary, rebuilt, no metadata (not stats/normal.qpy)",
+   "bytes": 640,
+   "sha256": "3c44613f84e2592204dc01c2406fa187ce2ca9c1c6e2e13424ed1817c654a7bd"
+  },
+  {
+   "name": "notexec_normal.qpy",
+   "kind": "qiskit QPY binary, rebuilt, no metadata (not stats/notexec_normal.qpy)",
+   "bytes": 420,
+   "sha256": "767548c03b201a45a44f6d68bf62796eb2bf2a46f5df4492ce6167b00e06c2b9"
+  },
+  {
+   "name": "export_manifest.json",
+   "kind": "json manifest written by build_qasm_system.py",
+   "bytes": 921,
+   "sha256": "f225a46bcafe30411375e7c172823686b5c5c3e57bbf86117af4a6403d538996"
+  }
+ ]
+}
+PAYLOAD = {
+'build_qasm_system.py': """
+IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiIKYnVpbGRfcWFzbV9zeXN0ZW0ucHkKQnVpbGRzIGFuZCB2ZXJpZmllcyB0aGUgdHdv
+IFFpc2tpdCAzLXF1Yml0IGNpcmN1aXRzIChub3JtYWxfbm90ZXhlYyBhbmQKTk9URVhFQ19OT1JNQUwpIGZyb20gdGhlIGV4YWN0
+IHZlcmlmaWVkIHByb2JhYmlsaXRpZXMsIGR1bXBzIC5xcHkgYmluYXJpZXMsCmFuZCBleHBvcnRzIGRlY29tcG9zZWQgT3BlblFB
+U00gMy4wIGFzc2VtYmx5IGZpbGVzLgoiIiIKZnJvbSBwYXRobGliIGltcG9ydCBQYXRoCmltcG9ydCBhcmdwYXJzZQppbXBvcnQg
+aGFzaGxpYgppbXBvcnQganNvbgppbXBvcnQgbnVtcHkgYXMgbnAKZnJvbSBxaXNraXQgaW1wb3J0IFF1YW50dW1DaXJjdWl0LCBx
+YXNtMywgcXB5CmZyb20gcWlza2l0LmNpcmN1aXQubGlicmFyeSBpbXBvcnQgU3RhdGVQcmVwYXJhdGlvbgpmcm9tIHFpc2tpdC5x
+dWFudHVtX2luZm8gaW1wb3J0IFN0YXRldmVjdG9yCgpIRVhfQllURVMgPSBieXRlcy5mcm9taGV4KCI0RSA0RiA1NCA0NSA1OCA0
+NSA0MyAwMSIpCgpQUk9CU19XSU5ET1cgPSBucC5hcnJheShbCiAgICAwLjAxMDkwNDAxMzIzNTQyMTM1MSwKICAgIDAuMDU0NzMw
+NDg5Nzc0NjQ3MzEsCiAgICAwLjE2MDI1MjgwMDk4OTI0NzM4LAogICAgMC4yNzQxMTI2OTYwMDA2ODQyLAogICAgMC4yNzQxMTI2
+OTYwMDA2ODQwNSwKICAgIDAuMTYwMjUyODAwOTg5MjQ3MjcsCiAgICAwLjA1NDczMDQ4OTc3NDY0NzIsCiAgICAwLjAxMDkwNDAx
+MzIzNTQyMTI5NiwKXSwgZHR5cGU9ZmxvYXQpCgpQUk9CU19ESVNDUkVURSA9IG5wLmFycmF5KFsKICAgIDAuMTQzMzQ5NDIyNTky
+MjkzNzUsCiAgICAwLjE0MDg4MzE0MzI2OTA2ODMsCiAgICAwLjEyNjMxMzM5MzkyMTc0NDY4LAogICAgMC4xNTY2OTQyMzg5ODQ1
+NTc1NiwKICAgIDAuMTEyNjgxMjQ1NjY4MDcxMzMsCiAgICAwLjE1NjY5NDIzODk4NDU1NzU2LAogICAgMC4xNTcyMjE0NDYzNzY0
+MDQzLAogICAgMC4wMDYxNjI4NzAyMDMzMDIzNjQsCl0sIGR0eXBlPWZsb2F0KQoKCmRlZiBidWlsZF9jaXJjdWl0KG5hbWU6IHN0
+ciwgcHJvYnM6IG5wLm5kYXJyYXksIGFkZF9tZWFzdXJlOiBib29sKSAtPiBRdWFudHVtQ2lyY3VpdDoKICAgIHByb2JzID0gcHJv
+YnMgLyBucC5zdW0ocHJvYnMpCiAgICBhbXBzID0gbnAuc3FydChwcm9icykKICAgIHFjID0gUXVhbnR1bUNpcmN1aXQoMywgMyBp
+ZiBhZGRfbWVhc3VyZSBlbHNlIDAsIG5hbWU9bmFtZSkKICAgIHFjLmFwcGVuZChTdGF0ZVByZXBhcmF0aW9uKGFtcHMpLCByYW5n
+ZSgzKSkKICAgIGlmIGFkZF9tZWFzdXJlOgogICAgICAgIHFjLmJhcnJpZXIoKQogICAgICAgIHFjLm1lYXN1cmUocmFuZ2UoMyks
+IHJhbmdlKDMpKQogICAgcmV0dXJuIHFjCgoKZGVmIGV4cG9ydF9hbmRfdmVyaWZ5KHFjOiBRdWFudHVtQ2lyY3VpdCwgZXhwZWN0
+ZWRfcHJvYnM6IG5wLm5kYXJyYXksIHN0ZW06IHN0ciwgb3V0X2RpcjogUGF0aCkgLT4gZGljdDoKICAgICMgMS4gVmVyaWZ5IHN0
+YXRldmVjdG9yIGJlZm9yZSBtZWFzdXJlbWVudAogICAgbm9fbWVhcyA9IHFjLnJlbW92ZV9maW5hbF9tZWFzdXJlbWVudHMoaW5w
+bGFjZT1GYWxzZSkKICAgIGFjdHVhbCA9IG5wLmFicyhTdGF0ZXZlY3Rvci5mcm9tX2luc3RydWN0aW9uKG5vX21lYXMpLmRhdGEp
+ICoqIDIKICAgIGFzc2VydCBucC5hbGxjbG9zZShhY3R1YWwsIGV4cGVjdGVkX3Byb2JzLCBhdG9sPTFlLTEwKSwgZiJQcm9iYWJp
+bGl0eSBtaXNtYXRjaCBpbiB7c3RlbX0iCgogICAgIyAyLiBEdW1wIFFQWQogICAgcXB5X3BhdGggPSBvdXRfZGlyIC8gZiJ7c3Rl
+bX0ucXB5IgogICAgd2l0aCBxcHlfcGF0aC5vcGVuKCJ3YiIpIGFzIGZoOgogICAgICAgIHFweS5kdW1wKHFjLCBmaCkKCiAgICAj
+IDMuIERlY29tcG9zZSBTdGF0ZVByZXBhcmF0aW9uIGludG8gc3RhbmRhcmQgYmFzaXMgZ2F0ZXMgYW5kIGV4cG9ydCBPcGVuUUFT
+TSAzLjAKICAgIGRlY29tcG9zZWQgPSBxYy5kZWNvbXBvc2UocmVwcz0xMCkKICAgIHFhc21fc3RyID0gcWFzbTMuZHVtcHMoZGVj
+b21wb3NlZCkKICAgIHFhc21fcGF0aCA9IG91dF9kaXIgLyBmIntzdGVtfS5xYXNtIgogICAgcWFzbV9wYXRoLndyaXRlX3RleHQo
+cWFzbV9zdHIsIGVuY29kaW5nPSJ1dGYtOCIpCgogICAgZGVmIGZpbGVfbWV0YShwOiBQYXRoKSAtPiBkaWN0OgogICAgICAgIHJh
+dyA9IHAucmVhZF9ieXRlcygpCiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgInBhdGgiOiBwLm5hbWUsCiAgICAgICAgICAg
+ICJieXRlcyI6IGxlbihyYXcpLAogICAgICAgICAgICAic2hhMjU2IjogaGFzaGxpYi5zaGEyNTYocmF3KS5oZXhkaWdlc3QoKSwK
+ICAgICAgICB9CgogICAgcHJpbnQoZiJPSzoge3FweV9wYXRofSB8IHtxYXNtX3BhdGh9ICh7bGVuKHFhc21fc3RyKX0gY2hhcnMs
+IHZlcmlmaWVkPVQpIikKICAgIHJldHVybiB7CiAgICAgICAgImNpcmN1aXQiOiBxYy5uYW1lLAogICAgICAgICJxcHkiOiBmaWxl
+X21ldGEocXB5X3BhdGgpLAogICAgICAgICJxYXNtMyI6IGZpbGVfbWV0YShxYXNtX3BhdGgpLAogICAgICAgICJ2ZXJpZmllZCI6
+IFRydWUsCiAgICB9CgoKZGVmIGV4cG9ydF9zeXN0ZW0ob3V0X2RpcjogUGF0aCkgLT4gUGF0aDoKICAgIG91dF9kaXIubWtkaXIo
+cGFyZW50cz1UcnVlLCBleGlzdF9vaz1UcnVlKQogICAgcWNfd2luZG93ID0gYnVpbGRfY2lyY3VpdCgibm9ybWFsX25vdGV4ZWMi
+LCBQUk9CU19XSU5ET1csIGFkZF9tZWFzdXJlPVRydWUpCiAgICBxY19kaXNjcmV0ZSA9IGJ1aWxkX2NpcmN1aXQoIk5PVEVYRUNf
+Tk9STUFMIiwgUFJPQlNfRElTQ1JFVEUsIGFkZF9tZWFzdXJlPUZhbHNlKQoKICAgIG1hbmlmZXN0ID0gewogICAgICAgICJmb3Jt
+YXQiOiAicWlza2l0LXFweS1vcGVucWFzbTMtZXhwb3J0L3YxIiwKICAgICAgICAic291cmNlX2hleCI6IEhFWF9CWVRFUy5oZXgo
+IiAiKS51cHBlcigpLAogICAgICAgICJhcnRpZmFjdHMiOiBbCiAgICAgICAgICAgIGV4cG9ydF9hbmRfdmVyaWZ5KHFjX3dpbmRv
+dywgUFJPQlNfV0lORE9XLCAibm9ybWFsIiwgb3V0X2RpciksCiAgICAgICAgICAgIGV4cG9ydF9hbmRfdmVyaWZ5KHFjX2Rpc2Ny
+ZXRlLCBQUk9CU19ESVNDUkVURSwgIm5vdGV4ZWNfbm9ybWFsIiwgb3V0X2RpciksCiAgICAgICAgXSwKICAgIH0KICAgIG1hbmlm
+ZXN0X3BhdGggPSBvdXRfZGlyIC8gImV4cG9ydF9tYW5pZmVzdC5qc29uIgogICAgbWFuaWZlc3RfcGF0aC53cml0ZV90ZXh0KGpz
+b24uZHVtcHMobWFuaWZlc3QsIGluZGVudD0yLCBlbnN1cmVfYXNjaWk9RmFsc2UpICsgIlxuIiwgZW5jb2Rpbmc9InV0Zi04IikK
+ICAgIHByaW50KGYiT0s6IGV4cG9ydGVkIG1hbmlmZXN0IC0+IHttYW5pZmVzdF9wYXRofSIpCiAgICByZXR1cm4gbWFuaWZlc3Rf
+cGF0aAoKCmlmIF9fbmFtZV9fID09ICJfX21haW5fXyI6CiAgICBwYXJzZXIgPSBhcmdwYXJzZS5Bcmd1bWVudFBhcnNlcihkZXNj
+cmlwdGlvbj0iQnVpbGQsIHZlcmlmeSwgYW5kIGV4cG9ydCBRaXNraXQgUVBZICsgT3BlblFBU00gMy4wIGFydGlmYWN0cy4iKQog
+ICAgcGFyc2VyLmFkZF9hcmd1bWVudCgKICAgICAgICAiLS1leHBvcnQtZGlyIiwKICAgICAgICB0eXBlPVBhdGgsCiAgICAgICAg
+ZGVmYXVsdD1QYXRoKCJleHBvcnQiKSwKICAgICAgICBoZWxwPSJUYXJnZXQgZGlyZWN0b3J5IGZvciBzdGFuZGFyZCBleHBvcnQg
+KGRlZmF1bHQ6IC4vZXhwb3J0KSIsCiAgICApCiAgICBhcmdzID0gcGFyc2VyLnBhcnNlX2FyZ3MoKQogICAgZXhwb3J0X3N5c3Rl
+bShhcmdzLmV4cG9ydF9kaXIpCg==
+""",
+'normal.qasm': """
+T1BFTlFBU00gMy4wOwppbmNsdWRlICJzdGRnYXRlcy5pbmMiOwpiaXRbM10gYzsKcXViaXRbM10gcTsKVShwaS8yLCAwLjQ5ODE5
+NTEzNDQ1Mzg4Mzc1LCBwaSkgcVswXTsKVShwaS8yLCAtNS40NTM4ODA1NTM0MzA1ODMsIDApIHFbMV07ClUocGkvMiwgMCwgMCkg
+cVsyXTsKY3ggcVsyXSwgcVsxXTsKVShwaS8yLCBwaS8yLCAtcGkvMikgcVsxXTsKY3ggcVsxXSwgcVswXTsKVShwaS8yLCAtcGkv
+MiwgcGkvMikgcVswXTsKY3ggcVsyXSwgcVswXTsKVShwaS8yLCAtNC40Nzk0MjE3NzUwNDM1MjcsIC1waS8yKSBxWzBdOwpjeCBx
+WzFdLCBxWzBdOwpVKHBpLzIsIHBpLzIsIDMqcGkvMikgcVswXTsKYmFycmllciBxWzBdLCBxWzFdLCBxWzJdOwpjWzBdID0gbWVh
+c3VyZSBxWzBdOwpjWzFdID0gbWVhc3VyZSBxWzFdOwpjWzJdID0gbWVhc3VyZSBxWzJdOwo=
+""",
+'notexec_normal.qasm': """
+T1BFTlFBU00gMy4wOwppbmNsdWRlICJzdGRnYXRlcy5pbmMiOwpxdWJpdFszXSBxOwpVKHBpLzIsIDAuMjc4NjU4NTA0NTA3MjA3
+NCwgcGkpIHFbMF07ClUocGkvMiwgLTYuMTYwNTQ2ODgxMDE4NjI1LCAwKSBxWzFdOwpVKDEuNDM1OTA3MjQ4NjgwNjY1MiwgMCwg
+MCkgcVsyXTsKY3ggcVsyXSwgcVsxXTsKVShwaS8yLCBwaS8yLCAtMS42OTU1OTQyMTU0MDE4NDY0KSBxWzFdOwpjeCBxWzFdLCBx
+WzBdOwpVKHBpLCAtMS42Mjc1MTAzNjA4MzUyNjQ2LCAxLjE0OTAyMjgxODM3OTY0OTQpIHFbMF07CmN4IHFbMl0sIHFbMF07ClUo
+cGksIC0xLjMzODcxNjE3ODczNzE4NiwgMS40OTU5MzQxMzAyODMxNDA2KSBxWzBdOwpjeCBxWzFdLCBxWzBdOwpVKHBpLzIsIHBp
+LzIsIDQuNDgzMTcwNTIwMTk2NzA4KSBxWzBdOwo=
+""",
+'normal.qpy': """
+UUlTS0lUEgIGAwAAAAAAAAABcHEAAAAAAAAAHAAOZgAIAAAAAwAAAAMAAAAAAAAAAgAAAAIAAAAAAAAABQAAAABub3JtYWxfbm90
+ZXhlYwAAAAAAAAAAe31xAQAAAAMAAQEBcQAAAABjAQAAAAMAAQEBYwAAAAAAAAAAAAAAAAAAAAAAAAAQABEACAAAAAMAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAFN0YXRlUHJlcGFyYXRpb25TdGF0ZSBQcmVwYXJhdGlvbnEAAAAAcQAAAAFxAAAAAmMAAAAAAAAAED+6
+u2szdLMHAAAAAAAAAABjAAAAAAAAABA/zfHs9r9ZdQAAAAAAAAAAYwAAAAAAAAAQP9mexntspZ0AAAAAAAAAAGMAAAAAAAAAED/g
+wPwjqRnxAAAAAAAAAABjAAAAAAAAABA/4MD8I6kZ7wAAAAAAAAAAYwAAAAAAAAAQP9mexntspZsAAAAAAAAAAGMAAAAAAAAAED/N
+8ez2v1lsAAAAAAAAAABjAAAAAAAAABA/urtrM3Sy9AAAAAAAAAAAAAcAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQmFy
+cmllcnEAAAAAcQAAAAFxAAAAAgAHAAAAAAAAAAEAAAABAAAAAAAAAAAAAAAAAAAAAAAAAE1lYXN1cmVxAAAAAGMAAAAAAAcAAAAA
+AAAAAQAAAAEAAAAAAAAAAAAAAAAAAAAAAAAATWVhc3VyZXEAAAABYwAAAAEABwAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAA
+AABNZWFzdXJlcQAAAAJjAAAAAgD///////////////8AAAAAAAAAAA==
+""",
+'notexec_normal.qpy': """
+UUlTS0lUEgIGAwAAAAAAAAABcHEAAAAAAAAAHAAOZgAIAAAAAwAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAQAAAABOT1RFWEVDX05P
+Uk1BTAAAAAAAAAAAe31xAQAAAAMAAQEBcQAAAAAAAAAAAAAAAAAAAAAAAAAQABEACAAAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AFN0YXRlUHJlcGFyYXRpb25TdGF0ZSBQcmVwYXJhdGlvbnEAAAAAcQAAAAFxAAAAAmMAAAAAAAAAED/YOzr8r2TuAAAAAAAAAABj
+AAAAAAAAABA/2AWi+tmt9wAAAAAAAAAAYwAAAAAAAAAQP9a++KAAfuIAAAAAAAAAAGMAAAAAAAAAED/ZVYtun4uMAAAAAAAAAABj
+AAAAAAAAABA/1XvJHJcxIgAAAAAAAAAAYwAAAAAAAAAQP9lVi26fi4wAAAAAAAAAAGMAAAAAAAAAED/ZYHItKE7XAAAAAAAAAABj
+AAAAAAAAABA/tBjVuuNatgAAAAAAAAAAAP///////////////wAAAAAAAAAA
+""",
+'export_manifest.json': """
+ewogICJmb3JtYXQiOiAicWlza2l0LXFweS1vcGVucWFzbTMtZXhwb3J0L3YxIiwKICAic291cmNlX2hleCI6ICI0RSA0RiA1NCA0
+NSA1OCA0NSA0MyAwMSIsCiAgImFydGlmYWN0cyI6IFsKICAgIHsKICAgICAgImNpcmN1aXQiOiAibm9ybWFsX25vdGV4ZWMiLAog
+ICAgICAicXB5IjogewogICAgICAgICJwYXRoIjogIm5vcm1hbC5xcHkiLAogICAgICAgICJieXRlcyI6IDY0MCwKICAgICAgICAi
+c2hhMjU2IjogIjNjNDQ2MTNmODRlMjU5MjIwNGRjMDFjMjQwNmZhMTg3Y2UyY2E5YzFjNmUyZTEzNDI0ZWQxODE3YzY1NGE3YmQi
+CiAgICAgIH0sCiAgICAgICJxYXNtMyI6IHsKICAgICAgICAicGF0aCI6ICJub3JtYWwucWFzbSIsCiAgICAgICAgImJ5dGVzIjog
+NDI4LAogICAgICAgICJzaGEyNTYiOiAiNDYwNTVjMmU0ZDAyMzNjMDA1NjU5OTdmN2MwNjI5YmRiNGE1ZTNiNGU0ZjQ0ZDlhZGRh
+ZmZmYjk3Mzg2NTE1ZiIKICAgICAgfSwKICAgICAgInZlcmlmaWVkIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImNpcmN1aXQi
+OiAiTk9URVhFQ19OT1JNQUwiLAogICAgICAicXB5IjogewogICAgICAgICJwYXRoIjogIm5vdGV4ZWNfbm9ybWFsLnFweSIsCiAg
+ICAgICAgImJ5dGVzIjogNDIwLAogICAgICAgICJzaGEyNTYiOiAiNzY3NTQ4YzAzYjIwMWE0NWE0NGY2ZDY4YmY2Mjc5NmViMmJm
+MmE0NmY1ZGY0NDkyY2U2MTY3YjAwZTA2YzJiOSIKICAgICAgfSwKICAgICAgInFhc20zIjogewogICAgICAgICJwYXRoIjogIm5v
+dGV4ZWNfbm9ybWFsLnFhc20iLAogICAgICAgICJieXRlcyI6IDQwNCwKICAgICAgICAic2hhMjU2IjogIjVjZWE5MjUzMmFkNzVm
+Nzg0ZDY5YjdkMGY2NjBjYmJiMjQ4MmUyOGFhOWVjZTI0MDFjNTEyYzU3YzUzZTdhMDYiCiAgICAgIH0sCiAgICAgICJ2ZXJpZmll
+ZCI6IHRydWUKICAgIH0KICBdCn0K
+""",
+}
+
+import base64, hashlib, importlib.util, os, sys
+
+def data(name):
+    return base64.b64decode(''.join(PAYLOAD[name].split()))
+
+def entry(name):
+    for m in MANIFEST['members']:
+        if m['name'] == name:
+            return m
+    raise SystemExit('no member ' + name)
+
+def cmd_list():
+    print('%s  hex=%s  members=%d' % (MANIFEST['envelope'], MANIFEST['hex'], len(MANIFEST['members'])))
+    for m in MANIFEST['members']:
+        print('  %-24s %6d B  %s  %s' % (m['name'], m['bytes'], m['sha256'][:12], m['kind']))
+
+def cmd_verify():
+    bad = 0
+    for m in MANIFEST['members']:
+        d = data(m['name'])
+        ok = len(d) == m['bytes'] and hashlib.sha256(d).hexdigest() == m['sha256']
+        bad += not ok
+        print('  %-24s %s' % (m['name'], 'OK' if ok else 'FAIL'))
+    print('ALL %d MEMBERS VERIFIED' % len(MANIFEST['members']) if not bad else 'VERIFICATION FAILED')
+    return 1 if bad else 0
+
+def cmd_extract(dest='.'):
+    os.makedirs(dest, exist_ok=True)
+    for m in MANIFEST['members']:
+        path = os.path.join(dest, m['name'])
+        with open(path, 'wb') as f:
+            f.write(data(m['name']))
+        print('  wrote', path)
+
+def cmd_cat(name):
+    entry(name)
+    sys.stdout.buffer.write(data(name))
+
+def cmd_run(dest='export'):
+    """Rebuild the QPY + OpenQASM 3.0 set into dest with the carried builder (needs qiskit numpy)."""
+    if importlib.util.find_spec('qiskit') is None:
+        print('run needs qiskit: python -m pip install qiskit numpy', file=sys.stderr)
+        return 1
+    import pathlib
+    ns = {'__name__': 'build_qasm_system'}
+    exec(compile(data('build_qasm_system.py'), 'build_qasm_system.py', 'exec'), ns)
+    ns['export_system'](pathlib.Path(dest))
+
+def main(argv):
+    cmds = {'list': cmd_list, 'verify': cmd_verify, 'extract': cmd_extract, 'cat': cmd_cat, 'run': cmd_run}
+    if len(argv) < 2 or argv[1] not in cmds:
+        print('usage: python dumps.clipy list | verify | extract [dir] | run [dir] | cat <name>')
+        return 2
+    return cmds[argv[1]](*argv[2:]) or 0
+
+if __name__ == '__main__':
+    raise SystemExit(main(sys.argv))

@@ -1,0 +1,272 @@
+#!/bin/tcsh -f
+# [CTX] frame = "MARSHAL"  shell = "tcsh"  envelope = "dumps.mos.clipy"  encoding = u8[]
+# [IDENT = 8]  u8[int] = uint8  measure = none
+# tcsh -f dumps.mos.clipy list | cat <name> | extract [dir]
+setenv LC_ALL C
+set self = "$0"
+set names = (build_qasm_system.py normal.qasm notexec_normal.qasm normal.qpy notexec_normal.qpy)
+set u8int = (normal.qpy notexec_normal.qpy)
+set cmd = "$1"
+set arg = "$2"
+
+if ("$cmd" == "list") then
+    foreach n ($names)
+        set kind = "verbatim"
+        foreach u ($u8int)
+            if ("$u" == "$n") set kind = "u8[int]=uint8"
+        end
+        echo "CHNK|marshal|$n|$kind"
+    end
+    exit 0
+endif
+
+if ("$cmd" == "extract") then
+    if ("$arg" == "") set arg = "."
+    mkdir -p "$arg" || exit 1
+    foreach n ($names)
+        tcsh -f "$self" cat "$n" > "$arg/$n" || exit 1
+        echo "CHNK|marshal|extract|$arg/$n"
+    end
+    exit 0
+endif
+
+if ("$cmd" == "cat") then
+    foreach n ($names)
+        if ("$n" != "$arg") continue
+        foreach u ($u8int)
+            if ("$u" == "$n") then
+                awk -v h="[u8 $n]" '$0 == h {on=1; next} /^\[/ {on=0} on {for (i=1; i<=NF; i++) printf "\\\\%03o", $i; print ""}' "$self" | xargs -n 1 /usr/bin/printf
+                exit 0
+            endif
+        end
+        awk -v h="[snippet $n]" '$0 == h {on=1; next} /^\[/ {on=0} on {print substr($0, 9)}' "$self"
+        exit 0
+    end
+    echo "CHNK|marshal|no snippet|$arg"
+    exit 1
+endif
+
+echo "usage: tcsh -f dumps.mos.clipy list | cat <name> | extract [dir]"
+exit 2
+
+[snippet build_qasm_system.py]
+        #!/usr/bin/env python3
+        """
+        build_qasm_system.py
+        Builds and verifies the two Qiskit 3-qubit circuits (normal_notexec and
+        NOTEXEC_NORMAL) from the exact verified probabilities, dumps .qpy binaries,
+        and exports decomposed OpenQASM 3.0 assembly files.
+        """
+        from pathlib import Path
+        import argparse
+        import hashlib
+        import json
+        import numpy as np
+        from qiskit import QuantumCircuit, qasm3, qpy
+        from qiskit.circuit.library import StatePreparation
+        from qiskit.quantum_info import Statevector
+        
+        HEX_BYTES = bytes.fromhex("4E 4F 54 45 58 45 43 01")
+        
+        PROBS_WINDOW = np.array([
+            0.010904013235421351,
+            0.05473048977464731,
+            0.16025280098924738,
+            0.2741126960006842,
+            0.27411269600068405,
+            0.16025280098924727,
+            0.0547304897746472,
+            0.010904013235421296,
+        ], dtype=float)
+        
+        PROBS_DISCRETE = np.array([
+            0.14334942259229375,
+            0.1408831432690683,
+            0.12631339392174468,
+            0.15669423898455756,
+            0.11268124566807133,
+            0.15669423898455756,
+            0.1572214463764043,
+            0.006162870203302364,
+        ], dtype=float)
+        
+        
+        def build_circuit(name: str, probs: np.ndarray, add_measure: bool) -> QuantumCircuit:
+            probs = probs / np.sum(probs)
+            amps = np.sqrt(probs)
+            qc = QuantumCircuit(3, 3 if add_measure else 0, name=name)
+            qc.append(StatePreparation(amps), range(3))
+            if add_measure:
+                qc.barrier()
+                qc.measure(range(3), range(3))
+            return qc
+        
+        
+        def export_and_verify(qc: QuantumCircuit, expected_probs: np.ndarray, stem: str, out_dir: Path) -> dict:
+            # 1. Verify statevector before measurement
+            no_meas = qc.remove_final_measurements(inplace=False)
+            actual = np.abs(Statevector.from_instruction(no_meas).data) ** 2
+            assert np.allclose(actual, expected_probs, atol=1e-10), f"Probability mismatch in {stem}"
+        
+            # 2. Dump QPY
+            qpy_path = out_dir / f"{stem}.qpy"
+            with qpy_path.open("wb") as fh:
+                qpy.dump(qc, fh)
+        
+            # 3. Decompose StatePreparation into standard basis gates and export OpenQASM 3.0
+            decomposed = qc.decompose(reps=10)
+            qasm_str = qasm3.dumps(decomposed)
+            qasm_path = out_dir / f"{stem}.qasm"
+            qasm_path.write_text(qasm_str, encoding="utf-8")
+        
+            def file_meta(p: Path) -> dict:
+                raw = p.read_bytes()
+                return {
+                    "path": p.name,
+                    "bytes": len(raw),
+                    "sha256": hashlib.sha256(raw).hexdigest(),
+                }
+        
+            print(f"OK: {qpy_path} | {qasm_path} ({len(qasm_str)} chars, verified=T)")
+            return {
+                "circuit": qc.name,
+                "qpy": file_meta(qpy_path),
+                "qasm3": file_meta(qasm_path),
+                "verified": True,
+            }
+        
+        
+        def export_system(out_dir: Path) -> Path:
+            out_dir.mkdir(parents=True, exist_ok=True)
+            qc_window = build_circuit("normal_notexec", PROBS_WINDOW, add_measure=True)
+            qc_discrete = build_circuit("NOTEXEC_NORMAL", PROBS_DISCRETE, add_measure=False)
+        
+            manifest = {
+                "format": "qiskit-qpy-openqasm3-export/v1",
+                "source_hex": HEX_BYTES.hex(" ").upper(),
+                "artifacts": [
+                    export_and_verify(qc_window, PROBS_WINDOW, "normal", out_dir),
+                    export_and_verify(qc_discrete, PROBS_DISCRETE, "notexec_normal", out_dir),
+                ],
+            }
+            manifest_path = out_dir / "export_manifest.json"
+            manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            print(f"OK: exported manifest -> {manifest_path}")
+            return manifest_path
+        
+        
+        if __name__ == "__main__":
+            parser = argparse.ArgumentParser(description="Build, verify, and export Qiskit QPY + OpenQASM 3.0 artifacts.")
+            parser.add_argument(
+                "--export-dir",
+                type=Path,
+                default=Path("export"),
+                help="Target directory for standard export (default: ./export)",
+            )
+            args = parser.parse_args()
+            export_system(args.export_dir)
+[snippet normal.qasm]
+        OPENQASM 3.0;
+        include "stdgates.inc";
+        bit[3] c;
+        qubit[3] q;
+        U(pi/2, 0.49819513445388375, pi) q[0];
+        U(pi/2, -5.453880553430583, 0) q[1];
+        U(pi/2, 0, 0) q[2];
+        cx q[2], q[1];
+        U(pi/2, pi/2, -pi/2) q[1];
+        cx q[1], q[0];
+        U(pi/2, -pi/2, pi/2) q[0];
+        cx q[2], q[0];
+        U(pi/2, -4.479421775043527, -pi/2) q[0];
+        cx q[1], q[0];
+        U(pi/2, pi/2, 3*pi/2) q[0];
+        barrier q[0], q[1], q[2];
+        c[0] = measure q[0];
+        c[1] = measure q[1];
+        c[2] = measure q[2];
+[snippet notexec_normal.qasm]
+        OPENQASM 3.0;
+        include "stdgates.inc";
+        qubit[3] q;
+        U(pi/2, 0.2786585045072074, pi) q[0];
+        U(pi/2, -6.160546881018625, 0) q[1];
+        U(1.4359072486806652, 0, 0) q[2];
+        cx q[2], q[1];
+        U(pi/2, pi/2, -1.6955942154018464) q[1];
+        cx q[1], q[0];
+        U(pi, -1.6275103608352646, 1.1490228183796494) q[0];
+        cx q[2], q[0];
+        U(pi, -1.338716178737186, 1.4959341302831406) q[0];
+        cx q[1], q[0];
+        U(pi/2, pi/2, 4.483170520196708) q[0];
+[u8 normal.qpy]
+        81 73 83 75 73 84 18 2 6 3 0 0 0 0 0 0
+        0 1 112 113 0 0 0 0 0 0 0 28 0 14 102 0
+        8 0 0 0 3 0 0 0 3 0 0 0 0 0 0 0
+        2 0 0 0 2 0 0 0 0 0 0 0 5 0 0 0
+        0 110 111 114 109 97 108 95 110 111 116 101 120 101 99 0
+        0 0 0 0 0 0 0 123 125 113 1 0 0 0 3 0
+        1 1 1 113 0 0 0 0 99 1 0 0 0 3 0 1
+        1 1 99 0 0 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 16 0 17 0 8 0 0 0 3 0
+        0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 83 116 97 116 101 80 114 101 112 97
+        114 97 116 105 111 110 83 116 97 116 101 32 80 114 101 112
+        97 114 97 116 105 111 110 113 0 0 0 0 113 0 0 0
+        1 113 0 0 0 2 99 0 0 0 0 0 0 0 16 63
+        186 187 107 51 116 179 7 0 0 0 0 0 0 0 0 99
+        0 0 0 0 0 0 0 16 63 205 241 236 246 191 89 117
+        0 0 0 0 0 0 0 0 99 0 0 0 0 0 0 0
+        16 63 217 158 198 123 108 165 157 0 0 0 0 0 0 0
+        0 99 0 0 0 0 0 0 0 16 63 224 192 252 35 169
+        25 241 0 0 0 0 0 0 0 0 99 0 0 0 0 0
+        0 0 16 63 224 192 252 35 169 25 239 0 0 0 0 0
+        0 0 0 99 0 0 0 0 0 0 0 16 63 217 158 198
+        123 108 165 155 0 0 0 0 0 0 0 0 99 0 0 0
+        0 0 0 0 16 63 205 241 236 246 191 89 108 0 0 0
+        0 0 0 0 0 99 0 0 0 0 0 0 0 16 63 186
+        187 107 51 116 178 244 0 0 0 0 0 0 0 0 0 7
+        0 0 0 0 0 0 0 3 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 66
+        97 114 114 105 101 114 113 0 0 0 0 113 0 0 0 1
+        113 0 0 0 2 0 7 0 0 0 0 0 0 0 1 0
+        0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 77 101 97 115 117 114 101 113 0 0
+        0 0 99 0 0 0 0 0 7 0 0 0 0 0 0 0
+        1 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 0 0 77 101 97 115 117 114 101 113
+        0 0 0 1 99 0 0 0 1 0 7 0 0 0 0 0
+        0 0 1 0 0 0 1 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 0 0 0 0 77 101 97 115 117 114
+        101 113 0 0 0 2 99 0 0 0 2 0 255 255 255 255
+        255 255 255 255 255 255 255 255 0 0 0 0 0 0 0 0
+[u8 notexec_normal.qpy]
+        81 73 83 75 73 84 18 2 6 3 0 0 0 0 0 0
+        0 1 112 113 0 0 0 0 0 0 0 28 0 14 102 0
+        8 0 0 0 3 0 0 0 0 0 0 0 0 0 0 0
+        2 0 0 0 1 0 0 0 0 0 0 0 1 0 0 0
+        0 78 79 84 69 88 69 67 95 78 79 82 77 65 76 0
+        0 0 0 0 0 0 0 123 125 113 1 0 0 0 3 0
+        1 1 1 113 0 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 0 16 0 17 0 8 0 0 0 3
+        0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+        0 0 0 0 0 0 0 83 116 97 116 101 80 114 101 112
+        97 114 97 116 105 111 110 83 116 97 116 101 32 80 114 101
+        112 97 114 97 116 105 111 110 113 0 0 0 0 113 0 0
+        0 1 113 0 0 0 2 99 0 0 0 0 0 0 0 16
+        63 216 59 58 252 175 100 238 0 0 0 0 0 0 0 0
+        99 0 0 0 0 0 0 0 16 63 216 5 162 250 217 173
+        247 0 0 0 0 0 0 0 0 99 0 0 0 0 0 0
+        0 16 63 214 190 248 160 0 126 226 0 0 0 0 0 0
+        0 0 99 0 0 0 0 0 0 0 16 63 217 85 139 110
+        159 139 140 0 0 0 0 0 0 0 0 99 0 0 0 0
+        0 0 0 16 63 213 123 201 28 151 49 34 0 0 0 0
+        0 0 0 0 99 0 0 0 0 0 0 0 16 63 217 85
+        139 110 159 139 140 0 0 0 0 0 0 0 0 99 0 0
+        0 0 0 0 0 16 63 217 96 114 45 40 78 215 0 0
+        0 0 0 0 0 0 99 0 0 0 0 0 0 0 16 63
+        180 24 213 186 227 90 182 0 0 0 0 0 0 0 0 0
+        255 255 255 255 255 255 255 255 255 255 255 255 0 0 0 0
+        0 0 0 0
+[end]
