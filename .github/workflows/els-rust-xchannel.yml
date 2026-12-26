@@ -1,0 +1,24 @@
+name: els-rust-xchannel
+on:
+  push:
+    branches: [els/rust-xchannel]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-go@v5
+        with: { go-version: '1.24' }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: '1.11' }
+      - name: rust.go through channel.x in the namespace
+        shell: bash
+        run: bash x-channel/run.sh
