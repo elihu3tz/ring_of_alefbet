@@ -1,0 +1,6 @@
+CHNK|plumbing|pair|els.mos--els.mos.fet|sha256_exit=0
+CHNK|plumbing|pair|els.mos.fet--mos.fet.mos|sha256_exit=125
+CHNK|plumbing|pair|mos.fet.mos--els.mos|sha256_exit=125
+CHNK|plumbing|wrap|mos3.wrap|bytes=26580|blob=90d6b0262cbd7f5b90a09d00e22a82aec09743c1
+CHNK|plumbing|cycle|sha1=efefd049d69e0233d18ebdd3bacd94e7eb82f621
+CHNK|plumbing|close|sha256=0186d6498502a4fa4ccdb506a4ba7c0e2f4fd0cc407f70c010bbfe7fb6552b49
