@@ -1,0 +1,3431 @@
+@prefix ns1: <urn:dot-clk:> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:dot-clk:graph:core> {
+    <urn:dot-clk:token/02bd175f329720378ce8> a ns1:Token ;
+        ns1:factorial 24 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 4 ;
+        ns1:text "json" .
+
+    <urn:dot-clk:token/090c2bd5de6fcec3b4c1> a ns1:Token ;
+        ns1:factorial 5040 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 7 ;
+        ns1:text "unified" .
+
+    <urn:dot-clk:token/0bf474896363505e5ea5> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "digest" .
+
+    <urn:dot-clk:token/16a0eeb0791b6c92451f> a ns1:Token ;
+        ns1:factorial 40320 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 8 ;
+        ns1:text "snapshot" .
+
+    <urn:dot-clk:token/16cedf80ade01c62bdd1> a ns1:Token ;
+        ns1:factorial 2 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 2 ;
+        ns1:text "js" .
+
+    <urn:dot-clk:token/21262a3cb5337627b0fa> a ns1:Token ;
+        ns1:factorial 2 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 2 ;
+        ns1:text "md" .
+
+    <urn:dot-clk:token/234d411fe8a15d9afa00> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "cir" .
+
+    <urn:dot-clk:token/24019fac67079296d2df> a ns1:Token ;
+        ns1:factorial 362880 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 9 ;
+        ns1:text "filesizes" .
+
+    <urn:dot-clk:token/26f1de33979d065ba8d8> a ns1:Token ;
+        ns1:factorial 362880 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 9 ;
+        ns1:text "extension" .
+
+    <urn:dot-clk:token/2e7d2c03a9507ae265ec> a ns1:Token ;
+        ns1:factorial 1 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 1 ;
+        ns1:text "c" .
+
+    <urn:dot-clk:token/32e4bc02a7ccf34d7269> a ns1:Token ;
+        ns1:factorial 3628800 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 10 ;
+        ns1:text "simulation" .
+
+    <urn:dot-clk:token/37a0fe5ae24a60682faa> a ns1:Token ;
+        ns1:factorial 5040 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 7 ;
+        ns1:text "parquet" .
+
+    <urn:dot-clk:token/46a15328760d52224f82> a ns1:Token ;
+        ns1:factorial 120 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 5 ;
+        ns1:text "jsonl" .
+
+    <urn:dot-clk:token/486b9a6fc855abf48847> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "txt" .
+
+    <urn:dot-clk:token/4a70fe9aa6436e02c2de> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "zip" .
+
+    <urn:dot-clk:token/51a1f05af85e342e3c84> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "bin" .
+
+    <urn:dot-clk:token/5358fb4a86257708cf26> a ns1:Token ;
+        ns1:factorial 120 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 5 ;
+        ns1:text "wired" .
+
+    <urn:dot-clk:token/53bb9b0b38ac812554ab> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "csv" .
+
+    <urn:dot-clk:token/5e6747bd219dfaa7573f> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "brutal" .
+
+    <urn:dot-clk:token/677f6b8c4f6b31a1dd24> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "notpyc" .
+
+    <urn:dot-clk:token/6e45386daeb0b86da1ac> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "holder" .
+
+    <urn:dot-clk:token/6e491c02882ac36e3bca> a ns1:Token ;
+        ns1:factorial 2 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 2 ;
+        ns1:text "py" .
+
+    <urn:dot-clk:token/72e4468c02564ba71be5> a ns1:Token ;
+        ns1:factorial 120 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 5 ;
+        ns1:text "ables" .
+
+    <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> a ns1:Token ;
+        ns1:factorial 24 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 4 ;
+        ns1:text "walk" .
+
+    <urn:dot-clk:token/85b42e1702877c851eb7> a ns1:Token ;
+        ns1:factorial 2 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 2 ;
+        ns1:text "pi" .
+
+    <urn:dot-clk:token/93b8edb0066d58b98bcf> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "syntax" .
+
+    <urn:dot-clk:token/947f187506f7629c81c8> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "single" .
+
+    <urn:dot-clk:token/a18b869b2e81c0c52955> a ns1:Token ;
+        ns1:factorial 24 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 4 ;
+        ns1:text "full" .
+
+    <urn:dot-clk:token/a57fa114a36ae2d3382c> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "ratios" .
+
+    <urn:dot-clk:token/ac1b5c0961a7269b6a05> a ns1:Token ;
+        ns1:factorial 5040 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 7 ;
+        ns1:text "initial" .
+
+    <urn:dot-clk:token/adf0d3f5f1ada968fdea> a ns1:Token ;
+        ns1:factorial 3628800 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 10 ;
+        ns1:text "structural" .
+
+    <urn:dot-clk:token/ae524b54d9b5acbe3bbf> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "append" .
+
+    <urn:dot-clk:token/b32b577d63a2a22e3a6b> a ns1:Token ;
+        ns1:factorial 3628800 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 10 ;
+        ns1:text "normalized" .
+
+    <urn:dot-clk:token/b81f37a043a6f767e7c9> a ns1:Token ;
+        ns1:factorial 120 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 5 ;
+        ns1:text "audit" .
+
+    <urn:dot-clk:token/d1b620516bbd79e09026> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "w64" .
+
+    <urn:dot-clk:token/d557c112e0f271127883> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "ttl" .
+
+    <urn:dot-clk:token/dca83e717b1f64eb1410> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "stream" .
+
+    <urn:dot-clk:token/dda18a0e21ae47c53b43> a ns1:Token ;
+        ns1:factorial 362880 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 9 ;
+        ns1:text "candidate" .
+
+    <urn:dot-clk:token/e42d9aa64f26967986bc> a ns1:Token ;
+        ns1:factorial 6 ;
+        ns1:formatClass "recognized_format" ;
+        ns1:length 3 ;
+        ns1:text "mos" .
+
+    <urn:dot-clk:token/e6e2b826e31fca5c3612> a ns1:Token ;
+        ns1:factorial 40320 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 8 ;
+        ns1:text "topology" .
+
+    <urn:dot-clk:token/ee3ab2a6f6748783f660> a ns1:Token ;
+        ns1:factorial 479001600 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 12 ;
+        ns1:text "correlations" .
+
+    <urn:dot-clk:token/eef8b9fd5d437dd991ce> a ns1:Token ;
+        ns1:factorial 120 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 5 ;
+        ns1:text "links" .
+
+    <urn:dot-clk:token/fe14010b4fe83303852f> a ns1:Token ;
+        ns1:factorial 720 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 6 ;
+        ns1:text "ledger" .
+
+    <urn:dot-clk:token/fe55bd22d9475bdebec3> a ns1:Token ;
+        ns1:factorial 5040 ;
+        ns1:formatClass "not_established_as_format" ;
+        ns1:length 7 ;
+        ns1:text "overlap" .
+
+    <urn:dot-clk:dot/0964e50339aaa3bae5a4> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/a4bfa6e6a957e9c8037d> ;
+        ns1:leftSegment "js(20261020-015759)" ;
+        ns1:position 24 ;
+        ns1:rightSegment "txt" .
+
+    <urn:dot-clk:dot/09eb30331a3dfc9c5f4e> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/f0c175d272ec7a3ded73> ;
+        ns1:leftSegment "kcl_parallel_extension" ;
+        ns1:position 22 ;
+        ns1:rightSegment "zip" .
+
+    <urn:dot-clk:dot/09f1344054ce80f827a5> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/6d2c90ccb5ef7c2cccd4> ;
+        ns1:leftSegment "dot_integrated_overview" ;
+        ns1:position 23 ;
+        ns1:rightSegment "mmd" .
+
+    <urn:dot-clk:dot/0e91cee41c3497b7c437> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/29f524758e686993d2ba> ;
+        ns1:leftSegment "voltage holder" ;
+        ns1:position 14 ;
+        ns1:rightSegment "py" .
+
+    <urn:dot-clk:dot/1278d4be51869443c799> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/bcd250e7ad0009773822> ;
+        ns1:leftSegment "nand_wasm_walksat_research_snapshot" ;
+        ns1:position 35 ;
+        ns1:rightSegment "json" .
+
+    <urn:dot-clk:dot/1e5c7551777339a81816> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/9cc5242ab8223ea995c2> ;
+        ns1:leftSegment "mirror_mechanism_initial" ;
+        ns1:position 24 ;
+        ns1:rightSegment "md" .
+
+    <urn:dot-clk:dot/1e86dce32ccfded12851> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/7a584822b93304f25a3d> ;
+        ns1:leftSegment "Tables" ;
+        ns1:position 6 ;
+        ns1:rightSegment "txt" .
+
+    <urn:dot-clk:dot/1ec2f022cc0f27833ad5> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/a8737d4250c3dd8575c4> ;
+        ns1:leftSegment "binf_topology" ;
+        ns1:position 13 ;
+        ns1:rightSegment "json" .
+
+    <urn:dot-clk:dot/2f75301d6d5e58763b58> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/fba075ed564186487102> ;
+        ns1:leftSegment "KERNEL8_parenthesis_internal(3)" ;
+        ns1:position 31 ;
+        ns1:rightSegment "ht" .
+
+    <urn:dot-clk:dot/2ff3f2b89f3db07cdc5d> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/e9f33574ed03431640dd> ;
+        ns1:leftSegment "dot_unified" ;
+        ns1:position 11 ;
+        ns1:rightSegment "mmd" .
+
+    <urn:dot-clk:dot/3c147d1bfdd1f8092662> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/d040fa26e67777b0637f> ;
+        ns1:leftSegment "KERNEL8_AES256_decrypted(1)" ;
+        ns1:position 27 ;
+        ns1:rightSegment "bin" .
+
+    <urn:dot-clk:dot/4754f01ee924e523d091> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/4a6a6e12837f1e7d8733> ;
+        ns1:leftSegment "voltage_holder" ;
+        ns1:position 14 ;
+        ns1:rightSegment "notpyc" .
+
+    <urn:dot-clk:dot/49dd2f55cbe4dd42316e> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/bf708b782b0bae250add> ;
+        ns1:leftSegment "allocation_extension" ;
+        ns1:position 20 ;
+        ns1:rightSegment "zip" .
+
+    <urn:dot-clk:dot/4ab96c2d50b4cd5ca703> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/860cb85e5ee30c843b00> ;
+        ns1:leftSegment "clk_engine" ;
+        ns1:position 10 ;
+        ns1:rightSegment "mmd" .
+
+    <urn:dot-clk:dot/525f8a1d15fb63977c1f> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/25258bd8799e7c390798> ;
+        ns1:leftSegment "gematria_syntax" ;
+        ns1:position 15 ;
+        ns1:rightSegment "ttl" .
+
+    <urn:dot-clk:dot/535a192e23ae673a911c> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/645f9df7d47e0e937ffb> ;
+        ns1:leftSegment "data_metadata(3)" ;
+        ns1:position 16 ;
+        ns1:rightSegment "gds" .
+
+    <urn:dot-clk:dot/5412dc9f0e058f86084f> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/3565a2b259c5e7c03483> ;
+        ns1:leftSegment "t1_ratios" ;
+        ns1:position 9 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/57ccc0bdcbabda9a0056> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/8184c41e0df32851414b> ;
+        ns1:leftSegment "w64(6)" ;
+        ns1:position 40 ;
+        ns1:rightSegment "rotada" .
+
+    <urn:dot-clk:dot/7281e99d5d83424ad9f3> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/8ce39c9532142b5f7099> ;
+        ns1:leftSegment "mirror_6plus1_no_center_brutal" ;
+        ns1:position 30 ;
+        ns1:rightSegment "cir" .
+
+    <urn:dot-clk:dot/7d222088cfdf6d22f0e4> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/93fae51796714c272684> ;
+        ns1:leftSegment "t5_sizes_with_ledger" ;
+        ns1:position 20 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/7eb28eacd19cc1e8045a> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/271d4903e42ff5032b32> ;
+        ns1:leftSegment "nand_append_only_circuit_digest" ;
+        ns1:position 31 ;
+        ns1:rightSegment "json" .
+
+    <urn:dot-clk:dot/828ad1a9325d668ac1d4> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/4f4c2e69723055270d9c> ;
+        ns1:leftSegment "t3_new_links" ;
+        ns1:position 12 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/836d47d7aebcf8d29349> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/4a305591ba6d99935a27> ;
+        ns1:leftSegment "dot_integrated_links" ;
+        ns1:position 20 ;
+        ns1:rightSegment "mmd" .
+
+    <urn:dot-clk:dot/92f2b5e1220eab674872> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/26374c4296e1050582fb> ;
+        ns1:leftSegment "clk_engine(1)" ;
+        ns1:position 13 ;
+        ns1:rightSegment "mmd" .
+
+    <urn:dot-clk:dot/9f7540de537eee2fbf07> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/ba32910b4b6cf2154cb4> ;
+        ns1:leftSegment "data_metadata(3)" ;
+        ns1:position 16 ;
+        ns1:rightSegment "kicad_sch" .
+
+    <urn:dot-clk:dot/9fd10f5058707ed6301f> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/0c38e9b4be0b04d27330> ;
+        ns1:leftSegment "mirror_8_circuits_wired" ;
+        ns1:position 23 ;
+        ns1:rightSegment "cir" .
+
+    <urn:dot-clk:dot/a29b6233f7d1859b818a> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/a4bfa6e6a957e9c8037d> ;
+        ns1:leftSegment "walk" ;
+        ns1:position 4 ;
+        ns1:rightSegment "js(20261020-015759)" .
+
+    <urn:dot-clk:dot/a8732437544ab6ec669b> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/22e68669d1207083ca8f> ;
+        ns1:leftSegment "pricing_ledger_v2_audit" ;
+        ns1:position 23 ;
+        ns1:rightSegment "md" .
+
+    <urn:dot-clk:dot/aa3f44985b78e9aadf75> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/4a8d50b247af346f5a38> ;
+        ns1:leftSegment "circuit_component_audit" ;
+        ns1:position 23 ;
+        ns1:rightSegment "csv" .
+
+    <urn:dot-clk:dot/b14acc1f46eb2ef04dca> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/d9b1a09950a2afd6bf76> ;
+        ns1:leftSegment "nand_append_only_circuit_stream" ;
+        ns1:position 31 ;
+        ns1:rightSegment "jsonl" .
+
+    <urn:dot-clk:dot/b1e19f581ef19aba1863> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/6370de890118327d65f8> ;
+        ns1:leftSegment "data_metadata_wired_single" ;
+        ns1:position 26 ;
+        ns1:rightSegment "cir" .
+
+    <urn:dot-clk:dot/b328682a7b2b310f1148> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/982562a346ed8381bb7f> ;
+        ns1:leftSegment "mos_rewire_only_append" ;
+        ns1:position 22 ;
+        ns1:rightSegment "mos" .
+
+    <urn:dot-clk:dot/ccbcc39a007280a6fbdf> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/ff7aa130b352a4822040> ;
+        ns1:leftSegment "mosfet_renormalize_full_pi" ;
+        ns1:position 26 ;
+        ns1:rightSegment "mos" .
+
+    <urn:dot-clk:dot/d15b96b1da83cdd495e1> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/1bdc7403aa87d8ff21bf> ;
+        ns1:leftSegment "data_metadata(3)" ;
+        ns1:position 16 ;
+        ns1:rightSegment "blif" .
+
+    <urn:dot-clk:dot/d6613fcfd4ca5e46e0f1> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/568032c6c0470f0b0a93> ;
+        ns1:leftSegment "mirror_append_only_hi8_lo8_overlap" ;
+        ns1:position 34 ;
+        ns1:rightSegment "cir" .
+
+    <urn:dot-clk:dot/d8a56a730f9bd11d384f> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/90ae225d68b0ae108aad> ;
+        ns1:leftSegment "t2_correlations" ;
+        ns1:position 15 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/ddc5de1d32b76c2b522f> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/546b22d9e2aad6530e4a> ;
+        ns1:leftSegment "brutal_center_removed_simulation" ;
+        ns1:position 32 ;
+        ns1:rightSegment "csv" .
+
+    <urn:dot-clk:dot/e21e2430291e9168452b> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/8184c41e0df32851414b> ;
+        ns1:leftSegment "ctx_reg_rotada_inverse_normalized" ;
+        ns1:position 33 ;
+        ns1:rightSegment "w64(6)" .
+
+    <urn:dot-clk:dot/e367f3819506dc113000> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/5e90f0c18fa1ff0349c3> ;
+        ns1:leftSegment "t4_filesizes" ;
+        ns1:position 12 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/ef323f897977e19f3c2c> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/d040fa26e67777b0637f> ;
+        ns1:leftSegment "bin" ;
+        ns1:position 31 ;
+        ns1:rightSegment "structural(2)" .
+
+    <urn:dot-clk:dot/f06c2ba5ace4d55f546c> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/bf3640bddede3b55cdf4> ;
+        ns1:leftSegment "mirror_6plus1_fibonacci_candidate" ;
+        ns1:position 33 ;
+        ns1:rightSegment "cir" .
+
+    <urn:dot-clk:dot/f109f29079570629267a> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/d040fa26e67777b0637f> ;
+        ns1:leftSegment "structural(2)" ;
+        ns1:position 45 ;
+        ns1:rightSegment "jsonl" .
+
+    <urn:dot-clk:dot/f2ba1046e914fbb9f05b> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/a77f4f637c6e71c59238> ;
+        ns1:leftSegment "pricing_ledger_v2_full" ;
+        ns1:position 22 ;
+        ns1:rightSegment "parquet" .
+
+    <urn:dot-clk:dot/ffce9692e30117a6a139> a ns1:Dot ;
+        ns1:inFile <urn:dot-clk:file/1aa7da61fbf003e1826d> ;
+        ns1:leftSegment "affine bus unified" ;
+        ns1:position 18 ;
+        ns1:rightSegment "c" .
+
+    <urn:dot-clk:file/0c38e9b4be0b04d27330> a ns1:FileName ;
+        ns1:basename "mirror_8_circuits_wired.cir" ;
+        ns1:hasDot <urn:dot-clk:dot/9fd10f5058707ed6301f> .
+
+    <urn:dot-clk:file/1aa7da61fbf003e1826d> a ns1:FileName ;
+        ns1:basename "affine bus unified.c" ;
+        ns1:hasDot <urn:dot-clk:dot/ffce9692e30117a6a139> .
+
+    <urn:dot-clk:file/1bdc7403aa87d8ff21bf> a ns1:FileName ;
+        ns1:basename "data_metadata(3).blif" ;
+        ns1:hasDot <urn:dot-clk:dot/d15b96b1da83cdd495e1> .
+
+    <urn:dot-clk:file/22e68669d1207083ca8f> a ns1:FileName ;
+        ns1:basename "pricing_ledger_v2_audit.md" ;
+        ns1:hasDot <urn:dot-clk:dot/a8732437544ab6ec669b> .
+
+    <urn:dot-clk:file/25258bd8799e7c390798> a ns1:FileName ;
+        ns1:basename "gematria_syntax.ttl" ;
+        ns1:hasDot <urn:dot-clk:dot/525f8a1d15fb63977c1f> .
+
+    <urn:dot-clk:file/26374c4296e1050582fb> a ns1:FileName ;
+        ns1:basename "clk_engine(1).mmd" ;
+        ns1:hasDot <urn:dot-clk:dot/92f2b5e1220eab674872> .
+
+    <urn:dot-clk:file/271d4903e42ff5032b32> a ns1:FileName ;
+        ns1:basename "nand_append_only_circuit_digest.json" ;
+        ns1:hasDot <urn:dot-clk:dot/7eb28eacd19cc1e8045a> .
+
+    <urn:dot-clk:file/29f524758e686993d2ba> a ns1:FileName ;
+        ns1:basename "voltage holder.py" ;
+        ns1:hasDot <urn:dot-clk:dot/0e91cee41c3497b7c437> .
+
+    <urn:dot-clk:file/3565a2b259c5e7c03483> a ns1:FileName ;
+        ns1:basename "t1_ratios.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/5412dc9f0e058f86084f> .
+
+    <urn:dot-clk:file/4a305591ba6d99935a27> a ns1:FileName ;
+        ns1:basename "dot_integrated_links.mmd" ;
+        ns1:hasDot <urn:dot-clk:dot/836d47d7aebcf8d29349> .
+
+    <urn:dot-clk:file/4a6a6e12837f1e7d8733> a ns1:FileName ;
+        ns1:basename "voltage_holder.notpyc" ;
+        ns1:hasDot <urn:dot-clk:dot/4754f01ee924e523d091> .
+
+    <urn:dot-clk:file/4a8d50b247af346f5a38> a ns1:FileName ;
+        ns1:basename "circuit_component_audit.csv" ;
+        ns1:hasDot <urn:dot-clk:dot/aa3f44985b78e9aadf75> .
+
+    <urn:dot-clk:file/4f4c2e69723055270d9c> a ns1:FileName ;
+        ns1:basename "t3_new_links.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/828ad1a9325d668ac1d4> .
+
+    <urn:dot-clk:file/546b22d9e2aad6530e4a> a ns1:FileName ;
+        ns1:basename "brutal_center_removed_simulation.csv" ;
+        ns1:hasDot <urn:dot-clk:dot/ddc5de1d32b76c2b522f> .
+
+    <urn:dot-clk:file/568032c6c0470f0b0a93> a ns1:FileName ;
+        ns1:basename "mirror_append_only_hi8_lo8_overlap.cir" ;
+        ns1:hasDot <urn:dot-clk:dot/d6613fcfd4ca5e46e0f1> .
+
+    <urn:dot-clk:file/5e90f0c18fa1ff0349c3> a ns1:FileName ;
+        ns1:basename "t4_filesizes.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/e367f3819506dc113000> .
+
+    <urn:dot-clk:file/6370de890118327d65f8> a ns1:FileName ;
+        ns1:basename "data_metadata_wired_single.cir" ;
+        ns1:hasDot <urn:dot-clk:dot/b1e19f581ef19aba1863> .
+
+    <urn:dot-clk:file/645f9df7d47e0e937ffb> a ns1:FileName ;
+        ns1:basename "data_metadata(3).gds" ;
+        ns1:hasDot <urn:dot-clk:dot/535a192e23ae673a911c> .
+
+    <urn:dot-clk:file/6d2c90ccb5ef7c2cccd4> a ns1:FileName ;
+        ns1:basename "dot_integrated_overview.mmd" ;
+        ns1:hasDot <urn:dot-clk:dot/09f1344054ce80f827a5> .
+
+    <urn:dot-clk:file/7a584822b93304f25a3d> a ns1:FileName ;
+        ns1:basename "Tables.txt" ;
+        ns1:hasDot <urn:dot-clk:dot/1e86dce32ccfded12851> .
+
+    <urn:dot-clk:file/860cb85e5ee30c843b00> a ns1:FileName ;
+        ns1:basename "clk_engine.mmd" ;
+        ns1:hasDot <urn:dot-clk:dot/4ab96c2d50b4cd5ca703> .
+
+    <urn:dot-clk:file/8ce39c9532142b5f7099> a ns1:FileName ;
+        ns1:basename "mirror_6plus1_no_center_brutal.cir" ;
+        ns1:hasDot <urn:dot-clk:dot/7281e99d5d83424ad9f3> .
+
+    <urn:dot-clk:file/90ae225d68b0ae108aad> a ns1:FileName ;
+        ns1:basename "t2_correlations.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/d8a56a730f9bd11d384f> .
+
+    <urn:dot-clk:file/93fae51796714c272684> a ns1:FileName ;
+        ns1:basename "t5_sizes_with_ledger.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/7d222088cfdf6d22f0e4> .
+
+    <urn:dot-clk:file/982562a346ed8381bb7f> a ns1:FileName ;
+        ns1:basename "mos_rewire_only_append.mos" ;
+        ns1:hasDot <urn:dot-clk:dot/b328682a7b2b310f1148> .
+
+    <urn:dot-clk:file/9cc5242ab8223ea995c2> a ns1:FileName ;
+        ns1:basename "mirror_mechanism_initial.md" ;
+        ns1:hasDot <urn:dot-clk:dot/1e5c7551777339a81816> .
+
+    <urn:dot-clk:file/a77f4f637c6e71c59238> a ns1:FileName ;
+        ns1:basename "pricing_ledger_v2_full.parquet" ;
+        ns1:hasDot <urn:dot-clk:dot/f2ba1046e914fbb9f05b> .
+
+    <urn:dot-clk:file/a8737d4250c3dd8575c4> a ns1:FileName ;
+        ns1:basename "binf_topology.json" ;
+        ns1:hasDot <urn:dot-clk:dot/1ec2f022cc0f27833ad5> .
+
+    <urn:dot-clk:file/ba32910b4b6cf2154cb4> a ns1:FileName ;
+        ns1:basename "data_metadata(3).kicad_sch" ;
+        ns1:hasDot <urn:dot-clk:dot/9f7540de537eee2fbf07> .
+
+    <urn:dot-clk:file/bcd250e7ad0009773822> a ns1:FileName ;
+        ns1:basename "nand_wasm_walksat_research_snapshot.json" ;
+        ns1:hasDot <urn:dot-clk:dot/1278d4be51869443c799> .
+
+    <urn:dot-clk:file/bf3640bddede3b55cdf4> a ns1:FileName ;
+        ns1:basename "mirror_6plus1_fibonacci_candidate.cir" ;
+        ns1:hasDot <urn:dot-clk:dot/f06c2ba5ace4d55f546c> .
+
+    <urn:dot-clk:file/bf708b782b0bae250add> a ns1:FileName ;
+        ns1:basename "allocation_extension.zip" ;
+        ns1:hasDot <urn:dot-clk:dot/49dd2f55cbe4dd42316e> .
+
+    <urn:dot-clk:file/d9b1a09950a2afd6bf76> a ns1:FileName ;
+        ns1:basename "nand_append_only_circuit_stream.jsonl" ;
+        ns1:hasDot <urn:dot-clk:dot/b14acc1f46eb2ef04dca> .
+
+    <urn:dot-clk:file/e9f33574ed03431640dd> a ns1:FileName ;
+        ns1:basename "dot_unified.mmd" ;
+        ns1:hasDot <urn:dot-clk:dot/2ff3f2b89f3db07cdc5d> .
+
+    <urn:dot-clk:file/f0c175d272ec7a3ded73> a ns1:FileName ;
+        ns1:basename "kcl_parallel_extension.zip" ;
+        ns1:hasDot <urn:dot-clk:dot/09eb30331a3dfc9c5f4e> .
+
+    <urn:dot-clk:file/fba075ed564186487102> a ns1:FileName ;
+        ns1:basename "KERNEL8_parenthesis_internal(3).ht" ;
+        ns1:hasDot <urn:dot-clk:dot/2f75301d6d5e58763b58> .
+
+    <urn:dot-clk:file/ff7aa130b352a4822040> a ns1:FileName ;
+        ns1:basename "mosfet_renormalize_full_pi.mos" ;
+        ns1:hasDot <urn:dot-clk:dot/ccbcc39a007280a6fbdf> .
+
+    <urn:dot-clk:file/8184c41e0df32851414b> a ns1:FileName ;
+        ns1:basename "ctx_reg_rotada_inverse_normalized.w64(6).rotada" ;
+        ns1:hasDot <urn:dot-clk:dot/57ccc0bdcbabda9a0056>,
+            <urn:dot-clk:dot/e21e2430291e9168452b> .
+
+    <urn:dot-clk:file/a4bfa6e6a957e9c8037d> a ns1:FileName ;
+        ns1:basename "walk.js(20261020-015759).txt" ;
+        ns1:hasDot <urn:dot-clk:dot/0964e50339aaa3bae5a4>,
+            <urn:dot-clk:dot/a29b6233f7d1859b818a> .
+
+    <urn:dot-clk:file/d040fa26e67777b0637f> a ns1:FileName ;
+        ns1:basename "KERNEL8_AES256_decrypted(1).bin.structural(2).jsonl" ;
+        ns1:hasDot <urn:dot-clk:dot/3c147d1bfdd1f8092662>,
+            <urn:dot-clk:dot/ef323f897977e19f3c2c>,
+            <urn:dot-clk:dot/f109f29079570629267a> .
+}
+
+<urn:dot-clk:graph:hardlinks> {
+    ns1:HardlinkPolicy ns1:rule "Only same st_dev and st_ino establish a physical hardlink; no hardlinks created" ;
+        ns1:status "unverified" .
+}
+
+<urn:dot-clk:graph:utc> {
+    ns1:CLK a ns1:ClockContainer ;
+        ns1:analogFeedback "unwrapped-angle tracking; feedback corrects display only; digital UTC is authoritative" ;
+        ns1:displayOrder "ss:mm:hh" ;
+        ns1:hasHand ns1:hoursHand,
+            ns1:minutesHand,
+            ns1:secondsHand ;
+        ns1:secondsPerDay 86400 ;
+        ns1:timezone "UTC" ;
+        ns1:utcSecondsFormula "(unix_epoch_seconds % 86400 + 86400) % 86400" ;
+        ns1:wrapModulo 86400 .
+
+    ns1:hoursHand ns1:angleRadiansPerSecond 1.454441e-04 ;
+        ns1:periodSeconds 43200 .
+
+    ns1:minutesHand ns1:angleRadiansPerSecond 1.745329e-03 ;
+        ns1:periodSeconds 3600 .
+
+    ns1:secondsHand ns1:angleRadiansPerSecond 1.047198e-01 ;
+        ns1:periodSeconds 60 .
+}
+
+<urn:dot-clk:graph:overlaps> {
+    <urn:dot-clk:edge/0033452c0357cb925e58> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/0117c2eae1a354e4d128> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/01497470cd7aeb930a6d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "io" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/016069a62270d808481b> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/0240b889e5e29567d4be> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "m" ;
+        ns1:target <urn:dot-clk:token/21262a3cb5337627b0fa> .
+
+    <urn:dot-clk:edge/0352352d0e2d6238b57a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "ion" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/04b5f6293e3486ac6a7d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/6e45386daeb0b86da1ac> .
+
+    <urn:dot-clk:edge/05078fb779f6532a8197> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:edge/0533ecc38bc7bb629e4c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/05d0bb610e05f7ed321b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "ho" ;
+        ns1:target <urn:dot-clk:token/6e45386daeb0b86da1ac> .
+
+    <urn:dot-clk:edge/076a116f4f8e511d4498> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/080dee67b97d4c61f0f9> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "ion" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/08624f03297c54287037> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "json" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/088be1b0b7df0a77e27f> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/53bb9b0b38ac812554ab> .
+
+    <urn:dot-clk:edge/0b83ca01479f78921a74> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/0c92b4923abcb889ebaf> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/0cdbdad33e848585a654> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/0d4665898f9ac6f30ff9> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/37a0fe5ae24a60682faa> .
+
+    <urn:dot-clk:edge/0d92bc17357be269f591> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "ot" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/0e85feca6984b074825f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/72e4468c02564ba71be5> .
+
+    <urn:dot-clk:edge/0fcc92bbb60acb27ed0d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e45386daeb0b86da1ac> ;
+        ns1:substring "ho" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/103992dd6122c8d4b687> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/10f6cb8e846d961c4080> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "r" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/120bd8f3068f1f4895f4> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/141d1a5b861269321220> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/14879e4629de71686228> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/ae524b54d9b5acbe3bbf> .
+
+    <urn:dot-clk:edge/14cf6259589d1c0c2370> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "atio" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/1547c2af8bf6ab320acc> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/1613adc065e91f9d8539> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/d557c112e0f271127883> .
+
+    <urn:dot-clk:edge/19adffc98a65895383ca> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "ize" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/1c5c8ed7a0e82383c19e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/1c615be9539e52f95f0e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/1c7817ec7ff231d0f1a5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/1e0851c748168d47b56a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/1e6e54cb75b42fa4bf2f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/20b38ed34cf6ad24c064> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "atio" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/20de7bdbc2384368f62b> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/37a0fe5ae24a60682faa> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/210407a85b6acedbf605> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/b81f37a043a6f767e7c9> .
+
+    <urn:dot-clk:edge/2244f67d3ac682357956> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/22534149840b6e213aac> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/2271fd40fc4735e53460> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "li" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/23b9714f26de14db5577> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "ion" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/251ebb6405c1d01ba70a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "or" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/252ad5f488ab8edfbe65> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/257f8f40dbcad64327c0> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/25c44bbdca9ff0fef659> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/268690880f54be21de63> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/26e7a59a83e7194e24ca> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/2742a587004535a97ded> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/27d3c45d8d70c742cc1c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/28535b0047be74e4d708> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "xt" ;
+        ns1:target <urn:dot-clk:token/486b9a6fc855abf48847> .
+
+    <urn:dot-clk:edge/28ba9c07e2afa5458a61> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/29bdfd7967d08940e6db> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/29ea363a52048661fd3c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/2c9b691d2cdf20050e70> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/2d585a242bf8d4285ff2> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/3026176ff5c285a1aeb7> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/30ed2487eb1da500c74e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/3145fe5811812ba5082b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e45386daeb0b86da1ac> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/332d4379833c91367312> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/3494dbd88f8ad84ca316> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ;
+        ns1:substring "d" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/3539834e295e4e5ad63d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/35ea75d0c2bc6810a6ec> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/362826ebd8f554a1316d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "it" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/36a800ab9f49c3a913e3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/6e45386daeb0b86da1ac> .
+
+    <urn:dot-clk:edge/392855eab4f496f01e16> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/3acfe5629467949ef519> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "d" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/3d40b84873e792a21349> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "en" ;
+        ns1:target <urn:dot-clk:token/ae524b54d9b5acbe3bbf> .
+
+    <urn:dot-clk:edge/3dd1537f1683784cbdf0> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:edge/3de99bd4869e218c4d2f> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/486b9a6fc855abf48847> .
+
+    <urn:dot-clk:edge/3ec079612a29e518e05e> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/41b068848ba60c25da24> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/432a19b6a57ae3887a90> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/93b8edb0066d58b98bcf> ;
+        ns1:substring "ta" ;
+        ns1:target <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:edge/434f711cd9e64041afe7> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "es" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/43a284b4f3d99304ca8c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "e" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/4568f891f429616e1f30> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "or" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/4639584e9e34ba68c5f1> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/466f08275dda641c7e22> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/48cb7e58b7e2aa22e723> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/4976e772b790af6fff36> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/499f4d543ec4e9c61281> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "nd" ;
+        ns1:target <urn:dot-clk:token/ae524b54d9b5acbe3bbf> .
+
+    <urn:dot-clk:edge/4adc5006ce5477ccddc8> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/ae524b54d9b5acbe3bbf> .
+
+    <urn:dot-clk:edge/4b38b652d57bded88a5a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/4dbb5ec277d63e4409b1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/4df1fe622054c465f6b5> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/4f916a4e29df9ed93eba> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/5183f5816fbc480707a9> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ;
+        ns1:substring "en" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/519c40c6c75967b47bbf> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/5398c03d4c4e66f348ae> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/542f1ca2bb60862e145d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/51a1f05af85e342e3c84> .
+
+    <urn:dot-clk:edge/54d1d634e114149dd0a2> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/85b42e1702877c851eb7> ;
+        ns1:substring "i" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/5560bb33800d8510b3f8> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/55df31cba416aa967139> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "la" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/5685d795872c4139c9ae> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e45386daeb0b86da1ac> ;
+        ns1:substring "ol" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/568826d0011ad1a36623> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/486b9a6fc855abf48847> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/d557c112e0f271127883> .
+
+    <urn:dot-clk:edge/56c506787e6ac346e1d2> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/234d411fe8a15d9afa00> .
+
+    <urn:dot-clk:edge/5706ca5eaba0a97b6930> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/57497e643efec8821b8e> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/57ca37949a37f7b0fdef> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "no" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/580c61c5c70d27f8f3b2> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/58fab5d6ef004fca94bd> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/5a0ea54a1326c205692b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/5a4cb4619d7631b42303> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/5ad157cb7566ae438b9c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/5bd18e89c3cab5a036c8> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/5d122a2003b235f71680> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "les" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/5df6e6a736ba9aec420e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/5e703e431eeb33a8ae96> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/602fb1a3889d27474c05> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/620df64cf6d553ea0082> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/6391c063f7209e2d7dad> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/64ecdfb2c50a86b0f55d> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/666ad9e48e5ad891ee8a> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/67adcd54dc15a3f8a128> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/72e4468c02564ba71be5> .
+
+    <urn:dot-clk:edge/6b28eddc3d755ffa2fbb> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/6b4b8614d6b5784787e5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/6bf4d2c196df39f52afe> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/d557c112e0f271127883> .
+
+    <urn:dot-clk:edge/6c99bd0b912190287c40> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/6d13599dbcf32e0cb34b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "ru" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/6d2917cafc8a2fafe4a3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/6d4ea4dae91fb0fdc53e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/6e10ea20823c4b04691c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/6efac99dbe73267942b4> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/090c2bd5de6fcec3b4c1> .
+
+    <urn:dot-clk:edge/6f5aedd48706dd0d1abe> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/701b088b74e379cb1a93> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "str" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/703b3a12f385aba09306> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "atio" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/7093cdcdfde24088d5c3> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/70b9ef8237d01a98ebd6> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/70ea45eb22ffaf023e52> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/711d11c6c53a7a5e356e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/713d15ddcbb4eb83f671> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/b81f37a043a6f767e7c9> .
+
+    <urn:dot-clk:edge/73430a5711fe79cabefc> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "io" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/74e8eea9e3d88bbfe22a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/7558b87d645f481978e1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/76b21b064c7d97f06f0b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/7755bdda86c050a4f9d8> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/77aa64eb28a733a48b9b> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/785779be9cd2b0da6366> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "ge" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/799b02e4410c098b4dfd> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> .
+
+    <urn:dot-clk:edge/79a662c9fea8b57c1fe1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/16cedf80ade01c62bdd1> .
+
+    <urn:dot-clk:edge/7b804533d69f89719f9d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/7b83db809ec3be2da8cc> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/7c377a57f432eef1cf4a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "ul" ;
+        ns1:target <urn:dot-clk:token/a18b869b2e81c0c52955> .
+
+    <urn:dot-clk:edge/7c5d4d328e8107d6d446> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e45386daeb0b86da1ac> ;
+        ns1:substring "er" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/7c7cc0c248f2e1fd964b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "ot" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/7d19aed3c32feca0ccd5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 6 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "lation" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/7dabc177f3e75ca2219c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e45386daeb0b86da1ac> ;
+        ns1:substring "r" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/7e0108a105511c69fd33> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "ru" ;
+        ns1:target <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:edge/7e5cdc0c5236e4b5eb9b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/8147a753693964c6ed25> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/83b6f618623fde36d397> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a18b869b2e81c0c52955> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/849ba50dc7bfabe6b1c1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/85035b528347158e49e4> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/85cb59cfce37eac2609f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/87955bd0df5513d23789> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/8afe9f98f96de0965388> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/8bcb8c380981441d9a3c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "str" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/8bcba2755bac6e3d607c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/8c75519e9be6874503d1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "ir" ;
+        ns1:target <urn:dot-clk:token/234d411fe8a15d9afa00> .
+
+    <urn:dot-clk:edge/8ce03f5d737475765060> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/8d4ce8c8b6d86884e921> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "ra" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/8dabb6b06b2dbc1afa96> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/2e7d2c03a9507ae265ec> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/8dfd51ec0e2000042d90> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a18b869b2e81c0c52955> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/8e7afba87990dd70e6e6> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/8ed8bcbecece49cd16e8> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/090c2bd5de6fcec3b4c1> .
+
+    <urn:dot-clk:edge/8f95babaf7b8882e2c24> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/51a1f05af85e342e3c84> .
+
+    <urn:dot-clk:edge/9136b4cb8502dd8e4762> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/92a299c1b24426da0885> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/92b3647a6f2d5619c0bb> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/93c51a2fcbe879c25174> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/94341e9b5af3ec0634ec> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/486b9a6fc855abf48847> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/9451a096dc2328f7e8d3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "json" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/958df9cd3953cc987714> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dca83e717b1f64eb1410> ;
+        ns1:substring "m" ;
+        ns1:target <urn:dot-clk:token/e42d9aa64f26967986bc> .
+
+    <urn:dot-clk:edge/96a39388b772c01118d2> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/96c129f2ca9b31da434c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/16cedf80ade01c62bdd1> .
+
+    <urn:dot-clk:edge/96d6ec1a2fcaeaf9c4be> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/2e7d2c03a9507ae265ec> .
+
+    <urn:dot-clk:edge/973fcaff2748fed02764> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "te" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/97cfa27d655d056e8791> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/d557c112e0f271127883> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/9896e4ffc8ba5d08acbd> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/4a70fe9aa6436e02c2de> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/37a0fe5ae24a60682faa> .
+
+    <urn:dot-clk:edge/9e037ab273c788a033a8> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "ta" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/9e3f0e0cb3bcd62bdb01> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/9ee6fde9761b58023049> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "es" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/9f0c34433b30a9561bd9> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/234d411fe8a15d9afa00> ;
+        ns1:substring "ir" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/a0553628cc98df0b957b> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/85b42e1702877c851eb7> .
+
+    <urn:dot-clk:edge/a055c6cd2c85ff9eb4e9> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/a1363a83260837c73b81> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/234d411fe8a15d9afa00> ;
+        ns1:substring "r" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/a2e86ab4dffbd9f725e4> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/a41fb6d0931c09edb2fb> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b81f37a043a6f767e7c9> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:edge/a713c7655ec46d845561> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/a7676448e0ba75f545a0> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "la" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/a78cb673e60121119d93> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/a80dd64b243455904ce5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/6e491c02882ac36e3bca> ;
+        ns1:substring "py" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/a9db741c515635fdbd2c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/aa7f5386f3e3962f5791> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/abad9c9ed80cde29d1fc> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/ac508acfe73db2fa2041> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "ni" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/ac53ebc2a1b937670331> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/ac58f162029228f4073d> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "d" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/ad221bc53940c213e95c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/ade18dbb1aca3d3c7a1c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/ae3581319efa08dc4a36> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e6e2b826e31fca5c3612> ;
+        ns1:substring "ol" ;
+        ns1:target <urn:dot-clk:token/6e45386daeb0b86da1ac> .
+
+    <urn:dot-clk:edge/aef625bd99fe0330b6bb> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/afeccb103aa354ab1ff4> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/6e491c02882ac36e3bca> .
+
+    <urn:dot-clk:edge/b015c1372b1c9df22b33> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "os" ;
+        ns1:target <urn:dot-clk:token/e42d9aa64f26967986bc> .
+
+    <urn:dot-clk:edge/b10014a537eaf2e1fed5> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "d" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/b30b4d3fd914861b3061> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/b3dd53c2bbafc48d51c2> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/b40b7ff358f2d59b27ba> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/b49dc7638d2ffa46995a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/090c2bd5de6fcec3b4c1> .
+
+    <urn:dot-clk:edge/b636c764bb7c6935ff83> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "ize" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/b70a2467c1f7545a38a7> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/b9ab0941c9b2c2352e25> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "te" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/ba60aee20ad3716d0a0f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "py" ;
+        ns1:target <urn:dot-clk:token/6e491c02882ac36e3bca> .
+
+    <urn:dot-clk:edge/bac8a91b05260c66348a> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/93b8edb0066d58b98bcf> .
+
+    <urn:dot-clk:edge/bbcb4c16f18d6763bff7> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/bbd92def44d7a26c1aa1> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/bcd28ff14ea5da19129d> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "e" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/bd385e92a5cda5d94094> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/bd434e95b357bb10c276> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> .
+
+    <urn:dot-clk:edge/bd45b9ef7ae7a655428f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/bdba2f8bb987ab4174ab> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/be944e34ecfdb2e9fe1f> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/2e7d2c03a9507ae265ec> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/234d411fe8a15d9afa00> .
+
+    <urn:dot-clk:edge/bf6ba0ee727b5b1cd64f> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/ae524b54d9b5acbe3bbf> .
+
+    <urn:dot-clk:edge/c0b4bfdeab1c40cc19cb> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "re" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/c155aec9769f6b50cc86> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "fi" ;
+        ns1:target <urn:dot-clk:token/090c2bd5de6fcec3b4c1> .
+
+    <urn:dot-clk:edge/c1ed9c64582a47982ecd> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/c30e0b2a33d9bd5f6141> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "json" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/c310e38914e539ad377b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/c34381e02378477d7937> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/24019fac67079296d2df> ;
+        ns1:substring "les" ;
+        ns1:target <urn:dot-clk:token/72e4468c02564ba71be5> .
+
+    <urn:dot-clk:edge/c4124776cfb64390be16> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/72e4468c02564ba71be5> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/c44cae6be50eaac03a43> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "es" ;
+        ns1:target <urn:dot-clk:token/72e4468c02564ba71be5> .
+
+    <urn:dot-clk:edge/c47d7e69e51b5c743aea> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "li" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/c51afe6135bebf0a54fc> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "di" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/c54e6f50a27823a223ba> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/d557c112e0f271127883> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/c5eb4ad9f506bd7659fe> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> .
+
+    <urn:dot-clk:edge/c66c4283aa7a41d7e7a2> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/c7d3300a7bcc86a2fa4a> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ;
+        ns1:substring "nd" ;
+        ns1:target <urn:dot-clk:token/dda18a0e21ae47c53b43> .
+
+    <urn:dot-clk:edge/ca0e8e8ad4c7e1e5f84d> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/ca2623a47c6ddbb3958d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "fi" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/ca2a8fc2e43567a068cc> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5e6747bd219dfaa7573f> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/ca2fb407299083da3427> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe55bd22d9475bdebec3> ;
+        ns1:substring "la" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/ca7a89c9bfff4896f2e3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/ce80fb50f9860a4eb533> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/cebf9d8ec86593a8550e> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/cec8ab0b5bbf8d2a7c7b> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/cee2150ea285d57a2a58> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/cf1c0533d48aff59052c> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "ra" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/cfb61a443134cf80aaac> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/d119094fdd39ff89e1ca> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 6 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "lation" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/d2bee2094aa161fbe2b6> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "es" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/d3c681810087301f60eb> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/37a0fe5ae24a60682faa> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/d557c112e0f271127883> .
+
+    <urn:dot-clk:edge/d3cb049b8a80321a758d> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> .
+
+    <urn:dot-clk:edge/d5e878dfa22173f0ccb7> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/adf0d3f5f1ada968fdea> .
+
+    <urn:dot-clk:edge/d60d2a794c55b7834355> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "ni" ;
+        ns1:target <urn:dot-clk:token/090c2bd5de6fcec3b4c1> .
+
+    <urn:dot-clk:edge/d62a34f2211a9f298e7e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 3 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "ion" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/d62ebb48685f4ff073f7> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ;
+        ns1:substring "ap" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/d694d3433c62b00158a9> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/2e7d2c03a9507ae265ec> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/53bb9b0b38ac812554ab> .
+
+    <urn:dot-clk:edge/d77ec7e6c24571465262> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/37a0fe5ae24a60682faa> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/486b9a6fc855abf48847> .
+
+    <urn:dot-clk:edge/d7c6fc7186d45d08ebf3> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "st" ;
+        ns1:target <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:edge/d8ce20cf43822e16e016> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/d93b38ed6f513eb7129b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/46a15328760d52224f82> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/d9dca7c1a830b0a9250b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 4 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "atio" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/da80b6c7227477464744> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a18b869b2e81c0c52955> ;
+        ns1:substring "ul" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/da8a2a67d38d5fff60e3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/db883545f41697168501> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ac1b5c0961a7269b6a05> ;
+        ns1:substring "it" ;
+        ns1:target <urn:dot-clk:token/b81f37a043a6f767e7c9> .
+
+    <urn:dot-clk:edge/dd4af198ee630a1fe7e5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/ddba448f22808c242776> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/24019fac67079296d2df> .
+
+    <urn:dot-clk:edge/ddc26b34713ef37fad02> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/486b9a6fc855abf48847> ;
+        ns1:substring "xt" ;
+        ns1:target <urn:dot-clk:token/26f1de33979d065ba8d8> .
+
+    <urn:dot-clk:edge/ddc2fe992f283140e32b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ;
+        ns1:substring "no" ;
+        ns1:target <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:edge/dea5838267cae8237566> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/e42d9aa64f26967986bc> ;
+        ns1:substring "os" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/ded8f09e7ebb7df05555> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/a57fa114a36ae2d3382c> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/deef01cfb4b1ed6c9c8c> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/2e7d2c03a9507ae265ec> ;
+        ns1:substring "c" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/e21d71321edce678bcff> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "s" ;
+        ns1:target <urn:dot-clk:token/16a0eeb0791b6c92451f> .
+
+    <urn:dot-clk:edge/e563b056d3e7b55aef42> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/947f187506f7629c81c8> .
+
+    <urn:dot-clk:edge/e62d00d89f7275011ecb> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "la" ;
+        ns1:target <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:edge/e85a811cc428c8519b01> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/ee3ab2a6f6748783f660> ;
+        ns1:substring "ti" ;
+        ns1:target <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:edge/e863459fbb5cac254e65> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/5358fb4a86257708cf26> .
+
+    <urn:dot-clk:edge/e8d3c00ac38ef3884936> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16a0eeb0791b6c92451f> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/486b9a6fc855abf48847> .
+
+    <urn:dot-clk:edge/e9bd7197040ccd170cb0> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/26f1de33979d065ba8d8> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/eb81246436b98aadc0f5> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:edge/ec48b84dac2e014a03c1> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/486b9a6fc855abf48847> .
+
+    <urn:dot-clk:edge/eddf8d7396c1b539f01d> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/0bf474896363505e5ea5> ;
+        ns1:substring "t" ;
+        ns1:target <urn:dot-clk:token/d557c112e0f271127883> .
+
+    <urn:dot-clk:edge/eef3600f5829c38dd0af> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/21262a3cb5337627b0fa> ;
+        ns1:substring "d" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:edge/ef994276f740d33a4420> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/dda18a0e21ae47c53b43> ;
+        ns1:substring "at" ;
+        ns1:target <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:edge/f0a9e09b62336ba8ab23> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/4a70fe9aa6436e02c2de> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/85b42e1702877c851eb7> .
+
+    <urn:dot-clk:edge/f0aa7381c694342beeb6> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/eef8b9fd5d437dd991ce> ;
+        ns1:substring "in" ;
+        ns1:target <urn:dot-clk:token/51a1f05af85e342e3c84> .
+
+    <urn:dot-clk:edge/f2c6c5cbb3333eedac3a> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "le" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/f4bbb89cf026dfd43260> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/4a70fe9aa6436e02c2de> ;
+        ns1:substring "p" ;
+        ns1:target <urn:dot-clk:token/6e491c02882ac36e3bca> .
+
+    <urn:dot-clk:edge/f63ffc423495a7aff7c9> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/b32b577d63a2a22e3a6b> ;
+        ns1:substring "al" ;
+        ns1:target <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:edge/f6ebf3e03645b3dd0472> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/51a1f05af85e342e3c84> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/f91f4c8387522d397c66> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/adf0d3f5f1ada968fdea> ;
+        ns1:substring "l" ;
+        ns1:target <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:edge/fc170e0b6852b478e6ec> a ns1:OverlapLink ;
+        ns1:kind "suffix_to_prefix" ;
+        ns1:length 1 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/02bd175f329720378ce8> ;
+        ns1:substring "n" ;
+        ns1:target <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:edge/fc372d7cb42c56c33adc> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/947f187506f7629c81c8> ;
+        ns1:substring "si" ;
+        ns1:target <urn:dot-clk:token/32e4bc02a7ccf34d7269> .
+
+    <urn:dot-clk:edge/fc75611af90ee261835e> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/32e4bc02a7ccf34d7269> ;
+        ns1:substring "on" ;
+        ns1:target <urn:dot-clk:token/02bd175f329720378ce8> .
+
+    <urn:dot-clk:edge/fd381b73e626daf83cda> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/fd9cffd39d5a19bbc66b> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/5358fb4a86257708cf26> ;
+        ns1:substring "ed" ;
+        ns1:target <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:edge/ffcecdc2781f0e9ad5a3> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/16cedf80ade01c62bdd1> ;
+        ns1:substring "js" ;
+        ns1:target <urn:dot-clk:token/46a15328760d52224f82> .
+
+    <urn:dot-clk:edge/fff8a6c7794536587101> a ns1:OverlapLink ;
+        ns1:kind "shared_substring" ;
+        ns1:length 2 ;
+        ns1:piArcRadians 3.141593e+00 ;
+        ns1:source <urn:dot-clk:token/fe14010b4fe83303852f> ;
+        ns1:substring "ge" ;
+        ns1:target <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:token/21262a3cb5337627b0fa> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5> .
+
+    <urn:dot-clk:token/4a70fe9aa6436e02c2de> ns1:link <urn:dot-clk:token/37a0fe5ae24a60682faa>,
+            <urn:dot-clk:token/6e491c02882ac36e3bca>,
+            <urn:dot-clk:token/85b42e1702877c851eb7> .
+
+    <urn:dot-clk:token/85b42e1702877c851eb7> ns1:link <urn:dot-clk:token/ac1b5c0961a7269b6a05> .
+
+    <urn:dot-clk:token/a18b869b2e81c0c52955> ns1:link <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/2e7d2c03a9507ae265ec> ns1:link <urn:dot-clk:token/234d411fe8a15d9afa00>,
+            <urn:dot-clk:token/53bb9b0b38ac812554ab>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/37a0fe5ae24a60682faa> ns1:link <urn:dot-clk:token/486b9a6fc855abf48847>,
+            <urn:dot-clk:token/d557c112e0f271127883>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:token/6e491c02882ac36e3bca> ns1:link <urn:dot-clk:token/677f6b8c4f6b31a1dd24> .
+
+    <urn:dot-clk:token/234d411fe8a15d9afa00> ns1:link <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c> .
+
+    <urn:dot-clk:token/e42d9aa64f26967986bc> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:token/51a1f05af85e342e3c84> ns1:link <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce> .
+
+    <urn:dot-clk:token/7a6c4fac6c5cd7209ee2> ns1:link <urn:dot-clk:token/5e6747bd219dfaa7573f>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b> .
+
+    <urn:dot-clk:token/b81f37a043a6f767e7c9> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/486b9a6fc855abf48847>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/d557c112e0f271127883>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:token/d557c112e0f271127883> ns1:link <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/486b9a6fc855abf48847> ns1:link <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/d557c112e0f271127883>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612> .
+
+    <urn:dot-clk:token/6e45386daeb0b86da1ac> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612>,
+            <urn:dot-clk:token/fe14010b4fe83303852f>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:token/e6e2b826e31fca5c3612> ns1:link <urn:dot-clk:token/6e45386daeb0b86da1ac> .
+
+    <urn:dot-clk:token/16cedf80ade01c62bdd1> ns1:link <urn:dot-clk:token/02bd175f329720378ce8>,
+            <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/46a15328760d52224f82>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:token/ae524b54d9b5acbe3bbf> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:token/090c2bd5de6fcec3b4c1> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/5e6747bd219dfaa7573f> ns1:link <urn:dot-clk:token/7a6c4fac6c5cd7209ee2>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/93b8edb0066d58b98bcf> ns1:link <urn:dot-clk:token/5e6747bd219dfaa7573f> .
+
+    <urn:dot-clk:token/72e4468c02564ba71be5> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/02bd175f329720378ce8> ns1:link <urn:dot-clk:token/16cedf80ade01c62bdd1>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/46a15328760d52224f82>,
+            <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/46a15328760d52224f82> ns1:link <urn:dot-clk:token/02bd175f329720378ce8>,
+            <urn:dot-clk:token/16cedf80ade01c62bdd1>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/5358fb4a86257708cf26> ns1:link <urn:dot-clk:token/090c2bd5de6fcec3b4c1>,
+            <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/234d411fe8a15d9afa00>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/677f6b8c4f6b31a1dd24> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/234d411fe8a15d9afa00>,
+            <urn:dot-clk:token/2e7d2c03a9507ae265ec>,
+            <urn:dot-clk:token/53bb9b0b38ac812554ab>,
+            <urn:dot-clk:token/6e491c02882ac36e3bca>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/fe55bd22d9475bdebec3> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/37a0fe5ae24a60682faa>,
+            <urn:dot-clk:token/6e45386daeb0b86da1ac>,
+            <urn:dot-clk:token/6e491c02882ac36e3bca>,
+            <urn:dot-clk:token/85b42e1702877c851eb7>,
+            <urn:dot-clk:token/ae524b54d9b5acbe3bbf>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/dda18a0e21ae47c53b43> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/ae524b54d9b5acbe3bbf>,
+            <urn:dot-clk:token/b81f37a043a6f767e7c9>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/dca83e717b1f64eb1410> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/21262a3cb5337627b0fa>,
+            <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/e42d9aa64f26967986bc>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/16a0eeb0791b6c92451f> ns1:link <urn:dot-clk:token/486b9a6fc855abf48847>,
+            <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/6e45386daeb0b86da1ac>,
+            <urn:dot-clk:token/ae524b54d9b5acbe3bbf>,
+            <urn:dot-clk:token/d557c112e0f271127883>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:token/eef8b9fd5d437dd991ce> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/51a1f05af85e342e3c84>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410> .
+
+    <urn:dot-clk:token/24019fac67079296d2df> ns1:link <urn:dot-clk:token/090c2bd5de6fcec3b4c1>,
+            <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/72e4468c02564ba71be5>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/a57fa114a36ae2d3382c> ns1:link <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/e42d9aa64f26967986bc>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/26f1de33979d065ba8d8> ns1:link <urn:dot-clk:token/02bd175f329720378ce8>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/46a15328760d52224f82>,
+            <urn:dot-clk:token/486b9a6fc855abf48847>,
+            <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/ae524b54d9b5acbe3bbf>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660> .
+
+    <urn:dot-clk:token/0bf474896363505e5ea5> ns1:link <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/486b9a6fc855abf48847>,
+            <urn:dot-clk:token/72e4468c02564ba71be5>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b81f37a043a6f767e7c9>,
+            <urn:dot-clk:token/d557c112e0f271127883>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/e6e2b826e31fca5c3612>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/947f187506f7629c81c8> ns1:link <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/51a1f05af85e342e3c84>,
+            <urn:dot-clk:token/72e4468c02564ba71be5>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/adf0d3f5f1ada968fdea> ns1:link <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/5e6747bd219dfaa7573f>,
+            <urn:dot-clk:token/7a6c4fac6c5cd7209ee2>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/ac1b5c0961a7269b6a05> ns1:link <urn:dot-clk:token/090c2bd5de6fcec3b4c1>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/51a1f05af85e342e3c84>,
+            <urn:dot-clk:token/5e6747bd219dfaa7573f>,
+            <urn:dot-clk:token/7a6c4fac6c5cd7209ee2>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/b81f37a043a6f767e7c9>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/fe14010b4fe83303852f> ns1:link <urn:dot-clk:token/090c2bd5de6fcec3b4c1>,
+            <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/6e45386daeb0b86da1ac>,
+            <urn:dot-clk:token/72e4468c02564ba71be5>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:token/b32b577d63a2a22e3a6b> ns1:link <urn:dot-clk:token/090c2bd5de6fcec3b4c1>,
+            <urn:dot-clk:token/0bf474896363505e5ea5>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/5e6747bd219dfaa7573f>,
+            <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/7a6c4fac6c5cd7209ee2>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/eef8b9fd5d437dd991ce>,
+            <urn:dot-clk:token/fe14010b4fe83303852f> .
+
+    <urn:dot-clk:token/ee3ab2a6f6748783f660> ns1:link <urn:dot-clk:token/02bd175f329720378ce8>,
+            <urn:dot-clk:token/16a0eeb0791b6c92451f>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/32e4bc02a7ccf34d7269>,
+            <urn:dot-clk:token/46a15328760d52224f82>,
+            <urn:dot-clk:token/5358fb4a86257708cf26>,
+            <urn:dot-clk:token/93b8edb0066d58b98bcf>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/adf0d3f5f1ada968fdea>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dca83e717b1f64eb1410>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+
+    <urn:dot-clk:token/32e4bc02a7ccf34d7269> ns1:link <urn:dot-clk:token/02bd175f329720378ce8>,
+            <urn:dot-clk:token/24019fac67079296d2df>,
+            <urn:dot-clk:token/26f1de33979d065ba8d8>,
+            <urn:dot-clk:token/46a15328760d52224f82>,
+            <urn:dot-clk:token/677f6b8c4f6b31a1dd24>,
+            <urn:dot-clk:token/947f187506f7629c81c8>,
+            <urn:dot-clk:token/a18b869b2e81c0c52955>,
+            <urn:dot-clk:token/a57fa114a36ae2d3382c>,
+            <urn:dot-clk:token/ac1b5c0961a7269b6a05>,
+            <urn:dot-clk:token/b32b577d63a2a22e3a6b>,
+            <urn:dot-clk:token/dda18a0e21ae47c53b43>,
+            <urn:dot-clk:token/ee3ab2a6f6748783f660>,
+            <urn:dot-clk:token/fe55bd22d9475bdebec3> .
+}
+

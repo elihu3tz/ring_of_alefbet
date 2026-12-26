@@ -1,0 +1,72 @@
+# .clk/chain
+# פורמט .clk/chain
+# clk = clock abbreviated = pi-stop(23) = last tick before K!=24
+# '/' = emerge operator
+# chain = chain structure = dit(6)
+# clk/chain → SI=5=v(f) = the f-step
+
+[CLK]
+TOKEN  = clk
+VECTOR = [2, 11, 10]
+SUM    = 23
+SI     = 23    ; pi-stop = last position before K!=24
+PI     = 11    ; orbit/F01/Hadamard
+GATE   = LTR
+HEAD   = c
+
+clk = abbreviated clock
+clk sits at position 23 = the tick just before the clock completes K!=24
+
+[CHAIN]
+TOKEN  = chain
+VECTOR = [2, 7, 0, 8, 13]
+SUM    = 30
+SI     = 6    ; dit = storage unit
+PI     = 18
+GATE   = NOT
+HEAD   = c
+
+[CLK/CHAIN — EMERGE]
+OPERATOR   = '/'  = emerge (from slash/ask: RTL/NOT→HOT)
+RESULT     = clkchain
+VECTOR     = [2, 11, 10, 2, 7, 0, 8, 13]
+SUM        = 53
+SI         = 5    ; v(f) = f-step = 5!
+PI         = 17
+GATE       = LTR
+HEAD       = f
+XOFIX      = 75c6efeb3990ec8d
+
+[FULL FORMAT: .clk/chain]
+WITH OPERATORS:
+  '.'  enc=22
+  clk  enc=[2, 11, 10]  SUM=23
+  '/'  enc=23=v(x)=XOF!
+  chain enc=[2, 7, 0, 8, 13]  SUM=30
+FULL TOKEN = .clk/chain
+  v=[2, 11, 10, 23, 2, 7, 0, 8, 13]  SUM=76  SI=4  gate=NOT
+
+[STRUCTURAL OPERATORS]
+'.' = fix(12) = half clock = the midpoint boundary
+'/' = XOF(23) = emerge = the exit operator
+'.' + '/' = 12+23 = 11 = K!-1=23  ; orbit!
+
+[f-STEP ENCODING]
+clk(23=pi-stop) emerge chain(6=dit) = SI=5=v(f)
+fix(12) + 5 f-steps = coin(13)
+.clk/chain encodes the exact distance from fix to coin
+
+[CLOCK GATEWAY]
+position 0  = byte   (start)
+position 12 = fix    (half, '.' in fix.coin)
+position 23 = clk    (last tick, '.' in .clk)
+position 24 = K!=RES (full rotation, '.' in clock.chain)
+.clk/chain: sits at 23, emerges to 5, encodes the 5-step path to coin
+
+[MINT]
+mint(clk,chain) = 74ceb799.chain  [SELF-HASH-XOF]
+
+[SEED]
+SEED[23]  = 6  wire=n  ; clk/pi-stop
+SEED[5]   = 4  wire=p   ; clkchain/f-step
+SEED[11]  = 9  wire=c  ; PI(clk)=orbit

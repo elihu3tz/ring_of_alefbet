@@ -1,0 +1,45 @@
+// kernel8_clock.vams — Verilog-AMS: merges error_voltage.v (digital) + error_voltage.cir (analog) + analog clock
+// pattern: vams_gs.txt (ffldlink4_ams). Standard format: IEEE 1800/1364-AMS. No Gamma; recurrence only.
+`include "constants.vams"
+`include "disciplines.vams"
+`timescale 1ns/1ps
+module kernel8_clock #(
+    parameter real VDD      = 5.0,
+    parameter real CYCLE    = 1.0e-9,        // system_timing.clk
+    parameter integer RES   = 24,            // K! = kiB-kB
+    parameter real PI_GATE  = 3.14159e-10,   // system_timing.clk
+    parameter real DUTY     = 0.5,           // bypass duty (repo.clk: 329/688)
+    parameter real S_QUERY  = 3.14159265358979323846  // perturbation: query s
+)(
+    electrical VA, electrical VB, electrical CLK
+);
+    parameter real TICK = CYCLE/RES;
+    parameter real TAU  = PI_GATE/`M_LN2;    // VA=VB exactly at t=PI_GATE (mos_kirchhoff mid_time)
+    real va_ss, vb_ss, va_q, va_t, vb_t, s_read, side1, side2, side3, u;
+    real t_rel;
+    integer bit, k;
+    analog begin
+        // ---- bypass (steady state from clock duty) ----
+        va_ss = VDD*DUTY;  vb_ss = VDD - va_ss;
+        // ---- UTC digitization: second-flip swap (charge/spin) ----
+        bit   = ($abstime - floor($abstime)) < 0.5 ? 0 : 1;   // placeholder for t mod 2 at sim scale
+        // ---- perturbation (query) at t=0, relaxation toward bypass ----
+        va_q  = VDD*S_QUERY/(1.0+S_QUERY);
+        t_rel = $abstime;
+        va_t  = va_ss + (va_q - va_ss)*exp(-t_rel/TAU);
+        vb_t  = VDD - va_t;                                   // KVL: VA+VB=VDD
+        // ---- readout & three-sided closure (recurrence only, (s-1)! as carrier u) ----
+        s_read = va_t/vb_t;
+        u = 1.0; side1 = (s_read*u)/u; side2 = s_read*u/u; side3 = s_read;
+        V(VA) <+ (bit==0) ? va_t : vb_t;                     // spin/charge swap on odd second
+        V(VB) <+ (bit==0) ? vb_t : va_t;
+        V(CLK) <+ (($abstime/TICK) - floor($abstime/TICK)) < DUTY ? VDD : 0.0;
+        @(timer(0, TICK)) begin
+            k = $abstime/TICK;
+            $strobe("tick=%0d s=%g side1=%g side2=%g side3=%g closed=%0d pi_window=%0d",
+                    k, s_read, side1, side2, side3,
+                    (abs(side1-side3)<1e-12 && abs(side2-side3)<1e-12),
+                    (abs($abstime-PI_GATE) < TICK/2));
+        end
+    end
+endmodule

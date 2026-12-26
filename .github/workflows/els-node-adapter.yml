@@ -1,0 +1,27 @@
+# els-node-adapter: the Node adapter of @els-elihu3tz, up inside .els for the length of one run.
+# It answers GET on 127.0.0.1 only (ports 8762, 404, 444), runs no command and writes nothing to the repo.
+name: els-node-adapter
+on:
+  push:
+    branches: [els/node-adapter]
+    paths: ["node-adapter/**", ".github/workflows/els-node-adapter.yml"]
+permissions:
+  contents: read
+jobs:
+  node-adapter:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ELS_ENV: .els
+      ROOT: "@elihu3tz"
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: ports 404 and 444 for a non-root process
+        run: sudo sysctl -w net.ipv4.ip_unprivileged_port_start=404
+      - name: adapter up, root uuid and clock files asked over HTTP
+        run: |
+          rc=0; node node-adapter/check.mjs || rc=$?
+          echo "CHNK|adapter|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc

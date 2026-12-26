@@ -1,0 +1,18 @@
+{
+ "path": "/asdk_app_sites_83b74956ae44819185fbe5d4d17cd5b2/link_6b2ad80b57b481919a75986a226a7e0e/namespace_status",
+ "source": "mount-haskell/ElsRuntimeBridge.hs",
+ "namespace.URI": "https://github.com/elihu3tz",
+ "namespace.uuid": "7d56035f-9182-527a-b3ae-f3d6926b499e",
+ "name": "els-elihu3tz",
+ "runtime": ".els",
+ "root": "@elihu3tz",
+ "uri": "https://api.github.com/repos/elihu3tz/ring_of_alefbet/actions/runs/51154911015",
+ "uuid": "d14b99d2-5b81-58f0-9860-0054f0b33cda",
+ "els.env_id": "env_01XNK9fGD7LSi6fTtjKqzGW9",
+ "els.server_uri": "U",
+ "els.uuid": "U",
+ "endpoints": [
+  "http://<host>:404/gate/channel.x",
+  "http://<host>:444/gate/channel.x"
+ ]
+}

@@ -1,0 +1,5 @@
+{"tick": 0, "unix": 1791903012.369752, "utc_bit": 0, "utc_2hz": 2.56293, "va": 3.2743, "vb": 1.7257, "G": 167, "church": "U", "prev": "000000000000", "hash": "6ca5c8d627ab"}
+{"tick": 1, "unix": 1791903012.52036, "utc_bit": 0, "utc_2hz": 3.60686, "va": 3.1284, "vb": 1.8716, "G": 160, "church": "U", "prev": "6ca5c8d627ab", "hash": "42bc47bef98d"}
+{"tick": 2, "unix": 1791903012.670687, "utc_bit": 0, "utc_2hz": 4.64885, "va": 3.0102, "vb": 1.9898, "G": 154, "church": "U", "prev": "42bc47bef98d", "hash": "c56f3bf5a96e"}
+{"tick": 3, "unix": 1791903012.821007, "utc_bit": 0, "utc_2hz": 5.69079, "va": 2.9142, "vb": 2.0858, "G": 149, "church": "U", "prev": "c56f3bf5a96e", "hash": "1371265cd8b5"}
+{"tick": 4, "unix": 1791903012.971588, "utc_bit": 0, "utc_2hz": 6.73453, "va": 2.8362, "vb": 2.1638, "G": 145, "church": "U", "prev": "1371265cd8b5", "hash": "dab824a4c8b1"}

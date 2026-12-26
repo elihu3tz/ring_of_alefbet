@@ -1,0 +1,20 @@
+[
+ {
+  "index": 0,
+  "path": "namespace_status.mos",
+  "blob": "a648fed5d705891e5267893e7e62006851eb1485",
+  "bytes": 687
+ },
+ {
+  "index": 1,
+  "path": "namespace_status.json",
+  "blob": "2f0bd12e6def0e1497013c482f8ee673d9d3b1a7",
+  "bytes": 665
+ },
+ {
+  "index": 2,
+  "path": "request.json",
+  "blob": "92daed748e400b93f211df7fe9777c5ea0670b7a",
+  "bytes": 139
+ }
+]

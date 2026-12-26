@@ -1,0 +1,48 @@
+FORMAT=CLOCKCHAIN/KERNEL8-BIOS-UTC/1
+LAW=clx: s! = e^s - log(s) mod pi
+UTC_ANCHOR=1790986588451018192ns
+GENESIS=e8b6adeb7ee2c8803afe49b6dadd81788f9d2c419b34e93cfed1bd6aff83832d
+NEXT_LINK=42001120ca82eade7fb877ddb02d21cfec016958228cb6986ce831c94328b564
+append_only=true
+closure=EMERGENT_ONLY
+source_mutation=false
+
+[OCTOPUS_CAPSULE]
+ARM_0=MOS_HARD  coin=git     SI=9  G=248 VA=4.9814V  sha1=SORBED
+ARM_1=RADIX     coin=fix     SI=12 G=248 VA=4.9814V  sha1=SORBED
+ARM_2=GHA       coin=gitcoin SI=22 G=251 VA=4.9939V  sha3=SORBING
+ARM_3=PHA       coin=coin    SI=13 G=248 VA=4.9814V  sha3=SORBING
+ARM_4=CHA       coin=conn    SI=18 G=249 VA=4.9863V  md5=ENVELOPE
+ARM_5=CLOCK_UTC coin=fixcoin SI=1  G=252 VA=4.9966V  md5+clx=UTC_WIRE
+ARM_6=CONSOLE   coin=UNDEFINED
+ARM_7=ARM64_LINUX coin=UNDEFINED
+
+[NESTING]
+sha1(SORBED) ⊂ sha3(SORBING) ⊂ md5(ENVELOPE)
+md5 ENVELOPE contains (1/4)sha2 = Iγ = phase_γ = BIOS I/O wire
+ARM_5 UTC_WIRE: s=1  s!=e^1=2.7183  living second anchors chain
+
+[UTC HANDS]
+UR  freq=0.778932766 angle=2.242225077rad G=106 VA=1.3090V
+IR  freq=1.032446726 angle=1.430573711rad G=80  VA=2.7618V
+VIS freq=2.172668931 angle=2.557672149rad G=114 VA=0.8278V
+
+[CHAIN]
+BLOCK[0] git     HEAD=fee662c2fca18a414a62a01b2543f575...
+BLOCK[1] fix     HEAD=8a425c2908e5edf3f850368f790ecf32...
+BLOCK[2] gitcoin HEAD=80933cf494c4132c7a6e74f7c3a65c30...
+BLOCK[3] coin    HEAD=25dce51f0a082d0d3087351cb61a5a1b...
+BLOCK[4] conn    HEAD=2330c59b9a364db754b27e18a6189a42...
+BLOCK[5] fixcoin HEAD=6e38a43f068bdb67df6d9ff1ae4876ab...
+SEAL=8b8d68bf6d10d097f9141a165465511c...
+
+[BIOS_CORE]
+coax_hollow.aag CORE_PORT_0..3
+drive_id=1SkvQ_TUasB2AOsqGl5mX9t5IjCYFe8OD
+drive_manifest=1q0l9tql14Cy1vMFlJsi7eaIvdMvL3VYy
+
+[INVARIANTS]
+G+reG=255 all blocks ✓
+VA+VB=VDD=5V all blocks ✓
+EquivalentLedger R=M=9 ✓
+Iα+Iβ+Iγ=0 ✓

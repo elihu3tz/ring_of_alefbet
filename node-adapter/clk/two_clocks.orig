@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+import math
+
+PAIRS = {"KB/KiB": (1000, 1024), "step 85/100": (85, 100)}
+VOLUMES = [("byte_counts.bin", 254), ("declared.py", 1972), ("bundle", 13867),
+           ("main_only", 13689), ("projection", 24791), ("UTF-16", 26334)]
+STEPS = 5
+
+
+def pair_logic(a, b):
+    return {
+        "linear_ratio": b / a,
+        "log_ratio": math.log(b) / math.log(a),
+        "beat_period": a * b / (b - a),
+        "saturation": a * a / (b - a),
+        "linear_x5_%": STEPS * (b / a - 1) * 100,
+        "continuous_x5_%": ((b / a) ** STEPS - 1) * 100,
+        "log_x5": STEPS * math.log(b / a),
+    }
+
+
+def clocks(n, a, b):
+    s = math.log(n)
+    return {
+        "s": s,
+        "log_s": math.log(s),
+        "lin_phase_gap": (n / a - n / b) % 1,
+        "beat_phase": (n * (1 / a - 1 / b)) % 1,
+        "log_level_gap": s / math.log(a) - s / math.log(b),
+        "discrete_agree": n // a == n // b,
+    }
+
+
+if __name__ == "__main__":
+    for name, (a, b) in PAIRS.items():
+        print(f"== {name}")
+        for k, v in pair_logic(a, b).items():
+            print(f"   {k:16} {v:.5f}")
+    a, b = PAIRS["KB/KiB"]
+    print("== volumes on KB/KiB clocks")
+    for name, n in VOLUMES:
+        c = clocks(n, a, b)
+        print(f"   {name:16} s={c['s']:.4f} log_s={c['log_s']:.4f} beat_phase={c['beat_phase']:.4f} "
+              f"log_gap={c['log_level_gap']:.5f} discrete_agree={c['discrete_agree']}")
+    a, b = PAIRS["step 85/100"]
+    print("== err x5 bounds on 85/100 step clock")
+    print(f"   linear x5 bound      = {STEPS * 15:.3f}  (observed +75.000)")
+    print(f"   continuous x5 growth = {((b / a) ** STEPS - 1) * 100:.3f} %")
+    print(f"   continuous x5 decay  = {(1 - (a / b) ** STEPS) * 100:.3f} %")
+    print(f"   lower 1/8 step x5    = {STEPS * 87.5:.3f}  (observed -437.500)")
