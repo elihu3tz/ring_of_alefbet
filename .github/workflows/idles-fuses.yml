@@ -71,3 +71,36 @@ jobs:
         run: |
           rc=0; timeout 120 python3 code/jax_ring.py tpu || rc=$?
           echo "CHNK|ring|jax|TPU|exit=$rc"
+  hub:
+    name: ring of the idles through Node.jl and $rest
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - uses: actions/checkout@v4
+        with: { ref: els/node-adapter, path: adapter, persist-credentials: false, sparse-checkout: "node-adapter\nmount-haskell\nmount-chnk\ngate" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - name: R library and Julia packages of Node.jl
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: ring of the idles, closed through Node.jl
+        env:
+          REST: http://localhost:8787
+          NODEJL: ${{ github.workspace }}/node
+          HUB: ${{ github.workspace }}/idles-fuses/hub
+          OUT: ${{ runner.temp }}/x.channel.jsonl
+        run: |
+          PORTS=8762 node adapter/node-adapter/node_adapter.mjs & node adapter/node-adapter/rest/rest_x.mjs &
+          for i in $(seq 20); do curl -fso /dev/null http://localhost:8762/els_status && curl -fso /dev/null "$REST/x" && break; sleep 1; done
+          bash idles-fuses/ymlc.sh idles-fuses/hub/hub.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: x.channel, path: "${{ runner.temp }}/x.channel.jsonl", retention-days: 7 }
