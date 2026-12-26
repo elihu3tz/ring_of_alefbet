@@ -1,0 +1,59 @@
+# els-sch: SCH on the environment .els. ymlc/sch_k3.R (runtime R) and sch-k3/run-all.sh (every SCH-K3 run), as they are.
+# Read-only: no git writes, no secrets. md5 and sha2 of the isolated input against the namespace output.
+name: els-sch
+on:
+  push:
+    branches: [els/sch]
+permissions:
+  contents: read
+env:
+  ROOT: "@elihu3tz"
+  ACTIVE_ENV: .els
+defaults:
+  run:
+    shell: bash
+    working-directory: elihu3tz.ymlc
+jobs:
+  runtime-r:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc, persist-credentials: false }
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+      - name: ymlc/sch_k3.R in the R runtime
+        run: |
+          set +e
+          echo "CHNK|root|$ROOT|env=$ACTIVE_ENV|$(git rev-parse --short HEAD)"
+          Rscript ymlc/sch_k3.R out/r; rc=$?
+          echo "CHNK|run|ymlc/sch_k3.R|exit=$rc"; exit $rc
+      - name: feedback
+        run: bash els-sch/feedback.sh out/r H4.u8 NOT-STATE.u8 SCH-K3.circuit.u8 SCH-RUN.u8
+  sch-k3:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - name: Zig 0.14.1
+        run: |
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - name: sch-k3/run-all.sh
+        run: |
+          set +e
+          echo "CHNK|root|$ROOT|env=$ACTIVE_ENV|$(git rev-parse --short HEAD)"
+          bash sch-k3/run-all.sh; rc=$?
+          echo "CHNK|run|sch-k3/run-all.sh|exit=$rc"; exit $rc
+      - name: sch-k3/core.jl, launcher/FRAME.jl
+        run: |
+          set +e
+          julia sch-k3/core.jl launcher/FRAME.jl sch-k3/out/k3.txt; rc=$?
+          echo "CHNK|run|sch-k3/core.jl|exit=$rc"; exit $rc
+      - name: feedback
+        run: bash els-sch/feedback.sh sch-k3/out k3.txt
