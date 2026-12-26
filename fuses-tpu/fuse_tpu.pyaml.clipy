@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""The fuses as the TPU: every fuse is one JAX core, the cores sit in a ring.
+Owner, 2026-12-26 00:14Z: "נסה להפעיל את הפיוזים על הjax דרך הפיוזים כTPU"
+"Fuse = core" is a reading by Claude, U. The cores are JAX virtual devices on the host CPU:
+the program never reports a TPU device. Needs fuse_machine_tpu.py and rows.py, unchanged.
+Usage: fuse_tpu.py --code DIR --blobs DIR
+1. each core checks nothing itself: its state T/F/U is the byte check of its own blob (host).
+2. each core runs the owner's gates (CNOT, NOT, K3) and is compared with numpy.
+3. int8 matrix product the way a TPU does it, systolic: values hop core to core round the ring.
+A core whose fuse is not T passes U on; U is never turned into T. Exit: 0 all T, 2 otherwise."""
+import argparse, hashlib, os, sys
+from pathlib import Path
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--code", type=Path, required=True)
+ap.add_argument("--blobs", type=Path, required=True)
+a = ap.parse_args()
+sys.path.insert(0, str(a.code))
+import fuse_machine_tpu as m
+from rows import ROWS
+
+N = len(ROWS)
+os.environ["JAX_PLATFORMS"] = "cpu"
+os.environ["XLA_FLAGS"] = os.environ.get("XLA_FLAGS", "") + f" --xla_force_host_platform_device_count={N}"
+import jax
+import jax.numpy as jnp
+import numpy as np
+from jax.sharding import Mesh, NamedSharding, PartitionSpec as P
+
+COLS = 8
+
+
+def tf(x):
+    return "T" if x else "F"
+
+
+def state(r):
+    try:
+        return "FTU".index(m.observe(m.input_path(a.blobs, r["blob"]).read_bytes(), r)["fuse"])
+    except OSError:
+        return m.U
+
+
+def int8(tag, n):
+    return np.frombuffer(hashlib.shake_128(tag.encode()).digest(n), dtype=np.int8)
+
+
+def gates_on_core(origins, targets, s):
+    f, b, n, back, tri, tb = m.tensor_ops(jnp, origins, targets, s)
+    return f[None], b[None], n, back, tri[None], tb[None]
+
+
+def systolic(w, x, s):
+    """Core i holds row i of W and one row of X. X hops one core per tick, so after N ticks core i has seen all of X."""
+    i = jax.lax.axis_index("core")
+    ring = [(k, (k - 1) % N) for k in range(N)]
+    good = s[0] == m.T
+
+    def tick(c, t):
+        acc, x, ok, seen = c
+        acc = acc + w[0, (i + t) % N].astype(jnp.int32) * x[0].astype(jnp.int32)
+        seen = seen & ok
+        x, ok = (jax.lax.ppermute(v, "core", ring) for v in (x, ok))
+        return (acc, x, ok, seen), None
+
+    start = (jnp.zeros_like(x[0], dtype=jnp.int32), x, good, good)
+    (acc, _, _, seen), _ = jax.lax.scan(tick, start, jnp.arange(N))
+    return acc[None], seen[None]
+
+
+def main():
+    m.check_manifest()
+    dev = jax.devices()
+    if len(dev) != N:
+        m.fail(f"{len(dev)} cores for {N} fuses")
+    mesh = Mesh(np.array(dev), ("core",))
+    m.chnk("fuse-tpu", "jax=" + jax.__version__, f"cores={N}", "device=" + dev[0].platform, "virtual=T", "TPU=F")
+    put = lambda v: jax.device_put(v, NamedSharding(mesh, P("core")))
+    states = np.array([state(r) for r in ROWS], dtype=np.int32)
+    for r, s, d in zip(ROWS, states, dev):
+        m.chnk("fuse-tpu", "core=%d" % d.id, r["station"], r["blob"][:12], "FTU"[s])
+
+    bad = [t for t, good in m.map_cases() if not good]
+    o = np.array([list(m.GATES)] * len(bad), dtype=np.int32)
+    t = np.array([[c[g] for g in m.GATES] for c in bad], dtype=np.int32)
+    run = jax.jit(jax.shard_map(gates_on_core, mesh=mesh, in_specs=(P(), P(), P("core")), out_specs=P("core")))
+    out = [np.asarray(v) for v in run(o, t, put(states))]
+    ref = m.tensor_ops(np, o, t, states)
+    same = [bool((v == q).all()) for v, q in zip(out, ref)]
+    for n, s in zip(("CNOT", "CNOT.reverse", "NOT", "NOT.reverse", "K3", "K3.reverse"), same):
+        m.chnk("fuse-tpu", n, f"cores={N}", "same_as_numpy", tf(s))
+
+    W = np.stack([int8("W|" + r["blob"] + "|" + str(k), N) for k, r in enumerate(ROWS)])
+    X = np.stack([int8("X|" + r["blob"] + "|" + str(k), COLS) for k, r in enumerate(ROWS)])
+    mul = jax.jit(jax.shard_map(systolic, mesh=mesh, in_specs=P("core"), out_specs=P("core")))
+    y, seen = (np.asarray(v) for v in mul(put(W), put(X), put(states)))
+    equal = bool((y == W.astype(np.int32) @ X.astype(np.int32)).all())
+    lit = int(seen.sum())
+    m.chnk("fuse-tpu", "systolic", f"int8 {N}x{N} @ {N}x{COLS}", f"ticks={N}", "same_as_numpy", tf(equal))
+    m.chnk("fuse-tpu", "systolic", f"cores_T={lit}", f"cores_U={N - lit}", "T" if lit == N else "U")
+    count = {k: int((states == i).sum()) for i, k in enumerate("FTU")}
+    ok = all(same) and equal and lit == N
+    m.chnk("fuse-tpu", "sum", *(f"{k}={v}" for k, v in count.items()), "T" if ok else "U" if all(same) and equal else "F")
+    return 0 if ok else 2
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (RuntimeError, ImportError, OSError, ValueError) as e:
+        m.chnk("STOP", type(e).__name__, str(e).replace("\n", " ")[:200])
+        sys.exit(2)

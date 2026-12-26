@@ -1,0 +1,20 @@
+name: the fuses as the TPU, on jax
+on:
+  push:
+    branches: [els/fuses-tpu]
+permissions:
+  contents: read
+jobs:
+  fuses-tpu:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: python3 -m pip install -q numpy jax
+      - name: one core per fuse, in the ymlc.pack shell
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          rc=0; python3 "$GITHUB_WORKSPACE/fuses-tpu/fuse_tpu.pyaml.clipy" --code code --blobs blobs || rc=$?
+          echo "CHNK|fuse-tpu|exit=$rc"; exit $rc
