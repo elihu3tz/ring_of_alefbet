@@ -1,0 +1,8 @@
+$rest = http://localhost:8787
+
+GET  http://localhost:8762/els_status
+GET  $rest/x
+POST $rest/x
+Content-Type: application/x-ndjson
+
+< ./x.channel.jsonl

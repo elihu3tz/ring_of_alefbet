@@ -25,3 +25,8 @@ jobs:
           rc=0; node node-adapter/check.mjs || rc=$?
           echo "CHNK|adapter|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
           exit $rc
+      - name: the three requests of rest/x.http, 8762 and 8787
+        run: |
+          rc=0; node node-adapter/rest/run_http.mjs || rc=$?
+          echo "CHNK|rest|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
