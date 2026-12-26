@@ -1,0 +1,56 @@
+# els-plumbing-tpu: the pushed head has 3 parents, one commit per mos. 3 jobs run in parallel; each one
+# builds its commit again with git plumbing and compares the id with the pushed one. close does the same
+# for the head. Read only: nothing is pushed from here. Runner as els-mount-links: windows-latest, .els.
+# No checkout: the pushed commit is fetched into a bare repo and read with cat-file.
+name: els-plumbing-tpu
+on:
+  push:
+    branches: [claude/project-thread-hbew0t]
+permissions:
+  contents: read
+env:
+  ROOT: "@elihu3tz"
+  ACTIVE_ENV: .els
+  ELS: .els
+  PYTHONUTF8: "1"
+  GIT_TERMINAL_PROMPT: "0"
+defaults: { run: { shell: bash } }
+jobs:
+  action:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: { i: [1, 2, 3] }
+    steps:
+      - name: the pushed commit, bare
+        run: |
+          echo "GIT_DIR=$PWD/b.git" >> "$GITHUB_ENV"; export GIT_DIR="$PWD/b.git"; git init -q --bare "$GIT_DIR"
+          git fetch -q --depth=3 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          for f in plumb.sh hashes.py tpu_hash.py; do git cat-file blob "$GITHUB_SHA:plumbing-tpu/$f" > "$f"; done
+          python -m pip install -q jax numpy
+      - name: commit and hashes, one mos
+        run: |
+          c=$(bash plumb.sh one ${{ matrix.i }} "$GITHUB_SHA^1^1"); cat ".els/out/${{ matrix.i }}.chnk"
+          p=$(git rev-parse "$GITHUB_SHA^${{ matrix.i }}"); [ "$c" = "$p" ] && s=T || s=F
+          echo "CHNK|plumbing|action=${{ matrix.i }}|commit=$c|==pushed|$s"
+          rc=0; python -I tpu_hash.py "$c" || rc=$?; echo "CHNK|plumbing|action=${{ matrix.i }}|exit=$rc"; [ $s$rc = T0 ]
+  close:
+    needs: action
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: the pushed commit, bare
+        run: |
+          echo "GIT_DIR=$PWD/b.git" >> "$GITHUB_ENV"; export GIT_DIR="$PWD/b.git"; git init -q --bare "$GIT_DIR"
+          git fetch -q --depth=3 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          for f in plumb.sh hashes.py tpu_hash.py; do git cat-file blob "$GITHUB_SHA:plumbing-tpu/$f" > "$f"; done
+          python -m pip install -q jax numpy
+      - name: the closing commit, 3 parents
+        run: |
+          r=($(bash plumb.sh all "$GITHUB_SHA^1^1")); cat .els/out/close.chnk
+          [ "${r[3]}" = "$GITHUB_SHA" ] && s=T || s=F
+          echo "CHNK|plumbing|close|commit=${r[3]}|parents=${r[0]:0:7},${r[1]:0:7},${r[2]:0:7}|==pushed|$s"
+          rc=0; git fsck --strict --no-dangling || rc=$?; echo "CHNK|plumbing|fsck|exit=$rc"
+          rc=0; python -I tpu_hash.py "${r[@]}" || rc=$?; echo "CHNK|plumbing|close|exit=$rc"; [ $s$rc = T0 ]
