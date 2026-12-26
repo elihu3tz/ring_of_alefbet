@@ -17,8 +17,8 @@ let differ = 0;
 const eq = (what, got, want) => { if (got !== want) differ++; say(what, `${got} ${got === want ? "==" : "!="} ${want}`); };
 // node's fetch refuses some ports, http.request does not
 import http from "node:http";
-const ask = (url, method = "GET") => new Promise((ok, no) => {
-  const r = http.request(url, { method, timeout: 20000 }, (res) => {
+const ask = (uri, method = "GET") => new Promise((ok, no) => {
+  const r = http.request(uri, { method, timeout: 20000 }, (res) => {
     const c = []; res.on("data", (d) => c.push(d)); res.on("error", no);
     res.on("end", () => ok({ code: res.statusCode, headers: res.headers, body: Buffer.concat(c) }));
   });
@@ -57,9 +57,9 @@ try {
   eq("fuse exit", fuse.status, 0);
   const x = hash("md5", readFileSync(join(REPO, "gate/channel.x")));
   for (const e of s.root.endpoints) {
-    const url = e.replace("<host>", s.adapter.address);
-    const r = await ask(url);
-    eq(`${e} -> ${url} ${r.code} md5`, hash("md5", r.body), x);
+    const uri = e.replace("<host>", s.adapter.address);
+    const r = await ask(uri);
+    eq(`${e} -> ${uri} ${r.code} md5`, hash("md5", r.body), x);
   }
   for (const c of s.clk) {
     const r = await ask(`${BASE}/clk/${encodeURIComponent(c.name)}`);

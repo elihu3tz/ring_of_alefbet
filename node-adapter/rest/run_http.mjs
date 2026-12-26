@@ -22,16 +22,16 @@ function parse(text) {
   for (const line of text.split(/\r?\n/)) {
     const v = line.match(/^\$(\w+)\s*=\s*(\S+)\s*$/), r = line.match(/^(GET|POST)\s+(\S+)\s*$/), b = line.match(/^<\s*(\S+)\s*$/), h = line.match(/^([\w-]+):\s*(.+)$/);
     if (v) vars[v[1]] = v[2];
-    else if (r) reqs.push({ method: r[1], url: sub(r[2]), headers: {} });
+    else if (r) reqs.push({ method: r[1], uri: sub(r[2]), headers: {} });
     else if (b) { reqs.at(-1).from = b[1]; reqs.at(-1).body = readFileSync(join(dirname(file), b[1])); }
     else if (h) reqs.at(-1).headers[h[1]] = h[2];
     else if (line.trim()) throw new Error(`line not read: ${line}`);
   }
-  for (const r of reqs) if (new URL(r.url).hostname !== "localhost") throw new Error(`not localhost: ${r.url}`);
+  for (const r of reqs) if (new URL(r.uri).hostname !== "localhost") throw new Error(`not localhost: ${r.uri}`);
   return reqs;
 }
-const ask = ({ method, url, headers, body }) => new Promise((ok, no) => {
-  const r = http.request(url, { method, timeout: 20000, headers: { ...headers, ...(body && { "Content-Length": body.length }) } }, (res) => {
+const ask = ({ method, uri, headers, body }) => new Promise((ok, no) => {
+  const r = http.request(uri, { method, timeout: 20000, headers: { ...headers, ...(body && { "Content-Length": body.length }) } }, (res) => {
     const c = []; res.on("data", (d) => c.push(d)); res.on("error", no);
     res.on("end", () => ok({ code: res.statusCode, headers: res.headers, body: Buffer.concat(c) }));
   });
@@ -53,10 +53,10 @@ try {
   let sent = Buffer.alloc(0), rest;
   for (const r of reqs) {
     const a = await ask(r);
-    eq(`${r.method} ${r.url}`, a.code, 200);
+    eq(`${r.method} ${r.uri}`, a.code, 200);
     if (a.code !== 200) { say("answer", a.body.toString().trim().slice(0, 200)); if (r.method === "POST") sent = Buffer.concat([sent, r.body]); continue; }
-    if (r.url.endsWith("/els_status")) say("els_status", `uuid=${JSON.parse(a.body).root.uuid}`, `environment=${JSON.parse(a.body).environment}`);
-    if (r.method === "GET" && r.url.endsWith("/x")) { rest = r; say("x", `${a.headers["content-type"]}`, `lines=${a.headers["x-lines"]}`); }
+    if (r.uri.endsWith("/els_status")) say("els_status", `uuid=${JSON.parse(a.body).root.uuid}`, `environment=${JSON.parse(a.body).environment}`);
+    if (r.method === "GET" && r.uri.endsWith("/x")) { rest = r; say("x", `${a.headers["content-type"]}`, `lines=${a.headers["x-lines"]}`); }
     if (r.method === "POST") {
       sent = Buffer.concat([sent, r.body]);
       const got = JSON.parse(a.body).received;
@@ -66,7 +66,7 @@ try {
     }
   }
   const back = await ask(rest);
-  eq(`GET ${rest.url} after POST`, back.code, 200);
+  eq(`GET ${rest.uri} after POST`, back.code, 200);
   say("x", `lines=${back.headers["x-lines"]}`);
   eq("x md5", hash("md5", back.body), hash("md5", sent));
   eq("x sha2", hash("sha256", back.body), hash("sha256", sent));
