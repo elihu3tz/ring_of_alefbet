@@ -1,0 +1,4 @@
+CHNK|sch-k3|fuse|run.forward|unlinkat /mnt/fuse/file|exit=0|unique=12 read=45 write=16 error=0
+CHNK|sch-k3|fuse|run.reverse|ls /mnt/fuse/file|exit=2|LOOKUP error=-2
+CHNK|sch-k3|fuse|identity|name|==|md5 8c7dd922ad47494fc02c388e12c00eac sha2 3b9c358f36f0a31b6ad3e14f309c7cf198ac9246e8316f9ce543d5b19ac02b80
+CHNK|sch-k3|fuse|mount|/mnt/project-files|exit=0|fuse.rclone waiting=0
