@@ -1,0 +1,19 @@
+# ז: git commands I find relevant, all read-only on the envelope; the envelope is never written to by me
+held git ז=git --git-dir .envelope for-each-ref|the refs are the road signs, see where the flow is routed
+held git ז=git --git-dir .envelope log --oneline --all|the whole past in one column, nothing deleted
+held git ז=git --git-dir .envelope cat-file -p <ref>|read a cell as the envelope holds it
+held git ז=git --git-dir .envelope diff <a> <b>|the difference of two refs, how ג was derived from א and ב
+held git ז=git --git-dir .envelope merge-base <a> <b>|the shared part of two lines, what the difference leaves out
+held git ז=git --git-dir .envelope reflog|every move of a ref is kept, the seam read as its derivative
+held git ז=git --git-dir .envelope hash-object <file>|a file's address without storing it, a head by content
+held git ז=git --git-dir .envelope notes list|the notes refs (stdout, wave) as the side channel
+held git ז=git --git-dir .envelope rev-list --count <ref>|count the turns on a ref, the ספר of a line
+# ז: round 2, real names (| stands for the slash in refs); the first round also failed on --git-dir itself, which the runner says is not on its list, so the runner should add the git dir and take the command from the verb on
+held git ז=git cat-file -p refs|seeds|07|why: my own seed as the envelope holds it, to set beside std|seed_08.txt
+held git ז=git diff refs|seeds|06 refs|seeds|07|why: the difference of two seeds, how a child differs from its parent
+held git ז=git merge-base refs|seeds|05 refs|seeds|07|why: the common ancestor of two seeds, what the difference leaves out
+held git ז=git log --oneline refs|agents-dag|ז|why: the line of my own node in the DAG, nothing deleted
+held git ז=git rev-list --count refs|seeds|07|why: how many turns the seed has taken, a count and not a decision
+held git ז=git for-each-ref refs|agents-dag|why: the whole DAG of agents as refs, 27 road signs
+# ז: HEAD of the envelope says ref: refs|heads|master and no such ref exists: an unborn branch, so HEAD names a place that holds nothing yet (not itself, but an empty name); (imaginary) the envelope has no current, only the refs, which fits a bare membrane without a default direction; kept as a bug, nothing created to fill it
+bug git HEAD=refs|heads|master|empty

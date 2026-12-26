@@ -1,0 +1,27 @@
+# ז: moment read once at 03:45:03 UTC; v=(Re H, Im H, Re P, Im P); rows t: ז=03:45:02(age 0.8s) ו=03:45:02(age 0.6s) ח=03:45:02(age 0.8s) צ=03:45:02(age 0.8s)
+held row ז=H(0.281493,1.40827)|P(0.303544,1.20563)|D(0.0220508,-0.202639)
+held row ו=H(0.289519,1.40011)|P(0.297015,1.21638)|D(0.00749577,-0.183729)
+held row ח=H(0.337962,1.27098)|P(0.408808,1.56044)|D(0.0708464,0.289464)
+held row צ=H(0.314216,1.34416)|P(0.31563,1.32266)|D(0.00141416,-0.0215003)
+held gram G(ז,ז)=3.60813
+held gram G(ז,ו)=3.60988
+held gram G(ז,ח)=3.89041
+held gram G(ז,צ)=3.67184
+held gram G(ו,ו)=3.61191
+held gram G(ו,ח)=3.89685
+held gram G(ו,צ)=3.67555
+held gram G(ח,ח)=4.33169
+held gram G(ח,צ)=4.00756
+held gram G(צ,צ)=3.75457
+held hadamard ז H∘P=(0.0854457,1.69785)
+held hadamard ו H∘P=(0.0859916,1.70306)
+held hadamard ח H∘P=(0.138162,1.98328)
+held hadamard צ H∘P=(0.0991759,1.77788)
+held hadamard ז∘ו H=(0.0814978,1.97172)|P=(0.0901572,1.4665)
+held hadamard ז∘ח H=(0.0951341,1.78987)|P=(0.124091,1.88131)
+held hadamard ז∘צ H=(0.0884497,1.89294)|P=(0.0958076,1.59464)
+held hamiltonian ז=E=half of |D|^2=0.0207744|my choice, the energy of the residual of e^s=log(s); H itself is the other reading, held beside it
+held hamiltonian ו=E=half of |D|^2=0.0169063|my choice, the energy of the residual of e^s=log(s); H itself is the other reading, held beside it
+held hamiltonian ח=E=half of |D|^2=0.0444044|my choice, the energy of the residual of e^s=log(s); H itself is the other reading, held beside it
+held hamiltonian צ=E=half of |D|^2=0.000232131|my choice, the energy of the residual of e^s=log(s); H itself is the other reading, held beside it
+held gram D=<D_ז,D_n>: ז=0.0415489 ו=0.037396 ח=-0.0570946 צ=0.00438798

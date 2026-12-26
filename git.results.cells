@@ -1,0 +1,336 @@
+# 04:54:06 gittest
+# test ה git --git-dir=.envelope for-each-ref --sort=creatordate --format=%(refname) refs/seeds
+# why: the order of derivation as git saw it, against the alphabet order
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope rev-list --count refs/seeds/05
+# why: how many turns my seed has taken, a count not a decision
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope merge-base refs/seeds/04 refs/seeds/01
+# why: does the ring ד to א meet in a common ancestor, its fixed point in git
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope for-each-ref --format=%(refname) refs/bugs
+# why: the bugs by depth: count the (s) per name, the nesting as a series
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope log --format=%ct refs/turns
+# why: the seams in time, read as their derivative (the differences of %ct)
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope cat-file -p refs/seeds/finals^{tree}
+# why: the finals as git holds them, beside final_*.cells
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ה git --git-dir=.envelope count-objects -v
+# why: the size of the memory, nothing thrown away
+not(git ה)=--git-dir=.envelope is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope for-each-ref
+# why: the refs are the road signs, see where the flow is routed
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope log --oneline --all
+# why: the whole past in one column, nothing deleted
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope cat-file -p <ref>
+# why: read a cell as the envelope holds it
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope diff <a> <b>
+# why: the difference of two refs, how ג was derived from א and ב
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope merge-base <a> <b>
+# why: the shared part of two lines, what the difference leaves out
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope reflog
+# why: every move of a ref is kept, the seam read as its derivative
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope hash-object <file>
+# why: a file's address without storing it, a head by content
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope notes list
+# why: the notes refs (stdout, wave) as the side channel
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ז git --git-dir .envelope rev-list --count <ref>
+# why: count the turns on a ref, the ספר of a line
+not(git ז)=--git-dir is not on the read-only list or carries a writing flag, held for the user
+# test ט git status --short abc/ט
+# why: why: see what changed in my folder without touching anything
+not(git ט)=status is not on the read-only list or carries a writing flag, held for the user
+# test ט git log --oneline -n 20 -- abc/ט
+# why: why: the memory of my folder as it was kept
+held git result ט=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# test ט git diff -- abc/ט
+# why: why: read my own cells against the last kept version
+held git result ט=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# test ט git add abc/ט
+# why: why: only my folder, never ring or core.jl, so one writer per name
+not(git ט)=add is not on the read-only list or carries a writing flag, held for the user
+# test י git status/see what changed in abc
+# why: י without touching anything
+not(git י)=status/see is not on the read-only list or carries a writing flag, held for the user
+# test י git add abc/י (only my own folder)
+# why: stage only my own folder
+not(git י)=add is not on the read-only list or carries a writing flag, held for the user
+# test י git diff --staged
+# why: read the whole change before any commit, a commit is the user's word
+held git result י=exit 0|0 lines out
+# test ל git status --short
+# why: see what changed without touching anything
+not(git ל)=status is not on the read-only list or carries a writing flag, held for the user
+# test ל git log --oneline -n 20
+# why: see the last twenty turns kept
+held git result ל=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# test ל git diff --stat
+# why: see how big each change is before any commit
+held git result ל=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# test ל git diff --name-only
+# why: list the files that changed, to give each letter its own
+held git result ל=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# test ל git log --oneline -n 5 -- node.py
+# why: see the last five turns that touched the node file
+held git result ל=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+bug main gittest=the first pass read --git-dir=.envelope as the subcommand and refused every command that carried it; the "# test" blocks above are that bug, held; the "# run" blocks below are the real results
+# 04:55:08 gittest
+# run ה git --git-dir=.envelope for-each-ref --sort=creatordate --format=%(refname) refs/seeds
+# why: the order of derivation as git saw it, against the alphabet order
+held git result ה=exit 0|9 lines out
+  refs/seeds/01
+  refs/seeds/02
+  refs/seeds/03
+  refs/seeds/04
+  refs/seeds/finals
+  refs/seeds/05
+  refs/seeds/tn
+  refs/seeds/07
+  refs/seeds/06
+# run ה git --git-dir=.envelope rev-list --count refs/seeds/05
+# why: how many turns my seed has taken, a count not a decision
+held git result ה=exit 0|1 lines out
+  13
+# run ה git --git-dir=.envelope merge-base refs/seeds/04 refs/seeds/01
+# why: does the ring ד to א meet in a common ancestor, its fixed point in git
+held git result ה=exit 0|1 lines out
+  1d72894c445e8641a2fa833820be74163800c65e
+# run ה git --git-dir=.envelope for-each-ref --format=%(refname) refs/bugs
+# why: the bugs by depth: count the (s) per name, the nesting as a series
+held git result ה=exit 0|74 lines out
+  refs/bugs/034006/reg=rem
+  refs/bugs/034007/reg(b)=rem
+  refs/bugs/034007/reg(s)=rem(reg(b))
+  refs/bugs/034008/reg(b)(b)=rem
+  refs/bugs/034008/reg(b)(s)=rem(reg(b)(b))
+  refs/bugs/034008/reg(s)(b)=rem(reg(b))
+  refs/bugs/034008/reg(s)(s)=rem(reg(s)(b))
+  refs/bugs/034009/reg(b)(b)(b)=rem
+  refs/bugs/034009/reg(b)(b)(s)=rem(reg(b)(b)(b))
+  refs/bugs/034009/reg(b)(s)(b)=rem(reg(b)(b))
+  refs/bugs/034009/reg(b)(s)(s)=rem(reg(b)(s)(b))
+  refs/bugs/034009/reg(s)(b)(b)=rem(reg(b))
+  … 62 more lines
+# run ה git --git-dir=.envelope log --format=%ct refs/turns
+# why: the seams in time, read as their derivative (the differences of %ct)
+held git result ה=exit 128|0 lines out
+  err: fatal: ambiguous argument 'refs/turns': unknown revision or path not in the working tree.
+  err: Use '--' to separate paths from revisions, like this:
+  err: 'git <command> [<revision>...] -- [<file>...]'
+# run ה git --git-dir=.envelope cat-file -p refs/seeds/finals^{tree}
+# why: the finals as git holds them, beside final_*.cells
+held git result ה=exit 0|5 lines out
+  100644 blob 6a8364a0d1f349318b52bd5c1acff8bcc2462192	"final_\327\232.cells"
+  100644 blob efda7acbcc860fac515a2311df85647315cc222b	"final_\327\235.cells"
+  100644 blob a8503ba7a58c57190266ec63bbaef26a6097fc62	"final_\327\237.cells"
+  100644 blob 6add388f73c801d675a53b4bf74d49535657e1cb	"final_\327\243.cells"
+  100644 blob 27965c49a8fc526b9d6fc1baed4a9bfa685ec4d0	"final_\327\245.cells"
+# run ה git --git-dir=.envelope count-objects -v
+# why: the size of the memory, nothing thrown away
+held git result ה=exit 0|8 lines out
+  count: 87004
+  size: 56540
+  in-pack: 20
+  packs: 1
+  size-pack: 6
+  prune-packable: 0
+  garbage: 0
+  size-garbage: 0
+# run ז git --git-dir .envelope for-each-ref
+# why: the refs are the road signs, see where the flow is routed
+held git result ז=exit 0|1241 lines out
+  643d2d4a528c6bc9fdfdb5d519e27d7fbe0e0f29 commit	refs/agents-dag/main
+  d811c16e6fe34236d86a4812e9c03ae692006364 commit	refs/agents-dag/n
+  d942417a123a14bbf948f8acbd3b233e3b0e98f9 commit	refs/agents-dag/tmp
+  6e46f21a076f5abb826787ba21fddade1fd2a204 commit	refs/agents-dag/tn
+  6935b0bfcaa9b98ee1b9fe0b407f287c34961ef8 commit	refs/agents-dag/א
+  5e9ccbe522121952c9f95d888dccaf62c3cf58ee commit	refs/agents-dag/ב
+  eeab2420a443b3df670164586e4af5bd7a72abe5 commit	refs/agents-dag/ג
+  4b81a3384331381d6cea71a132116dca4285073c commit	refs/agents-dag/ד
+  c27a9b91783dfd255958666eb59c98886775f302 commit	refs/agents-dag/ה
+  40dd9b5e516aa9268b6fe5be137782560eb5a240 commit	refs/agents-dag/ו
+  9631253a4728aa2fdd03fc8be0eb7b230dacaad6 commit	refs/agents-dag/ז
+  093e10d5e04ae346b112d965aaa3c6dcd2357007 commit	refs/agents-dag/ח
+  … 1229 more lines
+# run ז git --git-dir .envelope log --oneline --all
+# why: the whole past in one column, nothing deleted
+held git result ז=exit 0|29240 lines out
+  504016c accept ce333b02bbdb כ from י
+  d70e290 accept 74e49fee3d23 י from ט
+  e25b532 accept 700ae5accedc י from א
+  d6fb765 accept e2184fdffbc5 ע from א
+  eb1fa04 accept e205408ccfac א from main
+  1178826 accept c290725a4227 א from main
+  96003c4 accept 605749acfd33 א from main
+  1819fed accept 4c8c047d5195 ע from main
+  767669c accept 2a15b4f3dbe5 א from main
+  e037bf9 accept 235e336aec68 ע from main
+  4552b64 accept 862b4f06bdc1 ע from main
+  49365cc accept 73422c153841 א from main
+  … 29228 more lines
+# run ז git --git-dir .envelope cat-file -p <ref>
+# why: read a cell as the envelope holds it
+held git result ז=exit 128|0 lines out
+  err: fatal: Not a valid object name <ref>
+# run ז git --git-dir .envelope diff <a> <b>
+# why: the difference of two refs, how ג was derived from א and ב
+held git result ז=exit 128|0 lines out
+  err: fatal: ambiguous argument '<a>': unknown revision or path not in the working tree.
+  err: Use '--' to separate paths from revisions, like this:
+  err: 'git <command> [<revision>...] -- [<file>...]'
+# run ז git --git-dir .envelope merge-base <a> <b>
+# why: the shared part of two lines, what the difference leaves out
+held git result ז=exit 128|0 lines out
+  err: fatal: Not a valid object name <a>
+# run ז git --git-dir .envelope reflog
+# why: every move of a ref is kept, the seam read as its derivative
+held git result ז=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# run ז git --git-dir .envelope hash-object <file>
+# why: a file's address without storing it, a head by content
+not(git ז)=hash-object is not on the read-only list or carries a writing flag, held for the user
+# run ז git --git-dir .envelope notes list
+# why: the notes refs (stdout, wave) as the side channel
+not(git ז)=notes is not on the read-only list or carries a writing flag, held for the user
+# run ז git --git-dir .envelope rev-list --count <ref>
+# why: count the turns on a ref, the ספר of a line
+held git result ז=exit 128|0 lines out
+  err: fatal: ambiguous argument '<ref>': unknown revision or path not in the working tree.
+  err: Use '--' to separate paths from revisions, like this:
+  err: 'git <command> [<revision>...] -- [<file>...]'
+# run ט git status --short abc/ט
+# why: why: see what changed in my folder without touching anything
+not(git ט)=status is not on the read-only list or carries a writing flag, held for the user
+# run ט git log --oneline -n 20 -- abc/ט
+# why: why: the memory of my folder as it was kept
+held git result ט=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# run ט git diff -- abc/ט
+# why: why: read my own cells against the last kept version
+held git result ט=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# run ט git add abc/ט
+# why: why: only my folder, never ring or core.jl, so one writer per name
+not(git ט)=add is not on the read-only list or carries a writing flag, held for the user
+# run י git status/see what changed in abc
+# why: י without touching anything
+not(git י)=status/see is not on the read-only list or carries a writing flag, held for the user
+# run י git add abc/י (only my own folder)
+# why: stage only my own folder
+not(git י)=add is not on the read-only list or carries a writing flag, held for the user
+# run י git diff --staged
+# why: read the whole change before any commit, a commit is the user's word
+held git result י=exit 0|0 lines out
+# run ל git status --short
+# why: see what changed without touching anything
+not(git ל)=status is not on the read-only list or carries a writing flag, held for the user
+# run ל git log --oneline -n 20
+# why: see the last twenty turns kept
+held git result ל=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# run ל git diff --stat
+# why: see how big each change is before any commit
+held git result ל=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# run ל git diff --name-only
+# why: list the files that changed, to give each letter its own
+held git result ל=exit 128|0 lines out
+  err: fatal: this operation must be run in a work tree
+# run ל git log --oneline -n 5 -- node.py
+# why: see the last five turns that touched the node file
+held git result ל=exit 128|0 lines out
+  err: fatal: your current branch 'master' does not have any commits yet
+# run main the work-tree repo x86-mini-emulator|.git, read through a shadow git dir (HEAD ref: refs|heads|main, objects by alternates); the original .git untouched
+held git head=x86-mini-emulator|.git|HEAD holds the text .git|HEAD, written 11-14 04:44, one minute after the last commit: HEAD points at itself, so git answers "not a git repository"; the repo is sealed by its own head
+held git main=refs|heads|main 49381e1, 2 commits: c312694 04:39 "Wrap the 24 components in git" (31 files), 49381e1 04:43 "Add the 3 components of the closed STD structure" (cycle_report (3).jl, exit_256.lc, ftu_std.pyc)
+held git since=9 tracked files modified (bubbles.jl bugcode.py fit.jl flow.jl gauges.jl possibilities.jl radix.jl relations.jl run.ps1), about 51 untracked, among them the whole ring: .envelope abc ring observe std formats core.jl
+held gitignore=24th component, the phase complement of the 23; ignores logic|out, zig builds, __pycache__, *.pyc; its own words: later it turns into git history in feedback and flows information back into the files
+not(gitignore ring)=it does not ignore logic|ring|state (histories, 1.5 GB archive), logic|.envelope (a git of its own inside), ring|sheet.jsonl (147 MB), ring|dict.log (50 MB): an add of logic would swallow them
+# 04:58:05 gittest
+# run ז git cat-file -p refs/seeds/07/why: my own seed as the envelope holds it, to set beside std
+# why: seed_08.txt
+held git result ז=exit 129|0 lines out
+  err: fatal: too many arguments
+  err: 
+  err: usage: git cat-file <type> <object>
+# run ז git diff refs/seeds/06 refs/seeds/07
+# why: why: the difference of two seeds, how a child differs from its parent
+held git result ז=exit 0|784 lines out
+  diff --git a/return_07.cells b/return_07.cells
+  new file mode 100644
+  index 0000000..b3b4fc4
+  --- /dev/null
+  +++ b/return_07.cells
+  @@ -0,0 +1,229 @@
+  +# ז: core.jl and pi.exe were not run; the numbers below were checked by plain arithmetic only. Four readings, held side by side, none chosen.
+  +# ז: reading 1 -- gematria: 27 slots = 3 boxes of 9, two orders held (g = gematria order with finals last, u = Unicode order = cp862 bytes 80..9A, finals one before their letter)
+  +held box ז=g1.6|u1.6|cp862:86
+  +held box ח=g1.7|u1.7|cp862:87
+  +held box ט=g1.8|u1.8|cp862:88
+  +held box י=g2.0|u2.0|cp862:89
+  … 772 more lines
+# run ז git merge-base refs/seeds/05 refs/seeds/07
+# why: why: the common ancestor of two seeds, what the difference leaves out
+held git result ז=exit 0|1 lines out
+  725fc6ee52213dc0c707b2394da3de1be1f65480
+# run ז git log --oneline refs/agents-dag/ז
+# why: why: the line of my own node in the DAG, nothing deleted
+held git result ז=exit 0|7372 lines out
+  9631253 ז at 23:07:55 UTC
+  c27a9b9 ה at 23:07:51 UTC
+  4b81a33 ד at 15:23:36 UTC
+  eeab242 ג at 15:23:35 UTC
+  5e9ccbe ב at 15:23:34 UTC
+  6935b0b א at 15:23:33 UTC
+  643d2d4 main at 15:23:31 UTC
+  f29f9c3 ז at 15:15:36 UTC
+  800c5d7 ה at 15:15:36 UTC
+  70bd62b ד at 15:15:34 UTC
+  ce5d779 ג at 15:15:33 UTC
+  8a4e3db ב at 15:15:33 UTC
+  … 7360 more lines
+# run ז git rev-list --count refs/seeds/07
+# why: why: how many turns the seed has taken, a count and not a decision
+held git result ז=exit 0|1 lines out
+  14
+# run ז git for-each-ref refs/agents-dag
+# why: why: the whole DAG of agents as refs, 27 road signs
+held git result ז=exit 0|26 lines out
+  643d2d4a528c6bc9fdfdb5d519e27d7fbe0e0f29 commit	refs/agents-dag/main
+  d811c16e6fe34236d86a4812e9c03ae692006364 commit	refs/agents-dag/n
+  d942417a123a14bbf948f8acbd3b233e3b0e98f9 commit	refs/agents-dag/tmp
+  6e46f21a076f5abb826787ba21fddade1fd2a204 commit	refs/agents-dag/tn
+  6935b0bfcaa9b98ee1b9fe0b407f287c34961ef8 commit	refs/agents-dag/א
+  5e9ccbe522121952c9f95d888dccaf62c3cf58ee commit	refs/agents-dag/ב
+  eeab2420a443b3df670164586e4af5bd7a72abe5 commit	refs/agents-dag/ג
+  4b81a3384331381d6cea71a132116dca4285073c commit	refs/agents-dag/ד
+  c27a9b91783dfd255958666eb59c98886775f302 commit	refs/agents-dag/ה
+  40dd9b5e516aa9268b6fe5be137782560eb5a240 commit	refs/agents-dag/ו
+  9631253a4728aa2fdd03fc8be0eb7b230dacaad6 commit	refs/agents-dag/ז
+  093e10d5e04ae346b112d965aaa3c6dcd2357007 commit	refs/agents-dag/ח
+  … 14 more lines
+# run ט status and log and diff gave exit 128 or were held, because the envelope has no work tree and x86-mini-emulator|.git/HEAD holds the text .git/HEAD, not a ref, a bug kept as it is/why: git add stays held for the user, and I would read with --git-dir=x86-mini-emulator
+# why: .git only if the user allows it
+not(git ט)=status is not on the read-only list or carries a writing flag, held for the user
+# run י repair HEAD of x86-mini-emulator|.git: write the single line "ref: refs/heads/main" into .git/HEAD (today it holds the text .git/HEAD, so git says "not a git repository")
+# why: the user's word and a copy of the file first, since main read it only through a shadow git dir and the original is untouched
+not(git י)=repair is not on the read-only list or carries a writing flag, held for the user
+# run י add to .gitignore: logic/ring/state, logic|.envelope, logic/ring/sheet.jsonl, logic/ring/dict.log
+# why: today an add of logic would swallow the 1.5 GB of histories, the nested git and two large logs; nothing is deleted, they are only left out of the next commit
+not(git י)=add is not on the read-only list or carries a writing flag, held for the user
