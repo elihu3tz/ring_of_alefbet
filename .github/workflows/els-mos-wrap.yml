@@ -1,0 +1,20 @@
+name: els-mos-wrap
+on:
+  push:
+    branches: [els/mos-wrap]
+permissions:
+  contents: read
+jobs:
+  wrap:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: wrap in the namespace, assert from the end
+        shell: bash
+        run: bash mos-wrap/wrap.sh
