@@ -1,0 +1,21 @@
+name: els-notes-mount
+on:
+  push:
+    branches: [els/notes-mount]
+permissions:
+  contents: read
+jobs:
+  mount:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: mount matching-refs/notes through .els
+        shell: bash
+        run: bash notes-mount/run.sh
