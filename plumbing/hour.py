@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """hour.py: one hour of the plumbing. Time as in EXP710 (time.cells), then the switch by root, in the shape of the owner's NOT_Frame:
      activate = NAND(in window, hour open) = false  andalso  XOR(root = claude, root = elihu3tz) = true
-     root = claude   -> the envelope ymlc.pack, closed: outer
+     root = claude   -> the envelope ymlc.pack, closed: outer; then tpu: its mos mounted read-only, one core each, and closed again
      root = elihu3tz -> .els: init and inner
 Verified as he defined (2026-12-26): input of the isolated run == output, in md5 and in sha2, read from the end to the start.
 Env: STATE (log.csv), ENVELOPE; on .els also ELS, BARE, MOS_MOUNT, OUT, SRC, REPO_URL. Exit 0: activated or WAIT; 125: a != ."""
@@ -52,7 +52,17 @@ def envelope(man):
     # Kirchhoff on the ring: one open fet in series opens it, so with no mos reachable no arc conducts
     mA = 1.0 if seen == n else 0.0
     chnk("cir", "agent", "fets_on=%d/%d" % (4 * seen, 4 * n), "between two mos", "I=%gmA" % mA, "0mA" + ("==" if mA == 0 else "!=") + "%gmA" % mA)
-    return [("outer", rc or (125 if mA else 0))]
+    done = [("outer", rc or (125 if mA else 0))]
+    t = Path(os.environ["STATE"]) / "tpu" / "mount-tpu.sh"   # owner, 2026-12-26 15:24Z: add the mos-as-TPU mount to the hourly run
+    if done[0][1] == 0: done.append(("tpu", tpu(t)))
+    return done
+
+def tpu(script):
+    """Prints every line but the equal cores; all the cores are in tpu/mos-tpu.chnk."""
+    p = subprocess.run(["bash", str(script)], stdout=subprocess.PIPE, text=True)
+    for l in p.stdout.splitlines():
+        if "|core=" not in l or "!=" in l: print(l, flush=True)
+    chnk("mos-tpu", "exit=%d" % p.returncode); return p.returncode
 
 def els(man_path):
     sh = lambda *a: subprocess.run(a).returncode
@@ -88,7 +98,7 @@ def main():
         if first: w.writerow(["utc", "idle", "event", "status", "cause"])
         got = dict(done)
         for i in cells["idles"].split("|"):
-            w.writerow([utc, i, "activation root=%s %s" % (name, route), "exit=%d" % got[i] if i in got else "WAIT", "" if i in got else "other root"])
+            w.writerow([utc, i, "activation root=%s %s" % (name, route), "exit=%d" % got[i] if i in got else "WAIT", "" if i in got else "outer" if i == "tpu" and "outer" in got else "other root"])
     rc = next((r for _, r in done if r), 0); chnk("log", utc, *["%s=exit=%d" % d for d in done]); return rc
 
 if __name__ == "__main__": sys.exit(main())
