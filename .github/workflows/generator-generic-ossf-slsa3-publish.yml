@@ -65,7 +65,7 @@ jobs:
       base64-subjects: "${{ needs.build.outputs.digests }}"
       upload-assets: true # Optional: Upload to a new release
 // tx_bits.ts — byte + bit transmission, on top of git-agent-communication.ts v2
-// Run the self-test: node tx_bits.ts
+// Run the self-test: node tx_bits.tsc
 //
 // Layer 1, FRAME (bytes):
 //   [HEAD 1B][LEN 4B big-endian][BODY LEN bytes][CHK 1B]
