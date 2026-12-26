@@ -1,0 +1,20 @@
+name: els-ports-cnot
+on:
+  push:
+    branches: [els/ports-cnot]
+permissions:
+  contents: read
+jobs:
+  cnot:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: CNOT 404 444 to 443 403 in the namespace, assert from the end
+        shell: bash
+        run: bash ports-cnot/cnot.sh
