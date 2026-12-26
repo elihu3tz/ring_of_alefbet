@@ -1,8 +1,10 @@
-# plumbing-hourly.yml: the .els side of the hour, root elihu3tz. Kept as a file: the owner said "לא לדחוף" (2026-12-26), so it runs only if he places it.
+# plumbing-hourly.yml: the .els side of the hour, root elihu3tz. Owner, 2026-12-26 16:27Z: "הפעל על els".
 # The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.sh, which reads the time (time.cells, as in
 # EXP710) and switches by root with XOR and NAND. Read-only: nothing is written to any branch. foldo1 is left out here.
 name: plumbing hourly
 on:
+  push:
+    branches: [els/plumbing-hourly-tsw2wv]
   schedule:
     - cron: "38 * * * *"
   workflow_dispatch:
