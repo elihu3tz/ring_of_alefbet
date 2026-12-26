@@ -1,0 +1,52 @@
+# plumbing-hourly.yml: the .els side of the hour, root elihu3tz. Kept as a file: the owner said "לא לדחוף" (2026-12-26), so it runs only if he places it.
+# The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.sh, which reads the time (time.cells, as in
+# EXP710) and switches by root with XOR and NAND. Read-only: nothing is written to any branch. foldo1 is left out here.
+name: plumbing hourly
+on:
+  schedule:
+    - cron: "38 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: plumbing-hourly
+  cancel-in-progress: false
+jobs:
+  hour:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 30
+    env:
+      ACTIVE_ENV: .els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: "plumbing\ngate\nledger" }
+      - uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring_of_alefbet, ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev ngspice python3-yaml > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - run: npm install -g --silent typescript@5
+      - name: R library and Julia packages of Node.jl
+        continue-on-error: true
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - uses: actions/cache/restore@v4
+        with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}", restore-keys: plumbing- }
+      - name: one hour
+        run: |
+          S="$RUNNER_TEMP/els"; mkdir -p "$S" "$RUNNER_TEMP/prev"
+          export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$GITHUB_WORKSPACE" NODEJL="$GITHUB_WORKSPACE/node"
+          set +e; bash plumbing/hour.sh > "$RUNNER_TEMP/hour.log" 2>&1; rc=$?
+          cat "$RUNNER_TEMP/hour.log"; grep '^CHNK' "$RUNNER_TEMP/hour.log" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
+          rm -rf "$RUNNER_TEMP/prev"; [ ! -d "$ENVELOPE" ] || cp -r "$ENVELOPE" "$RUNNER_TEMP/prev"
+          exit $rc
+      - if: always()
+        uses: actions/cache/save@v4
+        with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: hour, path: "${{ runner.temp }}/els/out\n${{ runner.temp }}/els/state", retention-days: 7 }

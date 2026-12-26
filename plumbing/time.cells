@@ -1,0 +1,9 @@
+# time.cells: the time of the activation, in the shape of EXP710 (exp710/honeycomb: README.cells, launch.md, log.csv).
+# There: a window from-to, one utc for every idle of a launch, one appended row per idle (utc,idle,event,status,cause),
+# and WAIT for what its time has not reached. Only that time mechanism is taken; none of the experiment's content.
+exp=plumbing
+from=2026-12-26T12:00:00Z
+to=open
+every=1h
+idles=init|outer|inner
+rule.write=append only; one activation per hour
