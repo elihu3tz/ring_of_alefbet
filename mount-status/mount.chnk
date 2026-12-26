@@ -1,0 +1,12 @@
+CHNK|ELS|SOURCE|els-elihu3tz.els_status
+CHNK|ELS|UTC|2026-12-26T11:26:08Z
+CHNK|ELS|mcp_server|T
+CHNK|ELS|runtime_connected|U
+CHNK|ELS|reason|NODE_ADAPTER_TUNNEL_NOT_BOUND
+CHNK|ELS|observed_pwd|U
+CHNK|ELS|observed_environment|U
+CHNK|ELS|mount_or_execution_interface|NOT_EXPOSED
+CHNK|ELS|execution|NOT_EXECUTED
+CHNK|ELS|reset|NOT_EXECUTED
+CHNK|ELS|marshal_format|4
+CHNK|ELS|marshal_sha256|adcfc82a4d636bdfe71219b8607a82e2b48238ad5f5c51d71de1a2ae7f282d94
