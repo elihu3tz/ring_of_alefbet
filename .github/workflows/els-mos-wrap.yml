@@ -18,3 +18,10 @@ jobs:
       - name: wrap in the namespace, assert from the end
         shell: bash
         run: bash mos-wrap/wrap.sh
+      - name: zig
+        run: |
+          curl -sSfL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - name: activate the C frame and crc8.zig in the namespace
+        shell: bash
+        run: bash mos-wrap/frame/run.sh
