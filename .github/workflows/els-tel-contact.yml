@@ -1,0 +1,22 @@
+name: els-tel-contact
+on:
+  push:
+    branches: [els/tel-contact]
+permissions:
+  contents: read
+jobs:
+  contact:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: '1.11' }
+      - name: inkbox contact get on tel:///, .js -> .jl over jsonl
+        shell: bash
+        run: bash tel-contact/run.sh
