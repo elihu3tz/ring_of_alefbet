@@ -1,0 +1,28 @@
+name: els-mount-fuses
+on:
+  push:
+    branches: [claude/project-thread-kybhk7]
+permissions:
+  contents: read
+jobs:
+  mount:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+      SRC: ${{ github.workspace }}
+      OUT: ${{ github.workspace }}/out
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: "mount-fuses\nmount-links\nmount-1223\nfuse-schema" }
+      - name: ymlc.pack of the fuses (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, persist-credentials: false, sparse-checkout: idles-fuses }
+      - name: mount on the fuses, in the ymlc.pack shell
+        shell: bash
+        run: mkdir -p "$OUT"; bash pack/idles-fuses/ymlc.sh mount-fuses/mount.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: mount-fuses, path: out, retention-days: 7 }
