@@ -96,6 +96,7 @@ jobs:
           REST: http://localhost:8787
           NODEJL: ${{ github.workspace }}/node
           HUB: ${{ github.workspace }}/idles-fuses/hub
+          REPO: ${{ github.workspace }}
           OUT: ${{ runner.temp }}/x.channel.jsonl
         run: |
           PORTS=8762 node adapter/node-adapter/node_adapter.mjs & node adapter/node-adapter/rest/rest_x.mjs &
