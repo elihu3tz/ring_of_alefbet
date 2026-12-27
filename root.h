@@ -1,8 +1,8 @@
 /*
- * root.h - root definition of the language
+ * root.ghc - root definition of the language
  *
- * root:  elihu3tz@gmail.com
- * owner: elihu3tz@gmail.com
+ * root:  $elihu3tz
+ * owner: $elihu3tz
  * date:  2026-12-09
  *
  * The code, the language and the shape belong to the owner.
