@@ -1,0 +1,16 @@
+name: els-graph-403-mos-fet
+on:
+  push:
+    branches: [els/graph-403-mos-fet]
+permissions:
+  contents: read
+jobs:
+  mos-fet:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: 403 mos fet mos 200
+        run: python3 graph-403/mos-fet/connect.py check graph-403/mos-fet/source.cells
