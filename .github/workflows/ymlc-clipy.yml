@@ -59,8 +59,31 @@ jobs:
         continue-on-error: true
         run: |
           set +e
+          # 2.6.3 is the qiskit version in the header of the carried normal.qpy
+          python -m pip install -q qiskit==2.6.3 numpy; rc=$?
+          echo "CHNK|exit|pip install qiskit numpy|$rc"
+          python -c "import qiskit, numpy; print(f'CHNK|qiskit|{qiskit.__version__}|numpy|{numpy.__version__}')"
           python clipy-reverse/dumps/dumps.clipy run out/export; rc=$?
           echo "CHNK|exit|dumps.clipy run|$rc"; exit $rc
+
+      - name: rebuilt set against the envelope
+        id: rebuilt
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          set +e; last=0
+          for n in normal.qpy notexec_normal.qpy normal.qasm notexec_normal.qasm export_manifest.json; do
+            a=$(sha256sum "out/export/$n" | cut -c1-8); b=$(sha256sum "out/clipy/$n" | cut -c1-8)
+            [ -n "$a" ] && [ "$a" = "$b" ] && op='==' || { op='!='; last=125; diff "out/clipy/$n" "out/export/$n"; }
+            echo "CHNK|sha2|$n|rebuilt, clipy|$a$op$b"
+          done
+          while read -r f name; do
+            python clipy-reverse/qasm_run.py "out/export/$f" out/clipy/build_qasm_system.py "$name" | grep -E 'gates|reverse'
+          done <<'EOF'
+          normal.qasm PROBS_WINDOW
+          notexec_normal.qasm PROBS_DISCRETE
+          EOF
+          echo "CHNK|exit|rebuilt|$last"; exit $last
 
       - name: dumps.mos.clipy
         id: mos
