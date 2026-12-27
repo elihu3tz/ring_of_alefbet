@@ -44,10 +44,31 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, "code")
 from rows import ROWS, STATIONS
 for s in STATIONS:
-    print(s, *[r["blob"] for r in ROWS if r["station"] == s], sep="\\t")
+    print(s, *[r["blob"] + " " + r["path"] for r in ROWS if r["station"] == s], sep="\\t")
 """
 
+# the two fields of the ring's blobs, path => blob: gitblob.gitignore and githistory.gitblob, checked whole by fields.py
+const IGNORE = Dict{String,String}()
+const HISTORY = Dict{String,String}()
+const HELD = Dict{String,String}()       # path => the commit that holds it
+function read_fields()
+    for l in eachline(joinpath(@__DIR__, "gitblob.gitignore"))
+        q = match(r"^# not\(ignore\) (.+?) -- idle \S+, blob ([0-9a-f]{40}) ", l)
+        q === nothing || (IGNORE[String(q[1])] = String(q[2]))
+    end
+    for l in eachline(joinpath(@__DIR__, "githistory.gitblob"))
+        q = match(r"^# commute gitignore=(.+?)\|idle \S+\|blob ([0-9a-f]{40}) ⟵ ([0-9a-f]{40}):", l)
+        q === nothing || (HISTORY[String(q[1])] = String(q[2]); HELD[String(q[1])] = String(q[3]))
+    end
+end
+
 function close_ring()
+    read_fields()
+    try
+        invoke(`$PY $(joinpath(@__DIR__, "fields.py")) check $(ENV["REPO"])`)      # Node.jl's own invoke
+    catch
+        DIFFER[] += 1
+    end
     idles = [split(l, '\t') for l in readlines(`$PY -c $DUMP`)]
     n = length(idles)
     code, _ = ask("GET", STATUS); eq("GET $STATUS", code, 200)
@@ -63,10 +84,15 @@ function close_ring()
         last = k == 1 ? "" : string(lines(x[base+1:end])[end], "\n")
         k == 1 || eq("read|$name|$prev", sha2(last), sha2(sent[end]))
         mos = String[]
-        for id in row[2:end]
+        for cell in row[2:end]
+            id, path = split(cell, ' '; limit=2)
             b = read(joinpath("blobs", id))
             k > n || eq("mos|$name|sha1", gitblob(b), id)
-            push!(mos, """{"blob":"$id","md5":"$(md5(b))","sha2":"$(sha2(b))"}""")
+            if k <= n
+                eq("gitblob.gitignore|$name|$path", get(IGNORE, path, ""), id)
+                eq("githistory.gitblob|$name|$path", get(HISTORY, path, ""), id)
+            end
+            push!(mos, """{"blob":"$id","path":"$path","githistory":"$(get(HELD, path, ""))","md5":"$(md5(b))","sha2":"$(sha2(b))"}""")
         end
         bind = k == 1 ? "null" : "\"$(sha2(last))\""
         line = """{"index":$k,"idle":"$name","prev":"$prev","next":"$next","prev_sha2":$bind,"mos":[$(join(mos, ","))]}\n"""
