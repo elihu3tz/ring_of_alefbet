@@ -1,4 +1,4 @@
-# encoding = "u8[]"
+# encoding = u8[]
 # indent = 8
 # identity.yml -- a row opens its own environment (its address) only by inheritance, witnessed. Written by main.
 # The user: "האותיות יכולות לפתוח אבל רק לפי ירושה, זה גם עניין של עדות - כל אחד רואה בעין את הmembers שלו פותחים סביבה וככה זה בודאות סביבה משויכת נכון"
