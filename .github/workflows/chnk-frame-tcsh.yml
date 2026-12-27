@@ -14,7 +14,7 @@ jobs:
     runs-on: els
     timeout-minutes: 10
     env:
-      ROOT: "@elihu3tz"
+      ROOT: $elihu3tz
       NAMESPACE: elihu3tz
     defaults:
       run:
