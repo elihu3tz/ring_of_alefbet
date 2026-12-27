@@ -30,3 +30,8 @@ jobs:
           rc=0; node node-adapter/rest/run_http.mjs || rc=$?
           echo "CHNK|rest|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
           exit $rc
+      - name: fet.mos, 8762 the source and 8787 the drain
+        run: |
+          rc=0; python3 -I node-adapter/fet/fet.py || rc=$?
+          echo "CHNK|fet|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
