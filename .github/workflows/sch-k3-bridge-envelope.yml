@@ -1,0 +1,23 @@
+name: sch-k3-bridge-envelope
+on:
+  push:
+    branches: [sch-k3/git-connector-bridge]
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: src, fetch-depth: 2, persist-credentials: false }
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, persist-credentials: false, sparse-checkout: idles-fuses }
+      - name: bridge on the namespace envelope, bash
+        shell: bash
+        run: bash pack/idles-fuses/ymlc.sh src/sch-k3/bridge.sh
