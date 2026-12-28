@@ -1,0 +1,39 @@
+# els-envelope-bash: owner 21:37 "הפעל bash על המעטפת מבחוץ" — bash on the elihu3tz.ymlc envelope from outside,
+# activation only ("לא בקריאה או כתיבה" / "בהפעלה בלבד"): no checkout of it, no file read from it, nothing written to it.
+# Every run step enters through the ymlc.pack shell (idles-fuses/ymlc.sh): root=@elihu3tz, cwd=elihu3tz.ymlc, env=.els.
+name: els-envelope-bash
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic, claude/project-thread-86olh0]
+    paths: ["mount-envelope/**", ".github/workflows/els-envelope-bash.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      ACTIVE_ENV: ".els"
+      GIT_TERMINAL_PROMPT: "0"
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc, sparse-checkout: mount-envelope, persist-credentials: false }
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: bash on the envelope from outside (refs only)
+        run: |
+          rc=0; bash -c 'git -c credential.helper= ls-remote --symref https://github.com/elihu3tz/elihu3tz.ymlc HEAD refs/heads/@elihu3tz' || rc=$?
+          echo "CHNK|owner|all|envelope|elihu3tz/elihu3tz.ymlc|bash git ls-remote|exit=$rc"
+      - name: owner command with /home/claude -> elihu3tz
+        run: |
+          export ELIHU3TZ="$GITHUB_WORKSPACE/elihu3tz"
+          rc=0; bash "$GITHUB_WORKSPACE/elihu3tz.ymlc/mount-envelope/owner-rev.sh" || rc=$?
+          echo "CHNK|owner|all|envelope|owner-rev.sh|exit=$rc"
+          [ -d "$ELIHU3TZ" ] && e=0 || e=125; echo "CHNK|owner|all|envelope|ELIHU3TZ=$ELIHU3TZ|dir_exit=$e"
