@@ -23,9 +23,11 @@ jobs:
       - name: ymlc.pack shell
         uses: actions/checkout@v4
         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: ngspice
+        run: sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
       - name: switch
         run: |
           cd "$T"; set +e; csv="$RUNNER_TEMP/exam_results.csv"
           python3 -I gate/hf_terminal.py gate/frame.asm "$csv"; h=$?
-          python3 -I gate/pair_switch.py ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
+          python3 -I gate/pair_switch.py gate/pair-switch.cmos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
           echo "CHNK|pair-switch|hf=$h|switch=$s"; exit $((h | s))

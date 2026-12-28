@@ -35,12 +35,15 @@ jobs:
         run: |
           cd "$T"; bash plumbing/terminals.sh "$GITHUB_WORKSPACE/console" "$GITHUB_WORKSPACE/out"
 
+      - name: ngspice
+        if: "!cancelled()"
+        run: sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
       - name: switch of the gitignore/githistory pair, .els and NOT(.els)
         if: "!cancelled()"
         run: |
           cd "$T"; rc=0
           for e in .els ubuntu; do
-            ACTIVE_ENV=$e python3 -I gate/pair_switch.py ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger \
+            ACTIVE_ENV=$e python3 -I gate/pair_switch.py gate/pair-switch.cmos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger \
               "https://github.com/$GITHUB_REPOSITORY.git" "$HF_OUT" || rc=$?
           done
           exit $rc
