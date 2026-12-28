@@ -1,0 +1,41 @@
+# FET.NOT.MOS: fet.mos from the other side, x (source) to the adapter (drain), in the owner's contract ring-of-ma/fet-mos/1 (TOML syntax)
+# only id, source and drain differ from fet.mos; the run reads the lines from the last to the first
+schema = "ring-of-ma/fet-mos/1"
+id = "ELS-NODE-ADAPTER-FET-NOT-001"
+mode = "projection_collision"
+unit = "line"
+current_changed = false
+fuse_changed = false
+
+[source]
+runtime = "node-adapter/rest/rest_x.mjs"
+path = "http://localhost:8787/x"
+abi = "application/x-ndjson"
+quantity = "lines_of_gate_channel_x"
+
+[drain]
+runtime = "node-adapter/node_adapter.mjs"
+path = "http://localhost:8762/gate/channel.x"
+abi = "text/plain"
+quantity = "lines_of_gate_channel_x"
+
+[gate]
+type = "MOS-FET semantic gate"
+signal = "observed_and_same_frame"
+reference = "GitHub pinned commit + common event ID"
+tolerance = 0
+operation = "delta = drain - source"
+missing = "UNOBSERVED"
+zero = "MEASURED_ZERO"
+conflict = "RESIDUAL"
+match = "MATCH"
+physical_electronics = false
+
+[boundary]
+allow_collision = true
+same_quantity_required = true
+same_unit_required = true
+same_event_required = true
+overwrite_binary = false
+load_unbound_library = false
+preserve_both_projections = true

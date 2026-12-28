@@ -1,0 +1,17 @@
+channels:
+  adapter:
+    uri: http://127.0.0.1:8762/els_status
+  gate404:
+    uri: http://127.0.0.1:404/gate/channel.x
+  gate444:
+    uri: http://127.0.0.1:444/gate/channel.x
+  rest:
+    uri: http://127.0.0.1:8787/x
+    media_type: application/x-ndjson
+  bridge:
+    ref: mount-links/mos.fet.mos
+    from: namespace
+    to: channel.x
+    receipt: 52185215456/2
+    local_match: true
+    external_binding: 'U'

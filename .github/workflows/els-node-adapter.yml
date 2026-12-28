@@ -35,3 +35,13 @@ jobs:
           rc=0; python3 -I node-adapter/fet/fet.py || rc=$?
           echo "CHNK|fet|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
           exit $rc
+      - name: fet.not.mos, the reverse run, 8787 the source and 8762 the drain
+        run: |
+          rc=0; python3 -I node-adapter/fet/fet.py node-adapter/fet/fet.not.mos || rc=$?
+          echo "CHNK|fet.not|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
+      - name: links/link_ends.py, the ends of channels.pymlc connected by hardlinks
+        run: |
+          rc=0; python3 -I node-adapter/links/link_ends.py .els || rc=$?
+          echo "CHNK|links|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """fet.py: opens the gate of fet.mos. Reads the source and the drain over HTTP, carries the source's
 lines into the drain, and reads the gate before and after. The lines are data and are never run.
-usage: fet.py [fet.mos]     exit 0 = the gate reads MATCH and every pair is equal, 125 = it does not"""
+With fet.not.mos the run is the reverse one: x is the source, the adapter is the drain, and the lines go
+from the last to the first. The adapter answers GET only, so there each line is compared, not written.
+usage: fet.py [fet.mos | fet.not.mos]     exit 0 = the gate reads MATCH and every pair is equal, 125 = it does not"""
 import hashlib, json, os, re, subprocess, sys, threading, tomllib, urllib.error, urllib.request
 from pathlib import Path
 
@@ -68,23 +70,34 @@ def main():
     eq("schema", fet["schema"], "ring-of-ma/fet-mos/1")
     if b["same_quantity_required"]: eq("quantity", d["quantity"], s["quantity"])
     head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "--short=7", "HEAD"], text=True).strip()
+    reverse = s["abi"] == "application/x-ndjson"
+    a, x = (d, s) if reverse else (s, d)      # a = the adapter's end, x = the end that takes lines
+    if reverse:
+        first = tomllib.loads((HERE / "fet.mos").read_text())
+        eq("NOT(source, drain), fet.mos", (d["path"], s["path"]), (first["source"]["path"], first["drain"]["path"]))
     kids = []
+    up = [("node_adapter.mjs", 8762, {"PORTS": "8762"}), ("rest/rest_x.mjs", 8787, {})]
     try:
-        kids.append(start("node_adapter.mjs", 8762, {"PORTS": "8762"}))
-        kids.append(start("rest/rest_x.mjs", 8787, {}))
-        eq("frame, head of the source", ask(s["path"])[1]["X-ELS-Head"], head)
+        for k in reversed(up) if reverse else up: kids.append(start(*k))
+        eq("frame, head of the adapter", ask(a["path"])[1]["X-ELS-Head"], head)
         gate(fet, "before")
-        code, _, answer = ask(d["path"], rows(observe(s)[1]), d["abi"])
-        eq(f"source -> drain, POST {d['path']}", code, 200)
-        got = json.loads(answer)["received"]
         pinned = (HERE.parent / "rest/x.channel.jsonl").read_bytes()
+        code, _, answer = ask(x["path"], pinned if reverse else rows(observe(a)[1]), x["abi"])
+        eq(f"{'rest/x.channel.jsonl -> source' if reverse else 'source -> drain'}, POST {x['path']}", code, 200)
+        got = json.loads(answer)["received"]
         eq("rows md5, rest/x.channel.jsonl", got["md5"], h("md5", pinned))
         eq("rows sha2, rest/x.channel.jsonl", got["sha2"], h("sha256", pinned))
-        state, a, z = gate(fet, "after")
+        state, from_, to = gate(fet, "after")
         eq("gate", state, fet["gate"]["match"])
-        eq("md5 drain, source", h("md5", z[1]), h("md5", a[1]))
-        eq("sha2 drain, source", h("sha256", z[1]), h("sha256", a[1]))
-        eq("md5 source, gate/channel.x", h("md5", a[1]), h("md5", (REPO / "gate/channel.x").read_bytes()))
+        eq("md5 drain, source", h("md5", to[1]), h("md5", from_[1]))
+        eq("sha2 drain, source", h("sha256", to[1]), h("sha256", from_[1]))
+        if reverse:
+            S, T = (o[1].splitlines(keepends=True) for o in (from_, to))
+            back = [(n, S[n - 1], T[n - 1] if n <= len(T) else b"") for n in range(len(S), 0, -1)]
+            same = sum(h("sha256", l) == h("sha256", t) for _, l, t in back)
+            eq(f"lines {back[0][0]} -> {back[-1][0]}, sha2 ==", same, len(T))
+            eq("md5 NOT(NOT(lines)), drain", h("md5", b"".join(l for _, l, _ in reversed(back))), h("md5", to[1]))
+        eq("md5 adapter, gate/channel.x", h("md5", (to if reverse else from_)[1]), h("md5", (REPO / "gate/channel.x").read_bytes()))
     finally:
         for p in kids: p.terminate()
     rc = 125 if differ else 0
