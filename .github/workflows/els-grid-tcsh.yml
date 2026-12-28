@@ -1,0 +1,35 @@
+# els_ymlc.pymlc on the plumbing grid, frame tcsh, environment .els only.
+# Owner, 2026-12-28: "כעת הפעל על הגריד tsch את המצורפת ובסביבת els בלבד"
+# Read-only: no git writes, no secrets.
+name: els grid tcsh
+on:
+  push:
+    branches: [claude/project-thread-rpz7x6]
+permissions:
+  contents: read
+jobs:
+  grid:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: "$elihu3tz"
+      NAMESPACE: "@elihu3tz"
+      ELS_ENV: .els
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends tcsh python3-yaml > /dev/null
+      - name: tcsh -f grid/run.tcsh
+        shell: bash
+        run: |
+          set +e
+          tcsh -f grid/run.tcsh; rc=$?
+          echo "CHNK|exit|$rc"
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: els-grid, path: elihu3tz.ymlc/out/, retention-days: 7 }
