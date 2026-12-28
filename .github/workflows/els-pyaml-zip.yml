@@ -1,0 +1,29 @@
+name: els-pyaml-zip
+on:
+  push:
+    branches: [els/pyaml-zip]
+permissions:
+  contents: read
+jobs:
+  pyaml:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { ROOT: '@elihu3tz', ACTIVE_ENV: .els }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: PYAML block on the ymlc, in the namespace
+        shell: bash
+        run: bash pyaml-zip/run.sh
+  three-phase:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { ROOT: '@elihu3tz', ACTIVE_ENV: .els }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: three-phase π, in parallel
+        shell: bash
+        run: bash pyaml-zip/three_phase.sh

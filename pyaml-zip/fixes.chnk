@@ -1,0 +1,9 @@
+CHNK|fix|base85.w64decode|base64.b64decode|the text starts UEsDB = base64 of a zip (PK)
+CHNK|fix|dockerfile.qpy(...)|zipfile.ZipFile(...)|the bytes are a zip archive
+CHNK|fix|io.u8(...)|io.BytesIO(...)
+CHNK|fix|import status bit15|dropped|no such module; status undefined (F)
+CHNK|fix|z3|z|the name bound by "as z"
+CHNK|fix|for fs in ... if f.endswith|one name f
+CHNK|fix|printf|print
+CHNK|fix|fs.z3.re(import $status).decode(255-$status)|z.read(f).decode("utf-8")|$status undefined (F)
+CHNK|fix|ymlc -l -|python3|no ymlc interpreter in the namespace
