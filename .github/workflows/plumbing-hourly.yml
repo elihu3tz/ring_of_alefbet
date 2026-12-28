@@ -1,5 +1,5 @@
 # plumbing-hourly.yml: the .els side of the hour, root elihu3tz. Owner, 2026-12-26: "הפעל על els" (16:27Z), "לדחוף ל־@elihu3tz" (18:38Z).
-# The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.sh, which reads the time (time.cells, as in
+# The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.shc (shc of hour.sh), which reads the time (time.cells, as in
 # EXP710) and switches by root with XOR and NAND. Read-only: nothing is written to any branch. foldo1 is left out here.
 name: plumbing hourly
 on:
@@ -42,7 +42,7 @@ jobs:
         run: |
           S="$RUNNER_TEMP/els"; mkdir -p "$S" "$RUNNER_TEMP/prev"
           export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$GITHUB_WORKSPACE" NODEJL="$GITHUB_WORKSPACE/node"
-          set +e; bash plumbing/hour.sh > "$RUNNER_TEMP/hour.log" 2>&1; rc=$?
+          set +e; plumbing/hour.shc > "$RUNNER_TEMP/hour.log" 2>&1; rc=$?
           cat "$RUNNER_TEMP/hour.log"; grep '^CHNK' "$RUNNER_TEMP/hour.log" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
           rm -rf "$RUNNER_TEMP/prev"; [ ! -d "$ENVELOPE" ] || cp -r "$ENVELOPE" "$RUNNER_TEMP/prev"
           exit $rc
