@@ -63,3 +63,4 @@
 # commute gitignore=std/anchors/ה.mos|idle ה|blob bbf45254697f280bf29525a7f01cb9e140b20260 ⟵ 41557b067995f0eb3a5474c75140b2e83b40afac:std/anchors/ה.mos
 # commute gitignore=ז.mos|idle ז|blob d2ea761f6e56af5ebc80f6c58cccf1a6189c0768 ⟵ 4369bcf17eb720f5870ea6610e2fe441bb7b3dc5:ז.mos
 # commute gitignore=out/icq/mos27/E5-ו.mos|idle ו|blob 02548111e38298a998c953bcef122e80f6c0a557 ⟵ 6fdf14c603dfaa5c9f8fb61bf1c3ab10f9091c5b:out/icq/mos27/E5-ו.mos
+# commute gitignore=std/anchors/n.mos|idle n|blob b0ec0b0e93c447e606d99c7033d96f8fbb802b15 ⟵ e28a873197130d08bc4c09693d51ca8c8673c946:std/anchors/n.mos
