@@ -1,0 +1,44 @@
+# runghc-els: the owner's runghc / mount-haskell check, on the @elihu3tz tree, environment .els
+name: runghc-els
+
+on:
+  push:
+    branches: [claude/clipy-reverse-wm4a0i]
+    paths: ["runghc/**", ".github/workflows/runghc-els.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  runghc:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ROOT: "$elihu3tz"
+      NAMESPACE: "@elihu3tz"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "@elihu3tz", path: elihu3tz.ymlc, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false }
+      - name: check.sh as sent
+        if: "!cancelled()"
+        run: |
+          set +e
+          sudo mkdir -p /home/user && sudo ln -s "$GITHUB_WORKSPACE/elihu3tz.ymlc" /home/user/elihu3tz.ymlc
+          # the private repository's name stays out of this public log
+          echo "::add-mask::$(sed -n 's/.*repoName *= *"\(.*\)".*/\1/p' elihu3tz.ymlc/mount-haskell/ElsRuntimeBridge.hs)"
+          bash this/runghc/check.sh 2>&1; echo "CHNK|exit|check.sh|$?"
+      - name: runghc on the bridge
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          set +e
+          export PATH="/usr/local/.ghcup/bin:$HOME/.ghcup/bin:$PATH"; cd elihu3tz.ymlc
+          echo "CHNK|bin|runghc|$(command -v runghc || echo absent)|$(ghc --numeric-version 2>/dev/null)"
+          timeout 120 runghc mount-haskell/ElsRuntimeBridge.hs; rc=$?
+          echo "CHNK|exit|runghc ElsRuntimeBridge.hs|$rc"; exit $rc
