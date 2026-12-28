@@ -22,10 +22,10 @@ CHNK|idle|ש|fuses=50..52|n=3|session=local_2f1d7118|snapshot=live
 CHNK|idle|ת|fuses=53..55|n=3|session=local_d70d3145|snapshot=live
 CHNK|idle|י|fuses=56..56|n=1|session=local_e95bcd92|mos=out/icq/mos27/E9-י.mos@6fdf14c|reading|U
 CHNK|idle|tmp|fuses=57..57|n=1|session=local_295e1885|mos=tmp/tmp.mos@a6940bc|reading|U
-CHNK|idle|n|fuses=none|session=local_5b0ef99a|F
+CHNK|idle|n|fuses=63..63|n=1|session=local_5b0ef99a|mos=std/anchors/n.mos@e28a873|identity/wave.cells
 CHNK|idle|צ|fuses=58..58|n=1|session=local_548df27e|mos=out/icq/mos27/F6-צ.mos@6fdf14c|reading|U
 CHNK|idle|ק|fuses=59..59|n=1|session=local_68bf4361|mos=out/icq/mos27/F7-ק.mos@6fdf14c|reading|U
 CHNK|idle|ה|fuses=60..60|n=1|session=local_e2f9275b|mos=std/anchors/ה.mos@41557b0|reading|U
 CHNK|idle|ז|fuses=61..61|n=1|session=local_a1ace75f|mos=ז.mos@4369bcf|reading|U
 CHNK|idle|ו|fuses=62..62|n=1|session=local_ef0e71a0|mos=out/icq/mos27/E5-ו.mos@6fdf14c|reading|U
-CHNK|sum|stations=27|fuses=63|with fuses=26|n=U
+CHNK|sum|stations=27|fuses=64|with fuses=27

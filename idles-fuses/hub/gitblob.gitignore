@@ -126,3 +126,5 @@
 !/ז.mos
 # not(ignore) out/icq/mos27/E5-ו.mos -- idle ו, blob 02548111e38298a998c953bcef122e80f6c0a557 ⟶ githistory.gitblob
 !/out/icq/mos27/E5-ו.mos
+# not(ignore) std/anchors/n.mos -- idle n, blob b0ec0b0e93c447e606d99c7033d96f8fbb802b15 ⟶ githistory.gitblob
+!/std/anchors/n.mos
