@@ -1,5 +1,7 @@
-# els-mos-tpu: the mos of the namespace as a TPU system, one core per mos (mos-tpu/mos_tpu.py).
-# Bash on the namespace: cwd elihu3tz.ymlc, root @elihu3tz, environment .els. No checkout; read only.
+# els-mos-tpu: bash on ymlc.pack. bash -lc with -x on channel.x, then the mos of the namespace as a TPU system.
+# Owner, 2026-12-28: "ההרצה שתהיה bash על elihu3tz/ymlc.pack בהפעלת lc פקודת -x על channel.x"
+# Shell: idles-fuses/ymlc.sh (root @elihu3tz, cwd elihu3tz.ymlc, environment .els). channel.x: x-channel/channel.x, unchanged.
+# Files are read as git blobs, each checked by its id. Read only; no credentials, no secrets.
 name: els-mos-tpu
 on:
   push:
@@ -12,16 +14,30 @@ jobs:
     runs-on: ubuntu-latest
     environment: .els
     timeout-minutes: 15
-    env: { ROOT: "@elihu3tz", ELS: .els, NS: "https://github.com/elihu3tz/ring_of_alefbet" }
-    defaults: { run: { shell: bash } }
+    env:
+      ELS: .els
+      NS: "https://github.com/elihu3tz/ring_of_alefbet"
+      SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
     steps:
-      - name: mount the mos on .els
+      - name: blobs of the namespace
+        shell: bash
         run: |
-          mkdir -p elihu3tz.ymlc/mos-tpu; cd elihu3tz.ymlc
-          git init -q --bare .src.git; git --git-dir=.src.git fetch -q --depth=1 "$NS" "$GITHUB_SHA"
-          for f in mount.sh kernels.py mos_tpu.py; do git --git-dir=.src.git cat-file blob "$GITHUB_SHA:mos-tpu/$f" > "mos-tpu/$f"; done
-          bash mos-tpu/mount.sh "$NS"
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git
+          PACK=fcf72f7061fa0e5d3a624b400647394d25f3df96 GATE=49607885f34604c9196d6c5160aa5b6ab27beac8
+          git fetch -q --depth=1 "$NS" "$PACK"; git fetch -q --depth=1 "$NS" "$GATE"; git fetch -q --depth=1 "$NS" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          blob "$GATE" x-channel/channel.x
+          for f in mount.sh kernels.py mos_tpu.py; do blob "$GITHUB_SHA" "mos-tpu/$f"; done
+      - name: bash -lc, -x on channel.x
+        run: |
+          rc=0; bash -lc 'bash -x "$1"' lc "$GITHUB_WORKSPACE/x-channel/channel.x" || rc=$?
+          echo "CHNK|channel.x|bash -lc|-x|exit=$rc"; exit $rc
+      - name: the mos as a TPU system
+        run: |
+          rc=0; bash "$GITHUB_WORKSPACE/mos-tpu/mount.sh" "$NS" || rc=$?
+          echo "CHNK|mos-tpu|mount.sh|exit=$rc"; test $rc = 0
           python3 -m venv .v && .v/bin/pip install -q jax numpy
-      - name: run the mos as a TPU system
-        working-directory: elihu3tz.ymlc
-        run: rc=0; .v/bin/python mos-tpu/mos_tpu.py .els || rc=$?; echo "CHNK|mos-tpu|exit=$rc"; exit $rc
+          .v/bin/python "$GITHUB_WORKSPACE/mos-tpu/mos_tpu.py" .els || rc=$?
+          echo "CHNK|mos-tpu|exit=$rc"; exit $rc
