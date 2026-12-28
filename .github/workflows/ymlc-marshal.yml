@@ -1,4 +1,4 @@
-# ymlc-marshal — owner's m.sh block (2026-12-23 20:19Z) run as given in the ymlc root, then namespace vs ymlc listing.
+# ymlc-marshal — owner's m.os block (2026-12-23 20:19Z) run as given in the ymlc root, then namespace vs ymlc listing.
 # Read-only: no git writes. status -> base15 (B15 alphabet 0-9a-e, 3 digits/byte, pardes verify_ymlc.py); exit -> base85 (ascii85, one u8 byte). Same root/cwd as ymlc.yml; runs-on ubuntu-latest because ymlc.yml (runs-on els) stays queued.
 name: ymlc-marshal
 on:
@@ -38,11 +38,11 @@ jobs:
           echo "CHNK|root|$ROOT"
           echo "CHNK|cwd|$(pwd -P)"
           echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
-      - name: "owner command: m.sh (as given)"
+      - name: "owner command: m.os (as given)"
         id: msh
         continue-on-error: true
         run: |
-          cd /tmp && cat > m.sh <<'EOF'
+          cd /tmp && cat > m.os <<'EOF'
           printf '%s\n' \
             '[MARSHAL.VERIFY]' \
             'root=@elihu3tz' \
@@ -65,11 +65,11 @@ jobs:
             'execution=NOT_EXECUTED' \
             '[MARSHAL.END]'
           EOF
-          sh m.sh > m.out; status=$?; echo "exit $status"; echo "CHNK|exit|b85|$(b85 $status)"; wc -lc m.out; sha1sum m.out | cut -d' ' -f1; LC_ALL=C grep -c '[^ -~]' m.out; (command -v dash >/dev/null && dash m.sh | cmp - m.out && echo dash-same); ls /mnt/user-data/uploads | grep -i 'metadata' | head
+          sh m.os > m.out; status=$?; echo "exit $status"; echo "CHNK|exit|b85|$(b85 $status)"; wc -lc m.out; sha1sum m.out | cut -d' ' -f1; LC_ALL=C grep -c '[^ -~]' m.out; (command -v dash >/dev/null && dash m.os | cmp - m.out && echo dash-same); ls /mnt/user-data/uploads | grep -i 'metadata' | head
           status=$?; echo "CHNK|msh|last_exit=$status|b85=$(b85 $status)"
       - name: "m.out (raw)"
         continue-on-error: true
-        run: cat /tmp/m.out; echo "---"; sha1sum /tmp/m.sh /tmp/m.out
+        run: cat /tmp/m.out; echo "---"; sha1sum /tmp/m.os /tmp/m.out
       - name: "namespace elihu3tz/* vs ymlc"
         id: nsdiff
         continue-on-error: true
