@@ -1,0 +1,62 @@
+# hf-terminals: the 22 ESP terminals of gate/frame.asm read Hugging Face, and hf-cli runs from inside a .clipy.
+# Owner, 2026-12-29: "חבר לטרמינלים את hugging face ואולי אפשר לחבר לclipy את hf-cli". Read only, no token.
+# Every run step enters through the owner's ymlc.pack shell. The hourly plumbing is not touched.
+name: hf-terminals
+on:
+  push:
+    branches: [claude/project-thread-3j3g1b]
+    paths: ["gate/hf*", "clipy-hf/**", "plumbing/terminals.sh", ".github/workflows/hf-terminals.yml"]
+permissions:
+  contents: read
+jobs:
+  hf:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}/this
+      HF_OUT: ${{ github.workspace }}/mcp.csv
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nplumbing\nclipy-hf\nymlc\nledger" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: els/console-log, path: console, sparse-checkout: telemetry, persist-credentials: false }
+
+      - name: terminals + Hugging Face
+        if: "!cancelled()"
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          cd "$T"; bash plumbing/terminals.sh "$GITHUB_WORKSPACE/console" "$GITHUB_WORKSPACE/out"
+
+      - name: switch of the gitignore/githistory pair, .els and NOT(.els)
+        if: "!cancelled()"
+        run: |
+          cd "$T"; rc=0
+          for e in .els ubuntu; do
+            ACTIVE_ENV=$e python3 -I gate/pair_switch.py ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger \
+              "https://github.com/$GITHUB_REPOSITORY.git" "$HF_OUT" || rc=$?
+          done
+          exit $rc
+
+      - name: hf-cli from inside clipy
+        if: "!cancelled()"
+        run: |
+          set +e +o pipefail; w="$RUNNER_TEMP/hf"; python3 -m venv "$w"; py="$w/bin/python"; c="$T/clipy-hf/hf_clipy.py"
+          "$py" -m pip install -q huggingface_hub==2.8.0; echo "CHNK|exit|pip install huggingface_hub|$?"
+          "$py" "$c" pack hf.clipy; echo "CHNK|exit|hf.clipy pack|$?"
+          "$w/bin/hf" --help > direct.txt 2>&1; "$py" "$c" run hf.clipy --help > clipy.txt 2>&1; echo "CHNK|exit|hf.clipy --help|$?"
+          s() { sha256sum < "$1" | cut -c1-8; }; m() { md5sum < "$1" | cut -c1-8; }
+          eq() { cmp -s "$1" "$2" && echo '==' || echo '!='; }
+          o=$(eq direct.txt clipy.txt); echo "CHNK|help|hf, hf.clipy|md5 $(m direct.txt)$o$(m clipy.txt)|sha2 $(s direct.txt)$o$(s clipy.txt)"
+          "$py" "$c" run hf.clipy download Elihu3tz/ring-of-alefbet ring/exam_results.csv --local-dir dl; rc=$?
+          echo "CHNK|exit|hf.clipy download|$rc"
+          o=$(eq dl/ring/exam_results.csv "$HF_OUT")
+          echo "CHNK|csv|hf.clipy, terminals|md5 $(m dl/ring/exam_results.csv)$o$(m "$HF_OUT")|sha2 $(s dl/ring/exam_results.csv)$o$(s "$HF_OUT")"
+          [ "$rc" -eq 0 ] && [ "$o" = "==" ] || exit 125

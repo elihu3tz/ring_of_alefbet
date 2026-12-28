@@ -1,0 +1,31 @@
+# pair-switch: a push that changes a .gitignore or .githistory reads the pair and sets the switch (gate/pair_switch.py).
+# Owner, 2026-12-28T23:15:29Z: "אפשר לקשר לטריגר בgithub/elihu3tz". Read only: this run pushes nothing, so it cannot start itself.
+# It runs on this branch only. wake.yml and ring.yml listen to fire.cells / ring.cells on state and push; ymlc.yml listens to @elihu3tz.
+name: pair-switch
+on:
+  push:
+    branches: [claude/project-thread-3j3g1b]
+    paths: ["**/.gitignore", "**/.githistory", "**/*gitignore*", "**/*githistory*", "gate/pair*", ".github/workflows/pair-switch.yml"]
+permissions:
+  contents: read
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}/this
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: switch
+        run: |
+          cd "$T"; set +e; csv="$RUNNER_TEMP/exam_results.csv"
+          python3 -I gate/hf_terminal.py gate/frame.asm "$csv"; h=$?
+          python3 -I gate/pair_switch.py ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
+          echo "CHNK|pair-switch|hf=$h|switch=$s"; exit $((h | s))

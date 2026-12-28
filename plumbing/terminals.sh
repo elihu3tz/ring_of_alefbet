@@ -8,6 +8,8 @@ con=$1; out=$2; w=$(mktemp -d); mkdir -p "$w/logs" "$out"
   grep '^CHNK|' "$w/frames.txt"; echo "CHNK|terminals|handler|exit=$h"
   python3 -I gate/esp_terminal.py gate/frame.asm "$w/frames.txt"; e=$?
   echo "CHNK|terminals|esp|exit=$((h | e))"
+  python3 -I gate/hf_terminal.py gate/frame.asm ${HF_OUT:+"$HF_OUT"}; f=$?
+  echo "CHNK|terminals|esp+hf|exit=$((h | e | f))"
 } 2>&1 | while IFS= read -r l; do printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%S.%NZ)" "$l"; done > "$w/logs/terminals.chnk.log"
 cut -d' ' -f2- "$w/logs/terminals.chnk.log"
 rc=$(tail -n1 "$w/logs/terminals.chnk.log" | sed -n 's/.*|exit=\([0-9]*\)$/\1/p')
