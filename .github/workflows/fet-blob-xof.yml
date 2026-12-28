@@ -1,0 +1,38 @@
+# fet-blob-xof.tcsh, one run per letter with its Wikidata id, environment .els.
+# Owner, 2026-12-28: "כבר קיימים קישורים בגיטהאב", "מזהי Wikidata של האותיות".
+# Enters through the ymlc.pack shell (idles-fuses/ymlc.sh). HEAD for the blobs is @elihu3tz; the ids come from exp710 at 855cde8.
+# Read-only: no git writes, no secrets.
+name: fet blob xof
+on:
+  push:
+    branches: [claude/project-thread-xdsy7h]
+    paths: ["fet/**", ".github/workflows/fet-blob-xof.yml"]
+permissions:
+  contents: read
+jobs:
+  fet:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: src, persist-credentials: false }
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: Wikidata ids (exp710/honeycomb)
+        uses: actions/checkout@v4
+        with: { ref: 855cde85f66ad05612cc2ca4068efe049e926913, path: ids, sparse-checkout: exp710, persist-credentials: false }
+      - name: "@elihu3tz tree, names and hashes only"
+        uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: elihu3tz, filter: "blob:none", sparse-checkout: fuse-schema, persist-credentials: false }
+      - name: tcsh
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends tcsh > /dev/null
+      - name: 22 runs, one per letter
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz"
+          bash "$GITHUB_WORKSPACE/src/fet/run.sh" "$GITHUB_WORKSPACE/src/fet" "$GITHUB_WORKSPACE/ids/exp710" | tee "$GITHUB_WORKSPACE/fet.chnk"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: fet-blob-xof, path: fet.chnk, retention-days: 30 }
