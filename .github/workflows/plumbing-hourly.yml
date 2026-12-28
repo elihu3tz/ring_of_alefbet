@@ -46,6 +46,19 @@ jobs:
           cat "$RUNNER_TEMP/hour.log"; grep '^CHNK' "$RUNNER_TEMP/hour.log" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
           rm -rf "$RUNNER_TEMP/prev"; [ ! -d "$ENVELOPE" ] || cp -r "$ENVELOPE" "$RUNNER_TEMP/prev"
           exit $rc
+      # The terminals of gate/frame.asm join the same hour; console.log + OTLP by els/console-log. After the hour, so it changes nothing in it.
+      - if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with: { ref: els/console-log, path: console, persist-credentials: false, sparse-checkout: telemetry }
+      - name: terminals
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env: { GITHUB_TOKEN: "${{ github.token }}" }
+        run: |
+          set +e; bash plumbing/terminals.sh console "$RUNNER_TEMP/els/out/console" > "$RUNNER_TEMP/terminals.log" 2>&1; rc=$?
+          cat "$RUNNER_TEMP/terminals.log"; grep -E '^(CHNK|ESP)' "$RUNNER_TEMP/terminals.log" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - if: always()
         uses: actions/cache/save@v4
         with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}" }
