@@ -1,0 +1,44 @@
+* pair-switch.mos.fet: the fet between .gitignore and .githistory. Connected as mos (gate/pair_switch.py: LEFT mos fet mos RIGHT),
+* operated as cmos: written by hand, transistor by transistor.
+* Owner, 2026-12-28T23:34:38Z: "חבר בmos.fet את המרווח הפתוח"; 23:34:54Z: "נסה אולי cmos.fet";
+* 23:35:23Z: "רגע.. הפוך ידנית לcmos לפני הרצה גם אם יש התנגשות"
+* 23:37:51Z: "חשוב שתחבר כmos ותפעיל כcmos בכל מקרה"
+* The open gap is state (g,r)=11: the log of 38 runs never showed it. No position is written here; the circuit gives it.
+* His parts: models, 1.8V, W/L and NAND2 from sch-k3-24-gates.mos.fet; the buffer of two NOT gates from node.nand.nc,
+*   where "o1 / IDENT=2 / REPOSITORY" is a BUFFER_GATE. "ident == 2 <=> matched by a rule": ident 2 is g.
+* His gates: "NAND works -> gitignore", "XOR or AND works -> githistory". Where ident is 2 (g=1), XOR(1,r) or AND(1,r) is always
+*   one of the two, so githistory = g.
+* Ours: an output at 1.8V reads as closed (that side works), 0V as open. T = 1.8V / F = 0V. Level 1 model, not for fabrication.
+* In: g = a rule matches, r = present in the repository. Out: ign = gitignore, his = githistory. 4 PMOS + 4 NMOS.
+VDD a 0 1.8
+VG  g 0 0
+VR  r 0 0
+.MODEL NM NMOS (LEVEL=1 VTO=0.45 KP=120u)
+.MODEL PM PMOS (LEVEL=1 VTO=-0.45 KP=60u)
+
+* gitignore = NAND(g,r): two PMOS in parallel pull up, two NMOS in series pull down
+MP0 ign g a  a PM W=2u L=180n
+MP1 ign r a  a PM W=2u L=180n
+MN0 ign g s0 0 NM W=2u L=180n
+MN1 s0  r 0  0 NM W=2u L=180n
+
+* githistory = g through two NOT gates
+MP2 nx  g  a a PM W=2u L=180n
+MN2 nx  g  0 0 NM W=1u L=180n
+MP3 his nx a a PM W=2u L=180n
+MN3 his nx 0 0 NM W=1u L=180n
+
+.CONTROL
+set numdgt=4
+foreach vg 0 1.8
+  foreach vr 0 1.8
+    alter VG dc = $vg
+    alter VR dc = $vr
+    op
+    let supply = -i(VDD)
+    echo "STATE $vg $vr $&v(ign) $&v(his) $&supply"
+  end
+end
+quit
+.ENDC
+.END
