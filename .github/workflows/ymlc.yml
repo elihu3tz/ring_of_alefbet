@@ -1,7 +1,8 @@
 # ymlc — runs ymlc/spec.ymlc by its own K3 tables and exports spec + run as a YMLC artifact.
 # Read-only: no git writes, no gate activation (EXECUTION: EXPLICIT_ONLY).
 # Root and cwd fixed to the owner's namespace: checkout in elihu3tz.ymlc, every run step works there.
-# Every run step enters through the ymlc.pack shell (idles-fuses/ymlc.sh), env=.els.
+# Every run step enters through bash -lc (format of ymlc/lc: the whole inner command as one string) into the
+# ymlc.pack shell (idles-fuses/ymlc.sh), env=.els.
 name: ymlc
 on:
   push:
@@ -20,7 +21,7 @@ jobs:
       NAMESPACE_URL: github.com/elihu3tz
     defaults:
       run:
-        shell: "bash pack/idles-fuses/ymlc.sh {0}"
+        shell: '/bin/bash -lc "bash pack/idles-fuses/ymlc.sh {0}"'
     steps:
       - uses: actions/checkout@v4
         with:
