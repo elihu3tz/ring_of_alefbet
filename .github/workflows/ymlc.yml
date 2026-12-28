@@ -1,0 +1,56 @@
+name: ymlc
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+permissions:
+  contents: read
+jobs:
+  ymlc:
+    runs-on: els
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: "https://github.com/elihu3tz"
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: "bash ../pack/idles-fuses/ymlc.sh {0}"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: Verify gate hashes and run frame_handler
+        id: gate
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
+      - name: Install PyYAML
+        id: pip
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
+          python3 -c "import yaml; print(yaml.__version__, yaml.__file__, yaml.safe_load('a: [1, 2]'))"
+      - name: Verify TOML, TTL, MMD, x86 and encode Base85
+        id: spec
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          set +e
+          python3 verify_and_encode_b85.py
+          status=$?
+          echo "STATUS=$status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
