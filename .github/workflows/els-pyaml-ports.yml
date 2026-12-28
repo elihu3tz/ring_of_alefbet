@@ -1,0 +1,27 @@
+# els-pyaml-ports: owner 2026-12-28 23:18 "חבר לport443 וport403". The PYAML mount (els/pyaml-mount) + gate on ports 443 and 403. Read-only, no secrets.
+name: els-pyaml-ports
+on:
+  push:
+    branches: [els/pyaml-ports]
+permissions:
+  contents: read
+env:
+  ROOT: "@elihu3tz"
+  ACTIVE_ENV: .els
+jobs:
+  ports:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+      - name: mount PYAML on ymlc through channel.x and sch-k3
+        shell: bash
+        run: bash pyaml-zip/mount.sh
+      - name: connect to port 443 and port 403
+        if: always()
+        shell: bash
+        run: bash pyaml-zip/ports.sh
