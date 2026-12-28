@@ -1,31 +1,37 @@
 # ymlc — runs ymlc/spec.ymlc by its own K3 tables and exports spec + run as a YMLC artifact.
 # Read-only: no git writes, no gate activation (EXECUTION: EXPLICIT_ONLY).
 # Root and cwd fixed to the owner's namespace: checkout in elihu3tz.ymlc, every run step works there.
+# Every run step enters through the ymlc.pack shell (idles-fuses/ymlc.sh), env=.els.
 name: ymlc
 on:
   push:
-    branches: [chunkic]
+    branches: ["@elihu3tz"]
     paths: ["ymlc/**", "ledger/**", "gate/**", ".github/workflows/ymlc.yml"]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   ymlc:
-    runs-on: els
+    runs-on: ubuntu-latest
+    environment: .els
     env:
       ROOT: "@elihu3tz"
       NAMESPACE: elihu3tz
       NAMESPACE_URL: github.com/elihu3tz
     defaults:
       run:
-        working-directory: elihu3tz.ymlc
+        shell: "bash pack/idles-fuses/ymlc.sh {0}"
     steps:
       - uses: actions/checkout@v4
         with:
           path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - name: root / cwd / namespace
         id: root
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           echo "CHNK|root|$ROOT"
           echo "CHNK|cwd|$(pwd -P)"
           echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
@@ -34,6 +40,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           echo "CHNK|cwd|before|$(pwd -P)"
           bash gate/ghc-probe.sh; rc=$?
           echo "CHNK|ghcprobe|exit=$rc"
@@ -43,6 +50,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           sha256sum ymlc/lc/chmod-xor-chown-nand.sh
           t0=$(date +%s%N); bash ymlc/lc/chmod-xor-chown-nand.sh; rc=$?; t1=$(date +%s%N)
           echo "CHNK|lc|chmod-xor-chown-nand.sh|exit=$rc|$(( (t1-t0)/1000000 ))ms"
@@ -52,6 +60,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 8
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           export PATH="/usr/local/.ghcup/bin:$PATH"
           sha256sum ymlc/lc/ChmodXorChownNand.hs
           echo "CHNK|ghc|$(command -v ghc)|$(ghc --numeric-version 2>&1)"
@@ -65,11 +74,13 @@ jobs:
           exit $rc
       - name: "gate: channel.x (.x entry point)"
         id: gate
+        if: false  # held: its loop reaches a private repository
         continue-on-error: true
         timeout-minutes: 3
         env:
           SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           sha256sum gate/channel.x
           bash gate/channel.x
       - name: "gate 444: frame.asm HANDLER (read-only) + gate444.x"
@@ -79,18 +90,24 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
           python3 -I gate/frame_handler.py gate/frame.asm
       - name: "owner diff: uv python -m pip install -q pyyaml"
         id: diff_pip
         continue-on-error: true
         timeout-minutes: 3
-        run: uv python -m pip install -q pyyaml
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
       - id: pip
-        run: python3 -m pip install -q pyyaml
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
       - name: run spec.ymlc
         id: spec
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
@@ -98,25 +115,34 @@ jobs:
         id: diff_ledger
         continue-on-error: true
         timeout-minutes: 3
-        run: R ymlc/ledgerc py ledger out/ledger
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          R ymlc/ledgerc py ledger out/ledger
       - name: run ledger (ran / failed)
         id: ledger
-        run: python3 ymlc/ledger.py ledger out/ledger
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 ymlc/ledger.py ledger out/ledger
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: "4.4"
       - name: SCH-K3 in the R runtime
         id: sch_k3
-        run: Rscript --version && Rscript ymlc/sch_k3.R out/r
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          Rscript --version && Rscript ymlc/sch_k3.R out/r
       - name: "gitblob gate/channel.x in the R runtime"
         id: gitblob
         continue-on-error: true
-        run: Rscript gate/gitblob.R
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          Rscript gate/gitblob.R
       - name: "@elihu3tz"
         id: cachemf
         env:
           KEY: ymlc-${{ hashFiles('elihu3tz.ymlc/ymlc/**', 'elihu3tz.ymlc/ledger/**', 'elihu3tz.ymlc/.github/workflows/ymlc.yml') }}
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           echo "key=$KEY" >> "$GITHUB_OUTPUT"
           {
             echo ".WRITING: YMLC"
@@ -141,6 +167,7 @@ jobs:
       - name: pack as ymlc.pack (git packfile of the run tree)
         id: pack
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           P="$RUNNER_TEMP/pk"; git init -q "$P"; cp -a out/. "$P"/
           git -C "$P" add -A
           git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "ymlc ${GITHUB_SHA::7}"
@@ -150,6 +177,7 @@ jobs:
       - name: CHNK
         if: always()
         run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           echo "CHNK|step|root|${{ steps.root.outcome }}"
           echo "CHNK|step|gate|${{ steps.gate.outcome }}"
           echo "CHNK|step|ghcprobe|${{ steps.ghcprobe.outcome }}"
