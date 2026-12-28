@@ -5,10 +5,6 @@ CHNK|scratchpad|NOT(fuse)|identity|base/logic/divergence.json|F|13629c21bb059603
 CHNK|scratchpad|NOT(fuse)|identity|base/logic/logic.json|F|9b2c4a86b2b2bd5de173aec63049e86bd8de5797
 CHNK|scratchpad|NOT(fuse)|identity|bases-dark.png|F|3862dee19d5df8f2e3db2e1bd0fd04f26e681a1f
 CHNK|scratchpad|NOT(fuse)|identity|bases-light.png|F|200afc887952599f1168c72eab6ffdf1531dc3ef
-CHNK|scratchpad|NOT(fuse)|identity|foldo1/ElsRuntimeBridge.hs|F|e02fd2a1ebb98d93ff38b18319676c0b09baed5c
-CHNK|scratchpad|NOT(fuse)|identity|foldo1/Node.jl|F|06cd2efdd3b3fe8f34ad01cc053c09495eadfc24
-CHNK|scratchpad|NOT(fuse)|identity|foldo1/bridge.R|F|fe3ccf564e6ba15ea5a3501ae801cbfa87d8a45a
-CHNK|scratchpad|NOT(fuse)|identity|foldo1/els.env|F|136dcd3664abfc126f1fe3d2c75e669f0a68850b
 CHNK|scratchpad|NOT(fuse)|identity|ghc_install.log|F|7aca872c4ca35ff095f8cac0546f118463646c0c
 CHNK|scratchpad|NOT(fuse)|identity|machine/__pycache__/opaque_colab.cpython-313.pyc|F|1c39585622f04fb450a28b326f0c6891c171ca78
 CHNK|scratchpad|NOT(fuse)|identity|machine/machine.py|F|bdfed87ae01dfbd847bb3646287e1bd01ac996aa
