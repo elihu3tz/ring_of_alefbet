@@ -11,9 +11,11 @@ permissions:
   contents: read
 jobs:
   ymlc:
-    runs-on: els
+    runs-on: ubuntu-latest
+    environment: .els
     env:
-      ROOT: "@elihu3tz"
+      ELS_ENV: .els
+      ROOT: "$elihu3tz"
       NAMESPACE: elihu3tz
       NAMESPACE_URL: github.com/elihu3tz
     defaults:
