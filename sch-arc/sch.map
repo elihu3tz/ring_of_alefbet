@@ -1,0 +1,6 @@
+# sch.map: the SCH-K3 run as arcs (owner, Dec 28: "חבר בקשת לסגירה של המעגל", "קשת pi")
+# an arc is a half ring of length pi*n standing on two inodes
+@INODE id=isolated
+@INODE id=namespace
+@ARC id=run from=isolated to=namespace n=1
+@ARC id=back from=namespace to=isolated n=1
