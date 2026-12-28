@@ -1,0 +1,27 @@
+# els-plumbing-monitor: the plumbing hourly run log as console.log, connected to the els-telemetry monitor (OTLP logs + traces). Read-only.
+name: els-plumbing-monitor
+on:
+  push:
+    branches: [els/plumbing-monitor]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  console:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { ROOT: '@elihu3tz', ACTIVE_ENV: .els }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: log to console.log and OTLP
+        shell: bash
+        run: bash telemetry/plumbing-console.sh
+      - name: Upload telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: els-plumbing-monitor
+          path: out/
+          if-no-files-found: warn
