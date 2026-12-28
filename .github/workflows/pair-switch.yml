@@ -5,7 +5,7 @@ name: pair-switch
 on:
   push:
     branches: [claude/project-thread-3j3g1b]
-    paths: ["**/.gitignore", "**/.githistory", "**/*gitignore*", "**/*githistory*", "gate/pair*", ".github/workflows/pair-switch.yml"]
+    paths: ["**/.gitignore", "**/.githistory", "**/*gitignore*", "**/*githistory*", "gate/pair*", "gate/hf_terminal.py", ".github/workflows/pair-switch.yml"]
 permissions:
   contents: read
 jobs:

@@ -51,10 +51,12 @@ jobs:
           set +e +o pipefail; w="$RUNNER_TEMP/hf"; python3 -m venv "$w"; py="$w/bin/python"; c="$T/clipy-hf/hf_clipy.py"
           "$py" -m pip install -q huggingface_hub==2.8.0; echo "CHNK|exit|pip install huggingface_hub|$?"
           "$py" "$c" pack hf.clipy; echo "CHNK|exit|hf.clipy pack|$?"
+          "$w/bin/hf" version > /dev/null 2>&1      # the first call of a fresh install may add a one-time hint
           "$w/bin/hf" --help > direct.txt 2>&1; "$py" "$c" run hf.clipy --help > clipy.txt 2>&1; echo "CHNK|exit|hf.clipy --help|$?"
           s() { sha256sum < "$1" | cut -c1-8; }; m() { md5sum < "$1" | cut -c1-8; }
           eq() { cmp -s "$1" "$2" && echo '==' || echo '!='; }
           o=$(eq direct.txt clipy.txt); echo "CHNK|help|hf, hf.clipy|md5 $(m direct.txt)$o$(m clipy.txt)|sha2 $(s direct.txt)$o$(s clipy.txt)"
+          [ "$o" = "==" ] || diff direct.txt clipy.txt | head -6
           "$py" "$c" run hf.clipy download Elihu3tz/ring-of-alefbet ring/exam_results.csv --local-dir dl; rc=$?
           echo "CHNK|exit|hf.clipy download|$rc"
           o=$(eq dl/ring/exam_results.csv "$HF_OUT")

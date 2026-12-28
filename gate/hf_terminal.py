@@ -6,15 +6,17 @@ MCP = os.environ.get('HF_MCP', 'https://huggingface.co/mcp?gradio=none')   # "?l
 URI = 'hf://models/Elihu3tz/ring-of-alefbet/ring/exam_results.csv'
 SHA2 = 'aa157531c1c6691c37e959856e63e50419fc22c2637f458bfbbca66b6fe032b7'   # as published in that repo's README.md
 VERSION = '2025-06-18'
+SESSION = {}     # after initialize: the version the server chose, and its session id if it gave one
 
 def rpc(method, params=None, n=None):
     msg = {'jsonrpc': '2.0', 'method': method, 'params': params or {}}
     if n is not None: msg['id'] = n
     req = urllib.request.Request(MCP, json.dumps(msg).encode(), {'Content-Type': 'application/json',
-        'Accept': 'application/json, text/event-stream', 'MCP-Protocol-Version': VERSION, 'User-Agent': 'hf-terminal'})
+        'Accept': 'application/json, text/event-stream', 'User-Agent': 'hf-terminal', **SESSION})
     try:
-        with urllib.request.urlopen(req, timeout=60) as r: status, body = r.status, r.read().decode('utf-8')
-    except urllib.error.HTTPError as e: status, body = e.code, ''
+        with urllib.request.urlopen(req, timeout=60) as r: status, body = r.status, r.read().decode('utf-8'); sid = r.headers.get('Mcp-Session-Id')
+    except urllib.error.HTTPError as e:
+        print('CHNK|hf|mcp|%s|http=%s|%s' % (method, e.code, ' '.join(e.read(300).decode('utf-8', 'replace').split()))); return {}
     except Exception as e: status, body = 'transport:' + type(e).__name__, ''
     print('CHNK|hf|mcp|%s|http=%s' % (method, status))
     if n is None or not body.strip(): return {}
@@ -22,7 +24,12 @@ def rpc(method, params=None, n=None):
         body = [l[5:] for l in body.splitlines() if l.startswith('data:')][-1]
     d = json.loads(body)
     if 'error' in d: print('CHNK|hf|mcp|%s|error=%s' % (method, d['error'].get('message', '')[:120]))
-    return d.get('result') or {}
+    result = d.get('result') or {}
+    if method == 'initialize':
+        SESSION['MCP-Protocol-Version'] = result.get('protocolVersion', VERSION)
+        if sid: SESSION['Mcp-Session-Id'] = sid
+        print('CHNK|hf|mcp|server|%s|session=%s' % (SESSION['MCP-Protocol-Version'], 'yes' if sid else 'none'))
+    return result
 
 def content(result):
     """The file's text from an hf_fs answer."""
