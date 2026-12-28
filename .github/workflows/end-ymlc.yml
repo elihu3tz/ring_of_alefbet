@@ -1,0 +1,29 @@
+# END_YMLC with the text of gate/channel.x, environment .els only. Owner, 2026-12-28 21:07Z: "המשך".
+# Enters through the ymlc.pack shell (idles-fuses/ymlc.sh): root=@elihu3tz, cwd=elihu3tz.ymlc, env=.els.
+# One private target is left out of the list, so the gate blob is 60756cb0 and not 4e840fad.
+# Read-only: git ls-remote without credentials, no git writes, no secrets.
+name: END_YMLC
+on:
+  push:
+    branches: [claude/project-thread-rpz7x6]
+    paths: ["end-ymlc/**", ".github/workflows/end-ymlc.yml"]
+permissions:
+  contents: read
+jobs:
+  end-ymlc:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: src, persist-credentials: false }
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: bash -lc END_YMLC
+        run: |
+          sha256sum "$GITHUB_WORKSPACE/src/end-ymlc/END_YMLC.sh"
+          rc=0; bash -lc "$(cat "$GITHUB_WORKSPACE/src/end-ymlc/END_YMLC.sh")" || rc=$?
+          echo "CHNK|END_YMLC|exit=$rc"
+          exit $rc
