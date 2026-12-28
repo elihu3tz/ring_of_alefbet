@@ -1,0 +1,24 @@
+# FET.MOS - link contract (TOML), after ring-of-ma scripts/NodeRuntime/fet.mos
+schema = "ring-of-ma/fet-mos/1"
+id = "ELS-MARSHAL-FET-001"
+namespace = "elihu3tz"
+root = "@elihu3tz"
+physical_electronics = false
+
+[source]            # 0 mA
+name = "ubuntu"
+level = 0
+
+[drain]             # NOT(ubuntu) = $els, 1 mA
+name = ".els"
+level = 1
+
+[gate]
+type = "MOS-FET semantic gate"
+operation = "drain = NOT(source)"
+host = "Node.jl"
+runtime = "R"
+fallback = false
+
+[channel]
+b85 = "verify_and_encode_b85.py"

@@ -11,6 +11,7 @@ jobs:
     env:
       ROOT: "@elihu3tz"
       NAMESPACE: elihu3tz
+      ACTIVE_ENV: .els
       NAMESPACE_URL: "https://github.com/elihu3tz"
     defaults:
       run:
@@ -25,6 +26,9 @@ jobs:
       - name: ymlc.pack shell (els/idles-fuses)
         uses: actions/checkout@v4
         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
       - name: Verify gate hashes and run frame_handler
         id: gate
         run: |
@@ -49,7 +53,7 @@ jobs:
         run: |
           cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
           set +e
-          python3 verify_and_encode_b85.py
+          julia --startup-file=no fet/Node.jl fet
           status=$?
           echo "STATUS=$status"
           echo "status=$status" >> "$GITHUB_OUTPUT"
