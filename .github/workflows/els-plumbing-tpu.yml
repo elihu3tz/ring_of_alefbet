@@ -6,6 +6,7 @@ name: els-plumbing-tpu
 on:
   push:
     branches: [claude/project-thread-hbew0t]
+    paths: ["plumbing-tpu/**"]
 permissions:
   contents: read
 env:

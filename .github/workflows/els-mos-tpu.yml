@@ -1,0 +1,27 @@
+# els-mos-tpu: the mos of the namespace as a TPU system, one core per mos (mos-tpu/mos_tpu.py).
+# Bash on the namespace: cwd elihu3tz.ymlc, root @elihu3tz, environment .els. No checkout; read only.
+name: els-mos-tpu
+on:
+  push:
+    branches: [claude/project-thread-hbew0t]
+    paths: ["mos-tpu/**", ".github/workflows/els-mos-tpu.yml"]
+permissions:
+  contents: read
+jobs:
+  mos-tpu:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    env: { ROOT: "@elihu3tz", ELS: .els, NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: mount the mos on .els
+        run: |
+          mkdir -p elihu3tz.ymlc/mos-tpu; cd elihu3tz.ymlc
+          git init -q --bare .src.git; git --git-dir=.src.git fetch -q --depth=1 "$NS" "$GITHUB_SHA"
+          for f in mount.sh kernels.py mos_tpu.py; do git --git-dir=.src.git cat-file blob "$GITHUB_SHA:mos-tpu/$f" > "mos-tpu/$f"; done
+          bash mos-tpu/mount.sh "$NS"
+          python3 -m venv .v && .v/bin/pip install -q jax numpy
+      - name: run the mos as a TPU system
+        working-directory: elihu3tz.ymlc
+        run: rc=0; .v/bin/python mos-tpu/mos_tpu.py .els || rc=$?; echo "CHNK|mos-tpu|exit=$rc"; exit $rc
