@@ -1,0 +1,2772 @@
+{
+  "path": "tel:///א",
+  "record": "CHNK|msg|tel:///א|wake=07|to=א|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ב",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ג",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///א",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ב",
+  "record": "CHNK|msg|tel:///ב|wake=0F|to=ב|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ב",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ג",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ג",
+  "record": "CHNK|msg|tel:///ג|wake=17|to=ג|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ג",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ג",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ד",
+  "record": "CHNK|msg|tel:///ד|wake=1F|to=ד|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ד",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ה",
+  "record": "CHNK|msg|tel:///ה|wake=27|to=ה|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ה",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ו",
+  "record": "CHNK|msg|tel:///ו|wake=2F|to=ו|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ו",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ז",
+  "record": "CHNK|msg|tel:///ז|wake=37|to=ז|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ז",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ח",
+  "record": "CHNK|msg|tel:///ח|wake=3F|to=ח|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ח",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ט",
+  "record": "CHNK|msg|tel:///ט|wake=47|to=ט|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ט",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///י",
+  "record": "CHNK|msg|tel:///י|wake=4F|to=י|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///י",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///כ",
+  "record": "CHNK|msg|tel:///כ|wake=57|to=כ|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///כ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ל",
+  "record": "CHNK|msg|tel:///ל|wake=5F|to=ל|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ל",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///מ",
+  "record": "CHNK|msg|tel:///מ|wake=67|to=מ|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///מ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///נ",
+  "record": "CHNK|msg|tel:///נ|wake=6F|to=נ|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///נ",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ס",
+  "record": "CHNK|msg|tel:///ס|wake=77|to=ס|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ס",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ע",
+  "record": "CHNK|msg|tel:///ע|wake=7F|to=ע|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ע",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///פ",
+  "record": "CHNK|msg|tel:///פ|wake=87|to=פ|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///פ",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///צ",
+  "record": "CHNK|msg|tel:///צ|wake=8F|to=צ|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///צ",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ק",
+  "record": "CHNK|msg|tel:///ק|wake=97|to=ק|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ק",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ר",
+  "record": "CHNK|msg|tel:///ר|wake=9F|to=ר|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ר",
+      "directed": false
+    },
+    {
+      "from": "tel:///ר",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ר",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ש",
+  "record": "CHNK|msg|tel:///ש|wake=A7|to=ש|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ר",
+      "to": "tel:///ש",
+      "directed": false
+    },
+    {
+      "from": "tel:///ש",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}
+{
+  "path": "tel:///ת",
+  "record": "CHNK|msg|tel:///ת|wake=AF|to=ת|payload=sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9|dispatch=T|execution=NOT_EXECUTED|dialed=F",
+  "payload": "sha1:51e809952f3d6b480d32a2d3e714232c0c9062d9",
+  "entry": "main.x",
+  "edges": [
+    {
+      "from": "tel:///א",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ב",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ג",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ד",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ה",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ו",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ז",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ח",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ט",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///י",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///כ",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ל",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///מ",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///נ",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ס",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ע",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///פ",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///צ",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ק",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ר",
+      "to": "tel:///ת",
+      "directed": false
+    },
+    {
+      "from": "tel:///ש",
+      "to": "tel:///ת",
+      "directed": false
+    }
+  ],
+  "pipeline": [
+    "main.x",
+    "main.jl",
+    "biological_computer.jl:execute",
+    "biological_computer.jl:nuclearLevel",
+    "biological_computer.jl:projectToBlochSphere",
+    "biological_computer.jl:chromatinLevel",
+    "biological_computer.jl:projectToTorus",
+    "biological_computer.jl:dnaLevel",
+    "biological_computer.jl:proteinLevel",
+    "memory_database.jl:saveComputation"
+  ],
+  "schema": "database_schema.sql"
+}

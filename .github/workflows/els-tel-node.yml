@@ -1,0 +1,29 @@
+# els-tel-node.yml: main.x bound to the existing Node.jl (ma/main, as in plumbing-hourly.yml), root elihu3tz.
+name: els tel-node
+on:
+  push:
+    branches: [els/tel-node]
+permissions:
+  contents: read
+jobs:
+  tel-node:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 30
+    env:
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tel-node }
+      - uses: actions/checkout@v4
+        with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - name: R library and Julia packages of Node.jl
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: tel-node
+        run: NODEJL="$GITHUB_WORKSPACE/node" bash tel-node/run.sh
