@@ -1,0 +1,88 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sch-k3.els.console"
+            }
+          },
+          {
+            "key": "github.repository",
+            "value": {
+              "stringValue": "elihu3tz/ring_of_alefbet"
+            }
+          },
+          {
+            "key": "github.run_id",
+            "value": {
+              "stringValue": "52376492692"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "sch-k3.log2console",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3",
+              "name": "els.job.mount",
+              "kind": 1,
+              "startTimeUnixNano": "1798488840633202600",
+              "endTimeUnixNano": "1798488889235280000",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "chnk.lines",
+                  "value": {
+                    "intValue": "37"
+                  }
+                },
+                {
+                  "key": "chnk.last",
+                  "value": {
+                    "stringValue": "CHNK|pyaml-mount|exit=0"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53",
+              "name": "els.job.sch-k3",
+              "kind": 1,
+              "startTimeUnixNano": "1798488799941891800",
+              "endTimeUnixNano": "1798488826378011300",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "chnk.lines",
+                  "value": {
+                    "intValue": "9"
+                  }
+                },
+                {
+                  "key": "chnk.last",
+                  "value": {
+                    "stringValue": "CHNK|feedback|exit=0"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

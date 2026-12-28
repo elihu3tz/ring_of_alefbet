@@ -1,0 +1,452 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sch-k3.els.console"
+            }
+          },
+          {
+            "key": "github.repository",
+            "value": {
+              "stringValue": "elihu3tz/ring_of_alefbet"
+            }
+          },
+          {
+            "key": "github.run_id",
+            "value": {
+              "stringValue": "52376492692"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "sch-k3.log2console",
+            "version": "1"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1798488840633202600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|switch|surface|root=elihu3tz|ceca42e"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888644426600",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring-map|444|git_exit=124"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888644497800",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring_of_alefbet|444|git_exit=124"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888644543000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|channel.x|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888647898100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|switch|dive|.els/ymlc/pyaml"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888670124800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml|blob|bytes=2467|sha2=f5c2715166c677b1242d9f8457e978f58fc2dd83482a4ed648d4a96d4b6ea8e5"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888670202100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml|namespace|http://github.com/elihu3tz.ymlc(els)|comment=b''"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888670242100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml|member|gates.sh"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888670270700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml|member|solution.txt"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888670303000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml|filter|ymlc,.asdk,.yml|members=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888678039500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|mount|pyaml|run.py|exit=0|files=2"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888917243800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|mount|pyaml|gates.sh solve|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888918211700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|ל|gram|solve|all|T"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488888919713000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|switch|surface|root=elihu3tz|ceca42e"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889183428500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|mount|sch-k3|ymlc/sch_k3.R|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232153600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|pyaml/solution.txt|md5|a80cb76e1d2460b81227b690cde33788==a80cb76e1d2460b81227b690cde33788"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232294100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|pyaml/solution.txt|sha2|3fe84f02ca2f87386ef76cb8f202b8803e0d7752de5535d0238f4b84c275f757==3fe84f02ca2f87386ef76cb8f202b8803e0d7752de5535d0238f4b84c275f757"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232411300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/H4.u8|md5|e90b8a4c50745c160c54f60d82e75131==e90b8a4c50745c160c54f60d82e75131"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232492000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/H4.u8|sha2|1e08a319801c10fc2a9072ba2608746479e1df3d09a857cd22012de8d1b52107==1e08a319801c10fc2a9072ba2608746479e1df3d09a857cd22012de8d1b52107"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232567100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/NOT-STATE.u8|md5|b023f91919fa96a4bfeb67a01bc7e185==b023f91919fa96a4bfeb67a01bc7e185"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232656600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/NOT-STATE.u8|sha2|e9366a248d0589c2cfae9d86851ef3b8fa6658f68a1a20e568df92ac3d7240b6==e9366a248d0589c2cfae9d86851ef3b8fa6658f68a1a20e568df92ac3d7240b6"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232740500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/SCH-K3.circuit.u8|md5|32d14e8e0ccba61173bc5ec88f8907a9==32d14e8e0ccba61173bc5ec88f8907a9"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232827500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/SCH-K3.circuit.u8|sha2|12fd79931fa0acc10d0cd213ee0dbfe857d3b5ff0219d11cbe65a0aa2afc3ce8==12fd79931fa0acc10d0cd213ee0dbfe857d3b5ff0219d11cbe65a0aa2afc3ce8"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232907700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/SCH-RUN.u8|md5|580b1039ec058cefc8f8740b64456ff7==580b1039ec058cefc8f8740b64456ff7"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889232987700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|sch-k3/SCH-RUN.u8|sha2|b7c90b09592ba7e59d3d9f95f78875c46ff3bcbb776566a1f37d5b9381726260==b7c90b09592ba7e59d3d9f95f78875c46ff3bcbb776566a1f37d5b9381726260"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889233047800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "--- assert, end to start"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234630100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/SCH-RUN.u8|sha2|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234685600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/SCH-RUN.u8|md5|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234852900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/SCH-K3.circuit.u8|sha2|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234899400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/SCH-K3.circuit.u8|md5|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234953400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/NOT-STATE.u8|sha2|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889234997900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/NOT-STATE.u8|md5|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889235123600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/H4.u8|sha2|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889235169700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|sch-k3/H4.u8|md5|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889235205200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|pyaml/solution.txt|sha2|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889235247800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|pyaml/solution.txt|md5|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488889235280000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|pyaml-mount|exit=0"
+              },
+              "traceId": "81132c1e474f7dc30417d8e670027246",
+              "spanId": "81132c1e474f7dc3"
+            },
+            {
+              "timeUnixNano": "1798488799941891800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|root|@elihu3tz|env=.els|ceca42e"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488824916336700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|run|sch-k3/run-all.sh|exit=0"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826353572100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|run|sch-k3/core.jl|exit=0"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826373585900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|k3.txt|md5|6b95af3774b2b1d5fbfb630e9d3a3372==6b95af3774b2b1d5fbfb630e9d3a3372"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826373755700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|k3.txt|sha2|8d2e1d38401dc86528b70d362e13ee2f436b2c23c540aeafdd7e46e3e7f00f1c==8d2e1d38401dc86528b70d362e13ee2f436b2c23c540aeafdd7e46e3e7f00f1c"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826373908000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "--- assert, end to start"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826377268300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|k3.txt|sha2|exit=0"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826377330200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|k3.txt|md5|exit=0"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            },
+            {
+              "timeUnixNano": "1798488826378011300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|exit=0"
+              },
+              "traceId": "b04476079bb06d53df99407ca10230b7",
+              "spanId": "b04476079bb06d53"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
