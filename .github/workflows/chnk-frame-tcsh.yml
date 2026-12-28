@@ -1,21 +1,33 @@
 # chnk-frame-tcsh — runs the owner's tcsh/chnk-frame.tcsh unchanged with `tcsh -f`.
-# Owner 2026-12-23: "הרץ כעת על .els בהרצת #!/bin/tcsh -f". Runner: els. Read-only: no git writes.
-# The script only sets variables; its output is its exit code.
+# Owner 2026-12-23: "הרץ כעת על .els בהרצת #!/bin/tcsh -f".
+# Owner 2026-12-28: "אז חבר אותו לשעון הרץ" / "חבר בין שניהם על סביבת $els והם שישארו ubuntu":
+# fires after each run of both clocks (plumbing hourly, ring clock), in environment .els on ubuntu-latest, as the clocks run.
+# The clocks' own files are unchanged. Read-only: no git writes. The script only sets variables; its output is its exit code.
 name: chnk-frame-tcsh
 on:
+  workflow_run:
+    workflows: ["plumbing hourly", "ring clock · fire the pulse"]
+    types: [completed]
   push:
     branches: [chunkic]
     paths: ["tcsh/chnk-frame.tcsh", ".github/workflows/chnk-frame-tcsh.yml"]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: chnk-frame-tcsh
+  cancel-in-progress: false
 jobs:
   chnk-frame-tcsh:
-    runs-on: els
+    runs-on: ubuntu-latest
+    environment: .els
     timeout-minutes: 10
     env:
       ROOT: "@elihu3tz"
       NAMESPACE: elihu3tz
+      ACTIVE_ENV: .els
+      CLOCK: ${{ github.event.workflow_run.name || github.event_name }}
+      CLOCK_RUN: ${{ github.event.workflow_run.id || github.run_id }}
     defaults:
       run:
         working-directory: elihu3tz.ymlc
@@ -23,13 +35,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: elihu3tz.ymlc
-      - name: root / cwd / runner
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends tcsh > /dev/null
+        working-directory: .
+      - name: root / cwd / clock
         run: |
           echo "CHNK|root|$ROOT"
+          echo "CHNK|env|$ACTIVE_ENV"
           echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|clock|$CLOCK|$CLOCK_RUN"
           echo "CHNK|runner|$RUNNER_NAME|$RUNNER_OS|$RUNNER_ARCH"
-          echo "CHNK|tcsh|$(command -v tcsh || echo F)"
-          sha256sum tcsh/chnk-frame.tcsh
+          echo "CHNK|tcsh|$(command -v tcsh)"
+          echo "CHNK|script|$(md5sum tcsh/chnk-frame.tcsh | cut -d' ' -f1)|$(sha256sum tcsh/chnk-frame.tcsh | cut -d' ' -f1)"
       - name: tcsh -f tcsh/chnk-frame.tcsh
         shell: bash
         run: |
@@ -37,4 +54,5 @@ jobs:
           tcsh -f tcsh/chnk-frame.tcsh
           rc=$?
           echo "CHNK|exit|$rc"
+          echo "CHNK|exit|$rc|$CLOCK|$CLOCK_RUN" >> "$GITHUB_STEP_SUMMARY"
           exit $rc
