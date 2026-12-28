@@ -31,6 +31,10 @@ jobs:
         with: { path: elihu3tz.ymlc, persist-credentials: false }
       - uses: julia-actions/setup-julia@v2
         with: { version: "1.11" }
+      - name: Zig 0.14.1
+        run: |
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
       - name: sch-k3/run-all.sh and core.jl
         run: |
           set +e
