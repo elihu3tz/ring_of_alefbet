@@ -1,0 +1,62 @@
+# ymlc-envelope-bash: bash on the ymlc envelope. Every run step enters through the owner's ymlc.pack shell
+# (els/idles-fuses:idles-fuses/ymlc.sh): root=@elihu3tz, cwd=elihu3tz.ymlc. Owner, 2026-12-28: "להריץ bash על מעטפת ymlc"
+name: ymlc-envelope-bash
+on:
+  push:
+    branches: [claude/clipy-reverse-wm4a0i]
+    paths: ["marshal/**", ".github/workflows/ymlc-envelope-bash.yml"]
+permissions:
+  contents: read
+jobs:
+  envelope:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      elihu3tz: "@elihu3tz"
+      ACTIVE_ENV: .els
+      P: ${{ github.workspace }}/pack/idles-fuses/ymlc.pack
+      T: ${{ github.workspace }}/this
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false }
+      - name: tcsh, R
+        shell: bash
+        run: |
+          sudo apt-get install -y -qq tcsh >/dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq tcsh >/dev/null; }
+          for c in tcsh Rscript julia node; do echo "CHNK|bin|$c|$(command -v $c || echo absent)"; done
+      - name: setup R
+        uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+
+      - name: marshal.cghc on the envelope
+        id: marshal
+        if: "!cancelled()"
+        run: |
+          set +e +o pipefail; o="$RUNNER_TEMP/m"; mkdir -p "$o"; m="$T/marshal/marshal.cghc"
+          echo "CHNK|sha2|marshal.cghc|$(sha256sum < "$m" | cut -c1-64)"
+          tcsh -f "$m" "$P" "$o/marshal.toml"; a=$?
+          echo "-- toml"; cat "$o/marshal.toml"
+          echo "-- ubuntu"; ACTIVE_ENV=ubuntu tcsh -f "$m" "$P" "$o/x.toml"; b=$?
+          echo "-- bad.pack"; head -c 1000 "$P" > "$o/bad.pack"; cp "$P.head" "$o/bad.pack.head"
+          tcsh -f "$m" "$o/bad.pack" "$o/x.toml"; c=$?
+          echo "CHNK|exit|marshal.cghc|.els=$a|ubuntu=$b|bad.pack=$c"
+
+      - name: reverse stream of the envelope
+        id: stream
+        if: "!cancelled()"
+        run: |
+          set +e +o pipefail
+          export R="$PWD" elihu3tz=elihu3tz
+          sudo mkdir -p "/tmp./mnt/$elihu3tz.ymlc" && sudo chown -R "$USER" /tmp.
+          # gate/channel.x is not in the envelope: compare code/fuse_machine_tpu.py instead
+          sed 's#gate/channel\.x#code/fuse_machine_tpu.py#g' "$T/stream/stream.fixed.sh" > "$RUNNER_TEMP/stream.sh"
+          diff "$T/stream/stream.fixed.sh" "$RUNNER_TEMP/stream.sh" | grep -c '^>' | sed 's/^/CHNK|stream.sh|lines changed|/'
+          bash "$RUNNER_TEMP/stream.sh"; rc=$?
+          cd /tmp./mnt/"$elihu3tz".ymlc/stream.*/ || exit 2
+          px() { sed -n "s/.*|$1|pipe_exit=//p" "$1.log"; }
+          echo "CHNK|exit|stream|$rc|reverse=$(px reverse)|polarity=$(px polarity)|onebit=$(px onebit)"

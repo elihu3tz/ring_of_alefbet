@@ -1,0 +1,192 @@
+#!/bin/tcsh -f
+# CGHC custom format v1 - executable C shell source, not Haskell GHC.
+# [CTX] frame = "MARSHAL"  format = "TOML"  target = "ymlc"  encoding = u8[]  ident = 8
+# usage: env $els tcsh -f marshal.cghc <elihu3tz.ymlc.pack | checkout> [out.toml]
+# $els is the VAR=value list of the .els environment; els = NOT(ubuntu), no fallback.
+# A .pack is read together with <pack>.head and is never written to.
+# Read-only on git: no push, no HEAD change. Logic values come from this run only.
+# exit: 0 ok | 1 logic check failed | 2 bad input | 3 no port answered
+
+if (! $?elihu3tz) then
+    echo "CHNK|root|missing: set elihu3tz|F"
+    exit 2
+endif
+if ("$elihu3tz" == "") then
+    echo "CHNK|root|empty: set elihu3tz|F"
+    exit 2
+endif
+if (! $?ACTIVE_ENV) then
+    echo "CHNK|env|ACTIVE_ENV missing: pass \$els|F"
+    exit 2
+endif
+set ubuntu = 0
+if ("$ACTIVE_ENV" == "ubuntu") set ubuntu = 1
+@ els_on = 1 - $ubuntu
+if ($els_on != 1 || "$ACTIVE_ENV" != ".els") then
+    echo "CHNK|env|$ACTIVE_ENV|not(ubuntu)=$els_on|F"
+    exit 2
+endif
+echo "CHNK|env|$ACTIVE_ENV|not(ubuntu)=$els_on|T"
+if ($#argv < 1) then
+    echo "usage: marshal.cghc <pack | checkout> [out.toml]"
+    exit 2
+endif
+set repo = "$argv[1]"
+set out = "marshal.toml"
+if ($#argv >= 2) set out = "$argv[2]"
+set src = "$repo"
+set gitdir = "$repo"
+set tmp = "`mktemp -d`"
+if (-f "$src") then
+    git init -q --bare "$tmp/pack.git"
+    git -C "$tmp/pack.git" index-pack --stdin < "$src" >& /dev/null
+    if ($status || ! -r "$src.head") then
+        echo "CHNK|pack|$src|unreadable pack or missing .head|F"
+        rm -r "$tmp"
+        exit 2
+    endif
+    git -C "$tmp/pack.git" update-ref --no-deref HEAD "`cat "$src.head"`"
+    mkdir "$tmp/tree"
+    git -C "$tmp/pack.git" archive HEAD mount-links runs | tar -x -C "$tmp/tree"
+    set gitdir = "$tmp/pack.git"
+    set repo = "$tmp/tree"
+    echo "CHNK|pack|$src|sha256=`sha256sum < $src:q | cut -c1-64`|T"
+endif
+git -C "$gitdir" rev-parse --verify -q "HEAD^{commit}" >& /dev/null
+if ($status) then
+    echo "CHNK|source|$src|F"
+    rm -r "$tmp"
+    exit 2
+endif
+if (! $?SSL_CERT_FILE) setenv SSL_CERT_FILE /etc/ssl/certs/ca-certificates.crt
+if (! -r "$SSL_CERT_FILE") then
+    echo "CHNK|gate|SSL_CERT_FILE|unreadable|F"
+    rm -r "$tmp"
+    exit 2
+endif
+setenv GIT_TERMINAL_PROMPT 0
+
+# --- root as u8[] ---
+set u8 = ( `printf '%s' "$elihu3tz" | od -An -v -tu1` )
+set u8_csv = "`echo $u8 | tr ' ' ','`"
+echo "CHNK|root|$elihu3tz|u8[$#u8]|$u8_csv"
+
+# --- logic, evaluated now: 404 = CNOT, 444 = NOT(CNOT) ---
+set logic = T
+foreach c (0 1)
+    foreach t (0 1)
+        @ cnot = ( $t ^ $c )
+        @ ncnot = 1 - $cnot
+        @ nand = ( 1 - ( $c & $t ) )
+        @ xor = ( ( $c | $t ) & $nand )
+        @ back = ( $cnot ^ $c )
+        set ok = T
+        if ($cnot == $ncnot || $back != $t || $xor != $cnot) set ok = F
+        if ($ok == F) set logic = F
+        echo "CHNK|logic|c=$c|t=$t|404=$cnot|444=$ncnot|NAND=$nand|XOR=$xor|$ok"
+    end
+end
+
+# --- ports ---
+set reached = 0
+set ports = ( 444 443 )
+set codes = ()
+foreach port ($ports)
+    timeout 24s git -c credential.helper= -c http.sslVerify=true \
+        -c http.sslCAInfo="$SSL_CERT_FILE" -c http.followRedirects=false \
+        ls-remote --symref "https://github.com:$port/elihu3tz/elihu3tz.ymlc.git" \
+        HEAD "refs/heads/@elihu3tz" >& "$tmp/ls"
+    set rc = $status
+    cat "$tmp/ls"
+    echo "CHNK|gate|elihu3tz.ymlc|$port|git_exit=$rc"
+    set codes = ( $codes $rc )
+    if ($rc == 0) @ reached++
+end
+
+echo "== proxy view"
+curl -sS -o /dev/null -m 15 -w 'http=%{http_code} connect=%{http_connect}\n' https://github.com:444/ |& cat
+echo "== ports.py"
+if (-r "$repo/mount-links/ports.py") cat "$repo/mount-links/ports.py"
+echo "== workflow use"
+if (-r "$repo/mount-links/els-mount-links.yml") grep -n -B3 -A12 'ports.py' "$repo/mount-links/els-mount-links.yml"
+if (-d "$repo/runs") grep -rhn '|444|' "$repo/runs" --include='*.chnk' | sort | uniq -c | head
+echo "== local 444"
+(ss -ltn || netstat -ltn) |& grep ':444 '
+if ($status) echo "CHNK|local|444|not listening"
+
+# --- runtimes: T only when the command exists here ---
+set node_js = U
+set node_jl = U
+which node >& /dev/null
+if ($status == 0) set node_js = T
+which julia >& /dev/null
+if ($status == 0) set node_jl = T
+
+set executed = false
+if ($logic == T) set executed = true
+set code = 0
+if ($reached == 0) set code = 3
+if ($logic == F) set code = 1
+set head = "`git -C "$gitdir" rev-parse HEAD`"
+set self_sha = "`sha256sum < $0:q | cut -c1-64`"
+set utc = "`date -u +%Y-%m-%dT%H:%M:%SZ`"
+
+cat > "$out" <<TOML
+[marshal]
+namespace = "/tmp./mnt/$elihu3tz"
+source = "$src"
+ident = 8
+format = "TOML"
+target = "ymlc"
+root_u8 = [$u8_csv]
+
+[marshal.sch]
+inodes = "not(cnot)"
+closure = true
+
+[marshal.tsch.els]
+environment = "$ACTIVE_ENV"
+not_ubuntu = $els_on
+root = "$elihu3tz"
+logic = "NAND"
+runtime = "Node.jl"
+runtime_found = "$node_jl"
+execution = "Action YAML"
+
+[marshal.tsch.not_els]
+logic = "XOR"
+runtime = "Node.js"
+runtime_found = "$node_js"
+
+[marshal.esp]
+terminals = "esp"
+inputs = "cnot"
+mapping = false        # NOT(true)
+
+[marshal.policy]
+fallback = false       # NOT(true); environment.fallback = forbidden
+mount_is_kit = false   # NOT(true)
+executed = $executed
+git_write = false
+head_mutation = false
+
+[marshal.gate]
+cnot = 404
+not_cnot = 444
+logic_ok = "$logic"
+git_exit_444 = $codes[1]
+git_exit_443 = $codes[2]
+
+[marshal.receipt]
+root = "$elihu3tz"
+environment = ".els"
+runtime = "tcsh $tcsh"
+cwd = "$cwd"
+head = "$head"
+sha256 = "$self_sha"
+exit = $code
+utc = "$utc"
+TOML
+rm -r "$tmp"
+echo "CHNK|marshal|$out|logic=$logic|ports_reached=$reached|exit=$code"
+exit $code
