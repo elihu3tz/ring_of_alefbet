@@ -4,6 +4,7 @@ name: ymlc-clipy
 on:
   push:
     branches: [claude/clipy-reverse-wm4a0i]
+    paths: ["clipy-reverse/**"]
 
 permissions:
   contents: read

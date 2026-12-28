@@ -1,0 +1,63 @@
+# stream-els: the marshal stream, bits of the @elihu3tz pack .els -> ubuntu, environment .els
+name: stream-els
+
+on:
+  push:
+    branches: [claude/clipy-reverse-wm4a0i]
+    paths: ["stream/**", ".github/workflows/stream-els.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    env:
+      ROOT: "$elihu3tz"
+      NAMESPACE: "@elihu3tz"
+      elihu3tz: elihu3tz
+      R: ${{ github.workspace }}/elihu3tz.ymlc/root
+      S: ${{ github.workspace }}/elihu3tz.ymlc/this/stream
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "@elihu3tz", path: elihu3tz.ymlc/root, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc/this, persist-credentials: false }
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+      - name: root / marshal
+        run: |
+          sudo mkdir -p "/tmp./mnt/$elihu3tz.ymlc" && sudo chown -R "$USER" /tmp.
+          echo "CHNK|root|$ROOT|$NAMESPACE"
+          echo "CHNK|SP|/tmp./mnt/$elihu3tz.ymlc"
+          python3 -c "import tomllib,os; d=tomllib.load(open(os.environ['S']+'/marshal.toml','rb'))['marshal']; [print(f'CHNK|marshal.{t}|{k}|{v}') for t in d for k,v in d[t].items()]"
+          for c in nvcc gcc g++ Rscript python3; do echo "CHNK|bin|$c|$(command -v $c || echo absent)"; done
+          (cd "$S" && sha256sum *) | sed 's/^/CHNK|sha2|/'
+
+      - name: as sent
+        id: sent
+        if: "!cancelled()"
+        continue-on-error: true
+        run: |
+          set +e
+          bash "$S/stream.sh"; rc=$?
+          for f in /tmp./mnt/"$elihu3tz".ymlc/stream.*/*.log; do echo "## as sent $(basename "$f")"; cat "$f"; done
+          rm -rf /tmp./mnt/"$elihu3tz".ymlc/stream.*
+          echo "CHNK|exit|stream.sh as sent|$rc"; exit $rc
+
+      - name: corrected (diff printed first)
+        id: fixed
+        if: "!cancelled()"
+        run: |
+          set +e
+          diff "$S/stream.sh" "$S/stream.fixed.sh"
+          bash "$S/stream.fixed.sh"; rc=$?
+          cd /tmp./mnt/"$elihu3tz".ymlc/stream.*/ || exit 2
+          px() { sed -n "s/.*|$1|pipe_exit=//p" "$1.log"; }
+          echo "CHNK|exit|stream.fixed.sh|$rc|reverse=$(px reverse)|polarity=$(px polarity)|onebit=$(px onebit)"
+          [ $rc -eq 0 ] && [ "$(px reverse)" = 0 ] && [ "$(px polarity)" != 0 ] && [ "$(px onebit)" != 0 ] || exit 125

@@ -1,0 +1,15 @@
+[marshal.esp]
+ident = 8
+terminals = 8
+inodes = 6
+nodes = ["Node.js", "Node.jl"]
+encoding = "u8[]"
+mapping = "NOT(true)"
+
+[marshal.gnu]
+provider = "NVIDIA"
+compiler = "nvcc"
+host_compilers = ["gcc", "g++"]
+target = ".els"
+compatibility = "T"
+binding = "U"
