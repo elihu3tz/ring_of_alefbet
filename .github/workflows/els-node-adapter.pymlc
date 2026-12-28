@@ -45,3 +45,8 @@ jobs:
           rc=0; python3 -I node-adapter/links/link_ends.py .els || rc=$?
           echo "CHNK|links|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
           exit $rc
+      - name: channels.pymlc, the system bound to its channels and the bridge
+        run: |
+          rc=0; python3 -I node-adapter/channels/bind.py || rc=$?
+          echo "CHNK|bind|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
