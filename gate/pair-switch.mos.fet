@@ -1,6 +1,8 @@
-* pair-switch.cmos.fet: the .gitignore/.githistory pair as one CMOS switch, written by hand, transistor by transistor.
+* pair-switch.mos.fet: the fet between .gitignore and .githistory. Connected as mos (gate/pair_switch.py: LEFT mos fet mos RIGHT),
+* operated as cmos: written by hand, transistor by transistor.
 * Owner, 2026-12-28T23:34:38Z: "חבר בmos.fet את המרווח הפתוח"; 23:34:54Z: "נסה אולי cmos.fet";
 * 23:35:23Z: "רגע.. הפוך ידנית לcmos לפני הרצה גם אם יש התנגשות"
+* 23:37:51Z: "חשוב שתחבר כmos ותפעיל כcmos בכל מקרה"
 * The open gap is state (g,r)=11: the log of 38 runs never showed it. No position is written here; the circuit gives it.
 * His parts: models, 1.8V, W/L and NAND2 from sch-k3-24-gates.mos.fet; the buffer of two NOT gates from node.nand.nc,
 *   where "o1 / IDENT=2 / REPOSITORY" is a BUFFER_GATE. "ident == 2 <=> matched by a rule": ident 2 is g.

@@ -22,7 +22,7 @@ jobs:
     defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
     steps:
       - uses: actions/checkout@v4
-        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nplumbing\nclipy-hf\nymlc\nledger" }
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nplumbing\nclipy-hf\nymlc\nledger\nmount-clock" }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
@@ -43,7 +43,7 @@ jobs:
         run: |
           cd "$T"; rc=0
           for e in .els ubuntu; do
-            ACTIVE_ENV=$e python3 -I gate/pair_switch.py gate/pair-switch.cmos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger \
+            ACTIVE_ENV=$e python3 -I gate/pair_switch.py gate/pair-switch.mos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger \
               "https://github.com/$GITHUB_REPOSITORY.git" "$HF_OUT" || rc=$?
           done
           exit $rc

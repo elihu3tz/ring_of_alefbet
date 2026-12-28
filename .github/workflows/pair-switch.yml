@@ -19,7 +19,7 @@ jobs:
     defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
     steps:
       - uses: actions/checkout@v4
-        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger" }
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger\nmount-clock" }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
@@ -29,5 +29,5 @@ jobs:
         run: |
           cd "$T"; set +e; csv="$RUNNER_TEMP/exam_results.csv"
           python3 -I gate/hf_terminal.py gate/frame.asm "$csv"; h=$?
-          python3 -I gate/pair_switch.py gate/pair-switch.cmos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
+          python3 -I gate/pair_switch.py gate/pair-switch.mos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
           echo "CHNK|pair-switch|hf=$h|switch=$s"; exit $((h | s))
