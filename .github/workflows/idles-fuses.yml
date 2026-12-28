@@ -71,6 +71,21 @@ jobs:
         run: |
           rc=0; timeout 120 python3 code/jax_ring.py tpu || rc=$?
           echo "CHNK|ring|jax|TPU|exit=$rc"
+  r:
+    name: idles in the R runtime
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      IDLES: ${{ github.workspace }}/idles-fuses
+      GITHISTORY: ${{ github.workspace }}/idles-fuses/hub/githistory.gitblob
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: command -v Rscript >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core > /dev/null; }
+      - name: idles.R in the ymlc.pack shell
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: Rscript --vanilla "$IDLES/idles.R"
   hub:
     name: ring of the idles through Node.jl and $rest
     runs-on: ubuntu-latest
