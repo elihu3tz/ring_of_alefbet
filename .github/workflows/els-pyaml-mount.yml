@@ -1,0 +1,40 @@
+# els-pyaml-mount: owner 2026-12-28 22:08 "Mount Pyaml on ymlc though channel.x and sch-k3". Read-only, no secrets.
+name: els-pyaml-mount
+on:
+  push:
+    branches: [els/pyaml-mount]
+permissions:
+  contents: read
+env:
+  ROOT: "@elihu3tz"
+  ACTIVE_ENV: .els
+jobs:
+  mount:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: r-lib/actions/setup-r@v2
+        with: { r-version: "4.4" }
+      - name: mount PYAML on ymlc through channel.x and sch-k3
+        shell: bash
+        run: bash pyaml-zip/mount.sh
+  sch-k3:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    defaults: { run: { shell: bash, working-directory: elihu3tz.ymlc } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: elihu3tz.ymlc, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - name: sch-k3/run-all.sh and core.jl
+        run: |
+          set +e
+          echo "CHNK|root|$ROOT|env=$ACTIVE_ENV|$(git rev-parse --short HEAD)"
+          bash sch-k3/run-all.sh; rc=$?; echo "CHNK|run|sch-k3/run-all.sh|exit=$rc"
+          julia sch-k3/core.jl launcher/FRAME.jl sch-k3/out/k3.txt; jc=$?; echo "CHNK|run|sch-k3/core.jl|exit=$jc"
+          bash els-sch/feedback.sh sch-k3/out k3.txt
