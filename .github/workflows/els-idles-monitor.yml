@@ -18,9 +18,10 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: 2fbf8d70cab97ab258bc4552b3627f7891e803a9, path: idles, persist-credentials: false, sparse-checkout: idles-fuses }
       - name: the fires on the monitor, then the match
-        shell: bash
+        # Owner, 2026-12-29T13:30:42Z: "הרץ על ymlc בbash". The shell line is the one of ymlc.yml on @elihu3tz.
+        shell: '/bin/bash -lc "bash idles/idles-fuses/ymlc.sh {0}"'
         env: { IDLES: "${{ github.workspace }}/idles/idles-fuses" }
-        run: bash telemetry/idles-console.sh
+        run: bash "$GITHUB_WORKSPACE/telemetry/idles-console.sh"
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: els-idles-monitor, path: out/, if-no-files-found: warn }
