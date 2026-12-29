@@ -4,7 +4,7 @@
 As handshake/chnk-handshake.mlc and fromExit in sch-k3/in/sch_k3.py have it: 0 the law holds, 125 it breaks, any other value is not decided.
 Where a log has a word and not a number, the number is this reader's: T or a==a is 0, F or a==b is 125, U is 2, command not found is 127 (the shell's).
 A step's exit=0 does not cover a returned above it. Owner, 2026-12-29: "שיטת קריאת הexit השתנתה, תתעדכן"; "אני מעדיף שזה יסודר בטריגר בגיטהאב".
-Usage: exit_read.py <dir with run.json, jobs.json, <job id>.log> [summary file]. Exit: 0 read, 2 nothing to read. What was read never changes it."""
+Usage: exit_read.py <dir with run.json, jobs.json, <job id>.log> [summary file]. Exit: 0 every log was read, 2 a log was not. What was read never changes it."""
 import json, re, sys
 from pathlib import Path
 WORD = {"T": 0, "F": 125, "U": 2}
@@ -44,7 +44,8 @@ def main(d, summary=None):
     rows, seen, logs = [], set(), 0
     for j in jobs:
         f = d / ("%d.log" % j["id"])
-        if not f.is_file() or not f.stat().st_size: print("CHNK|exit-read|%s|%s|no log" % (wf, clean(j["name"]))); continue
+        rc = d / ("%d.rc" % j["id"])
+        if not f.is_file() or not f.stat().st_size or (rc.is_file() and rc.read_text().strip() != "0"): print("CHNK|exit-read|%s|%s|no log|returned=2" % (wf, clean(j["name"]))); continue
         logs += 1
         for x, lines in steps(f.read_text("utf-8", "replace")):
             for l in lines:
@@ -58,6 +59,6 @@ def main(d, summary=None):
     print(end)
     if summary:
         with open(summary, "a", encoding="utf-8") as s: s.write("```\n" + "\n".join([l for l in out if "|returned=0|" not in l] + [end]).replace("```", "'''") + "\n```\n")
-    return 0
+    return 0 if logs == len(jobs) else 2
 
 if __name__ == "__main__": sys.exit(main(Path(sys.argv[1]), sys.argv[2] if len(sys.argv) > 2 else None))

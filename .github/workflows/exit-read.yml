@@ -35,5 +35,16 @@ jobs:
           d="$RUNNER_TEMP/run"; mkdir -p "$d"; api="repos/$GITHUB_REPOSITORY/actions"
           gh api "$api/runs/$RUN/attempts/$ATTEMPT" > "$d/run.json"
           gh api "$api/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" > "$d/jobs.json"
-          for j in $(jq -r '.jobs[].id' "$d/jobs.json"); do gh api "$api/jobs/$j/logs" > "$d/$j.log" || rm -f "$d/$j.log"; done
-          python3 -I "$T/exit-read/exit_read.py" "$d" "$GITHUB_STEP_SUMMARY"
+          for j in $(jq -r '.jobs[].id' "$d/jobs.json"); do
+            c=0; curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/$api/jobs/$j/logs" -o "$d/$j.log" 2> "$d/$j.err" || c=$?; echo "$c" > "$d/$j.rc"
+          done
+          rc=0; python3 -I "$T/exit-read/exit_read.py" "$d" "$GITHUB_STEP_SUMMARY" > "$d/exit-read.chnk" || rc=$?; cat "$d/exit-read.chnk"
+          [ "$rc" = 0 ] || echo "::error title=exit-read::a log was not read, returned=$rc"
+          t=0; python3 -I "$T/exit-read/error_tar.py" "$d" "$RUNNER_TEMP/error" "$rc" > "$d/error-tar.chnk" || t=$?; cat "$d/error-tar.chnk"
+          { echo '```'; grep -v '^CHNK|cycle|' "$d/error-tar.chnk"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          [ "$t" = 0 ] || { echo "::error title=error-tar::returned=$t"; exit "$t"; }
+          exit "$rc"
+      - name: the error travels in its tar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "exit-read-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}", path: "${{ runner.temp }}/error/*.tar", if-no-files-found: ignore, overwrite: true }
