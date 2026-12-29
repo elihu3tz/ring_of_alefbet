@@ -1,0 +1,25 @@
+# wave-ams.yml: the wave in Verilog-AMS, run on .els and held against stream/stream.py and against the last bundle found on the ref of the clock, when there is one. Owner, 2026-12-29 03:00Z: "לבנות Verilog-AMS".
+# It runs when its own files change, or by hand; there is no cron. It reads the repository and writes nothing to it.
+name: wave ams
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["verilog-ams/**", ".github/workflows/wave-ams.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "verilog-ams\nstream" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice iverilog verilator g++ make python3-mpmath python3-numpy > /dev/null
+      - name: the last bundle on the ref, if there is one   # the ref may stand still or be gone; check.py says which bundle it read and how old it is
+        run: git fetch -q --depth=1 origin refs/stream/console.log/clock && git show FETCH_HEAD:console.log > "$RUNNER_TEMP/landed.log" || rm -f "$RUNNER_TEMP/landed.log"
+      - name: check
+        run: |
+          python3 -B verilog-ams/check.py "$RUNNER_TEMP/out" --landed "$RUNNER_TEMP/landed.log" --els | tee "$RUNNER_TEMP/check.chnk"; rc=${PIPESTATUS[0]}
+          sed 's/$/  /' "$RUNNER_TEMP/check.chnk" >> "$GITHUB_STEP_SUMMARY"; exit $rc
