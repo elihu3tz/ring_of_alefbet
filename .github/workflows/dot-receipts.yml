@@ -1,0 +1,33 @@
+# dot-receipts: a new CHNK line in talk/dot-handshake.cells gets its receipt in talk/dot-receipts.cells (receipts/receipts.py).
+# Owner, 2026-12-29T04:18:41Z: "כל דבר שדורש אישור ממני אני נותן לך ייפוי כוח לתפעל לבד עם הסביבה והשורש של קלוד. תבחין רק בין שורש שלי לשל קלוד כי מה שבגבול חייב להשמר שורש שלי"
+# No loop: only talk/dot-handshake.cells starts it and it writes only talk/dot-receipts.cells, with the job's own token, whose pushes start no push workflow.
+# It writes contents of this branch and nothing else: no secrets, no force. The lines are read as data and never enter an expression or the shell.
+name: dot-receipts
+on:
+  push:
+    branches: ["handshake/dot"]
+    paths: ["talk/dot-handshake.cells"]
+permissions:
+  contents: write
+concurrency: { group: dot-receipts, cancel-in-progress: false }
+jobs:
+  receipts:
+    if: github.repository == 'elihu3tz/ring_of_alefbet'
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, sparse-checkout: "receipts\ntalk" }
+      - name: the gate, order/ of @elihu3tz
+        uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: gate, sparse-checkout: order, persist-credentials: false }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: receipts
+        run: python3 -I "$T/this/receipts/receipts.py" "$T/this" "$T/gate/order/gate_line.sh" | tee -a "$GITHUB_STEP_SUMMARY"
