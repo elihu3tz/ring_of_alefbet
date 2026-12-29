@@ -4,6 +4,6 @@
 exp=plumbing
 from=2026-12-26T12:00:00Z
 to=open
-every=1h
+every=fire
 idles=init|outer|inner|tpu
-rule.write=append only; one activation per hour
+rule.write=append only; one activation per fire, a fire id activates once
