@@ -1,6 +1,7 @@
 # els-mos-tpu: bash on ymlc.pack. bash -lc with -x on channel.x, then the mos of the namespace as a TPU system.
 # Owner, 2026-12-28: "ההרצה שתהיה bash על elihu3tz/ymlc.pack בהפעלת lc פקודת -x על channel.x"
 # Shell: idles-fuses/ymlc.sh (root @elihu3tz, cwd elihu3tz.ymlc, environment .els). channel.x: x-channel/channel.x, unchanged.
+# Owner, 2026-12-29: "הורץ / המשך לעוד מחזורים". The system runs CYCLES times, each on a new mount of the namespace.
 # Files are read as git blobs, each checked by its id. Read only; no credentials, no secrets.
 name: els-mos-tpu
 on:
@@ -15,7 +16,10 @@ jobs:
     environment: .els
     timeout-minutes: 15
     env:
-      ELS: .els
+      CYCLES: 3
+      GIT_CONFIG_COUNT: 1  # no git maintenance beside a fetch: it rewrote the shallow file, exit 128
+      GIT_CONFIG_KEY_0: maintenance.auto
+      GIT_CONFIG_VALUE_0: "false"
       NS: "https://github.com/elihu3tz/ring_of_alefbet"
       SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
     defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
@@ -25,7 +29,7 @@ jobs:
         run: |
           git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git
           PACK=fcf72f7061fa0e5d3a624b400647394d25f3df96 GATE=49607885f34604c9196d6c5160aa5b6ab27beac8
-          git fetch -q --depth=1 "$NS" "$PACK"; git fetch -q --depth=1 "$NS" "$GATE"; git fetch -q --depth=1 "$NS" "$GITHUB_SHA"
+          git fetch -q --depth=1 "$NS" "$PACK" "$GATE" "$GITHUB_SHA"
           blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
           for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
           blob "$GATE" x-channel/channel.x
@@ -36,8 +40,13 @@ jobs:
           echo "CHNK|channel.x|bash -lc|-x|exit=$rc"; exit $rc
       - name: the mos as a TPU system
         run: |
-          rc=0; bash "$GITHUB_WORKSPACE/mos-tpu/mount.sh" "$NS" || rc=$?
-          echo "CHNK|mos-tpu|mount.sh|exit=$rc"; test $rc = 0
           python3 -m venv .v && .v/bin/pip install -q jax numpy
-          .v/bin/python "$GITHUB_WORKSPACE/mos-tpu/mos_tpu.py" .els || rc=$?
-          echo "CHNK|mos-tpu|exit=$rc"; exit $rc
+          top=0
+          for c in $(seq "$CYCLES"); do
+            rc=0; ELS=.els/$c bash "$GITHUB_WORKSPACE/mos-tpu/mount.sh" "$NS" || rc=$?
+            if [ $rc = 0 ]; then .v/bin/python "$GITHUB_WORKSPACE/mos-tpu/mos_tpu.py" ".els/$c" > "$c.chnk" || rc=$?; cat "$c.chnk"; fi
+            get() { grep -F "|$1|" "$c.chnk" | grep -oE '[0-9a-f]{40,64}' || echo none; }
+            echo "CHNK|mos-tpu|round=$c/$CYCLES|cycle=$(get 'cycle|sha1')|close=$(get 'close|sha256')|exit=$rc"
+            [ $rc -gt $top ] && top=$rc || true
+          done
+          echo "CHNK|mos-tpu|exit=$top"; exit $top
