@@ -3,6 +3,8 @@
 # EXP710) and switches by root with XOR and NAND.
 # Owner, 2026-12-29 00:43Z: "שיפעל לפי ירייה": each run is one fire (id = run id.attempt), whatever fired it: the clock, a dispatch or a push here.
 # The state (log.csv, points.json) goes with the envelope from fire to fire in the cache, so what was swapped is read against the fire before. Read-only: nothing is written to any branch. foldo1 is left out here.
+# 03:44Z: "ymlc יכולה להשאר סטטית, מה שישתנה זה הzlib שהhanshake יוצרים, ואולי היריה זה היפוך gitignore githistory או mos fet": the job flip. The fire flips one entry between gitignore and githistory,
+# and mos/fet beside it; each fire leaves a new zlib beside the static stream/doc/ymlc.pack. It goes from fire to fire in a cache and an artifact, and nothing is written to the repository.
 name: plumbing hourly
 on:
   push:
@@ -65,3 +67,36 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: hour, path: "${{ runner.temp }}/els/out\n${{ runner.temp }}/els/state", retention-days: 7 }
+  flip:
+    needs: hour   # a shot is an hour that answered exit=0, which is also its answer at 254-, 255- and 256-$status
+    if: github.ref_name == '@elihu3tz'
+    runs-on: ubuntu-latest
+    environment: { name: .els, deployment: false }
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read     # the fires, as GitHub holds them
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "flip\norder\nstream/doc" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null
+      - uses: actions/cache/restore@v4
+        with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}" }
+      - uses: actions/cache/restore@v4
+        with: { path: "${{ runner.temp }}/flip", key: "flip-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: flip- }
+      - name: the shot flips
+        shell: '/bin/bash -lc "bash pack/idles-fuses/ymlc.sh {0}"'
+        run: |
+          set +e; bash "$GITHUB_WORKSPACE/this/flip/fire.sh" "$RUNNER_TEMP/flip" "$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" "$RUNNER_TEMP/prev/state/points.json" > "$RUNNER_TEMP/flip.chnk" 2>&1; rc=$?
+          cat "$RUNNER_TEMP/flip.chnk"; sed 's/$/  /' "$RUNNER_TEMP/flip.chnk" >> "$GITHUB_STEP_SUMMARY"; exit $rc
+      - if: always()
+        uses: actions/cache/save@v4
+        with: { path: "${{ runner.temp }}/flip", key: "flip-${{ github.run_id }}-${{ github.run_attempt }}" }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: flip, path: "${{ runner.temp }}/flip", retention-days: 90 }

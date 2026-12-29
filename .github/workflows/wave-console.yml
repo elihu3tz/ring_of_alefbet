@@ -37,7 +37,7 @@ jobs:
       - name: the monitor of the fires
         if: always()
         run: |
-          [ -d "$RUNNER_TEMP/envelope" ] || exit 0
+          [ -f "$RUNNER_TEMP/envelope/.envelope/logs/refs/stash" ] || exit 0   # --guard answered WAIT: nothing landed here
           python3 -B stream/wave_fire.py "$URL" "$RUNNER_TEMP/monitor" --against "$RUNNER_TEMP/envelope" | tee "$RUNNER_TEMP/m.chnk"; rc=${PIPESTATUS[0]}
           grep -E 'reflog|monitor|assert' "$RUNNER_TEMP/m.chnk" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"; exit $rc
       - if: always()
