@@ -1,0 +1,41 @@
+# els-node-jl-js: Node.jl (scripts/Node.jl of ma/main) and Node.js (node-adapter/node_adapter.mjs) connected by a mos.fet, both ways, inside .els.
+# It answers on 127.0.0.1 only, for the length of one run, and writes nothing to the repo.
+name: els-node-jl-js
+on:
+  push:
+    branches: [els/node-adapter]
+    paths: ["node-adapter/mos-fet/**", ".github/workflows/els-node-jl-js.yml"]
+permissions:
+  contents: read
+jobs:
+  mos-fet:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 20
+    env:
+      ELS_ENV: .els
+      ROOT: "@elihu3tz"
+      NODEJL: ${{ github.workspace }}/node
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: 1c55cad3dece1ef7a217b5f5499678663331e5d5, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - name: Node.jl mos fet mos Node.js, the envelope
+        run: |
+          rc=0; python3 node-adapter/mos-fet/connect.py check node/scripts/Node.jl || rc=$?
+          echo "CHNK|mos.fet|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - name: libdyn.so and the Julia packages of Node.jl
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: the link, live both ways
+        run: |
+          rc=0; node node-adapter/mos-fet/link.mjs || rc=$?
+          echo "CHNK|link|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
