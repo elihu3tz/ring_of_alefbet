@@ -1,3 +1,4 @@
+# sch-k3-go: sch_k3.py and SCH-K3.mos (inside SCH-K3-MOS-FET.qasm), through the ymlc.pack shell on .els. go build first, so the program's own exit is the step's exit.
 name: SCH-K3 check (go)
 on:
   push:
@@ -11,21 +12,18 @@ jobs:
     timeout-minutes: 10
     defaults:
       run:
-        shell: bash
-        working-directory: elihu3tz.ymlc/sch-k3/check
+        shell: '/bin/bash -lc "bash pack/idles-fuses/ymlc.sh {0}"'
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: elihu3tz.ymlc
-          persist-credentials: false
+        with: { path: elihu3tz.ymlc, persist-credentials: false }
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - uses: actions/setup-go@v5
-        with:
-          go-version: "1.24"
-          cache: false
-      - name: go run
-        run: go run . -py ../in/sch_k3.py -mos ../in/SCH-K3.mos | tee check.chnk
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: sch-k3-go
-          path: elihu3tz.ymlc/sch-k3/check/check.chnk
+        with: { go-version: "1.24", cache: false }
+      - name: schk3check
+        run: |
+          export PATH="$(dirname "$(readlink -f /opt/hostedtoolcache/go/1.24*/x64/bin/go | tail -1)"):$PATH"
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc/sch-k3/check"
+          go version; go build -o "$RUNNER_TEMP/schk3check" .
+          set +e; "$RUNNER_TEMP/schk3check"; rc=$?; echo "CHNK|run|schk3check|exit=$rc"; exit $rc

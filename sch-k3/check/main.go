@@ -1,24 +1,22 @@
-// go run . -py ../in/sch_k3.py -mos ../in/SCH-K3.mos
-// Checks SCH-K3.mos (MOS1 frames, sha1, sha256) and the REST answers of sch_k3.py.
+// go build && ./schk3check   (in sch-k3/check)
+// Checks SCH-K3.mos (MOSF/1 frames, md5, sha2; carried by SCH-K3-MOS-FET.qasm) and the REST answers of sch_k3.py.
 // Exit: 0 all T, 1 any F, 2 no F and at least one U.
 package main
 
 import (
-	"bufio"
+	"archive/zip"
 	"bytes"
-	"compress/zlib"
-	"crypto/sha1"
+	"crypto/md5"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/binary"
 	"encoding/json"
-	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"os/exec"
-	"path/filepath"
 	"strings"
 	"time"
 )
@@ -122,73 +120,116 @@ func serve(label, py string, tests []tc) {
 	say("sum", label, fmt.Sprintf("POST=%d", len(tests)), fmt.Sprintf("http_200=%d", h200), fmt.Sprintf("unexpected=%d", bad))
 }
 
-// mos reads MOS1: "MOS1" | u8 names length | names joined by "|" | sha1 of entry 1 | u32 BE length of entry 1 | zlib streams.
-func mos(path, pySha string) {
-	label := filepath.Base(path)
-	b, err := os.ReadFile(path)
-	if errors.Is(err, os.ErrNotExist) {
-		unknown("mos", label, "file not in this tree")
-		return
-	}
+// mos reads SCH-K3.mos out of the qasm that carries it (SCH-B64 lines -> SCH-K3-MOS-FET.pyz.pyq -> SCH-K3.mos).
+// MOSF/1: "MOSF\x01" | u16 width | u32 count | sha256 of the PYQ | MOS u16 length data, joined by FET.
+// The frames joined are the PYQ: "PYQC\x01" | u64 length | sha1 | sha256 | payload, equal to sch_k3_cache.cpython-312.pyc.
+// Every pair is md5 and sha2, read from the end to the start as assert.
+func mos(qasm, pyq, cache string) {
+	die := func(err any) { unknown("mos", "SCH-K3.mos", err) }
+	src, err := os.ReadFile(qasm)
 	if err != nil {
-		unknown("mos", label, err)
+		die(err)
 		return
 	}
-	say("mos", label, fmt.Sprintf("bytes=%d", len(b)), "sha256="+hash(b))
-	if len(b) < 5 || string(b[:4]) != "MOS1" || len(b) < 29+int(b[4]) {
-		say("mos", label, "MOS1", k3(false))
+	var b64 strings.Builder
+	for _, l := range strings.Split(string(src), "\n") {
+		if x, ok := strings.CutPrefix(l, "// SCH-B64 "); ok {
+			b64.WriteString(strings.TrimSpace(x))
+		}
+	}
+	z, err := base64.StdEncoding.DecodeString(b64.String())
+	if err != nil {
+		die(err)
 		return
 	}
-	n := int(b[4])
-	names := strings.Split(string(b[5:5+n]), "|")
-	want, size := b[5+n:25+n], binary.BigEndian.Uint32(b[25+n:29+n])
-	rd := bufio.NewReader(bytes.NewReader(b[29+n:]))
-	var frames [][]byte
-	for {
-		if _, err := rd.Peek(1); err == io.EOF {
-			break
-		}
-		z, err := zlib.NewReader(rd)
-		var raw []byte
-		if err == nil {
-			raw, err = io.ReadAll(z)
-		}
-		if err != nil {
-			say("mos", label, fmt.Sprintf("frame=%d", len(frames)+1), err, k3(false))
-			break
-		}
-		frames = append(frames, raw)
-	}
-	say("mos", label, fmt.Sprintf("names=%d", len(names)), fmt.Sprintf("frames=%d", len(frames)), fmt.Sprintf("expected=%d", wantFrames), k3(len(frames) == wantFrames))
-	if len(frames) == 0 {
+	f, err := member(z, "SCH-K3.mos")
+	if err != nil {
+		die(err)
 		return
 	}
-	got := sha1.Sum(frames[0])
-	say("mos", label, "entry 1", fmt.Sprintf("sha1=%x", got), fmt.Sprintf("bytes=%d", len(frames[0])), k3(bytes.Equal(want, got[:]) && int(size) == len(frames[0])))
-	for i, f := range frames {
-		if j := bytes.IndexByte(f, 0); bytes.HasPrefix(f, []byte("blob ")) && j > 0 {
-			f = f[j+1:]
-		}
-		if hash(f) != pySha {
-			continue
-		}
-		dir, err := os.MkdirTemp("", "mos")
-		if err == nil {
-			defer os.RemoveAll(dir)
-			p := filepath.Join(dir, "sch_k3.py")
-			if err = os.WriteFile(p, f, 0o600); err == nil {
-				say("mos", label, fmt.Sprintf("frame=%d", i+1), "same sha256 as sch_k3.py", "T")
-				serve(label, p, []tc{all[0], all[3], all[7], all[11]})
-				return
+	say("mos", "SCH-K3.mos", fmt.Sprintf("bytes=%d", len(f)), fmt.Sprintf("md5=%x", md5.Sum(f)), "sha2="+hash(f))
+	if len(f) < 43 || string(f[:5]) != "MOSF\x01" {
+		say("mos", "SCH-K3.mos", "MOSF/1", k3(false))
+		return
+	}
+	width, count := int(binary.BigEndian.Uint16(f[5:])), int(binary.BigEndian.Uint32(f[7:]))
+	var q []byte
+	n, p := 0, 43
+	for p < len(f) {
+		if n > 0 {
+			if !bytes.HasPrefix(f[p:], []byte("FET")) {
+				break
 			}
+			p += 3
 		}
+		if !bytes.HasPrefix(f[p:], []byte("MOS")) || p+5 > len(f) {
+			break
+		}
+		l := int(binary.BigEndian.Uint16(f[p+3:]))
+		if p += 5; l == 0 || l > width || p+l > len(f) {
+			break
+		}
+		q, p, n = append(q, f[p:p+l]...), p+l, n+1
 	}
-	unknown("mos", label, "REST", "no frame has the sha256 of sch_k3.py")
+	say("mos", "SCH-K3.mos", fmt.Sprintf("frames=%d", n), fmt.Sprintf("header=%d", count), fmt.Sprintf("expected=%d", wantFrames), k3(n == wantFrames && n == count && p == len(f)))
+	if len(q) < 65 || string(q[:5]) != "PYQC\x01" {
+		say("mos", "SCH-K3.mos", "PYQ/1", k3(false))
+		return
+	}
+	pz, err := os.ReadFile(pyq)
+	if err != nil {
+		die(err)
+		return
+	}
+	in, err := member(pz, "SCH-K3.pyq")
+	if err != nil {
+		die(err)
+		return
+	}
+	pyc, err := os.ReadFile(cache)
+	if err != nil {
+		die(err)
+		return
+	}
+	pair := func(what string, a, b []byte) [][3]string {
+		return [][3]string{{what, "md5", fmt.Sprintf("%x==%x", md5.Sum(a), md5.Sum(b))}, {what, "sha2", hash(a) + "==" + hash(b)}}
+	}
+	rows := [][3]string{{"SCH-K3.mos header", "sha2", fmt.Sprintf("%x==%s", f[11:43], hash(q))}}
+	rows = append(rows, pair("SCH-K3.pyq", in, q)...)
+	rows = append(rows, pair("sch_k3_cache.cpython-312.pyc", pyc, q[65:])...)
+	for _, r := range rows {
+		say("feedback", r[0], r[1], r[2])
+	}
+	fmt.Println("--- assert, end to start")
+	for i := len(rows) - 1; i >= 0; i-- {
+		x, y, _ := strings.Cut(rows[i][2], "==")
+		e := 0
+		if x != y {
+			e = 1
+			nF++
+		}
+		say("assert", rows[i][0], rows[i][1], fmt.Sprintf("exit=%d", e))
+	}
+}
+
+func member(z []byte, name string) ([]byte, error) {
+	r, err := zip.NewReader(bytes.NewReader(z), int64(len(z)))
+	if err != nil {
+		return nil, err
+	}
+	f, err := r.Open(name)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	return io.ReadAll(f)
 }
 
 func main() {
 	py := flag.String("py", "../in/sch_k3.py", "service")
-	m := flag.String("mos", "../in/SCH-K3.mos", "MOS1 file")
+	qasm := flag.String("qasm", "../in/SCH-K3-MOS-FET.qasm", "carries SCH-K3.mos")
+	pyq := flag.String("pyq", "../in/SCH-K3.pyz.pyq", "holds SCH-K3.pyq")
+	cache := flag.String("cache", "../in/sch_k3_cache.cpython-312.pyc", "payload")
 	flag.Parse()
 	src, err := os.ReadFile(*py)
 	if err != nil {
@@ -197,7 +238,7 @@ func main() {
 		say("sch_k3.py", "sha256="+hash(src))
 		serve("sch_k3.py", *py, all)
 	}
-	mos(*m, hash(src))
+	mos(*qasm, *pyq, *cache)
 	exit := 0
 	if nF > 0 {
 		exit = 1
