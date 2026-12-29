@@ -1,4 +1,4 @@
-"""pair_switch.py <pair-switch.mos.fet> <spec.ymlc> <pair_states.chnk> <pairs.seen> <ledger dir> [<repo url> <csv read from Hugging Face>]
+"""pair_switch.py <pair-switch.mos.fet> <spec.ymlc> <pair_states.chnk> <pairs.seen> <ledger dir> [<repo url> <csv read from Hugging Face> [<arrived pairs>]]
 .gitignore and .githistory as the two mos.fet of one pair; each is open or closed by the state (g,r) read at run time.
 Owner, 2026-12-28: "אם אתה רואה אז זה תחבר דינמית בשער not בצד של הסביבה שהיא לא els, וcnot על שכבת הymlc" (23:10Z),
 "זה יכול להיות אולי זוג mos.fet ומתג פתוח/סגור לפי מצבם" (23:14Z), "ואל תכריע מיד, תבדוק בלוג את המצבים השונים ואז בנה מתג" (23:15Z), "חבר בmos.fet את המרווח הפתוח" (23:34Z),
@@ -13,12 +13,13 @@ His definitions, used as written:
   "NOT(A,B,GITIGNORE)": "GITHISTORY" and back                                                       (ymlc/spec.ymlc)
   "CNOT(control,target): (a,b)→(a,b XOR a)"                                                         (MA-CTX-REG-004.reg)
 Our reading: closed = that side works. NOT exchanges the two mos.fet. CNOT control = a new pair was seen, target = link, from 0.
-New = a pair in one directory with a blob outside pairs.seen. For the csv: g = a rule matches its path, r = it was read.
+New = a pair in one directory with a blob outside pairs.seen, or one that arrived in the artifact of a run. For the csv: g = a rule matches its path,
+r = it was read. For an arrived pair, entry by entry: g = a rule of its gitignore matches the entry, r = its githistory holds it, as flip/flip.py reads I and H.
 The states that the log showed are checked against the circuit; 11 was the open gap, and only the circuit gives it. A conflict
 (both networks of a gate conduct, or an output between the rails) is printed and does not stop the run. Prints names, paths and hashes only; writes to no repository."""
 import collections, contextlib, hashlib, io, os, re, subprocess, sys, tempfile
 fet, spec, states, known, ledger = sys.argv[1:6]
-url, csv = (sys.argv[6:8] + ['', ''])[:2]
+url, csv, arrived = (sys.argv[6:9] + ['', '', ''])[:3]
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mount-clock')); import mos      # MOS1
 mos.PFX = '.els/ymlc.pack@github.com/elihu3tz.ymlc/'     # as in mount-links/els.mos.fet
 text = lambda p: open(p, encoding='utf-8').read()
@@ -111,7 +112,8 @@ for s in ('00', '01', '10', '11'):
 # 2. a new pair on a public branch: CNOT links it, and the Hugging Face read goes through its switch
 if url:
     with tempfile.TemporaryDirectory() as d:
-        try: pairs = new_pairs(d); control = int(bool(pairs))
+        came = sorted(os.listdir(arrived)) if os.path.isdir(arrived) else []
+        try: pairs = new_pairs(d); control = int(bool(pairs or came))
         except (OSError, subprocess.SubprocessError) as e:
             print('CHNK|switch|scan|%s' % type(e).__name__); pairs, control = [], 'U'
         _, link = CNOT(control, 0); undecided |= link == 'U'
@@ -124,5 +126,14 @@ if url:
             except (OSError, subprocess.SubprocessError) as e:
                 undecided = True; print('CHNK|switch|read|%s|%s' % (ref, type(e).__name__)); continue
             print('CHNK|switch|link|%s|%s:%s + %s|(g,r)=%s|env=%s|%s' % (CSV, ref, p['GITIGNORE'][0], p['GITHISTORY'][0], s, env, switch(s)))
+            print('CHNK|switch|linked|gitignore=%s|githistory=%s' % (p['GITIGNORE'][1][:12], p['GITHISTORY'][1][:12]))
+        for n in came:
+            left, right, ref = (open(os.path.join(arrived, n, x), 'rb').read() for x in ('gitignore', 'githistory', 'name')); ref = ref.decode()
+            raw, linked = connect(ref, left, right); differ |= not linked; CMOS = circuit(raw); undecided |= len(CMOS) < 4
+            held = {l[1:].strip() for l in right.decode('utf-8', 'replace').splitlines() if l.startswith('/')}
+            entries = sorted(held | {l[1:].strip() for l in left.decode('utf-8', 'replace').splitlines() if l.startswith('/')}); g = matched(left, entries)
+            for x in entries:
+                s = '%d%d' % (g[x], x in held); print('CHNK|switch|link|%s|run %s|(g,r)=%s|env=%s|%s' % (x, ref, s, env, switch(s)))
+            print('CHNK|switch|linked|gitignore=%s|githistory=%s' % tuple(hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()[:12] for b in (left, right)))
 rc = 2 if undecided else 125 if differ else 0
 print('CHNK|switch|exit=%d' % rc); sys.exit(rc)
