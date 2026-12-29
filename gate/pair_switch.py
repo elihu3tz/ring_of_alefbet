@@ -1,4 +1,5 @@
 """pair_switch.py <pair-switch.mos.fet> <spec.ymlc> <pair_states.chnk> <pairs.seen> <ledger dir> [<repo url> <csv read from Hugging Face> [<arrived pairs>]]
+The rows that the border saw added are read beside <arrived pairs>, in pairs.now.added.
 .gitignore and .githistory as the two mos.fet of one pair; each is open or closed by the state (g,r) read at run time.
 Owner, 2026-12-28: "אם אתה רואה אז זה תחבר דינמית בשער not בצד של הסביבה שהיא לא els, וcnot על שכבת הymlc" (23:10Z),
 "זה יכול להיות אולי זוג mos.fet ומתג פתוח/סגור לפי מצבם" (23:14Z), "ואל תכריע מיד, תבדוק בלוג את המצבים השונים ואז בנה מתג" (23:15Z), "חבר בmos.fet את המרווח הפתוח" (23:34Z),
@@ -15,11 +16,13 @@ His definitions, used as written:
 Our reading: closed = that side works. NOT exchanges the two mos.fet. CNOT control = a new pair was seen, target = link, from 0.
 New = a pair in one directory with a blob outside pairs.seen, or one that arrived in the artifact of a run. For the csv: g = a rule matches its path,
 r = it was read. For an arrived pair, entry by entry: g = a rule of its gitignore matches the entry, r = its githistory holds it, as flip/flip.py reads I and H.
+New is also a pair whose bytes were known and that the border saw added (observed 2026-12-29T18:00Z: idles-fuses/hub came to @elihu3tz, gap=yes).
 The states that the log showed are checked against the circuit; 11 was the open gap, and only the circuit gives it. A conflict
 (both networks of a gate conduct, or an output between the rails) is printed and does not stop the run. Prints names, paths and hashes only; writes to no repository."""
 import collections, contextlib, hashlib, io, os, re, subprocess, sys, tempfile
 fet, spec, states, known, ledger = sys.argv[1:6]
 url, csv, arrived = (sys.argv[6:9] + ['', '', ''])[:3]
+added = os.path.join(os.path.dirname(arrived), 'pairs.now.added') if arrived else ''
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mount-clock')); import mos      # MOS1
 mos.PFX = '.els/ymlc.pack@github.com/elihu3tz.ymlc/'     # as in mount-links/els.mos.fet
 text = lambda p: open(p, encoding='utf-8').read()
@@ -81,6 +84,7 @@ def matched(rules, paths):
 
 def new_pairs(d):
     seen = {l.split('|')[0] for l in text(known).splitlines()}
+    came = {tuple(re.findall(r'\|git(?:ignore|history)=([0-9a-f]{12})', l)) for l in text(added).splitlines()} if os.path.isfile(added) else set()
     git(d, 'init', '-q', '--bare'); git(d, 'remote', 'add', 'o', url)      # a blob is fetched only when it is read
     git(d, 'fetch', '-q', '--depth=1', '--filter=blob:none', 'o', '+refs/heads/*:refs/t/*')
     found = {}
@@ -92,6 +96,8 @@ def new_pairs(d):
             if side: dirs.setdefault(os.path.dirname(path), {})[side] = (path, meta.split()[2])
         for p in dirs.values():
             if len(p) == 2 and any(b not in seen for _, b in p.values()):
+                found.setdefault(tuple(sorted(p.items())), ref[len('refs/t/'):])
+            elif len(p) == 2 and (p['GITIGNORE'][1][:12], p['GITHISTORY'][1][:12]) in came:
                 found.setdefault(tuple(sorted(p.items())), ref[len('refs/t/'):])
     return [(ref, dict(p)) for p, ref in found.items()]
 
