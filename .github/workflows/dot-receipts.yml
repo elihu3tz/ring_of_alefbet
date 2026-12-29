@@ -1,12 +1,12 @@
-# dot-receipts: a new CHNK line in talk/dot-handshake.cells gets its receipt in talk/dot-receipts.cells (receipts/receipts.py).
+# dot-receipts: a new CHNK line in talk/dot-handshake.cells (the agents) or talk/dot.cells (DOT) gets its receipt in talk/dot-receipts.cells (receipts/receipts.py).
 # Owner, 2026-12-29T04:18:41Z: "כל דבר שדורש אישור ממני אני נותן לך ייפוי כוח לתפעל לבד עם הסביבה והשורש של קלוד. תבחין רק בין שורש שלי לשל קלוד כי מה שבגבול חייב להשמר שורש שלי"
-# No loop: only talk/dot-handshake.cells starts it and it writes only talk/dot-receipts.cells, with the job's own token, whose pushes start no push workflow.
+# No loop: only those two files start it and it writes only talk/dot-receipts.cells, with the job's own token, whose pushes start no push workflow.
 # It writes contents of this branch and nothing else: no secrets, no force. The lines are read as data and never enter an expression or the shell.
 name: dot-receipts
 on:
   push:
     branches: ["handshake/dot"]
-    paths: ["talk/dot-handshake.cells"]
+    paths: ["talk/dot-handshake.cells", "talk/dot.cells"]
 permissions:
   contents: write
 concurrency: { group: dot-receipts, cancel-in-progress: false }
