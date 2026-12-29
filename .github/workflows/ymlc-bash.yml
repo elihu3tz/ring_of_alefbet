@@ -1,0 +1,72 @@
+# ymlc-bash: owner 12-29 03:04 "אפשר במקום els אולי להריץ bash על ymlc / ייצכן וזה אקוויוולנטי אבל צריך לעקוב".
+# Same steps as ymlc.yml on main 9a977cd; runs-on els -> bash on the ymlc.pack shell (fcf72f7). ymlc.yml on main stays as is, queued on els.
+name: ymlc-bash
+on:
+  workflow_dispatch:
+  push:
+    branches: [ claude/project-thread-o4csff ]
+    paths: [ ".github/workflows/ymlc-bash.yml" ]
+permissions:
+  contents: read
+jobs:
+  ymlc:
+    runs-on: ubuntu-latest
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      ACTIVE_ENV: .els
+      NAMESPACE_URL: "https://github.com/elihu3tz"
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: "bash ../pack/idles-fuses/ymlc.sh {0}"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - name: Verify gate hashes and run frame_handler
+        id: gate
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
+      - name: Install PyYAML
+        id: pip
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
+          python3 -c "import yaml; print(yaml.__version__, yaml.__file__, yaml.safe_load('a: [1, 2]'))"
+      - name: Verify TOML, TTL, MMD, x86 and encode Base85
+        id: spec
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          set +e
+          julia --startup-file=no fet/Node.jl fet
+          status=$?
+          echo "STATUS=$status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: exits, both sides ($status / 255-$status)
+        if: always()
+        shell: bash
+        run: |
+          for p in gate:${{ steps.gate.outcome }} diff_pip:${{ steps.diff_pip.outcome }} pip:${{ steps.pip.outcome }} spec:${{ steps.spec.outcome }}; do
+            n=${p%%:*}; o=${p#*:}; case $o in success) s=0;; skipped) s=;; *) s=1;; esac
+            [ $n = spec ] && [ -n "${{ steps.spec.outputs.status }}" ] && s=${{ steps.spec.outputs.status }}
+            if [ -n "$s" ]; then echo "CHNK|step|$n|$o|exit=$s|other=$((255-s))|b7=$((s&0x7F))|ctl=$(((s>>7)&1))"; else echo "CHNK|step|$n|$o|exit=none"; fi
+          done
