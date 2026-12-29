@@ -1,0 +1,25 @@
+# border-test: a balancer for a test. It adds or removes one pair on this branch only, pushed with GITHUB_TOKEN, and is removed after the test.
+name: border-test
+on:
+  push:
+    branches: [claude/project-thread-3j3g1b]
+    paths: [.github/workflows/border-test.yml]
+permissions:
+  contents: write
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          B=refs/heads/claude/project-thread-3j3g1b; U="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git init -q --bare r; cd r; git fetch -q --depth=1 --filter=blob:none "$U" "+$B:$B"; P=$(git rev-parse $B); git read-tree $P
+          if git ls-files | grep -q '^trigger-test/'; then w=remove; git ls-files -z trigger-test | xargs -0 git update-index --force-remove --
+          else w=add; i=$(printf '# border test, a pair of its own\n*.csv\n' | git hash-object -w --stdin); h=$(printf '# border test, a pair of its own\n' | git hash-object -w --stdin)
+          git update-index --add --cacheinfo 100644,$i,trigger-test/.gitignore --cacheinfo 100644,$h,trigger-test/.githistory; fi
+          export GIT_AUTHOR_NAME=elihu3tz GIT_AUTHOR_EMAIL=elihu3tz@users.noreply.github.com GIT_COMMITTER_NAME=elihu3tz GIT_COMMITTER_EMAIL=elihu3tz@users.noreply.github.com
+          c=$(git commit-tree $(git write-tree) -p $P -m "border test: $w one pair, pushed with GITHUB_TOKEN"); git push -q "$U" "$c:$B"; echo "CHNK|border-test|$w|${c:0:7}"
+# round 1
