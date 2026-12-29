@@ -30,5 +30,20 @@ same routes sha256sum isolated.json "$OUT/namespace.json"
 same routes md5sum isolated.json "$OUT/namespace.json"
 [ "$rc" = 0 ] && [ "$node" = 0 ] && [ "$unknown" = 1 ] || end=1
 bash pair.sh || end=1
+# post.gate: opens when suffix.xof of the Julia output equals that of the JavaScript output. Only for outputs that are public here.
+# Owner, 2026-12-29T00:41:41Z: "חיווט שתי המשימות בשער suffix.xof וpost.gate"; 01:07:47Z: "נסה ידנית להפוך את py לpyc, בלי לאמת אלא לבדוק בהמשך הרצה מה קורה עם השגיאה הזו".
+# gate/post_gate.py of @elihu3tz is read as it is when it is there. Until then post_gate.pyc (unchecked hash) runs in its place, and its exit is communicated, not judged.
+gate="${SRC:-}/gate/post_gate.py"; judged=1
+if [ ! -f "$gate" ]; then
+  python3 -I "$gate" 2>&1; echo "CHNK|post.gate|gate/post_gate.py|exit=$?|communicated"
+  gate="$PWD/post_gate.pyc"; judged=0
+fi
+echo "CHNK|post.gate|source=$(basename "$gate")|$(python3 -V)|blob=$(git hash-object --no-filters "$gate")"
+for p in "node $OUT/node.json $OUT/first.json" "routes $OUT/namespace.json isolated.json"; do
+  set -- $p
+  python3 -I "$gate" CHNK main.x "$2" "$3" 2>&1; x=$?
+  echo "CHNK|post.gate|$1|exit=$x$([ $judged = 1 ] || echo '|communicated')"
+  [ "$x" = 0 ] || [ $judged = 0 ] || end=1
+done
 echo "CHNK|tel-node|exit=$end"
 exit "$end"
