@@ -1,5 +1,6 @@
 # els-sch: SCH on the environment .els, every run step through the ymlc.pack shell (idles-fuses/ymlc.sh). ymlc/sch_k3.R (runtime R) and sch-k3/run-all.sh (every SCH-K3 run), as they are.
 # job arc closes the circle with an arc of pi from the namespace output back to the isolated input (sch-arc/); job cmd is the owner's own command line.
+# The exits are read by the trigger exit-read.yml on @elihu3tz (exit-read/exit_read.py): 0 holds, 125 breaks, any other value is not decided.
 # Read-only: no git writes, no secrets. md5 and sha2 of the isolated input against the namespace output.
 name: els-sch
 on:

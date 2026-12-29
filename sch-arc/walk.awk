@@ -12,5 +12,5 @@ END {
     if (u in on) { print "CHNK|close|" seq "|form=" n "pi|" (u == first ? "at the start" : "inside"); closed = (u == first) }
     on[u] = 1
   }
-  if (!closed) { print "CHNK|open|" seq "|form=" n "pi"; exit 1 }
+  if (!closed) { print "CHNK|open|" seq "|form=" n "pi"; exit 125 }
 }
