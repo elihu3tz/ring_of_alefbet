@@ -66,3 +66,4 @@
 # not(ignore) bug inherit: no note for ל.כ in refs/notes/כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
 
 # Claude Code files (.claude/, CLAUDE.md, CLAUDE.local.md) added to .gitignore ⟵ the owner's word "every claude code to gitignore" (2026-12-01); none was tracked on state at 39b3b2e, so nothing left the tree
+# ring.yml, third version (start from v= or א's last out; final letters carried as U, unrecorded) ⟵ blob 5425e87; replaced at the owner's word "observe final↔regular | record residual | do not force equality"

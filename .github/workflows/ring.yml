@@ -9,7 +9,10 @@
 # carried, silent: U. Nothing is deleted; no content changes. At the close, one echo= line goes to echo.cells on state.
 # Start value (edge B, owner's toggle "Edges A+B"): the v= of the newest ring.cells line if it has one, else א's last out
 # (the out= in its head's message), else U; hop 1 carries NOT of it. Not a fixed T.
-# Previous version: blob daa092d (see .githistory).
+# Pairs (owner, 2026-12-29: "observe final↔regular | record residual | do not force equality"): at each final letter the raw
+# states of the regular letter and its final are recorded side by side, in the log and as pairs= in the echo line.
+# The pair is one by gematria; the raw state is kept, so a final letter still carries U and nothing is copied across.
+# xor is of the two letters' ISO-8859-8 bytes. Previous version: blob 5425e87 (see .githistory).
 name: ring · fire in the letters' name
 on:
   push:
@@ -66,6 +69,16 @@ jobs:
           if [ -z "$v" ]; then v=$(git log -1 --format=%B "$prev" | grep -o 'out=[TFU]' | tail -1 | cut -d= -f2 || true); src="א's last out"; fi
           case "$v" in T|F|U) ;; *) v=U; src="none: U";; esac
           echo "CHNK|א|ring|start|0|v=$v|from $src|$ref|${prev:0:7}"
+          pairs=""
+          pair() {   # $1 final letter, $2 the regular letter's out, $3 the final letter's out
+            case "$1" in
+              ך) set -- "$@" כ 20 01;; ם) set -- "$@" מ 40 03;; ן) set -- "$@" נ 50 1F;;
+              ף) set -- "$@" פ 80 07;; ץ) set -- "$@" צ 90 03;; *) return 0;;
+            esac
+            if [ "$2" = U ] || [ "$3" = U ]; then eq=U; elif [ "$2" = "$3" ]; then eq=T; else eq=F; fi
+            echo "CHNK|pair|$4↔$1|gematria=$5|xor=$6|raw=$2→$3|equal=$eq|recorded, not forced"
+            pairs="${pairs:+$pairs,}$4↔$1:$2→$3"
+          }
           for i in $(seq 1 $n); do
             s=${L[$((i % n))]}; from=${L[$((i-1))]}; vin=$v
             sleep 1
@@ -74,6 +87,7 @@ jobs:
               ך|ם|ן|ף|ץ|guard|nasm|supervisor)
                 v=U
                 echo "CHNK|$s|$from|hop|$i|in=$vin|out=U|$(date -u +%TZ)|layout-only: carried, no remote execution"
+                pair "$s" "$vin" "$v"
                 continue ;;
             esac
             if ref=$(station "$s"); then
@@ -89,4 +103,4 @@ jobs:
             fi
           done
           echo "CHNK|א|${L[$((n-1))]}|close|$n|out=$v|the logical route returned to א"
-          echo_back "echo=ring|close=א|out=$v|pulse=${prev:0:7}|by=${GITHUB_SHA:0:7}|utc=$(date -u +%FT%TZ)"
+          echo_back "echo=ring|close=א|out=$v|pulse=${prev:0:7}|by=${GITHUB_SHA:0:7}|pairs=${pairs}|utc=$(date -u +%FT%TZ)"
