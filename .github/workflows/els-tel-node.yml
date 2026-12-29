@@ -1,10 +1,14 @@
-# els-tel-node.yml: main.x bound to the existing Node.jl (ma/main, as in plumbing-hourly.yml), root elihu3tz.
+# els-tel-node.yml: tel-node through the existing connection of Node.jl on the gate channel.x (plumbing/ of the newest @elihu3tz), environment .els,
+# the run step in the ymlc.pack shell, as pair-switch.yml. Read-only: nothing is written to any branch. When it ends, pair-switch answers by itself.
 name: els tel-node
 on:
   push:
     branches: [els/tel-node]
 permissions:
   contents: read
+concurrency:
+  group: els-tel-node
+  cancel-in-progress: false
 jobs:
   tel-node:
     runs-on: ubuntu-latest
@@ -12,18 +16,30 @@ jobs:
     timeout-minutes: 30
     env:
       ACTIVE_ENV: .els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false, sparse-checkout: tel-node }
       - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: "plumbing\ngate\nledger" }
+      - uses: actions/checkout@v4
         with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev > /dev/null
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev ngspice python3-yaml > /dev/null
       - uses: julia-actions/setup-julia@v2
         with: { version: "1.11" }
       - uses: julia-actions/cache@v2
+      - run: npm install -g --silent typescript@5
       - name: R library and Julia packages of Node.jl
         run: |
           cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
           julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
-      - name: tel-node
-        run: NODEJL="$GITHUB_WORKSPACE/node" bash tel-node/run.sh
+      - name: Node.jl, channel.x, tel-node
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          S="$RUNNER_TEMP/els"; mkdir -p "$S" "$RUNNER_TEMP/prev"
+          export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out"
+          export SRC="$GITHUB_WORKSPACE/this" NODEJL="$GITHUB_WORKSPACE/node" TEL="$GITHUB_WORKSPACE/tel-node"
+          bash "$TEL/connect.sh"
