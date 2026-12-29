@@ -6,6 +6,7 @@ for c in ok:0 sha2:0 note:0 gone:125; do r=0; bash "$h/order.sh" "$n" "${c%:*}" 
 r=0; python3 -I "$h/phase.py" "$n" || r=$?; say phase "$r" 0
 r=0; python3 -I "$h/ratio.py" "$n" || r=$?; say ratio "$r" 0
 r=0; python3 -I "$h/bit15.py" "$n" && echo "CHNK|bit15|root=\$elihu3tz|env=\$els" || r=$?; say bit15 "$r" 0
+r=0; python3 -I "$h/pack.py" -t "$n" || r=$?; say pack "$r" 0
 r=0; python3 -I "$h/status_tar.py" "$n" "$1" || r=$?; say status_tar "$r" 0
-for f in gitnote.txt order.sh ways.py phase.py ratio.py bit15.py status_tar.py run.sh; do echo "CHNK|file|$f|md5=$(md5sum < "$h/$f" | cut -c1-32)|sha2=$(sha256sum < "$h/$f" | cut -c1-64)"; done
+for f in gitnote.txt order.sh ways.py phase.py ratio.py bit15.py pack.py status_tar.py run.sh; do echo "CHNK|file|$f|md5=$(md5sum < "$h/$f" | cut -c1-32)|sha2=$(sha256sum < "$h/$f" | cut -c1-64)"; done
 echo "CHNK|run|exit=$bad"; exit $bad
