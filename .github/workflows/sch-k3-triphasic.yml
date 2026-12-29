@@ -94,6 +94,40 @@ jobs:
           set +e
           bash triphasic/return.sh runtime.out "${{ steps.s4.outputs.rc }}" | tee return.chnk
           rc=${PIPESTATUS[0]}; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "6 ghc Return.hs runtime.out"
+        id: s6
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          export PATH="/usr/local/.ghcup/bin:$PATH"
+          ghc --version
+          ghc -O0 -outputdir ghc-build -o return-ghc triphasic/Return.hs > ghc-build.log 2>&1; b=$?
+          echo "CHNK|ghc|build|exit=$b"; [ $b -eq 0 ] || cat ghc-build.log
+          ./return-ghc runtime.out "${{ steps.s4.outputs.rc }}" | tee return-ghc.chnk
+          rc=${PIPESTATUS[0]}; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "7 md5 and sha2: return.sh line == ghc line, read from the end"
+        id: s7
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          im=$(md5sum < return.chnk | cut -c1-32); is=$(sha256sum < return.chnk | cut -c1-64)
+          om=$(md5sum < return-ghc.chnk | cut -c1-32); os=$(sha256sum < return-ghc.chnk | cut -c1-64)
+          {
+            echo "CHNK|input|return.sh|md5=$im|sha2=$is"
+            echo "CHNK|output|Return.hs (ghc)|md5=$om|sha2=$os"
+            echo "CHNK|feedback|md5|$im==$om"
+            echo "CHNK|feedback|sha2|$is==$os"
+          } > pair.chnk
+          rc=0
+          while IFS='|' read -r _ k w r; do
+            if [ "$k" = feedback ]; then
+              if [ "${r%%==*}" = "${r##*==}" ]; then echo "CHNK|assert|$w|exit=0"; else echo "CHNK|assert|$w|exit=125"; rc=125; fi
+            fi
+          done < <(tac pair.chnk) > assert.chnk
+          cat pair.chnk assert.chnk | tee ghc-pair.chnk
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
       - name: CHNK
         if: always()
         run: |
@@ -107,6 +141,10 @@ jobs:
             echo "CHNK|step|4|Rscript runtime.R|exit=${{ steps.s4.outputs.rc }}"
             echo "CHNK|step|5|return.sh runtime.out|exit=${{ steps.s5.outputs.rc }}"
             cat return.chnk
+            echo "CHNK|step|6|ghc Return.hs runtime.out|exit=${{ steps.s6.outputs.rc }}"
+            cat return-ghc.chnk
+            echo "CHNK|step|7|md5 and sha2 return.sh == ghc|exit=${{ steps.s7.outputs.rc }}"
+            cat ghc-pair.chnk
           } | tee run.chnk
       - uses: actions/upload-artifact@v4
         if: always()
@@ -118,3 +156,5 @@ jobs:
             tool-check.out
             tool-check.chnk
             return.chnk
+            return-ghc.chnk
+            ghc-pair.chnk
