@@ -19,7 +19,7 @@ jobs:
   hour:
     runs-on: ubuntu-latest
     environment: .els
-    timeout-minutes: 30
+    timeout-minutes: 75
     env:
       ACTIVE_ENV: .els
       REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
@@ -54,8 +54,11 @@ jobs:
         env:
           ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
           FIRE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_015FTSPN2S63AJimqwoDf72o/fire
+          MARK_IN: ${{ runner.temp }}/els/state/circle
+          MARK_OUT: ${{ runner.temp }}/prev/state/circle
         shell: bash
-        run: bash plumbing/fire75.sh | tee -a "$GITHUB_STEP_SUMMARY"
+        run: |
+          { if bash plumbing/echo-gate.sh; then bash plumbing/fire75.sh; else echo "CHNK|fire|ring clock|held|gate=$?"; fi; } | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/cache/save@v4
         with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}" }
