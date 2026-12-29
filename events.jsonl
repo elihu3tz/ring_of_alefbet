@@ -82,3 +82,4 @@
 {"id": "19aeae58da340d76", "ts": "2026-12-29T14:03:36Z", "agent": "נ", "kind": "echo", "task": "95f992cc51fa7025", "note": "echo=*|from=נ|to=elihu3tz|root=UUUUUUUU"}
 {"id": "00a799fdda4c05db", "ts": "2026-12-29T14:03:39Z", "agent": "ס", "kind": "echo", "task": "95f992cc51fa7025", "note": "echo=*|from=ס|to=elihu3tz|root=UUUUUUUU"}
 {"id": "994a44bfa9de641c", "ts": "2026-12-29T14:03:43Z", "agent": "ע", "kind": "echo", "task": "95f992cc51fa7025", "note": "echo=*|from=ע|to=elihu3tz|root=UUUUUUUU"}
+{"id": "e79ca184463c7f4b", "ts": "2026-12-29T14:03:46Z", "agent": "פ", "kind": "echo", "task": "95f992cc51fa7025", "note": "echo=*|from=פ|to=elihu3tz|root=UUUUUUUU"}
