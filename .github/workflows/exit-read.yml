@@ -1,0 +1,39 @@
+# exit-read: when an SCH run completes, its exits are read from the end (exit-read/exit_read.py): returned and exit are two fields,
+# 0 holds, 125 breaks, any other value is not decided (handshake/chnk-handshake.mlc).
+# Owner, 2026-12-29T01:14:07Z: "אני מעדיף שזה יסודר בטריגר בגיטהאב". The completion is the event, as in pair-switch.yml.
+# Read only: no push, no secrets. It listens to three names and not to its own.
+name: exit-read
+on:
+  workflow_run:
+    workflows: ["els-sch", "SCH-K3 check (go)", "sch-k3-triphasic"]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    if: github.event.workflow_run.head_repository.id == github.event.repository.id
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}/this
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: exit-read }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: |
+          d="$RUNNER_TEMP/run"; mkdir -p "$d"; api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/runs/$RUN/attempts/$ATTEMPT" > "$d/run.json"
+          gh api "$api/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" > "$d/jobs.json"
+          for j in $(jq -r '.jobs[].id' "$d/jobs.json"); do gh api "$api/jobs/$j/logs" > "$d/$j.log" || rm -f "$d/$j.log"; done
+          python3 -I "$T/exit-read/exit_read.py" "$d" "$GITHUB_STEP_SUMMARY"
