@@ -46,6 +46,12 @@ jobs:
           cat "$RUNNER_TEMP/hour.log"; grep '^CHNK' "$RUNNER_TEMP/hour.log" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
           rm -rf "$RUNNER_TEMP/prev"; [ ! -d "$ENVELOPE" ] || cp -r "$ENVELOPE" "$RUNNER_TEMP/prev"
           exit $rc
+      - name: 75% of the circle, fire the ring clock
+        env:
+          ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
+          FIRE_URL: https://api.anthropic.com/v1/claude_code/routines/trig_015FTSPN2S63AJimqwoDf72o/fire
+        shell: bash
+        run: bash plumbing/fire75.sh | tee -a "$GITHUB_STEP_SUMMARY"
       - if: always()
         uses: actions/cache/save@v4
         with: { path: "${{ runner.temp }}/prev", key: "plumbing-${{ github.run_id }}" }
