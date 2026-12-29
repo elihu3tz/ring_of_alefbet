@@ -1,0 +1,32 @@
+# els-model.yml: @els run on .els from its .pyc, against C++ and Zig. Owner, 2026-12-29 13:23Z: "שנה סיומת לpyc באופן ידני והפעל".
+# It runs when els-model/ changes, or by hand; there is no cron. It reads the repository and writes nothing to it. A .pyc belongs to one Python version: 3.13.
+name: els model
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["els-model/**", "!els-model/nand.*", ".github/workflows/els-model.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pyc:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "els-model\norder" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python3 -m pip install -q PyYAML==6.0.3
+      - name: Zig 0.14.1, as in jl-core.yml
+        run: |
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+      - name: els.pyc, C++ and Zig
+        run: |
+          cd els-model; t="$RUNNER_TEMP"
+          g++ -std=c++17 -O2 -ffp-contract=off els.cpp -o "$t/els"
+          zig build-exe els.zig -O ReleaseSafe -femit-bin="$t/els_zig" --cache-dir "$t/cache" --global-cache-dir "$t/global"
+          python3 -B els.pyc compare . "$t/els" "$t/els_zig" | sed 's/ran=container/ran=.els/' | tee "$t/els.chnk"; rc=${PIPESTATUS[0]}
+          sed 's/$/  /' "$t/els.chnk" >> "$GITHUB_STEP_SUMMARY"; exit $rc
