@@ -1,6 +1,6 @@
 # kirchhoff.R <netlist.cir> <ngspice output> <target mA>: solves the same netlist independently by nodal analysis
 # (a conducting fet = its on-resistance 1/(kp*(vgs-vto))), checks the current law at every mos and the voltage law on the ring, and compares with ngspice.
-a <- commandArgs(TRUE); tol <- 1e-9; near <- 1e-7   # near: the fets' own on-resistance takes about 0.004% off the 1 mA
+a <- commandArgs(TRUE); tol <- 1e-9; near <- 1e-7   # near: how far from the target the current may be
 target <- as.numeric(a[3]) / 1000
 line <- function(...) cat(paste("CHNK", ..., sep = "|"), "\n", sep = "")
 x <- readLines(a[1]); env <- sub(".*environment=([a-z]+).*", "\\1", x[1])
@@ -9,7 +9,8 @@ vbit <- g("vbit"); rbit <- g("rbit"); ron <- 1 / (as.numeric(sub(".*kp=([0-9.]+)
 tok <- strsplit(grep("^VG", x, value = TRUE), " "); on <- vapply(tok, function(t) as.numeric(t[5]) > 1, TRUE); names(on) <- vapply(tok, `[`, "", 1)
 G <- vapply(0:(n - 1), function(k) sum(vapply(c("p", "q"), function(b) if (on[[paste0("VG", b, k, 1)]] && on[[paste0("VG", b, k, 2)]]) 1 / (2 * (rbit + ron)) else 0, 0)), 0)
 # unknown: voltages of m1..m(n-1); m0 = n*vbit, the closing node = 0. gmin keeps an open ring solvable, as in SPICE.
-gmin <- 1e-12; M <- diag(gmin, n - 1); rhs <- numeric(n - 1); V0 <- n * vbit
+gmin <- 1e-15   # at 1e-12 the leak itself passed tol from 66 mos on (it grows as n^2)
+M <- diag(gmin, n - 1); rhs <- numeric(n - 1); V0 <- n * vbit
 for (k in 0:(n - 1)) { i <- k; j <- if (k == n - 1) NA else k + 1
   if (i > 0) M[i, i] <- M[i, i] + G[k + 1]; if (!is.na(j)) M[j, j] <- M[j, j] + G[k + 1]
   if (i > 0 && !is.na(j)) { M[i, j] <- M[i, j] - G[k + 1]; M[j, i] <- M[j, i] - G[k + 1] }

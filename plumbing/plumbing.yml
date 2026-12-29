@@ -13,7 +13,7 @@ owner:
   reverse: B                            # "כן, הפוך = B" (2026-12-25): a reverse run is repository B, so NOT swaps the family
 reading:
   arc_volts: ln2                        # ln2 is the drop between two mos: one bit = ln2 nats
-  resistor_ohm: 1000*ln2                # chosen so that a fully conducting arc carries 1 mA: an input, not a finding
+  resistor_ohm: 1000*ln2 - 0.025        # 0.025 = the fet, 1/(kp*(vgs-vto)); chosen so that a fully conducting arc carries 1 mA: an input, not a finding
   branches: pi and 2pi in parallel, two fets in series on each (results/LATEST-EXPERIMENTS.md, I_total = I_pi + I_2pi)
   neighbours: order of (path, blob) over every ref, closed into a ring
   envelope: tsc                         # tcs has no definition in the namespace

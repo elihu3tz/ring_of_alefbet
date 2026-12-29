@@ -129,8 +129,8 @@ def cir(a):
     m, res = manifest(), json.loads((env("OUT") / ("gates.%s.json" % a.env)).read_text())
     n = len(res); on = ["T" == x["k3"] for x in res]; ln2 = math.log(2)
     L = ["* ring of %d mos, environment=%s: each arc has two branches (pi, 2pi) in parallel, two fets in series on each" % (n, a.env),
-         "* input: vbit = ln2 V per arc, rbit = 1000*ln2 ohm. input: a gate is 5 V only where that mos verified. output: the currents.",
-         ".param vbit=%.15g rbit=%.15g" % (ln2, 1000 * ln2), ".options reltol=1e-6 abstol=1e-13 vntol=1e-9", ".model fet nmos (level=1 vto=1 kp=10)", "Vring m0 0 dc {%d*vbit}" % n]
+         "* input: vbit = ln2 V per arc, rbit = 1000*ln2 ohm less the 0.025 ohm of its fet, so an arc carries 1 mA. input: a gate is 5 V only where that mos verified. output: the currents.",
+         ".param vbit=%.15g rbit=%.15g" % (ln2, 1000 * ln2 - 0.025), ".options reltol=1e-6 abstol=1e-13 vntol=1e-9", ".model fet nmos (level=1 vto=1 kp=10)", "Vring m0 0 dc {%d*vbit}" % n]
     prt = ["Vring#branch"]
     for k in range(n):
         A, B, x, y = k, (k + 1) % n, "m%d" % k, "m%d" % (k + 1) if k + 1 < n else "0"
