@@ -86,7 +86,7 @@ jobs:
           set -o pipefail
           Rscript runtime.R 2>&1 | tee runtime.out
           rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
-      - name: "5 return.sh runtime.out (one value for both handshakes)"
+      - name: "5 return.sh runtime.out (returned and exit, per handshake/chnk-handshake.mlc)"
         id: s5
         if: always()
         continue-on-error: true
