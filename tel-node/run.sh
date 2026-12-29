@@ -29,5 +29,6 @@ same node md5sum "$OUT/first.json" "$OUT/node.json"
 same routes sha256sum isolated.json "$OUT/namespace.json"
 same routes md5sum isolated.json "$OUT/namespace.json"
 [ "$rc" = 0 ] && [ "$node" = 0 ] && [ "$unknown" = 1 ] || end=1
+bash pair.sh || end=1
 echo "CHNK|tel-node|exit=$end"
 exit "$end"

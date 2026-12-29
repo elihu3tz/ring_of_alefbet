@@ -1,0 +1,10 @@
+# tel-node/.githistory: what tel-node/.gitignore becomes at the border, by ledger/.githistory.
+# FIELDS : GATE | PAIR(g,r) | MODE | PATH
+# XOR: matched by a rule and absent, gitignore and githistory in parallel. AND (XNOR=1 too): matched by a rule and present, history wins.
+# main.jl is present as the 22 routes (fcf8cf8); the port that has the rest of main.js is the blob below.
+# blob 3b84762099436a2448701a06749a390fa67f46e8 md5 baedf0f8fd2395c092b190ddec8effd4 sha2 8a69951f5624a86c34419a232d1c77133288bd46c533ab60aa00ba61bac238f8 config_manager.jl
+# blob 10b93505ef895b36f5680809b00c53b214075bcc md5 e2432be6ead2bf54af1997a0f9956add sha2 e1f81a3367faa659f68c90859005e422e6211dcf2d0641ccc7632ccd94245221 json.jl
+# blob ed27f4b6a6e3450ed34c9584799529bb1f6f1655 md5 2048f4314f514c6ffdf27624f8039f9f sha2 3a00a3deea771a56d9ce1f1ddd547101046b02d50e0225c5fd183f8c70f669b0 main.jl
+XOR|10|PARALLEL|config_manager.jl
+XOR|10|PARALLEL|json.jl
+AND|11|POSSIBLE|main.jl

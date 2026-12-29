@@ -1,0 +1,6 @@
+# tel-node/.gitignore: the Julia ports of main.js and config_manager.js (json.jl is what both of them read with).
+# Owner, 2026-12-29T00:26:26Z: "דחוף אותו לgitignore אבל שהופך לgithistory לפי שער xor בגבול (או xnor)".
+# ident == 2 <=> matched by a rule below (ledger/.gitignore). pair.sh turns the rules into the rows of .githistory at the border.
+/config_manager.jl
+/json.jl
+/main.jl
