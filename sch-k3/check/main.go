@@ -1,6 +1,6 @@
 // go build && ./schk3check   (in sch-k3/check)
 // Checks SCH-K3.mos (MOSF/1 frames, md5, sha2; carried by SCH-K3-MOS-FET.qasm) and the REST answers of sch_k3.py.
-// Exit: 0 all T, 1 any F, 2 no F and at least one U.
+// returned: 0 every check holds, 125 a check breaks, 2 nothing decided (handshake/chnk-handshake.mlc, fromExit in sch_k3.py); other = 255-returned.
 package main
 
 import (
@@ -205,10 +205,10 @@ func mos(qasm, pyq, cache string) {
 		x, y, _ := strings.Cut(rows[i][2], "==")
 		e := 0
 		if x != y {
-			e = 1
+			e = 125
 			nF++
 		}
-		say("assert", rows[i][0], rows[i][1], fmt.Sprintf("exit=%d", e))
+		say("assert", rows[i][0], rows[i][1], fmt.Sprintf("returned=%d", e), fmt.Sprintf("other=%d", 255-e))
 	}
 }
 
@@ -241,10 +241,10 @@ func main() {
 	mos(*qasm, *pyq, *cache)
 	exit := 0
 	if nF > 0 {
-		exit = 1
+		exit = 125
 	} else if nU > 0 {
 		exit = 2
 	}
-	say("sum", "all", fmt.Sprintf("F=%d", nF), fmt.Sprintf("U=%d", nU), fmt.Sprintf("exit=%d", exit))
+	say("sum", "all", fmt.Sprintf("F=%d", nF), fmt.Sprintf("U=%d", nU), fmt.Sprintf("returned=%d", exit), fmt.Sprintf("other=%d", 255-exit), fmt.Sprintf("exit=%d", exit))
 	os.Exit(exit)
 }
