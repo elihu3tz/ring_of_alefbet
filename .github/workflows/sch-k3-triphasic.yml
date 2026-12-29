@@ -86,6 +86,14 @@ jobs:
           set -o pipefail
           Rscript runtime.R 2>&1 | tee runtime.out
           rc=$?; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "5 return.sh runtime.out (one value for both handshakes)"
+        id: s5
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          bash triphasic/return.sh runtime.out "${{ steps.s4.outputs.rc }}" | tee return.chnk
+          rc=${PIPESTATUS[0]}; echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
       - name: CHNK
         if: always()
         run: |
@@ -97,6 +105,8 @@ jobs:
             echo "CHNK|step|2|git show FETCH_HEAD:triphasic/sch-k3-triphasic.cnot|exit=${{ steps.s2.outputs.rc }}"
             echo "CHNK|step|3|unzip sch-k3-triphasic.cnot|exit=${{ steps.s3.outputs.rc }}"
             echo "CHNK|step|4|Rscript runtime.R|exit=${{ steps.s4.outputs.rc }}"
+            echo "CHNK|step|5|return.sh runtime.out|exit=${{ steps.s5.outputs.rc }}"
+            cat return.chnk
           } | tee run.chnk
       - uses: actions/upload-artifact@v4
         if: always()
@@ -107,3 +117,4 @@ jobs:
             runtime.out
             tool-check.out
             tool-check.chnk
+            return.chnk
