@@ -24,7 +24,8 @@ Our reading: the envelope is a git dir, as in git.cells "git --git-dir .envelope
   the clock = git log --first-parent clock: one tick a control bit, at its own UTC second; a tick's second parent is the stash entry, so the ref below carries the stash, and the reflog is rebuilt from it
   the ref = refs/stream/console.log/clock, beside refs/stream/dict.log/<n>: not a branch, so the hourly plumbing, which reads refs/heads, does not see it
 A line depends on its UTC second alone, so two shooters write the same bundle byte for byte. The one before goes on until the one after has landed a bundle: no second is left out between them.
-  stream.py shoot <url> <dir> <id> [--minutes N] [--lead N] [--next CMD] [--hard N] [--guard]
+  stream.py shoot <url> <dir> <id> [--minutes N] [--lead N] [--next CMD] [--hard N] [--guard] [--after ID]
+    --after   the shooter that asked for this one: its bundles are no reason to step down, it ends by itself
     --minutes how long to shoot; at N-lead CMD starts the next shooter; --hard the last minute whatever happens; --guard start only if the clock has stopped
 Exit: 0, or 125 when a bundle landed by another shooter differs."""
 import argparse, hashlib, math, os, queue, re, signal, subprocess, sys, threading, time
@@ -124,7 +125,7 @@ class Shooter:
             if E.git("push", "-q", E.url, c + ":" + REF, ok=False).returncode == 0: E.move(c, m, at); self.mine += 1; self.theirs = 0; self.say("landed", m[15:]); return
             E.git("stash", "drop", "-q"); time.sleep(.5)
         if not other: self.rc = 125; self.say("not landed", stamp(a), "exit=125"); return
-        same = E.out("show", other[1] + ":console.log") == text.strip(); self.theirs += 1; self.say("landed by", other[2]["id"], stamp(a), "the same bundle, two shooters", "sha2 " + ("==" if same else "!= exit=125")); self.rc = self.rc or (0 if same else 125)
+        same = E.out("show", other[1] + ":console.log") == text.strip(); self.theirs += other[2]["id"] != self.a.after; self.say("landed by", other[2]["id"], stamp(a), "the same bundle, two shooters", "sha2 " + ("==" if same else "!= exit=125")); self.rc = self.rc or (0 if same else 125)
         if time.time() > self.end or self.theirs > 2: self.over = True
     def worker(self):
         while True:
@@ -156,4 +157,4 @@ class Shooter:
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); q = p.add_subparsers(dest="do", required=True).add_parser("shoot"); [q.add_argument(x) for x in ("url", "dir", "id")]
     for n, v in (("minutes", 330), ("lead", 10), ("hard", 350)): q.add_argument("--" + n, type=float, default=v)
-    q.add_argument("--next"); q.add_argument("--guard", action="store_true"); os.environ["TZ"] = "UTC"; time.tzset(); sys.exit(Shooter(p.parse_args()).run())
+    q.add_argument("--next"); q.add_argument("--after", default=""); q.add_argument("--guard", action="store_true"); os.environ["TZ"] = "UTC"; time.tzset(); sys.exit(Shooter(p.parse_args()).run())

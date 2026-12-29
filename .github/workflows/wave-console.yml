@@ -31,7 +31,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-mpmath python3-numpy > /dev/null
       - name: shoot
         run: |
-          [ -n "$AFTER" ] && G= || G=--guard
+          [ -n "$AFTER" ] && G="--after $AFTER" || G=--guard
           exec python3 -B stream/stream.py shoot "$URL" "$RUNNER_TEMP/envelope" "$ID" --minutes 330 --lead 10 --hard 350 $G \
             --next 'gh workflow run wave-console.yml -R "$GITHUB_REPOSITORY" -f after="$ID"; echo "CHNK|stream|next|exit=$?"'
       - name: the monitor of the fires
