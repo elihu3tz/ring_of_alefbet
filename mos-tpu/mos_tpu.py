@@ -62,8 +62,9 @@ def core(g, gn, r, rn, w, x):
     acc = lax.scan(tick, (0 * x.astype(jnp.int32), x), jnp.arange(N))[0][0]
     return git, md5, pair, cycle, acc
 
-W = np.stack([np.frombuffer(b[:N], np.int8) for b in B])
-X = np.stack([np.frombuffer(b[N:N + COLS], np.int8) for b in B])
+Z = [b[:N + COLS].ljust(N + COLS, b"\0") for b in B]  # a mos shorter than the system: its row ends in zeros
+W = np.stack([np.frombuffer(z[:N], np.int8) for z in Z])
+X = np.stack([np.frombuffer(z[N:], np.int8) for z in Z])
 args = (*stack([b"blob %d\0" % len(b) + b for b in B], ">"), *stack(B, "<"), W, X)
 dev = jax.devices()
 if len(dev) == N:
