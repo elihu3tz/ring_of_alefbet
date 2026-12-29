@@ -6,6 +6,7 @@ on:
     branches: [els/tel-node]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: els-tel-node
   cancel-in-progress: false
@@ -43,3 +44,42 @@ jobs:
           export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out"
           export SRC="$GITHUB_WORKSPACE/this" NODEJL="$GITHUB_WORKSPACE/node" TEL="$GITHUB_WORKSPACE/tel-node"
           bash "$TEL/connect.sh"
+  # The 44 cases as pairs of bits: a gate with the C core inside ymlc, a gate without it outside, closed by post_gate. "experiment only" until 3 in a row.
+  cases:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      SRC: ${{ github.workspace }}/this
+      C: ${{ github.workspace }}/tel-node/core
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tel-node }
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: with the C core, inside ymlc
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: bash "$C/close.sh" core "$RUNNER_TEMP/core"
+      - name: without the core, outside ymlc
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: bash "$C/close.sh" nocore "$RUNNER_TEMP/core"
+      - name: post.gate of the cases
+        id: gate
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: bash "$C/close.sh" gate "$RUNNER_TEMP/core"
+      - name: streak
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETURNED: ${{ steps.gate.outputs.returned }}
+          STEP: post.gate of the cases
+          WORKFLOW: els-tel-node.yml
+          BRANCH: els/tel-node
+        run: bash "$C/streak.sh"
