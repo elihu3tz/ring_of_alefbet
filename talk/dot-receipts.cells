@@ -1,1 +1,2 @@
 CHNK|receipts|base=6d475756f786eaaf020521f6da52485d493468fa|lines=113|receipts of talk/dot-handshake.cells start after this line count; written by .github/workflows/dot-receipts.yml, one final receipt per line
+CHNK|receipt|suffix.xof|==|returned=0|exit=0|to=gheppeto|line=116|md5=7612bb402807dc24b860ff9355e1fdbe|sha2=84a4eae4af13afeaab4fe26e8ea760afefb885fe2cb663630d6019fea2f2df40|at=78343ec|run=52448486636|root=$elihu3tz|env=$els|final
