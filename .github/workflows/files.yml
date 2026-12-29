@@ -1,0 +1,82 @@
+# files.yml: runs the owner's four files in files/. Read-only: no git writes, no secrets.
+name: files
+on:
+  push:
+    branches: [agents/bus]
+    paths: ["files/**", ".github/workflows/files.yml"]
+permissions:
+  contents: read
+jobs:
+  files:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: tools
+        run: (sudo apt-get update -qq && sudo apt-get install -y -qq tcsh minisat iverilog && python3 -m pip install -q ziglang==0.13.0) >/dev/null
+      - name: marshal.printf.csh
+        if: always()
+        run: |
+          tcsh -f files/marshal.printf.csh | tee "$RUNNER_TEMP/m"
+          echo; echo "CHNK|csh|exit=${PIPESTATUS[0]}|bytes=$(wc -c < "$RUNNER_TEMP/m")|sha256=$(sha256sum < "$RUNNER_TEMP/m" | cut -c1-64)"
+      - name: chnk_branch.cnf
+        if: always()
+        run: |
+          rc=0; minisat -verb=0 files/chnk_branch.cnf "$RUNNER_TEMP/sat" || rc=$?
+          echo "CHNK|minisat|exit=$rc"; [ "$rc" = 10 ]
+          python3 -I - files/chnk_branch.cnf "$RUNNER_TEMP/sat" <<'PY'
+          import re,sys
+          cnf,out=sys.argv[1:3]; L=open(cnf,encoding='utf-8').read().split('\n')
+          cl=[list(map(int,l.split()))[:-1] for l in L if l and l[0] in '-0123456789']; head=next(l for l in L if l.startswith('p cnf')).split()
+          o=open(out).read().split(); assert o[0]=='SAT'; m={abs(int(x)):int(x)>0 for x in o[1:-1]}
+          bad=sum(not any(m[abs(x)]==(x>0) for x in c) for c in cl)
+          want=[(int(a),0 if q=='2' else 1,int(b)) for a,q,b in re.findall(r's=i\*pi\*\(2\*(\d+)\+([24])/3\).*?branch=(\d+)\|',"\n".join(L))]
+          rows=[tuple(map(int,r)) for r in re.findall(r'n_bits=(\d+)\.\.\d+ branch_bits=(\d+)\.\.\d+ carry_bits=\d+\.\.\d+ q=(\d+)',"\n".join(L))]
+          num=lambda a:sum(m[a+i]<<i for i in range(29))
+          got=[(num(n),int(m[q]),num(b)) for n,b,q in rows]
+          ok=bad==0 and got==want and all(b==n+q for n,q,b in got) and [len(m),len(cl)]==[int(head[2]),int(head[3])]
+          print(f"CHNK|cnf|vars={len(m)}|clauses={len(cl)}|unsatisfied={bad}|rows={len(got)}|branch=n+q:{all(b==n+q for n,q,b in got)}|{'T' if ok else 'F'}"); sys.exit(0 if ok else 1)
+          PY
+      - name: els_esp_ident8.zig
+        if: always()
+        run: python3 -m ziglang test files/els_esp_ident8.zig && echo "CHNK|zig|test|T"
+      - name: plumbing-grid.els.pi-3phase.clipy
+        if: always()
+        run: |
+          D="$RUNNER_TEMP/clipy"; python3 - "$D" <<'PY'
+          import csv, hashlib, json, sys, zipfile
+          z = zipfile.ZipFile("files/plumbing-grid.els.pi-3phase.clipy"); z.extractall(sys.argv[1])
+          man = json.loads(z.read("clipy.json"))["files"]
+          bad = [f["path"] for f in man if hashlib.sha256(z.read(f["path"])).hexdigest() != f["sha256"] or len(z.read(f["path"])) != f["bytes"]]
+          R = sys.argv[1] + "/skills/esp-map/"; sys.dont_write_bytecode = True; sys.path.insert(0, R + "scripts"); import kit
+          print(f"CHNK|clipy|members={len(z.namelist())}|in_manifest={len(man)}|hash_bad={len(bad)}|{'F' if bad or z.testzip() else 'T'}")
+          nand = {a + b: kit.k3_nand(a, b) for a in "TFU" for b in "TFU"}
+          o = json.load(open(R + "references/order.json", encoding="utf-8")); d = kit.order(o["JS NODE"], o["JL NODE"])["differences"]
+          print(f"CHNK|kit|k3_nand={nand}"); print(f"CHNK|kit|order_differences={len(d)}|{d}")
+          v = "".join(open(f"{R}references/verilog/pi_{n}.v").read() for n in (6, 24, 1000)); miss = total = 0
+          for n in (6, 24, 1000):
+              for p, _ in kit.PHASES:
+                  for k in range(1, n + 1): total += 1; miss += f"{kit.wire(p, n, k)[0]} (" not in v
+          print(f"CHNK|kit|stages={total}|missing_in_verilog={miss}|{'F' if miss else 'T'}")
+          import re
+          t = open(R + "references/verilog/pi_1000.v").read(); cells = re.findall(r"esp_nand2 (\w+) \(\.A\(([^)]+)\), \.B\(([^)]+)\), \.Y\(([^)]+)\)\);", t); wrong = 0
+          for x in range(64):   # evaluate the 1000-stage netlist in file order; 1000 zero-delay stages are too slow in vvp
+              n = {f"A[{i}]": x >> i & 1 for i in range(3)} | {f"B[{i}]": x >> i + 3 & 1 for i in range(3)}
+              n |= {f"net_L{i+1}[0]": n[f"A[{i}]"] for i in range(3)}
+              for _, a, b, q in cells: n[q] = 1 - (n[a] & n[b])
+              wrong += any(n[f"net_L{i+1}[1000]"] != (n[f"A[{i}]"] & n[f"B[{i}]"]) for i in range(3))
+          print(f"CHNK|netlist|pi_1000: Y=A&B|cells={len(cells)}|inputs=64|bad={wrong}|{'F' if wrong or len(cells) != 3000 else 'T'}")
+          sys.exit(1 if bad or miss or wrong or len(cells) != 3000 else 0)
+          PY
+          cat > "$RUNNER_TEMP/tb.v" <<'V'
+          module tb; reg [1:0] c; reg [2:0] a,b; reg [21:0] oa,ob; wire ys,yn; wire [2:0] y6,y24,v6,v24; wire [21:0] oy; supply1 vdd; supply0 vss; integer i,bad;
+          esp_nand2_sw s(c[1],c[0],vdd,vss,ys); esp_nand2 g(c[1],c[0],yn);
+          esp_pi_6 p6(a,b,3'b0,y6,v6); esp_pi_24 p24(a,b,3'b0,y24,v24); esp_octopus o(oa,ob,oy);
+          initial begin bad=0;
+           for(i=0;i<4;i=i+1) begin c=i; #10; $display("CHNK|verilog|nand2|A=%b B=%b|switch=%b|gate=%b",c[1],c[0],ys,yn); if(ys!==~(c[1]&c[0])||yn!==ys) bad=bad+1; end
+           for(i=0;i<64;i=i+1) begin {a,b}=i; oa={8{a}}; ob={8{b}}; #10; if(y6!==(a&b)||y24!==(a&b)||oy!==~(oa&ob)) bad=bad+1; end
+           $display("CHNK|verilog|pi_6,pi_24: Y=A&B, octopus: Y=NAND|inputs=64|bad=%0d|%s",bad,bad?"F":"T"); if(bad) $fatal; $finish; end endmodule
+          V
+          V="$D/skills/esp-map/references/verilog"; iverilog -g2001 -s tb -o "$RUNNER_TEMP/tb" "$RUNNER_TEMP/tb.v" "$V"/nand2.v "$V"/pi_6.v "$V"/pi_24.v "$V"/octopus.v
+          vvp "$RUNNER_TEMP/tb"
