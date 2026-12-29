@@ -1,0 +1,63 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sch-k3.els.console"
+            }
+          },
+          {
+            "key": "github.repository",
+            "value": {
+              "stringValue": "elihu3tz/ring_of_alefbet"
+            }
+          },
+          {
+            "key": "github.run_id",
+            "value": {
+              "stringValue": "52422085700"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "sch-k3.log2console",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "traceId": "803064c0192c5f339018638fa0f40229",
+              "spanId": "803064c0192c5f33",
+              "name": "els.job.hour",
+              "kind": 1,
+              "startTimeUnixNano": "1798506471756882200",
+              "endTimeUnixNano": "1798506471785223300",
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "chnk.lines",
+                  "value": {
+                    "intValue": "51"
+                  }
+                },
+                {
+                  "key": "chnk.last",
+                  "value": {
+                    "stringValue": "CHNK|tsc|pyaml|exit=0"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

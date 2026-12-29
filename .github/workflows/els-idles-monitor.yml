@@ -1,0 +1,26 @@
+# els-idles-monitor: the results of the idles on the monitor of the fires (els-telemetry, OTLP logs + traces), and their match. Read-only.
+name: els-idles-monitor
+on:
+  push:
+    branches: [els/idles-monitor]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { ROOT: '@elihu3tz', ACTIVE_ENV: .els }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: 2fbf8d70cab97ab258bc4552b3627f7891e803a9, path: idles, persist-credentials: false, sparse-checkout: idles-fuses }
+      - name: the fires on the monitor, then the match
+        shell: bash
+        env: { IDLES: "${{ github.workspace }}/idles/idles-fuses" }
+        run: bash telemetry/idles-console.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: els-idles-monitor, path: out/, if-no-files-found: warn }

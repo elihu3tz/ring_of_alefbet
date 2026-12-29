@@ -1,0 +1,21 @@
+2026-12-28T22:46:41.4223575Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:41.4325657Z CHNK|clock|א|utc=2026-12-28T22:46:41Z|u8=323032362d31322d32385432323a34363a34315a|int8=50,48,50,54,45,49,50,45,50,56,84,50,50,58,52,54,58,52,49,90
+2026-12-28T22:46:41.7626618Z CHNK|idle|א|fuse=10|א/RadixMount_Node.fet.i.mos.shc.ghc|aa51f61d8a41|T
+2026-12-28T22:46:41.7655713Z CHNK|idle|א|fuse=11|א/mos.fet.c.stdout.txt|26b4559a4daa|T
+2026-12-28T22:46:41.7685688Z CHNK|idle|א|fuse=12|א/mos.fet.cpp.stdout.txt|4401108b23b2|T
+2026-12-28T22:46:41.7690329Z CHNK|idle|א|fuse=13|א/א.mos|d116606244d4|T
+2026-12-28T22:46:41.7690743Z CHNK|idle|א|fuse=14|א/ב.mos|8fb05f1a627f|T
+2026-12-28T22:46:41.7691086Z CHNK|backend|CPU_REFERENCE|explicit
+2026-12-28T22:46:41.7691456Z CHNK|idle|א|NOT|FFFFF|back|TTTTT|T
+2026-12-28T22:46:41.7711255Z CHNK|idle|א|CPU|exit=0
+2026-12-28T22:46:41.7714294Z CHNK|shell|ymlc.pack|exit=0
+2026-12-28T22:46:41.9193146Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:42.5732225Z CHNK|idle|א|jax.devices|[CpuDevice(id=0)]
+2026-12-28T22:46:43.2142249Z CHNK|idle|א|fuse=10|א/RadixMount_Node.fet.i.mos.shc.ghc|aa51f61d8a41|T
+2026-12-28T22:46:43.2142794Z CHNK|idle|א|fuse=11|א/mos.fet.c.stdout.txt|26b4559a4daa|T
+2026-12-28T22:46:43.2143290Z CHNK|idle|א|fuse=12|א/mos.fet.cpp.stdout.txt|4401108b23b2|T
+2026-12-28T22:46:43.2143736Z CHNK|idle|א|fuse=13|א/א.mos|d116606244d4|T
+2026-12-28T22:46:43.2144110Z CHNK|idle|א|fuse=14|א/ב.mos|8fb05f1a627f|T
+2026-12-28T22:46:43.2144796Z CHNK|STOP|RuntimeError|Backend 'tpu' failed to initialize: NOT_FOUND: TPU initialization failed: No jellyfish device found.. Available backends are ['cpu']
+2026-12-28T22:46:43.3526082Z CHNK|idle|א|TPU|exit=2
+2026-12-28T22:46:43.3528045Z CHNK|shell|ymlc.pack|exit=0

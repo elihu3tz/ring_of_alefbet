@@ -1,0 +1,740 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sch-k3.els.console"
+            }
+          },
+          {
+            "key": "github.repository",
+            "value": {
+              "stringValue": "elihu3tz/ring_of_alefbet"
+            }
+          },
+          {
+            "key": "github.run_id",
+            "value": {
+              "stringValue": "52400850660"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "sch-k3.log2console",
+            "version": "1"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1798497642399270000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|run.ts|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399331500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|Node.jl|sha1|d48bea86ace122ca970a78bfe46b0f751c459d6b==d48bea86ace122ca970a78bfe46b0f751c459d6b"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399451000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|Node.jl|exit=0|communicated"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399480400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|time|utc=2026-12-28T22:39:50Z|NAND(window=true,hour_open=true)=false"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399511900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|root|XOR(claude=false,elihu3tz=true)=true"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399547200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|switch|root=elihu3tz|surface|.els"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399593200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|bare|fetch|exit=0|refs=337"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399633300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|grep|refs=336|fuse_paths=176|fuse_blobs=130|mos_blobs=64"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399696500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|code|build|previous=read|new=1|removed=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399743600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|new|fet/fet.mos|3ec444825e18"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399813800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|envelope|ymlc.pack|bytes=5558193|sha256=26b6036f7fe283ae2a5df21feb58a8922408ac2bdeecc65f8f80c042b21f9461|mos=64"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399932500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|open|files=64|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399957000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|mount|.els/mos|exit=0|options=ro|files=64"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642399986900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|end to start|64..1|md5+sha2|==64|!=0|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400024300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|cycle|md5|b3a6e7033c0ae371cb63fba1cf09aef2==b3a6e7033c0ae371cb63fba1cf09aef2"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400090500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|cycle|sha2|deba9b704c851d1a7afad39a18a6211dd2af15c03e4d3995742ac9d83cbd15c4==deba9b704c851d1a7afad39a18a6211dd2af15c03e4d3995742ac9d83cbd15c4"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400155900",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|inner|channel.x|blob=c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5|bash -n|exit=2"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400205600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|bare|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400228500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|git|not|sha1==64/64"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400254600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|shell|raw_sha1==0|completed_by_sha256=64/64"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400285100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|mos|verified=64|differs=0|not reached=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400311200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|gates|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400343400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 1: Dominant NAND|x0=0.7236|out=0.7000|target=0.70|residue=0.0000|=="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400385200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 2: Mixed Logic|x0=0.9868|out=0.7037|target=0.70|residue=0.0037|!="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400427600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 3: H-Gate Driven|x0=1.0000|out=0.3333|target=0.70|residue=0.3667|!="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400469700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 4: Toffoli & NAND|x0=0.8106|out=0.7000|target=0.70|residue=0.0000|=="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400511100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 5: Homogeneous H|x0=1.0000|out=1.0000|target=0.70|residue=0.3000|!="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400554400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 6: Unique H & TOF Layout|x0=0.3819|out=1.0000|target=0.70|residue=0.3000|!="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400634400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|chains=6|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400657900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|channel.inverse|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400716400",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring-map|444|git_exit=124"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400772600",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring_of_alefbet|444|git_exit=124"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400799000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|channel.444|exit=0|communicated"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400830200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|ring.els.cir|arcs=64|gates_on=64/64|sha256=dfd5f748a3cf143d"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400866100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|input|ln2=0.693147 V per arc|R=693.147 ohm|fets_on=256/256"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400899900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|pi|I=0.499982mA|2pi|I=0.499982mA|parallel sum|I=0.999964mA"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400933500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|between two mos|arcs=64|min=0.999964mA|max=0.999964mA"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642400971200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|Kirchhoff|current_law_residue=4.5e-11 A|voltage_law_residue=0.0e+00 V|=="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401014100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|ngspice==R|max_difference=9.6e-10 A|=="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401048200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|current|solved=0.999964mA|target=1mA|=="
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401073800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|circuit|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401121300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=not|sha1==|sha256 not needed|files=63|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401188500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=shell|sha1!=|sha256==|files=5|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401254700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITIGNORE|ident=2|gate=not|sha1==|sha256 not needed|files=1|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401324900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|residue=69|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401371600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|indicator|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401396300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|unmount|.els/mos|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401421300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|log|2026-12-28T22:39:50Z|init=exit=0|inner=exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497642401446500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|pyaml|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801035300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|א|E0|inode_decl=E0|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=ccd9cba16484f14baecb803b02dcdfb152df7121|snapshot=eb3ab3f8c3d91f4eeea3ee9f232a2ddf845e899b(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801218600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ב|E1|inode_decl=E1|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=6695773084f9ba015f545307d3f758bf719c84f4|snapshot=a160b301504120e0f31a38e9602c87524a45c5ac(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801322000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ג|E2|inode_decl=E2|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=87f7643d74392e949271cd6e59a93a34c6aeb070|snapshot=915f696543b5b4891b8c7de0263b80170134274e(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801435200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ד|E3|inode_decl=E3|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=60c605e83974b9208fcba408e2b7676409125561|snapshot=372e2494c52c0a039f6c185afe32b31f80de35a2(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801611000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ה|E4|inode_decl=E4|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=6a3a2b5ecd64ef2d04d314bf514bc6b95f7ec5cc|snapshot=f253c4058b8e81ece15c2979216eaefe2d68cd78(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801781400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ו|E5|inode_decl=E5|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=9346c115a38bf8be9b64ba681b2d551fc7c09d42|snapshot=9dcd2d7affea729d9077bb3a2eabb93f4d542a38(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647801954300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ז|E6|inode_decl=E6|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=dda24ac96fa8db20faf89c6879fab625170a2660|snapshot=cdb316b2c397327e241b119ea3e194f35ebc2(len 37)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802111200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ח|E7|inode_decl=E7|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=c594205c97933f523cb32796ae322d594e5bc70f|snapshot=be28e1c2f2173c341d14086c9a546e27e74a3806(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802275200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ט|E8|inode_decl=E8|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=bd9b2d6c32adb575483342dd47c452a525fb37a6|snapshot=7d9ceaf7926e3178cb4ecf1a455a2e6065b663bf(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802438200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|י|E9|inode_decl=E9|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=a9be403470f14c40ac00b6eb83ef76c90db3a655|snapshot=da17105207afb6b76c115a5041d99b6405227788(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802618300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|כ|EB|inode_decl=EB|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=b9a4f71c437914887756accdff1fb1b0f79b9e93|snapshot=558cf6d44cf86adb18b1ee1be6c8ed63b7e785a3(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802771600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ל|EC|inode_decl=EC|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=d662bb19ca32c181959df3d55170ec45509b3e76|snapshot=b806cbb(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802872500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|מ|EE|inode_decl=EE|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=7971570f56d1a08eba9cc1871fb2af3dd4112ffb|snapshot=c536845(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647802955000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|נ|F0|inode_decl=F0|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=7808d4991a78ba8d8f404a8f2008d92cf74197f6|snapshot=d114cf0(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803082000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ס|F1|inode_decl=F1|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=e9e2fc5b89f6264334e4e470f3b3742b18805b55|snapshot=0454a87(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803239600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ע|F2|inode_decl=F2|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=b1360b6ef27026153aad2b71e6510286ae39bc0a|snapshot=309f665aad91e5dfb7748479ffab2ea1923b944d(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803333000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|פ|F4|inode_decl=F4|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=7db4c2c2400e38df522320cc86a83c97e068e65e|snapshot=be03739(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803416300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|צ|F6|inode_decl=F6|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=25d379553456fe086f4cf9a0423ccc0e1ac142f7|snapshot=efa6f4e(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803499300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ק|F7|inode_decl=F7|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=e964abd7c0ca9aa81b9ac6c29e61caec78068078|snapshot=9918908(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803610200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ר|F8|inode_decl=F8|INODE_MATCH=T|AGENT|REF_STATE=T|COMMIT=27499ba21c16bc8c45f92e985f19c763a8dee8a1|snapshot=e66f46582d607e65021326639dafd6011d9b0b7f(len 40)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803701200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ש|F9|inode_decl=F9|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=76a89d328ce13cfd8657cd2630ab0e21ae243615|snapshot=e904398(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803797000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|station|ת|FA|inode_decl=FA|INODE_MATCH=T|BRANCH|REF_STATE=T|COMMIT=179af4c527406c561e0417f00befbe3924aef092|snapshot=586d5b7(len 7)|SNAPSHOT_MATCH=F"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803847300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|stations|22|REF_STATE_T=22|REF_STATE_U=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803877200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate444|LOADER_RESULT=UNRESOLVED|HEADER_VALID=U|G444=U"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803905100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|terminals|handler|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647803929100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|hub|RASPBERRY_PI|arms=8|terminals=22"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647805191300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|terminals|esp|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647805218000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|console|run=52400850660|jobs=1|lines=49|records=49"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            },
+            {
+              "timeUnixNano": "1798497647805244400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|terminals|console.log|exit=0"
+              },
+              "traceId": "598379e84f8853ade67a81e907e61bb8",
+              "spanId": "598379e84f8853ad"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

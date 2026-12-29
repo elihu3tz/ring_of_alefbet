@@ -1,0 +1,17 @@
+2026-12-28T22:46:43.3806073Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:43.3930474Z CHNK|clock|register|utc=2026-12-28T22:46:43Z|u8=323032362d31322d32385432323a34363a34335a|int8=50,48,50,54,45,49,50,45,50,56,84,50,50,58,52,54,58,52,51,90
+2026-12-28T22:46:43.8109169Z CHNK|idle|register|fuse=4|register/RadixMount_Node.fet.i.mos.shc.ghc|aa51f61d8a41|T
+2026-12-28T22:46:43.8118225Z CHNK|idle|register|fuse=5|register/mos.fet.c.stdout.txt|26b4559a4daa|T
+2026-12-28T22:46:43.8178137Z CHNK|idle|register|fuse=6|register/mos.fet.cpp.stdout.txt|4401108b23b2|T
+2026-12-28T22:46:43.8178793Z CHNK|backend|CPU_REFERENCE|explicit
+2026-12-28T22:46:43.8179219Z CHNK|idle|register|NOT|FFF|back|TTT|T
+2026-12-28T22:46:43.8254127Z CHNK|idle|register|CPU|exit=0
+2026-12-28T22:46:43.8257795Z CHNK|shell|ymlc.pack|exit=0
+2026-12-28T22:46:43.9825854Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:44.7417782Z CHNK|idle|register|jax.devices|[CpuDevice(id=0)]
+2026-12-28T22:46:45.6158662Z CHNK|idle|register|fuse=4|register/RadixMount_Node.fet.i.mos.shc.ghc|aa51f61d8a41|T
+2026-12-28T22:46:45.6159679Z CHNK|idle|register|fuse=5|register/mos.fet.c.stdout.txt|26b4559a4daa|T
+2026-12-28T22:46:45.6160702Z CHNK|idle|register|fuse=6|register/mos.fet.cpp.stdout.txt|4401108b23b2|T
+2026-12-28T22:46:45.6162232Z CHNK|STOP|RuntimeError|Backend 'tpu' failed to initialize: NOT_FOUND: TPU initialization failed: No jellyfish device found.. Available backends are ['cpu']
+2026-12-28T22:46:45.7683076Z CHNK|idle|register|TPU|exit=2
+2026-12-28T22:46:45.7685658Z CHNK|shell|ymlc.pack|exit=0

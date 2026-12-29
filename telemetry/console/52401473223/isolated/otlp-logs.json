@@ -1,0 +1,470 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "sch-k3.els.console"
+            }
+          },
+          {
+            "key": "github.repository",
+            "value": {
+              "stringValue": "elihu3tz/ring_of_alefbet"
+            }
+          },
+          {
+            "key": "github.run_id",
+            "value": {
+              "stringValue": "52401473223"
+            }
+          }
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {
+            "name": "sch-k3.log2console",
+            "version": "1"
+          },
+          "logRecords": [
+            {
+              "timeUnixNano": "1798497912825512900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|run.ts|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825567800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|Node.jl|sha1|d48bea86ace122ca970a78bfe46b0f751c459d6b==d48bea86ace122ca970a78bfe46b0f751c459d6b"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825717100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|Node.jl|exit=0|communicated"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825752200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|time|utc=2026-12-28T22:44:22Z|NAND(window=true,hour_open=true)=false"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825790600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|root|XOR(claude=false,elihu3tz=true)=true"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825819500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|switch|root=elihu3tz|surface|.els"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825841200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|bare|fetch|exit=0|refs=337"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825867100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|grep|refs=336|fuse_paths=176|fuse_blobs=130|mos_blobs=64"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825896800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|code|main|previous=read|new=0|removed=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825940400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|envelope|ymlc.pack|bytes=5558193|sha256=26b6036f7fe283ae2a5df21feb58a8922408ac2bdeecc65f8f80c042b21f9461|mos=64"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912825979900",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|open|files=64|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826002800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|mount|.els/mos|exit=0|options=ro|files=64"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826030200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|assert|end to start|64..1|md5+sha2|==64|!=0|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826064700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|cycle|md5|b3a6e7033c0ae371cb63fba1cf09aef2==b3a6e7033c0ae371cb63fba1cf09aef2"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826147100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|feedback|cycle|sha2|deba9b704c851d1a7afad39a18a6211dd2af15c03e4d3995742ac9d83cbd15c4==deba9b704c851d1a7afad39a18a6211dd2af15c03e4d3995742ac9d83cbd15c4"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826206500",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|inner|channel.x|blob=c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5|bash -n|exit=2"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826265200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|bare|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826289300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|git|not|sha1==64/64"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826314700",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|shell|raw_sha1==0|completed_by_sha256=64/64"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826341400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|gate|els|mos|verified=64|differs=0|not reached=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826364800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|gates|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826394200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 1: Dominant NAND|x0=0.7236|out=0.7000|target=0.70|residue=0.0000|=="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826432200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 2: Mixed Logic|x0=0.9868|out=0.7037|target=0.70|residue=0.0037|!="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826470300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 3: H-Gate Driven|x0=1.0000|out=0.3333|target=0.70|residue=0.3667|!="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826508800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 4: Toffoli & NAND|x0=0.8106|out=0.7000|target=0.70|residue=0.0000|=="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826547300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 5: Homogeneous H|x0=1.0000|out=1.0000|target=0.70|residue=0.3000|!="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826587000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|Chain 6: Unique H & TOF Layout|x0=0.3819|out=1.0000|target=0.70|residue=0.3000|!="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826625000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|channel.x|R|chains=6|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826658500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|channel.inverse|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826721800",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring-map|444|git_exit=124"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826776700",
+              "severityText": "WARN",
+              "body": {
+                "stringValue": "CHNK|gate|ring_of_alefbet|444|git_exit=124"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826801000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|channel.444|exit=0|communicated"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826834300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|ring.els.cir|arcs=64|gates_on=64/64|sha256=dfd5f748a3cf143d"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826869100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|input|ln2=0.693147 V per arc|R=693.147 ohm|fets_on=256/256"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826900600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|pi|I=0.499982mA|2pi|I=0.499982mA|parallel sum|I=0.999964mA"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826931500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|between two mos|arcs=64|min=0.999964mA|max=0.999964mA"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826965400",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|Kirchhoff|current_law_residue=4.5e-11 A|voltage_law_residue=0.0e+00 V|=="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912826999000",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|ngspice==R|max_difference=9.6e-10 A|=="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827024100",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|cir|els|current|solved=0.999964mA|target=1mA|=="
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827047200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|circuit|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827081800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=not|sha1==|sha256 not needed|files=63|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827120600",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=shell|sha1!=|sha256==|files=5|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827159500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|GITIGNORE|ident=2|gate=not|sha1==|sha256 not needed|files=1|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827190300",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|indicator|run=B|residue=69|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827212200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|shell|yml|inner|indicator|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827233500",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|init|unmount|.els/mos|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827309800",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|log|2026-12-28T22:44:22Z|init=exit=0|inner=exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            },
+            {
+              "timeUnixNano": "1798497912827337200",
+              "severityText": "INFO",
+              "body": {
+                "stringValue": "CHNK|tsc|pyaml|exit=0"
+              },
+              "traceId": "5b5151c125c5c4fb4acf26e818a86f84",
+              "spanId": "5b5151c125c5c4fb"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

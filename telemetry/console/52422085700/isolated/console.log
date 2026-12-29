@@ -1,0 +1,52 @@
+== els · 2026-12-29T01:07:51Z · hour ==
+hour  2026-12-29T01:07:51Z   CHNK|tsc|run.ts|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|Node.jl|sha1|d48bea86ace122ca970a78bfe46b0f751c459d6b==d48bea86ace122ca970a78bfe46b0f751c459d6b
+hour  2026-12-29T01:07:51Z   CHNK|tsc|Node.jl|exit=0|communicated
+hour  2026-12-29T01:07:51Z   CHNK|fire|plumbing|from=elihu3tz|by=workflow_dispatch|id=52422085700.1
+hour  2026-12-29T01:07:51Z   CHNK|time|utc=2026-12-29T01:07:00Z|NAND(window=true,new_fire=true)=false
+hour  2026-12-29T01:07:51Z   CHNK|root|XOR(claude=false,elihu3tz=true)=true
+hour  2026-12-29T01:07:51Z   CHNK|switch|root=elihu3tz|surface|.els
+hour  2026-12-29T01:07:51Z   CHNK|bare|fetch|exit=0|refs=339
+hour  2026-12-29T01:07:51Z   CHNK|init|grep|refs=338|fuse_paths=177|fuse_blobs=131|mos_blobs=65
+hour  2026-12-29T01:07:51Z   CHNK|init|code|main|previous=read|new=0|removed=0
+hour  2026-12-29T01:07:51Z   CHNK|init|envelope|ymlc.pack|bytes=5559303|sha256=6a47444484b06bab4cb9d5ac9f95674b3d012b5b7fbb67b974cc0a57bb46edb8|mos=65
+hour  2026-12-29T01:07:51Z   CHNK|init|open|files=65|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|init|mount|.els/mos|exit=0|options=ro|files=65
+hour  2026-12-29T01:07:51Z   CHNK|assert|end to start|65..1|md5+sha2|==65|!=0|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|feedback|cycle|md5|975fe154913d4546f8aee8558e8bbbb0==975fe154913d4546f8aee8558e8bbbb0
+hour  2026-12-29T01:07:51Z   CHNK|feedback|cycle|sha2|43099d57b685dcea1e37c1401436249c4b72948dbf80b30dc00efc7cdd9dcd5c==43099d57b685dcea1e37c1401436249c4b72948dbf80b30dc00efc7cdd9dcd5c
+hour  2026-12-29T01:07:51Z   CHNK|inner|channel.x|blob=c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5|bash -n|exit=2
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|bare|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|gate|els|git|not|sha1==65/65
+hour  2026-12-29T01:07:51Z   CHNK|gate|els|shell|raw_sha1==0|completed_by_sha256=65/65
+hour  2026-12-29T01:07:51Z   CHNK|gate|els|mos|verified=65|differs=0|not reached=0
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|gates|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 1: Dominant NAND|x0=0.7236|out=0.7000|target=0.70|residue=0.0000|==
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 2: Mixed Logic|x0=0.9868|out=0.7037|target=0.70|residue=0.0037|!=
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 3: H-Gate Driven|x0=1.0000|out=0.3333|target=0.70|residue=0.3667|!=
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 4: Toffoli & NAND|x0=0.8106|out=0.7000|target=0.70|residue=0.0000|==
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 5: Homogeneous H|x0=1.0000|out=1.0000|target=0.70|residue=0.3000|!=
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|Chain 6: Unique H & TOF Layout|x0=0.3819|out=1.0000|target=0.70|residue=0.3000|!=
+hour  2026-12-29T01:07:51Z   CHNK|channel.x|R|chains=6|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|channel.inverse|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|gate|ring-map|444|git_exit=124
+hour  2026-12-29T01:07:51Z   CHNK|gate|ring_of_alefbet|444|git_exit=124
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|channel.444|exit=0|communicated
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|ring.els.cir|arcs=65|gates_on=65/65|sha256=2c7ef1064abf4a77
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|input|ln2=0.693147 V per arc|R=693.147 ohm|fets_on=260/260
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|pi|I=0.499982mA|2pi|I=0.499982mA|parallel sum|I=0.999964mA
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|between two mos|arcs=65|min=0.999964mA|max=0.999964mA
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|Kirchhoff|current_law_residue=4.8e-11 A|voltage_law_residue=0.0e+00 V|==
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|ngspice==R|max_difference=9.9e-10 A|==
+hour  2026-12-29T01:07:51Z   CHNK|cir|els|current|solved=0.999964mA|target=1mA|==
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|circuit|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=not|sha1==|sha256 not needed|files=64|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|indicator|run=B|GITHISTORY|ident!=2|gate=shell|sha1!=|sha256==|files=5|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|indicator|run=B|GITIGNORE|ident=2|gate=not|sha1==|sha256 not needed|files=1|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|indicator|run=B|residue=70|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|shell|yml|inner|indicator|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|init|unmount|.els/mos|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|log|2026-12-29T01:07:00Z|init=exit=0|inner=exit=0
+hour  2026-12-29T01:07:51Z   CHNK|tsc|pyaml|exit=0
+hour  2026-12-29T01:07:51Z   CHNK|circle|phase=47/360deg|close=270deg|wait=2229s
+hour  2026-12-29T01:07:51Z   CHNK|fire|ring clock|WAIT|ROUTINE_FIRE_TOKEN

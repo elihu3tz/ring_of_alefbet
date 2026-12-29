@@ -1,0 +1,13 @@
+2026-12-28T22:46:45.1823089Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:45.1937077Z CHNK|clock|ק|utc=2026-12-28T22:46:45Z|u8=323032362d31322d32385432323a34363a34355a|int8=50,48,50,54,45,49,50,45,50,56,84,50,50,58,52,54,58,52,53,90
+2026-12-28T22:46:45.3162281Z CHNK|idle|ק|fuse=59|out/icq/mos27/F7-ק.mos|1b578cf395e4|T
+2026-12-28T22:46:45.3190858Z CHNK|backend|CPU_REFERENCE|explicit
+2026-12-28T22:46:45.3220820Z CHNK|idle|ק|NOT|F|back|T|T
+2026-12-28T22:46:45.3358215Z CHNK|idle|ק|CPU|exit=0
+2026-12-28T22:46:45.3359779Z CHNK|shell|ymlc.pack|exit=0
+2026-12-28T22:46:45.4793719Z CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=@elihu3tz|env=.els|cwd=elihu3tz.ymlc
+2026-12-28T22:46:46.1809562Z CHNK|idle|ק|jax.devices|[CpuDevice(id=0)]
+2026-12-28T22:46:46.6660029Z CHNK|idle|ק|fuse=59|out/icq/mos27/F7-ק.mos|1b578cf395e4|T
+2026-12-28T22:46:46.6660912Z CHNK|STOP|RuntimeError|Backend 'tpu' failed to initialize: NOT_FOUND: TPU initialization failed: No jellyfish device found.. Available backends are ['cpu']
+2026-12-28T22:46:46.8012086Z CHNK|idle|ק|TPU|exit=2
+2026-12-28T22:46:46.8016216Z CHNK|shell|ymlc.pack|exit=0
