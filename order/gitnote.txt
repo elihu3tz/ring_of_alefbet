@@ -1,0 +1,2 @@
+# co f3a4897 -- Claude is co: the commit is connected to the owner's words, so its Co-Authored-By line stands; author: elihu3tz; this note: els, root $elihu3tz
+# owner: "אם המחשב עצמו קלוד אז במידה זה בסביבת ubuntu וclaude code בלבד ללא קשר להוראות שלי, אם יש קשר זה co / אם זה משהו שטורגר מהגבול אז זה els עם root $elihu3tz"

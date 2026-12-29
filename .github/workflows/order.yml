@@ -1,0 +1,32 @@
+# order: the owner's order of the degenerate agents, phase pi, shares 1/6 2/3 1/3, and $status with 255-$status (order/).
+# Read only: no push, no secrets. The tars with the error are kept as an artifact of the run.
+name: order
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["order/**", ".github/workflows/order.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  order:
+    if: github.actor == 'elihu3tz'
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}/this
+    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "order\nexit-read" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: order
+        run: bash "$T/order/run.sh" "$RUNNER_TEMP/tars"
+      - name: the error travels in its tar
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "order-${{ github.run_id }}-${{ github.run_attempt }}", path: "${{ runner.temp }}/tars/*.tar", if-no-files-found: ignore }
