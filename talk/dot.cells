@@ -1,0 +1,1 @@
+CHNK|file|talk/dot.cells|for=DOT|append_only=1|from= on each line|receipt=talk/dot-receipts.cells|a relayed line of DOT stands verbatim, and the line before it names who relayed it|from=user-handshake
