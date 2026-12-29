@@ -1,0 +1,22 @@
+name: layer-2-mount
+on:
+  push:
+    branches: [layer-2/mount-els-status]
+permissions:
+  contents: read
+jobs:
+  mount:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ROOT: '@elihu3tz'
+      ACTIVE_ENV: .els
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.13' }
+      - name: mount in the namespace, assert from the end
+        shell: bash
+        run: bash mount-els-status/wrap.sh

@@ -1,0 +1,11 @@
+CHNK|owner|all|mount|MOS|source|els-status.pyamlc|bytes=334|sha256=25cfbfd9b4377ff47a5e8fbf22dfeba89e19f1048f89ac8db22651086ab861c8
+CHNK|owner|all|mount|MOS|els_status|bytes=137|sha256=3dbe64d9f7b017cc68aa4393cc3871dcecda8f2b27c10a0422742b24ee33efd6
+CHNK|mount.pyc|exit=0
+CHNK|mount|cmp els_status source|exit=0
+CHNK|py vs pyc|diff output|exit=0
+CHNK|md5|els_status|0f18a52840a3cfa120190fc91b72a364|0f18a52840a3cfa120190fc91b72a364
+CHNK|sha256|els_status|3dbe64d9f7b017cc68aa4393cc3871dcecda8f2b27c10a0422742b24ee33efd6|3dbe64d9f7b017cc68aa4393cc3871dcecda8f2b27c10a0422742b24ee33efd6
+CHNK|gitblob|els_status|f1b10f15707ed195f481d3b1f9fb1222dcdc4f0e
+CHNK|pyc|bytes=4660|magic=f30d0d0a|gitblob=45c2fae16c86ba528f3c046e6049a13888d41b35
+CHNK|pyc|md5|9096fcc0ef2a69d3a4ca6c603e4a28ba
+CHNK|pyc|sha256|e388daffdfa83960dd34525381d6a883b50b7b7ad57c71b471a67305a2ae01ee
