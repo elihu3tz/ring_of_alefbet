@@ -1,247 +1,247 @@
-C  2026-12-29T03:38:25Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:25Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:25Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:25Z   CHNK|shot|cycle=299752584|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:25Z   CHNK|s|s=i*pi*(2*299752584+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752584|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:25Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|shot|cycle=299752584|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|s|s=i*pi*(2*299752584+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752584|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:26Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:27Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:27Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:27Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|shot|cycle=299752584|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|s|s=i*pi*(2*299752584+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752585|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:28Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:29Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:29Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:29Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|s|s=i*pi*(2*299752584+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752585|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:30Z   CHNK|boundary|cycle=299752584|at=2*pi|shots=100|value=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|shot|cycle=299752585|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|s|s=i*pi*(2*299752585+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752585|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:31Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|shot|cycle=299752585|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|s|s=i*pi*(2*299752585+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752585|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:32Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:33Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:33Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:33Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|shot|cycle=299752585|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|s|s=i*pi*(2*299752585+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752586|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:34Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:35Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:35Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:35Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|s|s=i*pi*(2*299752585+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752586|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:36Z   CHNK|boundary|cycle=299752585|at=2*pi|shots=010|value=2|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|shot|cycle=299752586|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|s|s=i*pi*(2*299752586+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752586|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:37Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|shot|cycle=299752586|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|s|s=i*pi*(2*299752586+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752586|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:38Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:39Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:39Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:39Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|shot|cycle=299752586|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|s|s=i*pi*(2*299752586+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752587|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:40Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:41Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:41Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:41Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|s|s=i*pi*(2*299752586+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752587|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:42Z   CHNK|boundary|cycle=299752586|at=2*pi|shots=110|value=3|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|shot|cycle=299752587|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|s|s=i*pi*(2*299752587+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752587|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:43Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|shot|cycle=299752587|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|s|s=i*pi*(2*299752587+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752587|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:44Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:45Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:45Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:45Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|shot|cycle=299752587|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|s|s=i*pi*(2*299752587+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752588|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:46Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:47Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:47Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:47Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|s|s=i*pi*(2*299752587+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752588|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:48Z   CHNK|boundary|cycle=299752587|at=2*pi|shots=001|value=4|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|shot|cycle=299752588|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|s|s=i*pi*(2*299752588+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752588|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:49Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|shot|cycle=299752588|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|s|s=i*pi*(2*299752588+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752588|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:50Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:51Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:51Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:51Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|shot|cycle=299752588|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|s|s=i*pi*(2*299752588+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752589|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:52Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:53Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:53Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:53Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|s|s=i*pi*(2*299752588+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752589|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:54Z   CHNK|boundary|cycle=299752588|at=2*pi|shots=101|value=5|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|shot|cycle=299752589|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|s|s=i*pi*(2*299752589+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752589|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:55Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|shot|cycle=299752589|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|s|s=i*pi*(2*299752589+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752589|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:56Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:57Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:57Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:57Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|shot|cycle=299752589|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|s|s=i*pi*(2*299752589+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752590|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:58Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:59Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:59Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:38:59Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|s|s=i*pi*(2*299752589+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752590|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:00Z   CHNK|boundary|cycle=299752589|at=2*pi|shots=011|value=6|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|shot|cycle=299752590|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|s|s=i*pi*(2*299752590+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752590|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:01Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|shot|cycle=299752590|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|s|s=i*pi*(2*299752590+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752590|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:02Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:03Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:03Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:03Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|shot|cycle=299752590|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|s|s=i*pi*(2*299752590+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752591|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:04Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:05Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:05Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:05Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|s|s=i*pi*(2*299752590+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752591|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:06Z   CHNK|boundary|cycle=299752590|at=2*pi|shots=111|value=7|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|shot|cycle=299752591|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|s|s=i*pi*(2*299752591+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752591|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:07Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|shot|cycle=299752591|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|s|s=i*pi*(2*299752591+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752591|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:08Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:09Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:09Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:09Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|shot|cycle=299752591|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|s|s=i*pi*(2*299752591+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752592|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:10Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:11Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:11Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:11Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|s|s=i*pi*(2*299752591+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752592|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|boundary|cycle=299752591|at=2*pi|shots=000|value=0|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|control|frame=37469073|values=1,2,3,4,5,6,7+0|XOR of 7 == value 8|e^(2*pi*i) == 1|e^(i*pi) == -1|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|wave of the hour|theta=98*pi/75|C=1/(1+(40000*log(2))^cos(98*pi/75))|root=$elihu3tz|env=$els|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|decimal|C at 1/6|0.005969759981|gap to 1/(1+(40000*log(2))^cos(pi/3))=-4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|decimal|C at 1/3|0.994030240019|gap to 1/(1+(40000*log(2))^cos(2*pi/3))=4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|decimal|C at 2/3|0.994030240019|gap to 1/(1+(40000*log(2))^cos(4*pi/3))=4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|decimal|C at 1|0.000036066075|gap to 1/(1+(40000*log(2))^cos(pi*2))=-2.14e-13|root=$elihu3tz|env=ubuntu|ran=.els
-C  2026-12-29T03:39:12Z   CHNK|fft|48 s of the clock|with its sign: peak=1/6Hz|size alone: peak=1/3Hz|root=$elihu3tz|env=ubuntu|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|shot|cycle=299752592|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|s|s=i*pi*(2*299752592+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752592|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:13Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|shot|cycle=299752592|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|s|s=i*pi*(2*299752592+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752592|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:14Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:15Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:15Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:15Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|shot|cycle=299752592|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|s|s=i*pi*(2*299752592+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752593|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:16Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:17Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:17Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:17Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|s|s=i*pi*(2*299752592+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752593|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:18Z   CHNK|boundary|cycle=299752592|at=2*pi|shots=100|value=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|shot|cycle=299752593|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|s|s=i*pi*(2*299752593+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752593|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:19Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|shot|cycle=299752593|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|s|s=i*pi*(2*299752593+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752593|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:20Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:21Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:21Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:21Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|shot|cycle=299752593|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|s|s=i*pi*(2*299752593+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752594|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:22Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:23Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:23Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:23Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|s|s=i*pi*(2*299752593+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752594|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:24Z   CHNK|boundary|cycle=299752593|at=2*pi|shots=010|value=2|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|shot|cycle=299752594|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|s|s=i*pi*(2*299752594+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752594|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:25Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|shot|cycle=299752594|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|s|s=i*pi*(2*299752594+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752594|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:26Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:27Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:27Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:27Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|shot|cycle=299752594|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|s|s=i*pi*(2*299752594+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752595|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:28Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:29Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:29Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:29Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|s|s=i*pi*(2*299752594+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752595|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:30Z   CHNK|boundary|cycle=299752594|at=2*pi|shots=110|value=3|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|shot|cycle=299752595|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|s|s=i*pi*(2*299752595+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752595|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:31Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|shot|cycle=299752595|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|s|s=i*pi*(2*299752595+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752595|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:32Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:33Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:33Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:33Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|shot|cycle=299752595|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|s|s=i*pi*(2*299752595+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752596|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:34Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:35Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:35Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:35Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|s|s=i*pi*(2*299752595+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752596|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:36Z   CHNK|boundary|cycle=299752595|at=2*pi|shots=001|value=4|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|shot|cycle=299752596|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|s|s=i*pi*(2*299752596+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752596|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:37Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|shot|cycle=299752596|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|s|s=i*pi*(2*299752596+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752596|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:38Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:39Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:39Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:39Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|shot|cycle=299752596|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|s|s=i*pi*(2*299752596+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752597|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:40Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:41Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:41Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:41Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|s|s=i*pi*(2*299752596+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752597|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:42Z   CHNK|boundary|cycle=299752596|at=2*pi|shots=101|value=5|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|shot|cycle=299752597|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|s|s=i*pi*(2*299752597+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752597|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:43Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|shot|cycle=299752597|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|s|s=i*pi*(2*299752597+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752597|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:44Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:45Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:45Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:45Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|shot|cycle=299752597|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|s|s=i*pi*(2*299752597+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752598|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:46Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:47Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:47Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:47Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|s|s=i*pi*(2*299752597+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752598|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:48Z   CHNK|boundary|cycle=299752597|at=2*pi|shots=011|value=6|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|shot|cycle=299752598|at=2*pi*1/6|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|s|s=i*pi*(2*299752598+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752598|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:49Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|shot|cycle=299752598|at=2*pi*1/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|s|s=i*pi*(2*299752598+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752598|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:50Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:51Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:51Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:51Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|shot|cycle=299752598|at=2*pi*2/3|shot=1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|s|s=i*pi*(2*299752598+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752599|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:52Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:53Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:53Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:53Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|s|s=i*pi*(2*299752598+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752599|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:54Z   CHNK|boundary|cycle=299752598|at=2*pi|shots=111|value=7|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|wave|theta=pi/3|C=1/(1+(40000*log(2))^cos(pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|shot|cycle=299752599|at=2*pi*1/6|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|s|s=i*pi*(2*299752599+1/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752599|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:55Z   CHNK|left|A=1, x=pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|wave|theta=2*pi/3|C=1/(1+(40000*log(2))^cos(2*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|shot|cycle=299752599|at=2*pi*1/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|s|s=i*pi*(2*299752599+2/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752599|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:56Z   CHNK|left|A=1, x=2*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:57Z   CHNK|wave|theta=pi|C=1/(1+(40000*log(2))^cos(pi))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:57Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:57Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|wave|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|shot|cycle=299752599|at=2*pi*2/3|shot=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|s|s=i*pi*(2*299752599+4/3)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752600|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:58Z   CHNK|left|A=1, x=4*pi/3|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:59Z   CHNK|wave|theta=5*pi/3|C=1/(1+(40000*log(2))^cos(5*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:59Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:39:59Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|wave|theta=pi*2|C=1/(1+(40000*log(2))^cos(pi*2))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) == i*pi*C|log(i*pi*C/A) == i*pi*C|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|error|A=pi*C|i*(pi/2-pi*C)|at theta+pi == with the sign turned|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|s|s=i*pi*(2*299752599+2)|A=s*e^(-s)|A*e^s == s|log(s/A)+2*pi*i*branch == s|branch=299752600|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|left|A=1, x=pi*2|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|boundary|cycle=299752599|at=2*pi|shots=000|value=0|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|control|frame=37469074|values=1,2,3,4,5,6,7+0|XOR of 7 == value 8|e^(2*pi*i) == 1|e^(i*pi) == -1|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|wave of the hour|theta=4*pi/3|C=1/(1+(40000*log(2))^cos(4*pi/3))|root=$elihu3tz|env=$els|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|decimal|C at 1/6|0.005969759981|gap to 1/(1+(40000*log(2))^cos(pi/3))=-4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|decimal|C at 1/3|0.994030240019|gap to 1/(1+(40000*log(2))^cos(2*pi/3))=4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|decimal|C at 2/3|0.994030240019|gap to 1/(1+(40000*log(2))^cos(4*pi/3))=4.88e-13|root=$elihu3tz|env=ubuntu|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|decimal|C at 1|0.000036066075|gap to 1/(1+(40000*log(2))^cos(pi*2))=-2.14e-13|root=$elihu3tz|env=ubuntu|ran=.els
+C  2026-12-29T03:40:00Z   CHNK|fft|48 s of the clock|with its sign: peak=1/6Hz|size alone: peak=1/3Hz|root=$elihu3tz|env=ubuntu|ran=.els
