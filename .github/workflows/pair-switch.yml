@@ -1,33 +1,80 @@
 # pair-switch: a push that changes a .gitignore or .githistory reads the pair and sets the switch (gate/pair_switch.py).
 # Owner, 2026-12-28T23:15:29Z: "אפשר לקשר לטריגר בgithub/elihu3tz". Read only: this run pushes nothing, so it cannot start itself.
-# It runs on pushes to @elihu3tz, and scans the pairs of every public branch. Its twin runs on claude/project-thread-3j3g1b.
+# Owner, 2026-12-29T00:14:44Z: "נסה להתייחס לסיום ה־workflow כאירוע בגבול בין סביבות." So the completion of any workflow here, except this one,
+# is an event at the border: observe compares the pairs with the last observation (gate/pair_observe.py), and only a pair that moved sets the switch.
+# The last observation is the artifact pair-observation; it is kept after the switch answered. gap = the pair moved and the switch did not follow.
 name: pair-switch
 on:
+  workflow_run:
+    workflows: ["**", "!pair-switch"]
+    types: [completed]
   push:
     branches: ["@elihu3tz"]
     paths: ["**/.gitignore", "**/.githistory", "**/*gitignore*", "**/*githistory*", "gate/pair*", "gate/hf_terminal.py", ".github/workflows/pair-switch.yml"]
 permissions:
   contents: read
+  actions: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
 jobs:
+  observe:
+    if: github.event.workflow_run.name != 'pair-switch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs: { moved: "${{ steps.see.outputs.moved }}", added: "${{ steps.see.outputs.added }}" }
+    env:
+      T: ${{ github.workspace }}/this
+      URL: https://github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: observe
+        id: see
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BY: ${{ github.event.workflow_run.name || github.event_name }}
+          BY_RUN: ${{ github.event.workflow_run.id || github.run_id }}
+          BY_BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          BY_END: ${{ github.event.workflow_run.conclusion || 'push' }}
+        run: |
+          cd "$RUNNER_TEMP"
+          printf 'CHNK|border|event=%s|by=%s|run=%s|branch=%s|end=%s\n' "$GITHUB_EVENT_NAME" "${BY//[$'\r\n']/ }" "$BY_RUN" "$BY_BRANCH" "$BY_END"
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pair-observation&per_page=50" --jq '[.artifacts[]|select((.expired|not) and .workflow_run.head_branch=="@elihu3tz" and .workflow_run.head_repository_id==.workflow_run.repository_id)]|max_by(.id)|.id // empty') || echo "CHNK|border|last observation|exit=$?"
+          if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > last.zip && python3 -I -m zipfile -e last.zip last; fi
+          python3 -I "$T/gate/pair_observe.py" "$URL" last/pairs.now pairs.now
   switch:
+    needs: observe
+    if: needs.observe.outputs.moved == 'yes' || github.event_name == 'push'
     runs-on: ubuntu-latest
     environment: .els
     timeout-minutes: 5
+    concurrency: { group: pair-switch, cancel-in-progress: false }
     env:
       ACTIVE_ENV: .els
+      ADDED: ${{ needs.observe.outputs.added }}
       T: ${{ github.workspace }}/this
-    defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+      URL: https://github.com/${{ github.repository }}.git
     steps:
       - uses: actions/checkout@v4
-        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger\nmount-clock" }
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger\nmount-clock" }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - name: ngspice
         run: sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
       - name: switch
+        id: set
         run: |
-          cd "$T"; set +e; csv="$RUNNER_TEMP/exam_results.csv"
+          cd "$T"; set +e; csv="$RUNNER_TEMP/exam_results.csv"; out="$RUNNER_TEMP/switch.log"
+          env -u GITHUB_OUTPUT python3 -I gate/pair_observe.py "$URL" - "$RUNNER_TEMP/pairs.now"; o=$?
           python3 -I gate/hf_terminal.py gate/frame.asm "$csv"; h=$?
-          python3 -I gate/pair_switch.py gate/pair-switch.mos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "https://github.com/$GITHUB_REPOSITORY.git" "$csv"; s=$?
-          echo "CHNK|pair-switch|hf=$h|switch=$s"; exit $((h | s))
+          python3 -I gate/pair_switch.py gate/pair-switch.mos.fet ymlc/spec.ymlc gate/pair_states.chnk gate/pairs.seen ledger "$URL" "$csv" > "$out"; s=$?; cat "$out"
+          link=$(sed -n 's/^CHNK|switch|CNOT|.*|link=\([01U]\)|.*/\1/p' "$out"); gap=none; [ "$ADDED" = yes ] && [ "$link" != 1 ] && gap=yes
+          [ $o -eq 0 ] && [ $h -ne 2 ] && [ $s -ne 2 ] && echo "answered=yes" >> "$GITHUB_OUTPUT"
+          echo "CHNK|pair-switch|hf=$h|switch=$s|link=$link|gap=$gap"; exit $((o | h | s))
+      - name: keep this observation
+        if: always() && steps.set.outputs.answered == 'yes'
+        uses: actions/upload-artifact@v4
+        with: { name: pair-observation, path: "${{ runner.temp }}/pairs.now", overwrite: true }
