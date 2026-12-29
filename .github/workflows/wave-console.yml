@@ -1,0 +1,45 @@
+# wave-console.yml: the console.log of the wave, without a stop, on .els. Owner, 2026-12-29 02:20Z: "רציף. אשמח בgit reflog על והשעון git log ואתה מעדכן stach או שמחובר למוניטור";
+# "אם נגיד הstash יהיה על גבי המעטפת כמקום אליו יורים זה יסתדר".
+# Every 48 s a control bit, locked to UTC, closes eight cycles of 2*pi and lands as one stash entry (stream/stream.py).
+# One job on GitHub's machines may run 6 hours, so a shooter runs 5.5 hours and asks for the next one 10 minutes before its end; it goes on until the next one has landed.
+# The cron only starts the clock again if it stopped: while it runs, --guard answers WAIT. Every entry lands in refs/stream/console.log/clock, never on a branch. foldo1 is left out here.
+# To stop it: disable this workflow, then cancel its run.
+name: wave console
+on:
+  schedule:
+    - cron: "8,53 * * * *"
+  workflow_dispatch:
+    inputs:
+      after: { description: "the shooter that asks for the next one (empty: start only if the clock has stopped)", required: false, default: "" }
+permissions:
+  contents: write   # refs/stream/console.log/clock
+  actions: write    # ask for the next shooter
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 358
+    env:
+      RAN: .els
+      AFTER: ${{ inputs.after }}
+      ID: ${{ github.run_id }}.${{ github.run_attempt }}
+      GH_TOKEN: ${{ github.token }}
+      URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: stream }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-mpmath python3-numpy > /dev/null
+      - name: shoot
+        run: |
+          [ -n "$AFTER" ] && G= || G=--guard
+          exec python3 -B stream/stream.py shoot "$URL" "$RUNNER_TEMP/envelope" "$ID" --minutes 330 --lead 10 --hard 350 $G \
+            --next 'gh workflow run wave-console.yml -R "$GITHUB_REPOSITORY" -f after="$ID"; echo "CHNK|stream|next|exit=$?"'
+      - name: the monitor of the fires
+        if: always()
+        run: |
+          [ -d "$RUNNER_TEMP/envelope" ] || exit 0
+          python3 -B stream/wave_fire.py "$URL" "$RUNNER_TEMP/monitor" --against "$RUNNER_TEMP/envelope" | tee "$RUNNER_TEMP/m.chnk"; rc=${PIPESTATUS[0]}
+          grep -E 'reflog|monitor|assert' "$RUNNER_TEMP/m.chnk" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"; exit $rc
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: wave-monitor, path: "${{ runner.temp }}/monitor", retention-days: 7, if-no-files-found: ignore }
