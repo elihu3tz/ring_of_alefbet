@@ -17,7 +17,13 @@ permissions: {}
 concurrency: { group: dot-hf, cancel-in-progress: false }
 defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
 jobs:
+  # CHNK|pair-switch|huggingface|connect|dot-hf|F|owner 2026-12-30T12:23:59Z "לא לחבר את hugging face" "אסור לחבר"|hf=NOT(run)|read, carry need hf=skipped|root=$elihu3tz|env=$els
+  hf:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps: [{ run: "true" }]
   read:
+    needs: hf
     if: github.repository == 'elihu3tz/ring_of_alefbet'
     runs-on: ubuntu-latest
     environment: { name: .els, deployment: false }
