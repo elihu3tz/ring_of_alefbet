@@ -66,6 +66,8 @@ def main():
 
 # CHNK|pair-switch|huggingface|connect|hf_terminal|T|owner 2026-12-30T14:38:27Z "חיבור hugging face רק ל$elihu3tz ושהסביבה מוגדרת $els"|open only there|anywhere else the next lines end it|root=$elihu3tz|env=$els
 HERE = [os.environ.get(k, '') for k in ('ROOT', 'ENV', 'ACTIVE_ENV')]      # root and env of the ymlc.pack shell, and the environment of the job
+# CHNK|pair-switch|huggingface|connect|hf_terminal|F|owner 2026-12-30T14:45:30Z "אין חיבור לhugging face אלא רק בhf-cli בclipy dumps"|NOT(connected) in every environment|root=$elihu3tz|env=$els
+HERE = ['NOT(connected)']
 if HERE == ['$elihu3tz', '.els', '.els']:
     print('CHNK|pair-switch|huggingface|connect|hf_terminal|T|root=$elihu3tz|env=$els|token=none')
     rc = main(); print('CHNK|terminals|hf|exit=%d' % rc); sys.exit(rc)

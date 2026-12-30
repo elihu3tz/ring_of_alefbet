@@ -1,0 +1,50 @@
+#!/bin/tcsh -f
+# CHNK|pair-switch|huggingface|close|hf_terminal|F|frame=MARSHAL|format=CGHC,C shell|ident=4|MSB+LSB|target=ymlc|root=$elihu3tz|env=$els
+# owner 2026-12-30T14:54:56Z "החריגה מוגדרת מעטפת ymlc בc marshal והפעלת bash"
+# The frame carries two lines verbatim and puts them before the line "if HERE ==" of hf_terminal.py. It takes no line out.
+# usage, from bash in the ymlc.pack shell: tcsh -f hf-close.cghc <hf_terminal.py> <out>
+# exit: 0 closed or already closed | 2 bad input | 125 a sum is !=
+set before = 2e62d655f8e0df489b5abbd209fab9e23721d60dde01917aa37b46c3fb93975e
+set after  = c60e92fe8b1c0b0c667c7da6167afb078a8af3bb6ef5ae51b9090a52dbaead5a
+set md5    = c946f1fa09076efc0291b63855a78a53
+set sha2   = d46a31583116cd3c2027ac55bcfa3ffb46723cf202518c5acc2fe3f0b1bf8a57
+if (! $?ROOT || ! $?ENV) then
+    echo "CHNK|pair-switch|marshal|open|envelope|F|run it through ymlc.pack|exit=2"
+    exit 2
+endif
+if ("$ROOT" != '$elihu3tz' || "$ENV" != ".els" || $#argv != 2) then
+    echo "CHNK|pair-switch|marshal|open|envelope|F|root, env or arguments|exit=2"
+    exit 2
+endif
+set tmp = "`mktemp`"
+cat > "$tmp" << 'MARSHAL'
+# CHNK|pair-switch|huggingface|connect|hf_terminal|F|owner 2026-12-30T14:45:30Z "אין חיבור לhugging face אלא רק בhf-cli בclipy dumps"|NOT(connected) in every environment|root=$elihu3tz|env=$els
+HERE = ['NOT(connected)']
+'MARSHAL'
+set m = `md5sum < "$tmp"`
+set s = `sha256sum < "$tmp"`
+set now = `sha256sum < "$argv[1]"`
+if ("$m[1]" != "$md5" || "$s[1]" != "$sha2") then
+    echo "CHNK|pair-switch|marshal|read|frame|F|md5,sha2 !=|exit=125"
+    exit 125
+endif
+echo "CHNK|pair-switch|marshal|read|frame|T|lines=2|ident=4|md5==|sha2=="
+if ("$now[1]" == "$after") then
+    cp "$argv[1]" "$argv[2]"
+    echo "CHNK|pair-switch|huggingface|close|hf_terminal|F|already closed|added=0|deleted=0|sha2==|exit=0"
+    exit 0
+endif
+if ("$now[1]" != "$before") then
+    echo "CHNK|pair-switch|marshal|read|hf_terminal|F|sha2 != the file this frame was made for|exit=125"
+    exit 125
+endif
+set n = `grep -n '^if HERE ==' "$argv[1]" | cut -d: -f1`
+@ up = $n - 1
+( head -n $up "$argv[1]" ; cat "$tmp" ; tail -n +$n "$argv[1]" ) > "$argv[2]"
+set got = `sha256sum < "$argv[2]"`
+if ("$got[1]" != "$after") then
+    echo "CHNK|pair-switch|huggingface|close|hf_terminal|F|sha2 !=|exit=125"
+    exit 125
+endif
+echo "CHNK|pair-switch|huggingface|close|hf_terminal|F|NOT(connected)|line=$n|added=2|deleted=0|sha2==|exit=0"
+exit 0
