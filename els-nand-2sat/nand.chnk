@@ -1,0 +1,11 @@
+CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=$elihu3tz|env=.els|cwd=elihu3tz.ymlc
+CHNK|nand|start|x=U,y=U|clauses=1,2,3|C1=U|C2=U|C3=U|unit clauses=0
+CHNK|nand|law|NAND(p,q) AND NAND(p,NOT q) == NOT p|on T,F: 4/4|on q=U: False
+CHNK|nand|rewrite|C1,C2|NAND(NOT x, y) AND NAND(NOT x, ¬y) -> x|symbol cancelled=y
+CHNK|nand|rewrite|C1,C3|NAND(NOT y, x) AND NAND(NOT y, ¬x) -> y|symbol cancelled=x
+CHNK|nand|unit|x|x=T|from C1,C2
+CHNK|nand|unit|y|y=T|from C1,C3
+CHNK|nand|state|x=T,y=T|C1=T|C2=T|C3=T|AND=T|NAND(AND,AND)=F
+CHNK|nand|check|models of the 4 states=1|T,T
+CHNK|nand|one state|x=1,y=1|search=0|root=$elihu3tz|env=$els|exit=0
+CHNK|shell|ymlc.pack|exit=0
