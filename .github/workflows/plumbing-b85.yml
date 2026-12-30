@@ -1,0 +1,44 @@
+# plumbing-b85.yml: the plumbing chain of the namespace in base 85, read by the MSB only on .els; the LLVM IR that reads it is the artifact.
+# Owner, 2026-12-30: "בדוק את הplumbing chain בבסיס 85 סביבת $els שורש $elihu3tz ... הבדיקה שזה עובד זה אם הקריאה msb only / אם זה עובד, ייצא לי ארטיפקט IR דרך הaction בnamespace"
+# Shell: idles-fuses/ymlc.sh on ymlc.pack. Read only: nothing is written to any branch, nothing in a mos is executed. No cron.
+name: plumbing-b85
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["plumbing-b85/**", ".github/workflows/plumbing-b85.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  msb:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      GIT_CONFIG_COUNT: 1   # as in els-mos-tpu.yml: no git maintenance beside a fetch
+      GIT_CONFIG_KEY_0: maintenance.auto
+      GIT_CONFIG_VALUE_0: "false"
+      GH_TOKEN: ${{ github.token }}
+      NS: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "plumbing-b85\norder\nstream/doc\nmos-tpu" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: Zig 0.14.1, as in jl-core.yml
+        run: |
+          curl -fsSL https://ziglang.org/download/0.14.1/zig-x86_64-linux-0.14.1.tar.xz | tar -xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/zig-x86_64-linux-0.14.1" >> "$GITHUB_PATH"
+          python3 -I -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+      - name: msb only
+        shell: "bash pack/idles-fuses/ymlc.sh {0}"
+        run: |
+          this=$GITHUB_WORKSPACE/this
+          ELS=.els bash "$this/mos-tpu/mount.sh" "$NS"
+          gh api "repos/$GITHUB_REPOSITORY/contents/stream/doc/plumbing.zlib.b85?ref=$GITHUB_SHA" --jq .content > "$RUNNER_TEMP/outside.64"
+          rc=0; OUTSIDE=$RUNNER_TEMP/outside.64 bash "$this/plumbing-b85/run.sh" "$this" .els "$RUNNER_TEMP/ir" || rc=$?
+          sed 's/$/  /' "$RUNNER_TEMP/ir/run.chnk" >> "$GITHUB_STEP_SUMMARY"; exit $rc
+      - name: the IR, only when the reading is msb only
+        uses: actions/upload-artifact@v4
+        with: { name: plumbing-b85-ir, path: "${{ runner.temp }}/ir", if-no-files-found: error, retention-days: 90 }

@@ -1,0 +1,14 @@
+CHNK | mos-tpu | root=$elihu3tz
+CHNK | mos-tpu | env=$els
+CHNK | mos-tpu | snippets=verbatim
+CHNK | mos-tpu | representation=u8[]
+CHNK | mos-tpu | ident=8
+CHNK | mos-tpu | msb=only
+CHNK | mos-tpu | namespace | outside | base=64
+CHNK | mos-tpu | marshal | overlap
+CHNK | mos-tpu | envelope | elihu3tz.ymlc.pack
+CHNK | mos-tpu | envelope | ymlc=15
+CHNK | mos-tpu | actions | yml=16
+CHNK | mos-tpu | member | ring_of_alefbet
+CHNK | mos-tpu | runtime | U
+CHNK | mos-tpu | feedback | NODE_ADAPTER_TUNNEL_NOT_BOUND
