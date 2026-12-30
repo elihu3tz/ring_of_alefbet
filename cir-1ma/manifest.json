@@ -1,0 +1,114 @@
+{
+  "manifest_version": "1.0",
+  "sources": {
+    "source_1": {
+      "artifact": "run-52857073585.txt",
+      "environment": {
+        "root": "$elihu3tz",
+        "env": ".els",
+        "cwd": "elihu3tz.ymlc",
+        "run": "52857073585",
+        "exit": 0
+      },
+      "blobs": {
+        "idles-fuses/ymlc.sh": "682e8293...",
+        "idles-fuses/ymlc.pack": "2fe038da...",
+        "idles-fuses/ymlc.pack.head": "bf3e43cb...",
+        "poincare-torus/check.py": "18d6e9dc..."
+      },
+      "ymlc_pack": {
+        "sha256": "71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9",
+        "head": "c7271e61a5dfcb96a26051d8c7924cafbf41cb6f"
+      },
+      "poincare_checks": {
+        "S3": {
+          "tetrahedra": 5,
+          "vertices": 5,
+          "closed": true,
+          "homology": "(Z, 0, 0, Z)",
+          "euler": 0,
+          "edge_path_group": "(0, 0)",
+          "status": "simply connected==|0"
+        },
+        "T3": {
+          "tetrahedra": 162,
+          "vertices": 27,
+          "closed": true,
+          "homology": "(Z, Z^3, Z^3, Z)",
+          "euler": 0,
+          "generators_left": 3,
+          "status": "simply connected!=|125"
+        },
+        "S3_with_T3_added": {
+          "tetrahedra": 165,
+          "vertices": 28,
+          "closed": true,
+          "homology": "(Z, Z^3, Z^3, Z)",
+          "euler": 0
+        },
+        "S3_as_two_circles_joined": {
+          "closed": true,
+          "homology": "(Z, 0, 0, Z)",
+          "generators_relations_left": "(0, 0)",
+          "connecting_surface": {
+            "homology": "(Z, Z^2, Z)",
+            "euler": 0
+          }
+        }
+      }
+    },
+    "source_2": {
+      "artifact": "ustar archive",
+      "shell": "#!/bin/tcsh -f",
+      "frame": "CHNK",
+      "text_entries": {
+        "shared.cghc": {
+          "differ": 0,
+          "exit": 0
+        },
+        "els.cghc": {
+          "environment": ".els",
+          "run": "52536415746",
+          "exit": 0
+        },
+        "ymlc.cghc": {
+          "scripts": "3.sh-8.sh",
+          "run": "copy",
+          "sha256": "5fd0f6f75efc40c3c77f1f90b0d4c94e3da747181b8b0d2b9a8792816b08a941",
+          "head": "feb87ed288a0a13495fe55eb768109e858833c35"
+        }
+      },
+      "binary_entries": {
+        "format": "x86-64 ELF (GCC 13.3.0 / Ubuntu 24.04.2)",
+        "files": [
+          "shared.shc",
+          "els.shc",
+          "ymlc.shc"
+        ]
+      },
+      "local_pipeline": {
+        "host": "127.0.0.1",
+        "ports": [8762, 404, 444, 8787],
+        "stages": ["adapter", "fuse", "rest", "fet", "fet.not", "links", "bind"]
+      },
+      "state_markers": {
+        "adapter_head": "4cdc0ddbbb3f72d33ef9b61245081da11c3451e7",
+        "external_binding": "U",
+        "els_server_uri": "U",
+        "els_uuid": "U",
+        "tunnel": "NODE_ADAPTER_TUNNEL_NOT_BOUND"
+      }
+    }
+  },
+  "ymlc_pack_diff": {
+    "match": false,
+    "sha256": {
+      "source_1": "71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9",
+      "source_2": "5fd0f6f75efc40c3c77f1f90b0d4c94e3da747181b8b0d2b9a8792816b08a941"
+    },
+    "head": {
+      "source_1": "c7271e61a5dfcb96a26051d8c7924cafbf41cb6f",
+      "source_2": "feb87ed288a0a13495fe55eb768109e858833c35"
+    }
+  }
+}

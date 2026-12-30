@@ -1,0 +1,92 @@
+CHNK|pack|source_1|own identity|exit=0
+CHNK|pack|source_2|own identity|exit=0
+CHNK|pack|source_1 against source_2|exit=125
+CHNK|poincare|S3|exit=0
+CHNK|poincare|T3|exit=125
+CHNK|stage|adapter|exit=0
+CHNK|stage|fuse|exit=0
+CHNK|stage|rest|exit=0
+CHNK|stage|fet|exit=0
+CHNK|stage|fet.not|exit=0
+CHNK|stage|links|exit=0
+CHNK|stage|bind|exit=0
+CHNK|return|pipeline|bridge--adapter|exit=0
+CHNK|return|root|external_binding|exit=2
+CHNK|cir|chart.drawn|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|chart|as drawn, no return|arcs=11|max=0.000000mA
+CHNK|arc|chart.now|root -> pack|I=0.000000mA|fets on, no way back
+CHNK|arc|chart.now|root -> torus|I=0.000000mA|fets on, no way back
+CHNK|arc|chart.now|pack -> ymlc|I=0.000000mA|fets off: the arc exit=125
+CHNK|arc|chart.now|ymlc -> bin|I=0.000000mA|fets on, no way back
+CHNK|arc|chart.now|ymlc -> adapter|I=0.000000mA|fets on, no way back
+CHNK|arc|chart.now|adapter -> fuse|I=1.000000mA|fets on
+CHNK|arc|chart.now|fuse -> rest|I=1.000000mA|fets on
+CHNK|arc|chart.now|rest -> fet|I=1.000000mA|fets on
+CHNK|arc|chart.now|fet -> links|I=1.000000mA|fets on
+CHNK|arc|chart.now|links -> bind|I=1.000000mA|fets on
+CHNK|arc|chart.now|bind -> state|I=0.000000mA|fets off: state exit=2
+CHNK|arc|chart.now|bind -> adapter|I=1.000000mA|fets on
+CHNK|arc|chart.now|state -> root|I=0.000000mA|fets off: state exit=2
+CHNK|cir|chart.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|chart|now|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|chart.one-version|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|chart|one version|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|chart.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|chart|bound|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|chart.one-version.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|chart|one version, bound|source 1 -> source 2: 0.857143mA|inside the pipeline: 1.142857mA|back to the root: 0.857143mA
+CHNK|cir|manifest.drawn|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|manifest|as drawn, no return|arcs=12|max=0.000000mA
+CHNK|arc|manifest.now|root -> pack|I=0.000000mA|fets on, no way back
+CHNK|arc|manifest.now|root -> torus|I=0.000000mA|fets on, no way back
+CHNK|arc|manifest.now|pack -> ymlc|I=0.000000mA|fets off: the arc exit=125
+CHNK|arc|manifest.now|ymlc -> bin|I=0.000000mA|fets on, no way back
+CHNK|arc|manifest.now|ymlc -> adapter|I=0.000000mA|fets on, no way back
+CHNK|arc|manifest.now|adapter -> fuse|I=1.000000mA|fets on
+CHNK|arc|manifest.now|fuse -> rest|I=1.000000mA|fets on
+CHNK|arc|manifest.now|rest -> fet|I=1.000000mA|fets on
+CHNK|arc|manifest.now|fet -> fet.not|I=1.000000mA|fets on
+CHNK|arc|manifest.now|fet.not -> links|I=1.000000mA|fets on
+CHNK|arc|manifest.now|links -> bind|I=1.000000mA|fets on
+CHNK|arc|manifest.now|bind -> state|I=0.000000mA|fets off: state exit=2
+CHNK|arc|manifest.now|bind -> adapter|I=1.000000mA|fets on
+CHNK|arc|manifest.now|state -> root|I=0.000000mA|fets off: state exit=2
+CHNK|cir|manifest.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|manifest|now|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|manifest.one-version|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|manifest|one version|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|manifest.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|manifest|bound|source 1 -> source 2: 0.000000mA|inside the pipeline: 1.000000mA|back to the root: 0.000000mA
+CHNK|cir|manifest.one-version.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|case|manifest|one version, bound|source 1 -> source 2: 0.853659mA|inside the pipeline: 1.121951mA|back to the root: 0.853659mA
+CHNK|net|exit=0
+CHNK|ring|pipeline|cir|els|ring.els.cir|arcs=7|gates_on=7/7|sha256=73c6969a276d280c
+CHNK|ring|pipeline|cir|els|input|ln2=0.693147 V per arc|R=693.122 ohm|fets_on=28/28
+CHNK|ring|pipeline|cir|els|pi|I=0.500000mA|2pi|I=0.500000mA|parallel sum|I=1.000000mA
+CHNK|ring|pipeline|cir|els|between two mos|arcs=7|min=1.000000mA|max=1.000000mA
+CHNK|ring|pipeline|cir|els|current|solved=1.000000mA|target=1mA|==
+CHNK|ring|pipeline|exit=0|communicated
+CHNK|ring|whole.now|cir|els|ring.els.cir|arcs=11|gates_on=10/11|sha256=a1463d15a299e2cb
+CHNK|ring|whole.now|cir|els|input|ln2=0.693147 V per arc|R=693.122 ohm|fets_on=40/44
+CHNK|ring|whole.now|cir|els|pi|I=0.000000mA|2pi|I=0.000000mA|parallel sum|I=0.000000mA
+CHNK|ring|whole.now|cir|els|between two mos|arcs=11|min=0.000000mA|max=0.000000mA
+CHNK|ring|whole.now|cir|els|current|solved=0.000000mA|target=1mA|!=
+CHNK|ring|whole.now|exit=125|communicated
+CHNK|ring|whole.bound|cir|els|ring.els.cir|arcs=11|gates_on=11/11|sha256=c7b481b7c4ec5ba6
+CHNK|ring|whole.bound|cir|els|input|ln2=0.693147 V per arc|R=693.122 ohm|fets_on=44/44
+CHNK|ring|whole.bound|cir|els|pi|I=0.500000mA|2pi|I=0.500000mA|parallel sum|I=1.000000mA
+CHNK|ring|whole.bound|cir|els|between two mos|arcs=11|min=1.000000mA|max=1.000000mA
+CHNK|ring|whole.bound|cir|els|current|solved=1.000000mA|target=1mA|==
+CHNK|ring|whole.bound|exit=0|communicated
+CHNK|ring|S3|cir|els|ring.els.cir|arcs=2|gates_on=2/2|sha256=00e89377d02b6d3c
+CHNK|ring|S3|cir|els|input|ln2=0.693147 V per arc|R=693.122 ohm|fets_on=8/8
+CHNK|ring|S3|cir|els|pi|I=0.500000mA|2pi|I=0.500000mA|parallel sum|I=1.000000mA
+CHNK|ring|S3|cir|els|between two mos|arcs=2|min=1.000000mA|max=1.000000mA
+CHNK|ring|S3|cir|els|current|solved=1.000000mA|target=1mA|==
+CHNK|ring|S3|exit=0|communicated
+CHNK|ring|T3|cir|els|ring.els.cir|arcs=2|gates_on=1/2|sha256=079f75f3c585fe51
+CHNK|ring|T3|cir|els|input|ln2=0.693147 V per arc|R=693.122 ohm|fets_on=4/8
+CHNK|ring|T3|cir|els|pi|I=0.000000mA|2pi|I=0.000000mA|parallel sum|I=0.000000mA
+CHNK|ring|T3|cir|els|between two mos|arcs=2|min=0.000000mA|max=0.000000mA
+CHNK|ring|T3|cir|els|current|solved=0.000000mA|target=1mA|!=
+CHNK|ring|T3|exit=125|communicated

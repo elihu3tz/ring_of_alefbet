@@ -1,0 +1,33 @@
+# els-cir-1ma: 1 mA over the chart of the two sources, as a netlist in the cell of plumbing/plumb.py (cir-1ma/run.sh). A simulation.
+# Owner, 2026-12-30T23:39:26Z: "כעת נסה להעביר זרם 1 mA לפי" + his flowchart; 23:42:31Z: "הזרם גם כאן" + cir-1ma/manifest.json
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-cir-1ma
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["cir-1ma/**", ".github/workflows/els-cir-1ma.yml"]
+permissions:
+  contents: read
+jobs:
+  cir:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", OLDER: 5f04f0012e0a97923e23011d2a5f02728749b0e9 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$OLDER"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in cir-1ma/{manifest.json,net.py,run.sh,cells.chnk} plumbing/{plumb.py,kirchhoff.R} poincare-torus/check.py els-seven/rerun-4cdc0ddb.txt; do blob "$GITHUB_SHA" "$f"; done
+          mkdir -p older; git cat-file blob "$OLDER:idles-fuses/ymlc.pack" > older/ymlc.pack; echo "CHNK|blob|older ymlc.pack|$(git rev-parse "$OLDER:idles-fuses/ymlc.pack")"
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ngspice r-base-core python3-yaml > /dev/null
+      - name: the current on every arc
+        run: |
+          rc=0; bash "$GITHUB_WORKSPACE/cir-1ma/run.sh" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/older/ymlc.pack" "$RUNNER_TEMP/cir-1ma" || rc=$?
+          echo "CHNK|cir-1ma|root=$ROOT|env=\$els|run=$GITHUB_RUN_ID|exit=$rc"; exit $rc
