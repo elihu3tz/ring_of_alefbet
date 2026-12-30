@@ -64,6 +64,11 @@ def main():
     print('CHNK|hf|terminals=%d|with rows=%d' % (total, joined))
     return 0 if same else 125
 
+# CHNK|pair-switch|huggingface|connect|hf_terminal|T|owner 2026-12-30T14:38:27Z "חיבור hugging face רק ל$elihu3tz ושהסביבה מוגדרת $els"|open only there|anywhere else the next lines end it|root=$elihu3tz|env=$els
+HERE = [os.environ.get(k, '') for k in ('ROOT', 'ENV', 'ACTIVE_ENV')]      # root and env of the ymlc.pack shell, and the environment of the job
+if HERE == ['$elihu3tz', '.els', '.els']:
+    print('CHNK|pair-switch|huggingface|connect|hf_terminal|T|root=$elihu3tz|env=$els|token=none')
+    rc = main(); print('CHNK|terminals|hf|exit=%d' % rc); sys.exit(rc)
 # CHNK|pair-switch|huggingface|connect|hf_terminal|F|owner 2026-12-30T12:23:59Z "לא לחבר את hugging face" "אסור לחבר"|ends here before any request|csv=NOT(written)|exit=0|root=$elihu3tz|env=$els
 print('CHNK|pair-switch|huggingface|connect|hf_terminal|F|NOT(connected)|exit=0'); sys.exit(0)
 rc = main(); print('CHNK|terminals|hf|exit=%d' % rc); sys.exit(rc)

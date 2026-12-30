@@ -1,3 +1,4 @@
 CHNK|pair-switch|huggingface|keep|els|U|open|decide=$elihu3tz only|agents=NOT(decide)|NOT(connected)|root=$elihu3tz|env=$els
 CHNK|pair-switch|huggingface|rule|owner|U|2026-12-30T12:38:11Z "וככה ב$els ניתן לפעול בCHNK באופן בלתי תלוי. לגבי hugging face שים שם gitblob/gitkeep ואשאיר פתוח להחלטה"
 CHNK|pair-switch|huggingface|rule|root|U|2026-12-30T12:38:31Z "אבל עם שורש $elihu3tz שלא יחליטו בשבילי בטעות"
+CHNK|pair-switch|huggingface|rule|els|T|2026-12-30T14:38:27Z "חיבור hugging face רק ל$elihu3tz ושהסביבה מוגדרת $els"|gate=gate/hf_terminal.py|root=$elihu3tz|env=$els
