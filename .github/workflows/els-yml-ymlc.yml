@@ -1,0 +1,30 @@
+# els-yml-ymlc: F of els-model run as yml and ymlc on C++, and at the same time, in the other direction, as py and pyc on Python (yml-ymlc/run.sh).
+# Owner, 2026-12-30T18:36:07Z: "בYML YMLC צריך לשנות לשורש $elihu3tz ו$els בסביבה ולא לבצע על שכפול אלא bash על ymlc".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). The files are read from their git blobs through pipes. Read only: no push, no secrets.
+name: els-yml-ymlc
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["yml-ymlc/**", ".github/workflows/els-yml-ymlc.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          for f in yml-ymlc/{run.sh,f.cpp,f.py,F.yml,F.ymlc} els-model/{C.marshal,E.marshal,F.py,F.pyc}; do git cat-file -e "$GITHUB_SHA:$f"; echo "CHNK|blob|$f|$(git rev-parse "$GITHUB_SHA:$f")|size=$(git cat-file -s "$GITHUB_SHA:$f")"; done
+      - name: yml and ymlc on C++, py and pyc on Python, both directions
+        run: G=$GITHUB_WORKSPACE/.src.git; bash <(git --git-dir="$G" cat-file blob "$GITHUB_SHA:yml-ymlc/run.sh") "$G" "$GITHUB_SHA"
