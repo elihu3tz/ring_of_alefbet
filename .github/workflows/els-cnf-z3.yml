@@ -1,0 +1,36 @@
+# els-cnf-z3: z3 is installed and solves files/chnk_branch.cnf of agents/bus, as it stands at c57772d (cnf-z3/solve.py).
+# Owner, 2026-12-30T21:44Z: "להתקין z3 ולפתור" / "ב$els בלבד" / "עם שורש $elihu3tz".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-cnf-z3
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["cnf-z3/**", ".github/workflows/els-cnf-z3.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", FILES: c57772d1a72628cd836934e5a526f97858f9c2e0 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          echo "CHNK|blob|cnf-z3/solve.py|$(git rev-parse "$GITHUB_SHA:cnf-z3/solve.py")"; echo "CHNK|blob|files/chnk_branch.cnf|$(git rev-parse "$FILES:files/chnk_branch.cnf")"
+      - name: z3 solves chnk_branch.cnf
+        run: |
+          python3 -m venv .v && .v/bin/pip install -q z3-solver==5.5.0.0
+          b() { git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$1"; }
+          b "$FILES:files/chnk_branch.cnf" > chnk_branch.cnf; b "$GITHUB_SHA:cnf-z3/solve.py" > solve.py
+          h=$(sha256sum < chnk_branch.cnf | cut -c1-64); w=58d059e5162afe4756321e8d9a3555e7bebd129b66ffb1252bb0c8098fa1522e
+          [ "$h" = "$w" ] || { echo "CHNK|cnf-z3|chnk_branch.cnf|$h|!=|$w|exit=125"; exit 125; }
+          echo "CHNK|cnf-z3|chnk_branch.cnf|bytes=$(wc -c < chnk_branch.cnf)|md5=$(md5sum < chnk_branch.cnf | cut -c1-32)|sha256=$h|=="
+          e=0; .v/bin/z3 -dimacs chnk_branch.cnf > z3.out || e=$?; echo "CHNK|cnf-z3|z3 -dimacs|$(head -n 1 z3.out)|exit=$e"
+          .v/bin/python -I solve.py chnk_branch.cnf
