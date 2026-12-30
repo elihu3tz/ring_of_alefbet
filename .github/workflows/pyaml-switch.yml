@@ -34,3 +34,11 @@ jobs:
         run: |
           python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
           cd "$T"; python3 pyaml-switch/switch.py pyaml-switch/switch.ymlc "$ASK"
+      - name: "switch by ident, PyYAML from PyPI, $els $elihu3tz"
+        run: |
+          # owner, 2026-12-30: "אז הרץ בpypi ב$els $elihu3tz exit=$status"
+          python3 -m venv "$RUNNER_TEMP/pypi"; py="$RUNNER_TEMP/pypi/bin/python"
+          "$py" -m pip install -q --no-cache-dir --index-url https://pypi.org/simple pyyaml
+          "$py" -c 'import yaml; print("CHNK | pypi | pyyaml", yaml.__version__, yaml.__file__.split("/pypi/")[1], sep=" | ")'
+          cd "$T"; status=0; "$py" pyaml-switch/switch.py pyaml-switch/switch.ymlc "$ASK" || status=$?
+          printf 'CHNK | pypi | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
