@@ -1,0 +1,22 @@
+xýñroot=$elihu3tz
+env=$els
+
+CHNK|gitnote|place|kept|root=$elihu3tz|env=$els
+CHNK|gitnote|commits|output=owner 2026-12-30T16:34:20Z|10
+gh api repos/elihu3tz/ring_of_alefbet/commits --jq '.[0:10] | map({sha: .sha[0:7], date: .commit.author.date, msg: (.commit.message | split("\n")[0])})'
+[
+  {"sha":"e0ccb75","date":"2026-12-30T16:26:22Z","msg":"CHNK|gitkeep|gitnote|JAX64-PACK64-v2|md5 on the gitblob|hashes only|root=$elihu3tz|env=$els"},
+  {"sha":"53015eb","date":"2026-12-30T15:56:50Z","msg":"CHNK|circle|ssh keys|link only|links=6|sha256=f278a46c|NOT(active)|NOT(opened)|root=$elihu3tz|env=$els"},
+  {"sha":"1fe60e8","date":"2026-12-30T15:52:46Z","msg":"CHNK|ident24|diffs 22,24|sha256|ident=2|c marshal|pyc|link ssh huggingface|NOT(active)|root=$elihu3tz|env=$els"},
+  {"sha":"7eda1f1","date":"2026-12-30T15:47:56Z","msg":"CHNK|ident22|I=3920194|H=274109|XOR|NAND|swap|closure|check of every field|root=$elihu3tz|env=$els"},
+  {"sha":"33e1a34","date":"2026-12-30T15:43:00Z","msg":"CHNK|hs|zlib|dumps/hs-join.zlib|level=0|blob=6384b0e636b7f9f0ecb6e29130ebca83fe797931|run=52783387435|exit=0|root=$elihu3tz|env=$els"},
+  {"sha":"6eff795","date":"2026-12-30T15:42:42Z","msg":"CHNK|mos-tpu|dumps|dumps/mos-tpu.ymlc|run=52781769810.3|blob=4569fb91d1ec99a7181d9beab21cad0669ab5278|clipy=1ece1b75fd1b4773497b8c692b82de56208eda1a"},
+  {"sha":"fa00aef","date":"2026-12-30T15:42:01Z","msg":"CHNK|hs|join|gitnote|dumps/mos-tpu.ymlc|run=52781769810|sha1|sha3|gitblob|md5|sha256|zlib level 0|root=$elihu3tz|env=$els"},
+  {"sha":"d9e3954","date":"2026-12-30T15:39:15Z","msg":"CHNK|mos-tpu|dumps|dumps/mos-tpu.ymlc|run=52781769810.2|blob=276ca16e807bd47b206fc44cbf69e934b1a34f71|clipy=7478d4ed26cd250e03601cd6b3707e2367f86f9d"},
+  {"sha":"28a8091","date":"2026-12-30T15:35:06Z","msg":"CHNK|mos-tpu|dumps|dumps/mos-tpu.ymlc|run=52781769810.1|blob=1199ec6143ef834f1f868ebfe62fdfeeff55694c|clipy=5f0ef9378bf95cb07f0c3f25ba6ad1ac78d3410b"},
+  {"sha":"531121f","date":"2026-12-30T15:33:47Z","msg":"CHNK|license|add|LICENSE|cc-by-sa-4.0|blob=7d4f96c54aa155a17387e64501c50b6a0469932c|root=$elihu3tz|env=$els"}
+]
+CHNK|gitnote|runs|read=2026-12-30T16:34:43Z|10
+gh run list -R elihu3tz/ring_of_alefbet -L 10 --json databaseId,status,conclusion,createdAt,displayTitle
+[{"conclusion":"success","createdAt":"2026-12-30T16:33:55Z","databaseId":52792799076,"displayTitle":"pair-switch","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:32:12Z","databaseId":52792491963,"displayTitle":"bus-wake","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:26:54Z","databaseId":52791548579,"displayTitle":"pair-switch","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:26:44Z","databaseId":52791517923,"displayTitle":"pair-switch","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:26:28Z","databaseId":52791472243,"displayTitle":"CHNK|gitkeep|gitnote|JAX64-PACK64-v2|md5 on the gitblob|hashes only|râ€¦","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:26:28Z","databaseId":52791472066,"displayTitle":"CHNK|gitkeep|gitnote|JAX64-PACK64-v2|md5 on the gitblob|hashes only|râ€¦","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-30T16:26:27Z","databaseId":52791469589,"displayTitle":"CHNK|gitkeep|gitnote|JAX64-PACK64-v2|md5 on the gitblob|hashes only|râ€¦","status":"completed"},{"conclusion":"failure","createdAt":"2026-12-30T16:26:26Z","databaseId":52791467842,"displayTitle":"CHNK|gitkeep|gitnote|JAX64-PACK64-v2|md5 on the gitblob|hashes only|râ€¦","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:19:19Z","databaseId":52790160285,"displayTitle":"pair-switch","status":"completed"},{"conclusion":"success","createdAt":"2026-12-30T16:19:05Z","databaseId":52790119226,"displayTitle":"pair-switch","status":"completed"}]
+JOÀœ
