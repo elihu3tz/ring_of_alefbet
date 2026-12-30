@@ -1,0 +1,32 @@
+# els-seven-lean: els-seven/Certificate.txt in Lean 4.33.1 by its full path (els-seven-lean/lean.sh). Run 52862746344 of els-seven gave exit=1 there, a bare name.
+# Owner, 2026-12-30T23:29:02Z: "הרץ גם את אלה אבל על $els $elihu3tz"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-seven-lean
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["els-seven-lean/**", ".github/workflows/els-seven-lean.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", FILES: c57772d1a72628cd836934e5a526f97858f9c2e0 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          blob "$GITHUB_SHA" els-seven/Certificate.txt; blob "$GITHUB_SHA" els-seven-lean/lean.sh
+          blob "$FILES" files/chnk_branch.cnf; cp files/chnk_branch.cnf els-seven/
+          true
+          mkdir -p "$RUNNER_TEMP/lean"; curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean"
+      - name: Certificate.txt in Lean 4
+        run: bash "$GITHUB_WORKSPACE/els-seven-lean/lean.sh" "$GITHUB_WORKSPACE/els-seven" "$(ls "$RUNNER_TEMP"/lean/*/bin/lean)"
