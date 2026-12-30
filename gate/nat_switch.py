@@ -74,5 +74,32 @@ for k in reversed(range(len(states))): read.append(int(rest > EXP(k) - 1e-9)); r
 differ |= read != states
 print('CHNK|nat|PACK|radix=e|states=%s|value=%.9f|read back%s|AND=%d|NAND=%d' % (''.join(map(str, states)), value, eq(read, states), all(states), not all(states)))
 for name, code in re.findall(r'^(\S+) exit=(\d+)$', text, re.M): print('CHNK|nat|readout|%s|$status=%s|255-$status=%d' % (name, code, 255 - int(code)))
+# Owner, 2026-12-30T14:27:20Z: nat-switch.mapping, his five lines. The state (g,r) is written MSB first, a reading he took with
+# "שתיהן" (14:32:22Z): MSB only = 10, LSB only = 01, MSB+LSB = 11. The position of each is the circuit's own.
+DIGITS = {'LSB only': '01', 'MSB only': '10', 'MSB+LSB': '11'}; table = os.path.join(os.path.dirname(readout), 'nat-switch.mapping')
+for line in open(table, encoding='utf-8').read().splitlines() if os.path.isfile(table) else []:
+    f = [x.strip() for x in line.split('|')]; d = next((DIGITS[x] for x in f if x in DIGITS), None)
+    if d is None: continue
+    here = cmos[d][0] if d in cmos else None; undecided |= here is None
+    print('CHNK|nat|mapping|%s|%s|(g,r)=%s|%s|measured=%d' % (f[1], '|'.join(f[2:]), d, 'U' if here is None else '|'.join(
+        '%s=%s' % (x, 'closed' if x in here else 'open') for x in ('gitignore', 'githistory')), sum('%d%d' % (x, r) == d for x in states)))
+# Owner, 2026-12-30T14:31:39Z: "במקום push שהמתג יחליף ymlc.yml לyml.ymlc". The two halves of the name change places by three of his
+# "CNOT(control,target): (a,b)→(a,b XOR a)", byte by byte. Our reading: the switch does it when every pair is measured (AND=1).
+# The bytes of the file stay, the swap stays in the run's own directory, and GitHub goes on starting ymlc.yml: it starts no .ymlc.
+def swap(name):
+    a, b = (x.encode().ljust(8, b'\0') for x in name.split('.')); cnot = lambda c, t: bytes(x ^ y for x, y in zip(c, t))
+    b = cnot(a, b); a = cnot(b, a); b = cnot(a, b)
+    return '.'.join(x.rstrip(b'\0').decode() for x in (a, b))
+blob = lambda b: hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()
+source = subprocess.run(['git', '-C', os.path.dirname(os.path.abspath(readout)), 'show', 'HEAD:.github/workflows/ymlc.yml'], capture_output=True)
+if source.returncode: undecided = True; print('CHNK|nat|swap|ymlc.yml|U|git exit=%d' % source.returncode)
+else:
+    with tempfile.TemporaryDirectory() as t:
+        name, control = 'ymlc.yml', int(all(states)); open(os.path.join(t, name), 'wb').write(source.stdout)
+        there = swap(name) if control else name; os.replace(os.path.join(t, name), os.path.join(t, there)); one = open(os.path.join(t, there), 'rb').read()
+        again = swap(there) if control else there; os.replace(os.path.join(t, there), os.path.join(t, again)); two = open(os.path.join(t, again), 'rb').read()
+        whole = again == name and blob(one) == blob(two) == blob(source.stdout); differ |= not whole
+        print('CHNK|nat|swap|%s|%s|control=%d|blob=%s|forward%s|reverse%s|repository=unchanged|starts on GitHub=%s' % (name, there, control,
+              blob(one)[:7], eq(blob(one), blob(source.stdout)), eq((again, blob(two)), (name, blob(source.stdout))), 'yes' if there.endswith(('.yml', '.yaml')) else 'no'))
 rc = 2 if undecided else 125 if differ else 0
 print('CHNK|nat-switch|closed=%s|exit=%d' % (sides.pop() if rc == 0 and len(sides) == 1 else 'U', rc)); sys.exit(rc)
