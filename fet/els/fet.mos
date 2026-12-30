@@ -1,0 +1,28 @@
+# CHNK|fet|els|root=$elihu3tz|env=$els
+# CHNK|owner|2026-12-30 17:23|"רשום כ$els ואין צורך ב4 הקבצים, השתמש בrepo" "מבלי לקרוא אותם אלא להגדירם במקום קובץ בגיטהאב"
+schema = "ring-of-ma/fet-mos/1"
+id = "ELS-MARSHAL-FET-001"
+namespace = "elihu3tz"
+root = "@elihu3tz"
+physical_electronics = false
+
+[source]            # 0 mA
+name = "ubuntu"
+level = 0
+
+[drain]             # NOT(ubuntu) = $els, 1 mA
+name = ".els"
+level = 1
+
+[gate]
+type = "MOS-FET semantic gate"
+operation = "drain = NOT(source)"
+host = "Node.jl"
+runtime = "R"
+fallback = false
+
+[channel]
+b85 = "fet/els/b85_repos.py"
+
+[repo]              # names only, NOT(read)
+names = ["ring-of-alefbet", "ring-of-ma", "foldo1", "pardes"]
