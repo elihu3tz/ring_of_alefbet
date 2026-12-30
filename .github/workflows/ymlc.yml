@@ -112,6 +112,15 @@ jobs:
           mkdir -p out
           cp ymlc/spec.ymlc out/spec.ymlc
           python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: "cnot-circuit.ymlc: CNOT + XOR over spec.ymlc"
+        id: cnot
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          rc=0; python3 ymlc/cnot_circuit.py ymlc/spec.ymlc ymlc/cnot-circuit.ymlc > out/cnot.chnk || rc=$?
+          cat out/cnot.chnk
+          exit $rc
       - name: "owner diff: R ymlc/ledgerc py ledger out/ledger"
         id: diff_ledger
         continue-on-error: true
@@ -189,6 +198,7 @@ jobs:
           echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
           echo "CHNK|step|pip|${{ steps.pip.outcome }}"
           echo "CHNK|step|spec|${{ steps.spec.outcome }}"
+          echo "CHNK|step|cnot|${{ steps.cnot.outcome }}"
           echo "CHNK|step|diff_ledger|${{ steps.diff_ledger.outcome }}"
           echo "CHNK|step|ledger|${{ steps.ledger.outcome }}"
           echo "CHNK|step|sch_k3|${{ steps.sch_k3.outcome }}"

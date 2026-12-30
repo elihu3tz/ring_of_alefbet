@@ -1,0 +1,43 @@
+.WRITING: YMLC
+
+ARCH: UINT8
+
+ROOT: "@elihu3tz"
+
+ENV: .els
+
+IDENT:
+  domain: "positive integer"
+  value: U
+
+# Owner, 2026-12-30T11:29:08Z: "חבר בCNOT למעגלים האלה על גבי הymlc ואולי גם XOR"
+DIAGRAM: |
+  flowchart TD
+    A[CHNK Worktree] --> B[NAND Leaves]
+    B --> C[Commit DAG]
+    C --> D[NAND₂]
+    C --> E[XOR]
+    D --> F[HTTP Boundary]
+    E --> F
+    F --> G[channel.x]
+    F --> H[Node.jl]
+    class G,H secondary
+
+# Owner definitions, verbatim, with their source.
+DEFINED:
+  NAND: {source: "ymlc/spec.ymlc GATES.NAND + K3"}
+  XOR: {source: "ymlc/spec.ymlc GATES.XOR, enabled iff IDENT == 2"}
+  KXOR: {source: "handshake/chnk-handshake.mlc kxor", text: "XOR: U if any U"}
+  CNOT: {source: "ring-of-ma DELTA/MA-CTX-REG-004.reg", text: "CNOT(control,target): (a,b)→(a,b XOR a)"}
+
+# Agent reading, not an owner definition.
+READING:
+  B: "p = NAND(a1,b1), q = NAND(a2,b2)"
+  C: "carries p and q unchanged"
+  D: "NAND(p,q)"
+  E: "XOR(p,q), F where the spec does not enable XOR"
+  CNOT: "control = D or E at F, target = one YMLC line per control for G and for H, from F"
+
+EXECUTION: {G: NOT_RUN, H: NOT_RUN}
+
+.END: YMLC
