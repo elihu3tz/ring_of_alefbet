@@ -27,6 +27,9 @@ jobs:
       - name: gha256
         run: |
           mkdir gha && cd gha; for f in gha256.py run.sh shell.ymlc; do git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$GITHUB_SHA:gha256/$f" > "$f"; done; bash run.sh
+      - uses: julia-actions/setup-julia@v2   # as in els-receipts-3.yml; the runner itself: julia: command not found, exit=127 (run 52853526192)
+        if: always()
+        with: { version: "1" }
       - name: gen.jl
         if: always()
         run: |
