@@ -1,0 +1,42 @@
+# els-hs: closes hs in the gitnote, 3 times, each on a new opening of ymlc.pack (hs/).
+# Owner, 2026-12-30: "אם סדר הפעולות עובד כ3 פעמים בהרצה ישירה על הymlc.pack אשר כהפעלה חוזרת"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, cwd elihu3tz.ymlc, environment .els). Files are read as git blobs, each checked by its id.
+# Read only: no push, no secrets. hs.zlib is an artifact of the run; it is there only when all three rounds are 0 and give the same bytes.
+name: els-hs
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["hs/**", ".github/workflows/els-hs.yml"]
+permissions:
+  contents: read
+jobs:
+  hs:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in gitnote gitkeep gitblob hs.sh hs.shc close.sh; do blob "$GITHUB_SHA" "hs/$f"; done; chmod 755 hs/hs.shc
+      - name: hs, 1 of 3
+        run: bash "$GITHUB_WORKSPACE/hs/close.sh" "$GITHUB_WORKSPACE/hs" "$GITHUB_WORKSPACE/out/1"
+      - name: hs, 2 of 3
+        run: bash "$GITHUB_WORKSPACE/hs/close.sh" "$GITHUB_WORKSPACE/hs" "$GITHUB_WORKSPACE/out/2"
+      - name: hs, 3 of 3
+        run: bash "$GITHUB_WORKSPACE/hs/close.sh" "$GITHUB_WORKSPACE/hs" "$GITHUB_WORKSPACE/out/3"
+      - name: 3 of 3, and the sha2 that waits
+        run: |
+          cd "$GITHUB_WORKSPACE"; cmp out/1/hs.zlib out/2/hs.zlib; cmp out/1/hs.zlib out/3/hs.zlib; cp out/1/hs.zlib hs.zlib
+          echo "CHNK|hs|rounds|3/3 ==|zlib=$(git hash-object --no-filters hs.zlib)|exit=0"
+          cp -r hs w; sed -i '1s/open/0pen/' w/gitnote; rc=0; bash w/close.sh "$PWD/w" "$PWD/out/w" > w.chnk || rc=$?; grep state=WAIT w.chnk
+          echo "CHNK|hs|a gitnote with one byte changed|exit=$rc|expected=125"; test $rc = 125
+      - uses: actions/upload-artifact@v4
+        with: { name: hs, path: hs.zlib, retention-days: 7 }
