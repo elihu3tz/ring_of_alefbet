@@ -1,0 +1,50 @@
+CHNK|blob|idles-fuses/ymlc.sh|682e82934bc15d0e58bb6da22c67b7a087b46204
+CHNK|blob|idles-fuses/ymlc.pack|2fe038da8f4e8b38ef918375ef78a938efc646d0
+CHNK|blob|idles-fuses/ymlc.pack.head|bf3e43cb4f3ce256642a6aedef62e015f8935b54
+CHNK|blob|ident22/ih.toml|74d114aad9570ec70749533a422ee53be5d52580
+CHNK|blob|ident24/check.py|34dd071a62411b5feef4d380a20ece90992ba777
+CHNK|blob|ident24/frames.py|901e1ea0c01cfdb7085a3aef5159daaf89261316
+CHNK|blob|ident24/run.sh|68d4315fa93a92fcc1d7df3485bd0e93701ca306
+CHNK|blob|ident24/ssh.link|300ca2f1ab7be8d64b0968d5917c5dc141166b14
+CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=$elihu3tz|env=.els|cwd=elihu3tz.ymlc
+CHNK|ident22|== 20|!= 0|exit=0
+CHNK|ident24|I_bits|1110111101000101000010!=001110111101000101000010
+CHNK|ident24|H_bits|0001000010111010111101!=000001000010111010111101
+CHNK|ident24|I_letters|אבגהוזחינעש==אבגהוזחינעש
+CHNK|ident24|H_letters|דטכלמספצקרת==דטכלמספצקרת
+CHNK|ident24|I_count|11==11
+CHNK|ident24|H_count|11==11
+CHNK|ident24|AND|0==0
+CHNK|ident24|XOR|4194303==4194303
+CHNK|ident24|NAND|4194303!=16777215
+CHNK|ident24|NAND_bits|1111111111111111111111!=111111111111111111111111
+CHNK|ident24|verified|9==9
+CHNK|ident24|total|9==9
+CHNK|ident24|result|0==0
+CHNK|ident24|closed|True==True
+CHNK|ident24|XOR==NAND|True!=False
+CHNK|ident24|swap XOR==|True==True
+CHNK|ident24|NAND_ones|22/22!=24/24
+CHNK|ident24|XOR_ones|22/22!=22/24
+CHNK|ident24|residue(I)|274109!=12857021
+CHNK|ident24|residue(H)|3920194!=16503106
+CHNK|ident24|== 11|!= 9|exit=125
+CHNK|diffs|ident|22=22|24=24
+CHNK|diffs|I_bits|22=1110111101000101000010|24=001110111101000101000010
+CHNK|diffs|H_bits|22=0001000010111010111101|24=000001000010111010111101
+CHNK|diffs|NAND|22=4194303|24=16777215
+CHNK|diffs|NAND_bits|22=1111111111111111111111|24=111111111111111111111111
+CHNK|diffs|NAND_ones|22=22/22|24=24/24
+CHNK|diffs|XOR_ones|22=22/22|24=22/24
+CHNK|diffs|XOR==NAND|22=True|24=False
+CHNK|diffs|lap(I) both ways|22=33,33|24=37,37
+CHNK|diffs|lap(H) both ways|22=33,33|24=37,37
+CHNK|diffs|places where both wait|22=0|24=2
+CHNK|diffs|residue(I)|22=274109|24=12857021
+CHNK|diffs|residue(H)|22=3920194|24=16503106
+CHNK|diffs|payload|ident=2|sha256=f46b0743dd098284952cce9b4d9cad30dcdc4c2170432c316661c7e41853efa9|c marshal==|pyc==
+CHNK|diffs|c marshal|diffs.cghc|ident=2|sha256=9a05cddca2f2c27466bd119cdd1866df517edbb8b1cf905bdb4c54f499d4f3c7
+CHNK|diffs|CPython marshal|diffs.pyc|cpython-314|ident=2|sha256=29b260d0bfc4d8599690a8e99d167a1db869ab6271f9b132ca3c011b58db250a
+CHNK|link|ssh|huggingface|https://huggingface.co/docs/hub/security-git-ssh|c marshal sha256=9a05cddca2f2c27466bd119cdd1866df517edbb8b1cf905bdb4c54f499d4f3c7|pyc sha256=29b260d0bfc4d8599690a8e99d167a1db869ab6271f9b132ca3c011b58db250a|link only|NOT(active)|keys read=0|requests to huggingface=0|owner 2026-12-30T15:50:43Z "צמד למפתחות SSH בhugging face מבלי להפעילן אלא באמצעות קישור"|root=$elihu3tz|env=$els
+CHNK|ident24|exit=125|diffs exit=0
+CHNK|shell|ymlc.pack|exit=0
