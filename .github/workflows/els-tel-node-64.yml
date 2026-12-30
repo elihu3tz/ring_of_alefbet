@@ -1,0 +1,86 @@
+# els-tel-node-64.yml: els-tel-node.yml as it is, in the ymlc.pack shell of 64 fuses (head c7271e61, @elihu3tz 0b0e45b). Added beside the old file, which stays.
+# els-tel-node.yml: tel-node through the existing connection of Node.jl on the gate channel.x (plumbing/ of the newest @elihu3tz), environment .els,
+# the run step in the ymlc.pack shell, as pair-switch.yml. Read-only: nothing is written to any branch. When it ends, pair-switch answers by itself.
+name: els tel-node 64
+on:
+  push:
+    branches: [els/tel-node]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: els-tel-node-64
+  cancel-in-progress: false
+jobs:
+  tel-node:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 30
+    env:
+      ACTIVE_ENV: .els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tel-node }
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: "plumbing\ngate\nledger" }
+      - uses: actions/checkout@v4
+        with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 0b0e45bb9f4e011a5ce6eb5eec62bcde567afa3d, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev ngspice python3-yaml > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - run: npm install -g --silent typescript@5
+      - name: R library and Julia packages of Node.jl
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: Node.jl, channel.x, tel-node
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          S="$RUNNER_TEMP/els"; mkdir -p "$S" "$RUNNER_TEMP/prev"
+          export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out"
+          export SRC="$GITHUB_WORKSPACE/this" NODEJL="$GITHUB_WORKSPACE/node" TEL="$GITHUB_WORKSPACE/tel-node"
+          bash "$TEL/connect.sh"
+  # The 44 cases as pairs of bits: a gate with the C core inside ymlc, a gate without it outside, closed by post_gate. "experiment only" until 3 in a row.
+  cases:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      SRC: ${{ github.workspace }}/this
+      C: ${{ github.workspace }}/tel-node/core
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false, sparse-checkout: tel-node }
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 0b0e45bb9f4e011a5ce6eb5eec62bcde567afa3d, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: with the C core, inside ymlc
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: bash "$C/close.sh" core "$RUNNER_TEMP/core"
+      - name: without the core, outside ymlc
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: bash "$C/close.sh" nocore "$RUNNER_TEMP/core"
+      - name: post.gate of the cases
+        id: gate
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: bash "$C/close.sh" gate "$RUNNER_TEMP/core"
+      - name: streak
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RETURNED: ${{ steps.gate.outputs.returned }}
+          STEP: post.gate of the cases
+          WORKFLOW: els-tel-node-64.yml
+          BRANCH: els/tel-node
+        run: bash "$C/streak.sh"
