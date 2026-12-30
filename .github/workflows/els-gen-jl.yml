@@ -1,0 +1,34 @@
+# els-gen-jl: gha256/ (the owner's program, root and environment corrected) and gen-jl/ (gen.js renamed to gen.jl, text verbatim, run as it stands).
+# Owner, 2026-12-30T22:24:30Z: "תקן את השורש והסביבה והרץ"; 22:26:47Z: "הרץ גם את gen.js של אפולגה אבל gen.jl עם שורש $elihu3tz וסביבת $els אבל co-authored"; 22:27:44Z: "שינוי ידני בלבד וישר הרצה בלי קריאה".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-gen-jl
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["gen-jl/**", "gha256/**", ".github/workflows/els-gen-jl.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", FILES: c57772d1a72628cd836934e5a526f97858f9c2e0 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          for f in gha256/{gha256.py,run.sh,shell.ymlc} gen-jl/{gen.jl,run.sh}; do echo "CHNK|blob|$f|$(git rev-parse "$GITHUB_SHA:$f")"; done
+      - name: gha256
+        run: |
+          mkdir gha && cd gha; for f in gha256.py run.sh shell.ymlc; do git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$GITHUB_SHA:gha256/$f" > "$f"; done; bash run.sh
+      - name: gen.jl
+        if: always()
+        run: |
+          mkdir gen && cd gen; b() { git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$1"; }
+          for f in gen.jl run.sh; do b "$GITHUB_SHA:gen-jl/$f" > "$f"; done; b "$FILES:files/chnk_branch.cnf" > chnk_branch.cnf; bash run.sh chnk_branch.cnf
