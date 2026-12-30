@@ -1,0 +1,35 @@
+# els-gitkeep: the gitkeep on each gitnote of hs-join/, then the owner's order on it, on ymlc.pack (hs-join/keep.sh).
+# Owner, 2026-12-30: "לחבר ל־gitnote"; "בצע gitkeep על gitnote לפי פורמט והמשך".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets; hashes and lines only.
+name: els-gitkeep
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["hs-join/keep.sh", "hs-join/identifier/**", "hs-join/jax64-pack64-v2/**", ".github/workflows/els-gitkeep.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          J=hs-join/jax64-pack64-v2; for f in order/order.sh hs-join/keep.sh hs-join/identifier/gitnote hs-join/identifier/gitkeep hs-join/identifier/gitblob hs-join/identifier/gitnote.zlib $J/gitnote $J/gitkeep $J/record $J/gitblob; do blob "$GITHUB_SHA" "$f"; done
+      - name: gitkeep on gitnote, his five lines
+        run: bash "$GITHUB_WORKSPACE/hs-join/keep.sh" "$GITHUB_WORKSPACE/hs-join/identifier" "$GITHUB_WORKSPACE/order/order.sh"
+      - name: gitkeep on gitnote, JAX64-PACK64
+        run: bash "$GITHUB_WORKSPACE/hs-join/keep.sh" "$GITHUB_WORKSPACE/hs-join/jax64-pack64-v2" "$GITHUB_WORKSPACE/order/order.sh"
+      - name: a changed gitnote gives 125
+        run: |
+          cp -r "$GITHUB_WORKSPACE/hs-join/identifier" w; echo >> w/gitnote; rc=0; bash "$GITHUB_WORKSPACE/hs-join/keep.sh" w "$GITHUB_WORKSPACE/order/order.sh" || rc=$?
+          echo "CHNK|gitkeep|changed gitnote|exit=$rc|expected=125"; test $rc = 125
