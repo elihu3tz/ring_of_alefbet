@@ -1,0 +1,32 @@
+# els-tpu-mount: the mount of tpu-mount/mount.sh on the TPU system of mos-tpu/mos_tpu.py, one core per blob.
+# Owner, 2026-12-30T19:57:58Z: "בצע mount על הTPU". Here the cores are virtual and the device line says so; on a TPU the same mount runs from dumps/mos-tpu.ipynb.
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Files are read as git blobs, each checked by its id. Read only: no push, no secrets.
+name: els-tpu-mount
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["tpu-mount/**", ".github/workflows/els-tpu-mount.yml"]
+permissions:
+  contents: read
+jobs:
+  mount:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", GIT_CONFIG_COUNT: 1, GIT_CONFIG_KEY_0: maintenance.auto, GIT_CONFIG_VALUE_0: "false" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in mos-tpu/{mount.sh,kernels.py,mos_tpu.py} tpu-mount/mount.sh; do blob "$GITHUB_SHA" "$f"; done
+      - name: the mount on the TPU system
+        run: |
+          python3 -m venv .v && .v/bin/pip install -q jax numpy
+          bash "$GITHUB_WORKSPACE/tpu-mount/mount.sh" "$NS" "$GITHUB_WORKSPACE/.src.git" "$GITHUB_SHA"
+          rc=0; .v/bin/python "$GITHUB_WORKSPACE/mos-tpu/mos_tpu.py" .els || rc=$?; echo "CHNK|mos-tpu|mount|exit=$rc"; exit $rc
