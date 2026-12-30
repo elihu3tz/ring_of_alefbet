@@ -1,4 +1,4 @@
-# els-tel-node-64.yml: els-tel-node.yml as it is, in the ymlc.pack shell of 64 fuses (head c7271e61, @elihu3tz 0b0e45b). Added beside the old file, which stays.
+# els-tel-node-64.yml: els-tel-node.yml as it is, in the ymlc.pack shell of 64 fuses (head c7271e61, @elihu3tz 23661b8, root=$elihu3tz). Added beside the old file, which stays.
 # els-tel-node.yml: tel-node through the existing connection of Node.jl on the gate channel.x (plumbing/ of the newest @elihu3tz), environment .els,
 # the run step in the ymlc.pack shell, as pair-switch.yml. Read-only: nothing is written to any branch. When it ends, pair-switch answers by itself.
 name: els tel-node 64
@@ -28,7 +28,7 @@ jobs:
         with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: 0b0e45bb9f4e011a5ce6eb5eec62bcde567afa3d, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev ngspice python3-yaml > /dev/null
       - uses: julia-actions/setup-julia@v2
         with: { version: "1.11" }
@@ -61,7 +61,7 @@ jobs:
         with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: 0b0e45bb9f4e011a5ce6eb5eec62bcde567afa3d, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - name: with the C core, inside ymlc
         shell: bash pack/idles-fuses/ymlc.sh {0}
         run: bash "$C/close.sh" core "$RUNNER_TEMP/core"
