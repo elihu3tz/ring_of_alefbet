@@ -1,0 +1,44 @@
+# els-receipts-3: the owner's github-receipts.json and hs-join/place/gitnote, read together by Node.js, Node.jl and R (receipts-3/run.sh).
+# Owner, 2026-12-30T16:41:55Z: "הרץ אותן ביחד על Nod.js Node.jl והרצת R runtime". Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els).
+# Read only: no push, no secrets.
+name: els-receipts-3
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["receipts-3/**", ".github/workflows/els-receipts-3.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
+      - uses: r-lib/actions/setup-r@v2
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in run.sh node.js Node.jl runtime.R chain.sh base.js Base.jl base.R github-receipts.json; do blob "$GITHUB_SHA" "receipts-3/$f"; done
+          blob "$GITHUB_SHA" hs-join/place/gitnote
+      - name: Node.js, Node.jl and R together
+        run: OUT="$GITHUB_WORKSPACE/out" bash "$GITHUB_WORKSPACE/receipts-3/run.sh" "$GITHUB_WORKSPACE/receipts-3" "$GITHUB_WORKSPACE/hs-join/place/gitnote"
+      - name: connected, 64 to 85 to 15 or 16 and back
+        run: bash "$GITHUB_WORKSPACE/receipts-3/chain.sh" "$GITHUB_WORKSPACE/receipts-3" "$GITHUB_WORKSPACE/out/node.js" "$GITHUB_WORKSPACE/chain"
+      - name: one commit missing gives 125 in all three
+        run: |
+          sed '/"sha":"e0ccb75"/d' "$GITHUB_WORKSPACE/hs-join/place/gitnote" > w; bash "$GITHUB_WORKSPACE/receipts-3/run.sh" "$GITHUB_WORKSPACE/receipts-3" "$PWD/w" > o || rc=$?
+          n=$(grep -cE '^CHNK.(Node.js|Node.jl|R).exit=125$' o); echo "CHNK|receipts|one commit missing|runtimes at 125=$n/3|exit=$rc"; test "$n" = 3
+      - name: one digit of base 85 changed is seen in 15 and in 16
+        run: |
+          C=$GITHUB_WORKSPACE/chain D=$GITHUB_WORKSPACE/receipts-3; n=0; c=$(head -c 1 "$C/85"); { [ "$c" = 0 ] && printf 1 || printf 0; tail -c +2 "$C/85"; } > x
+          for e in 1 0; do Rscript --vanilla "$D/base.R" x $e y > /dev/null; node "$D/base.js" text y z; cmp -s z "$GITHUB_WORKSPACE/out/node.js" || n=$((n + 1)); done
+          echo "CHNK|chain|one digit changed|!=$n/2"; test $n = 2
