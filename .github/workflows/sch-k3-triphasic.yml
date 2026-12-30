@@ -128,6 +128,34 @@ jobs:
           done < <(tac pair.chnk) > assert.chnk
           cat pair.chnk assert.chnk | tee ghc-pair.chnk
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
+      - name: "8 base 85: order/pack.py (@elihu3tz) packs runtime.out, unpacks it, md5 and sha2 read from the end"
+        id: s8
+        if: always()
+        continue-on-error: true
+        run: |
+          set +e
+          git fetch -q origin "refs/heads/@elihu3tz" && git show FETCH_HEAD:order/pack.py > pack.py; f=$?
+          echo "CHNK|base85|pack.py|from=@elihu3tz|$(git rev-parse --short FETCH_HEAD)|exit=$f"
+          python3 pack.py runtime "$PWD/runtime.out" 0 | tee base85.chnk; p=${PIPESTATUS[0]}
+          python3 pack.py -u runtime.zlib.b85 > runtime.unpacked; u=$?
+          im=$(md5sum < runtime.out | cut -c1-32); is=$(sha256sum < runtime.out | cut -c1-64)
+          om=$(md5sum < runtime.unpacked | cut -c1-32); os=$(sha256sum < runtime.unpacked | cut -c1-64)
+          {
+            echo "CHNK|base85|pack|exit=$p|unpack|exit=$u|b85_bytes=$(wc -c < runtime.zlib.b85)|b85_sha2=$(sha256sum < runtime.zlib.b85 | cut -c1-64)"
+            echo "CHNK|input|runtime.out|md5=$im|sha2=$is"
+            echo "CHNK|output|runtime.zlib.b85 unpacked|md5=$om|sha2=$os"
+            echo "CHNK|feedback|md5|$im==$om"
+            echo "CHNK|feedback|sha2|$is==$os"
+          } >> base85.chnk
+          rc=$p; [ $u -ne 0 ] && rc=$u
+          tac base85.chnk | while IFS='|' read -r _ k w r; do
+            if [ "$k" = feedback ]; then
+              if [ "${r%%==*}" = "${r##*==}" ]; then echo "CHNK|assert|base85 $w|exit=0"; else echo "CHNK|assert|base85 $w|exit=125"; fi
+            fi
+          done >> base85.assert
+          grep -q 'exit=125' base85.assert && rc=125
+          cat base85.assert >> base85.chnk; cat base85.chnk
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "EXIT=$rc"; exit $rc
       - name: CHNK
         if: always()
         run: |
@@ -145,6 +173,8 @@ jobs:
             cat return-ghc.chnk
             echo "CHNK|step|7|md5 and sha2 return.sh == ghc|exit=${{ steps.s7.outputs.rc }}"
             cat ghc-pair.chnk
+            echo "CHNK|step|8|base 85 order/pack.py runtime.out|exit=${{ steps.s8.outputs.rc }}"
+            cat base85.chnk
           } | tee run.chnk
       - uses: actions/upload-artifact@v4
         if: always()
@@ -158,3 +188,5 @@ jobs:
             return.chnk
             return-ghc.chnk
             ghc-pair.chnk
+            base85.chnk
+            runtime.zlib.b85
