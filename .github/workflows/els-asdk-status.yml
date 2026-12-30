@@ -1,0 +1,25 @@
+# els-asdk-status: the owner's request {"args":{},"path":".../els_status"} (2026-12-30T23:55:32Z) asked of node_adapter.mjs inside .els (node-adapter/asdk/ask.mjs).
+# Owner, 2026-12-30T23:57:21Z: "לדחוף ולהריץ". GET on 127.0.0.1:8762 only, runs no command and writes nothing to the repo.
+name: els-asdk-status
+on:
+  push:
+    branches: [els/node-adapter]
+    paths: ["node-adapter/asdk/**", ".github/workflows/els-asdk-status.yml"]
+permissions:
+  contents: read
+jobs:
+  asdk:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ELS_ENV: .els
+      ROOT: "@elihu3tz"
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: the request, asked of the adapter
+        run: |
+          rc=0; node node-adapter/asdk/ask.mjs node-adapter/asdk/request.json || rc=$?
+          echo "CHNK|asdk|environment=.els|run=$GITHUB_RUN_ID|exit=$rc"
+          exit $rc
