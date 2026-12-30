@@ -1,0 +1,17 @@
+ymlc.pack: OK
+ymlc.pack.head: OK
+ymlc.sh: OK
+CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=$elihu3tz|env=.els|cwd=elihu3tz.ymlc
+Node.jl exit=1
+ERROR: LoadError: ArgumentError: Package RCall not found in current path.
+- Run `import Pkg; Pkg.add("RCall")` to install the RCall package.
+ךכ purity=0.4999999999999998 coherence=0.4999999999999999
+םמ purity=0.4999999999999998 coherence=0.4999999999999999
+ןנ purity=0.4999999999999998 coherence=0.4999999999999999
+ףפ purity=0.4999999999999998 coherence=0.4999999999999999
+ץצ purity=0.4999999999999998 coherence=0.4999999999999999
+Julia 1.10.10 routes=231 plus 5, 10 qubits, support 32, inverse amplitude=0.9999999999999992
+CHNK|shell|ymlc.pack|exit=0
+ymlc.pack: OK
+ymlc.pack.head: OK
+ymlc.sh: OK
