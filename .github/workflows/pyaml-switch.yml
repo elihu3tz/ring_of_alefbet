@@ -25,6 +25,8 @@ jobs:
       - name: ymlc.pack shell
         uses: actions/checkout@v4
         with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
       - name: node julia marshal pyaml ymlc
         run: |
           for cmd in node julia marshal pyaml ymlc; do command -v "$cmd" > /dev/null && printf 'CHNK | %s | T\n' "$cmd" || printf 'CHNK | %s | U\n' "$cmd"; done
