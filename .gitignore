@@ -334,3 +334,10 @@ __marimo__/
 # not(delete) f3a4897 -- its author Claude <noreply@anthropic.com> and its line "Co-Authored-By: Claude Opus 5.6" are not valid under the owner's rule; owner and author: elihu3tz; kept, not rewritten, at the owner's word (2026-12-29T01:22:11Z): "לא צריך לשכתב אלא להעביר לgitignore מה שהוסר או להוסיף gitnote"
 # not(delete) stream, the form without commits -- stream/no-commits.patch, gitblob facde4eee41cdcd009725247b058c01c8f1311aa, built over dca85134 and kept aside, the running shooter was not replaced, at the owner's word (2026-12-29T03:19Z): "בלי להחליף, העבר לgitignore וככה תשמור על טוקנים"
 /stream/no-commits.patch
+# not(delete) pair-switch -- 6 line(s) in 2 file(s), 2026-12-30T13:51Z, after the law; the envelope moves from fcf72f7 (root=@elihu3tz) to 23661b8 (root=$elihu3tz), at the owner's word: "$els ו$elihu3tz זה המצב אז הקוד הוא CHNK" (2026-12-30T13:37Z), "כן" (2026-12-30T13:51Z); the version before: git show 2c17c6f:<file>
+# not(delete) pair-switch .github/workflows/pair-switch.yml -- the line, verbatim:         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+# not(delete) pair-switch .github/workflows/pair-switch.yml -- the line, verbatim:         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+# not(delete) pair-switch gate/pair-switch.ymlc -- the line, verbatim: ROOT: "@elihu3tz"
+# not(delete) pair-switch gate/pair-switch.ymlc -- the line, verbatim: SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "fea7a27ab72fc5fd64a70342856e827754229ec23e2c30f3c215ab6bd7289d70"}
+# not(delete) pair-switch gate/pair-switch.ymlc -- the line, verbatim:         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+# not(delete) pair-switch gate/pair-switch.ymlc -- the line, verbatim:         with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }

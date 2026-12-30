@@ -2,7 +2,7 @@
 
 ARCH: UINT8
 
-ROOT: "@elihu3tz"
+ROOT: $elihu3tz
 
 ENV: .els
 
@@ -12,7 +12,7 @@ IDENT:
   domain: "positive integer"
   value: 8
 
-SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "fea7a27ab72fc5fd64a70342856e827754229ec23e2c30f3c215ab6bd7289d70"}
+SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "b343b91210d98df24d90fce7734c70d0f39c20ca46abfa2ad14d57ddf08bed77"}
 
 name: pair-switch
 on:
@@ -40,7 +40,7 @@ jobs:
         with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - name: observe
         id: see
         env:
@@ -78,7 +78,7 @@ jobs:
         with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger\nmount-clock" }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - uses: actions/download-artifact@v4
         with: { name: pair-border, path: "${{ runner.temp }}/border" }
       - name: ngspice

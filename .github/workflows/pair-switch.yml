@@ -32,7 +32,7 @@ jobs:
         with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: gate }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - name: observe
         id: see
         env:
@@ -70,7 +70,7 @@ jobs:
         with: { ref: "refs/heads/@elihu3tz", path: this, persist-credentials: false, sparse-checkout: "gate\nymlc\nledger\nmount-clock" }
       - name: ymlc.pack shell
         uses: actions/checkout@v4
-        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
       - uses: actions/download-artifact@v4
         with: { name: pair-border, path: "${{ runner.temp }}/border" }
       - name: ngspice
