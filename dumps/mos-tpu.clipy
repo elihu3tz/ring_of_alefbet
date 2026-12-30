@@ -260,6 +260,41 @@
     "CHNK|mos-tpu|round=3/3|cycle=bf46a0695fcddf7dd6997c65bee5716922fc6ff8|close=8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
     "CHNK|mos-tpu|exit=0"
    ]
+  },
+  {
+   "from": "github run=52829225519.1",
+   "md5": "9aa1e4ec419f0263174b03c5a88cc16c",
+   "sha2": "858aea900af6fd8efe5e814751d230e73febceee800a8e7fc98789e6ea2bb157",
+   "chnk": [
+    "CHNK|mos-tpu|mount|refs=343|mos=66|exit=0",
+    "CHNK|mos-tpu|system|cores=66|jax=0.12.2|device=cpu|devices=66|layout=one device per core",
+    "CHNK|mos-tpu|git|sha1|66/66|exit=0",
+    "CHNK|mos-tpu|link|md5|66/66|exit=0",
+    "CHNK|mos-tpu|pair|sha2|66/66|exit=0",
+    "CHNK|mos-tpu|cycle|sha1|66/66|bf46a0695fcddf7dd6997c65bee5716922fc6ff8|exit=0",
+    "CHNK|mos-tpu|close|sha256|1/1|8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|systolic|int8 66x66 @ 66x8|ticks=66|66/66|exit=0",
+    "CHNK|mos-tpu|round=1/3|cycle=bf46a0695fcddf7dd6997c65bee5716922fc6ff8|close=8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|mount|refs=343|mos=66|exit=0",
+    "CHNK|mos-tpu|system|cores=66|jax=0.12.2|device=cpu|devices=66|layout=one device per core",
+    "CHNK|mos-tpu|git|sha1|66/66|exit=0",
+    "CHNK|mos-tpu|link|md5|66/66|exit=0",
+    "CHNK|mos-tpu|pair|sha2|66/66|exit=0",
+    "CHNK|mos-tpu|cycle|sha1|66/66|bf46a0695fcddf7dd6997c65bee5716922fc6ff8|exit=0",
+    "CHNK|mos-tpu|close|sha256|1/1|8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|systolic|int8 66x66 @ 66x8|ticks=66|66/66|exit=0",
+    "CHNK|mos-tpu|round=2/3|cycle=bf46a0695fcddf7dd6997c65bee5716922fc6ff8|close=8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|mount|refs=343|mos=66|exit=0",
+    "CHNK|mos-tpu|system|cores=66|jax=0.12.2|device=cpu|devices=66|layout=one device per core",
+    "CHNK|mos-tpu|git|sha1|66/66|exit=0",
+    "CHNK|mos-tpu|link|md5|66/66|exit=0",
+    "CHNK|mos-tpu|pair|sha2|66/66|exit=0",
+    "CHNK|mos-tpu|cycle|sha1|66/66|bf46a0695fcddf7dd6997c65bee5716922fc6ff8|exit=0",
+    "CHNK|mos-tpu|close|sha256|1/1|8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|systolic|int8 66x66 @ 66x8|ticks=66|66/66|exit=0",
+    "CHNK|mos-tpu|round=3/3|cycle=bf46a0695fcddf7dd6997c65bee5716922fc6ff8|close=8b38cc3f36cc58ecc7e7bed5a63667402c86be3a091e423ea6b51c5eea60d15e|exit=0",
+    "CHNK|mos-tpu|exit=0"
+   ]
   }
  ]
 }
