@@ -6,6 +6,8 @@ dumps.py wrap <clipy> <ymlc>                     the .clipy in the ymlc envelope
 dumps.py envelope <ymlc> <clipy>                 the envelope read back (PyYAML): writing, root, env, ident, source, then its body against the .clipy
 Envelope: the form of gate/pair-switch.ymlc. Owner, 2026-12-30: "לnamespace עם שורש $elihu3tz וסביבת $els אבל על גבי המעטפת ואז זה קריא"
 Schema ring-of-ma/clipy/1, as in mount-clock/clock.py and els-model/els.py. runs is append only, the newest is last; a <from> that is there is not written again.
+Append only, the owner, 2026-12-30: "רק append only על $els $elihu3tz". An envelope that is there is added to, never written again: each new
+run brings a source of its own, the sha256 of the .clipy that holds it. The SOURCE at the head stays as it was, of the .clipy before that.
 Left out: the |core| lines, one for each mos and with no exit of their own; they stay in the log of the run."""
 import hashlib, json, os, sys
 P = "CHNK|mos-tpu|"
@@ -36,8 +38,18 @@ def read(path):
             print("CHNK|dumps|%s|lines=%d|%s %s%s%s" % (r["from"], len(r["chnk"]), n, a[:8], "==" if a == b else "!=", b[:8])); rc = rc if a == b else 125
     return rc
 
+def add(raw, c, out):
+    t = open(out, encoding="utf-8").read(); end = "\n.END: YMLC\n"; assert t.endswith(end)
+    j = lambda v: json.dumps(v, ensure_ascii=False); o = []
+    for r in c["runs"]:
+        if "  - from: " + j(r["from"]) + "\n" in t: continue
+        o += ["  - from: " + j(r["from"]), "    source: {file: dumps/mos-tpu.clipy, sha256: %s}" % j(hashlib.sha256(raw).hexdigest())]
+        o += ["    %s: %s" % (n, j(r[n])) for n in ("md5", "sha2")] + ["    chnk: |"] + ["      " + l for l in r["chnk"]]
+    open(out, "w", encoding="utf-8", newline="\n").write(t[:-len(end)] + "".join(l + "\n" for l in o) + end)
+
 def wrap(path, out):
     raw = open(path, "rb").read(); c = json.loads(raw); j = lambda v: json.dumps(v, ensure_ascii=False)
+    if os.path.exists(out) and os.path.getsize(out): return add(raw, c, out)
     o = [".WRITING: YMLC", "", "ARCH: UINT8", "", "ROOT: " + j(c["root"]), "", "ENV: " + j(c["environment"]), "", "IDENT:", '  domain: "positive integer"', "  value: 8", "",
          "SOURCE: {file: dumps/%s, sha256: %s}" % (os.path.basename(path), j(hashlib.sha256(raw).hexdigest())), ""]
     o += ["%s: %s" % (k, j(v)) for k, v in c.items() if k != "runs"] + ["", "runs:"]
@@ -49,6 +61,7 @@ def envelope(path, clipy):
     y = yaml.safe_load(open(path, encoding="utf-8")); raw = open(clipy, "rb").read(); c = json.loads(raw)
     head = {k: y.pop(k, None) for k in (".WRITING", "ARCH", "ROOT", "ENV", "IDENT", "SOURCE", ".END")}
     for r in y["runs"]: r["chnk"] = r["chnk"].splitlines()
+    for r in y["runs"]: head["SOURCE"] = r.pop("source", head["SOURCE"])   # the newest run says which .clipy
     a, b = (json.dumps(d, sort_keys=True, ensure_ascii=False).encode() for d in (y, c)); eq = lambda p, q: "==" if p == q else "!="
     said = [("writing", eq((head[".WRITING"], head["ARCH"], head[".END"]), ("YMLC", "UINT8", "YMLC"))), ("root", eq(head["ROOT"], os.environ.get("ROOT"))),
             ("env", eq(head["ENV"], "$" + os.environ.get("ENV", "")[1:])), ("ident=8", eq((head["IDENT"] or {}).get("value"), 8)),   # the shell writes .els, the owner $els

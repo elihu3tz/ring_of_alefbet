@@ -7,6 +7,7 @@
 # The lines of the run go to dumps/mos-tpu.clipy (json.dumps) and, in the envelope, to dumps/mos-tpu.ymlc, both here on @elihu3tz (mos-tpu/dumps.py).
 # A Colab notebook saved here as dumps/mos-tpu.ipynb adds the lines of its outputs, from=colab. Append only: no line of an earlier run is taken out.
 # "Read only" above is of the job mos-tpu; the job keep holds the token of the run, writes those two files and nothing else.
+# Owner, 2026-12-30: "רק append only על $els $elihu3tz". The two files are only added to; a line that would go stops the write, exit 4.
 # Moved from claude/project-thread-hbew0t (b0c7cbf), which stays as it is.
 name: els-mos-tpu
 on:
@@ -94,10 +95,12 @@ jobs:
             tip=$(tip); set -- "github run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" "$W/mos-tpu.chnk"
             has() { [ -n "$(git ls-tree "$tip" "$1")" ]; }
             : > mos-tpu.clipy; if has $F.clipy; then git cat-file blob "$tip:$F.clipy" > mos-tpu.clipy; fi
+            : > mos-tpu.ymlc; if has $F.ymlc; then git cat-file blob "$tip:$F.ymlc" > mos-tpu.ymlc; fi
             if has $F.ipynb; then git cat-file blob "$tip:$F.ipynb" > nb.ipynb; set -- "$@" "colab blob=$(git rev-parse "$tip:$F.ipynb")" nb.ipynb; fi
             $D pack mos-tpu.clipy "$@"; $D wrap mos-tpu.clipy mos-tpu.ymlc
             c=$(git hash-object -w mos-tpu.clipy) y=$(git hash-object -w mos-tpu.ymlc)
             git read-tree "$tip"; git update-index --add --cacheinfo "100644,$c,$F.clipy" --cacheinfo "100644,$y,$F.ymlc"
+            gone=$(git diff-index --cached --numstat "$tip" -- "$F.clipy" "$F.ymlc" | awk '{s += $2} END {print s + 0}'); echo "CHNK|mos-tpu|append only|deleted=$gone"; [ "$gone" = 0 ] || exit 4
             new=$(printf '%s\n' "CHNK|mos-tpu|dumps|$F.ymlc|run=$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT|blob=$y|clipy=$c" '' 'root=$elihu3tz env=$els' '' 'Co-Authored-By: Claude <noreply@anthropic.com>' | git commit-tree "$(git write-tree)" -p "$tip")
             git push -q "$NS" "$new:$GITHUB_REF" && break; [ $i -lt 5 ] || exit 3
           done
