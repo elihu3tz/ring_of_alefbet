@@ -1,5 +1,6 @@
-# ymlc-bash: owner 12-29 03:04 "אפשר במקום els אולי להריץ bash על ymlc / ייצכן וזה אקוויוולנטי אבל צריך לעקוב".
-# Same steps as ymlc.yml on main 9a977cd; runs-on els -> bash on the ymlc.pack shell (fcf72f7). ymlc.yml on main stays as is, queued on els.
+# CHNK|ymlc-bash|root=$elihu3tz|env=$els|lang=CHNK
+# CHNK|owner|2026-12-30 13:11|"חבר ל$els על root $elihu3tz ושפת קוד CHNK במקום claude code"
+# CHNK|from|main 9a977cd ymlc.yml|runs-on els→ubuntu-latest+environment .els|shell ymlc.pack fcf72f7
 name: ymlc-bash
 on:
   workflow_dispatch:
@@ -11,6 +12,7 @@ permissions:
 jobs:
   ymlc:
     runs-on: ubuntu-latest
+    environment: .els
     env:
       ROOT: "@elihu3tz"
       NAMESPACE: elihu3tz
@@ -61,7 +63,7 @@ jobs:
           echo "STATUS=$status"
           echo "status=$status" >> "$GITHUB_OUTPUT"
           exit "$status"
-      - name: exits, both sides ($status / 255-$status)
+      - name: "CHNK|step|exit|other=255-$status|b7|ctl"
         if: always()
         shell: bash
         run: |
