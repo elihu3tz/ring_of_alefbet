@@ -1,0 +1,1 @@
+CHNK|link|ssh|huggingface|https://huggingface.co/docs/hub/security-git-ssh|c marshal sha256={c}|pyc sha256={pyc}|link only|NOT(active)|keys read=0|requests to huggingface=0|owner 2026-12-30T15:50:43Z "צמד למפתחות SSH בhugging face מבלי להפעילן אלא באמצעות קישור"|root=$elihu3tz|env=$els
