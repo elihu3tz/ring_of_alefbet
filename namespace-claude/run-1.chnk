@@ -1,0 +1,17 @@
+CHNK|verbatim|namespace.snippets|==|CHNK|reg|ROOT|@elihu3tz|T
+CHNK|verbatim|namespace.snippets|==|CHNK|reg|ENV|.els|T
+CHNK|verbatim|namespace.snippets|==|CHNK|ctx|namespace|elihu3tz
+CHNK|verbatim|namespace.snippets|==|CHNK|link|namespace|elihu3tz/*|T
+CHNK|verbatim|claude.snippets|==|ID=ubuntu
+CHNK|verbatim|claude.snippets|==|VERSION_ID="24.04"
+CHNK|verbatim|claude.snippets|==|bash --noprofile --norc -eo pipefail "$script"; rc=$?
+CHNK|mos.fet|forward|==|namespace-claude.mos.fet
+CHNK|mos.fet|reverse|==|namespace-claude.mos.fet
+CHNK|mos|sides|==|namespace.mos + claude.mos
+CHNK|live|forward|namespace->claude|head=0d0ad37|ROOT=@elihu3tz|ENV=.els
+CHNK|live|reverse|claude->namespace|==|CHNK|reg|ROOT|@elihu3tz|T
+CHNK|live|reverse|claude->namespace|==|CHNK|reg|ENV|.els|T
+CHNK|live|reverse|claude->namespace|==|CHNK|ctx|namespace|elihu3tz
+CHNK|live|reverse|mos.fet.mos read through $elihu3tz/$els|==|shell exit=0
+CHNK|command|bash -lc '$elihu3tz/$els' -l|exit=126
+CHNK|connect|namespace mos fet mos claude|exit=0
