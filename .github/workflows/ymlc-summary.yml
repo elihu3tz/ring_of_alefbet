@@ -1,0 +1,36 @@
+# ymlc-summary.yml: the owner's summary.sh on ymlc.pack: unittest, sha256 of the pack, CHNK lines, and its exit handed out.
+# Owner, 2026-12-31T00:14:22Z: the script. 00:16:24Z: "כן, עם exit, לדחוף". root=$elihu3tz, env=$els. Read only, no cron.
+# Claude's reading: tests/ is the one of elihu3tz/ring-map 3bb4cbc; the expected sha256 is the one in gate/nat-switch.readout.
+name: ymlc-summary
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["ymlc-summary/**", ".github/workflows/ymlc-summary.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      YMLC_PACK_PATH: ${{ github.workspace }}/pack/idles-fuses/ymlc.pack
+      EXPECTED_YMLC_SHA256: 71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: ymlc-summary }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: ring-map tests
+        uses: actions/checkout@v4
+        with: { repository: elihu3tz/ring-map, ref: 3bb4cbcd52f125a54c9a9bf817c411b6cb2f214c, path: ring-map, persist-credentials: false }
+      - name: "summary.sh, $els $elihu3tz"
+        run: |
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          cd "$GITHUB_WORKSPACE/ring-map"; status=0
+          bash "$GITHUB_WORKSPACE/this/ymlc-summary/summary.sh" || status=$?
+          test "$status" = 0 || cat "$RUNNER_TEMP/els/out/check.log"
+          printf 'CHNK | ymlc-summary | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
