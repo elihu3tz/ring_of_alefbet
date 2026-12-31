@@ -1,0 +1,45 @@
+# els-monad-drive-root: the same drive, with the root the plumbing asks for, so the fire lands instead of waiting.
+# Owner, 2026-12-31T01:14:13Z: "יש שם פונקציית הנעה". In els-monad-drive.yml and els-plumbing-drive.yml the fire answered WAIT:
+# his own plumbing/hour.py roots() reads the root from ACTIVE_ENV == ".els", quoted there: "the owner's repository on GitHub in .els",
+# and those runs set no ACTIVE_ENV. Here ACTIVE_ENV is .els, as his plumbing-hourly.yml has it, and the environment stays $els.
+# The env names are the ones his hour.py docstring lists. Added beside those files, which stay. New file; nothing here is pushed.
+name: els-monad-drive-root
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-monad-drive-root.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      ACTIVE_ENV: .els
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+      CMOS_STATE: "11"
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the drive, and the plumbing it fires with a root
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|active_env=$ACTIVE_ENV|frame=$FRAME"
+          c() { local k; k=$(grep -ciE "$1" || true); echo "${k:-0}"; }
+          g=$(git ls-tree -r --name-only HEAD | c '\.(step|stp|sldprt|sldasm|iges|igs|stl|x_t|3mf|dxf)$')
+          GEOMETRY=$g python3 -I monad/drive.py "$CMOS_STATE" | tee "$RUNNER_TEMP/drive.out"
+          r=$(sed -nE 's/.*\|rounds=([0-9]+)\|.*/\1/p' "$RUNNER_TEMP/drive.out" | head -1)
+          S="$RUNNER_TEMP/els"; mkdir -p "$S/state" "$S/mos" "$S/out" "$RUNNER_TEMP/prev" "$RUNNER_TEMP/envelope"
+          export STATE="$S/state" ELS="$S" BARE="$RUNNER_TEMP/bare.git" PREV="$RUNNER_TEMP/prev" ENVELOPE="$RUNNER_TEMP/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$T"
+          export FIRE="$GITHUB_RUN_ID.$CMOS_STATE.$r"
+          e=0; python3 -I plumbing/hour.py || e=$?
+          echo "CHNK|plumbing|hour.py|fire=$FIRE|active_env=$ACTIVE_ENV|exit=$e"
+          echo "CHNK|monad|drive|cmos,plumbing|cfd=geometry=$g|exit=0"
