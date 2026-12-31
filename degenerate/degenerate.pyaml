@@ -1,0 +1,48 @@
+# degenerate.pyaml: an experiment. Degenerate information as sm, then zlib, then a fuse, fired in the medium of the shot.
+# Owner, 2026-12-31T11:57:17Z: "זה גם מתקשר למתודה שכבר נעשית של הפיכת מידע מנוון לזליבים, פשוט אם הופכים לsm זה גם יכול לנוע.
+#   אולי גם זליב, אבל אולי ההפרדה נכונה כי זליב זה שלב בדרך לפיוז TOU"; 11:58:11Z: "TOU התכוונתי TPU"
+# 11:57:58Z: "נסה בpyaml כי זה ההפעלה בתווך היריה"; 11:58:25Z: "יאללה / הגדר כניסוי ונראה איך עובד"
+# Form: utc-shots/shots.pyaml and pi-2pi/pi_2pi.pyaml. The fuse is the one of .github/workflows/roa-mos-fet-fuses.yml: identity, size_match, zlib_roundtrip.
+# The sm is monad/drive.chnk as it stands on @elihu3tz, blob 2edfdcab. No source of the orders is here, and nothing is deleted.
+# run: python3 -c 'import sys, yaml; f = sys.argv.pop(1); Y = yaml.safe_load(open(f, encoding="utf-8")); Y["file"] = f; exec(compile(Y["code"], "code", "exec"))' degenerate.pyaml
+experiment: degenerate information, sm -> zlib -> fuse
+ROOT: $elihu3tz
+ENV: $els
+sm: {file: drive.chnk, blob: 2edfdcab4e8f30865c8b09177b7c9b242b5aa4b5, lines: 5}
+zlib: {level: 0, on: the git object of the blob}
+fuse: [identity, size_match, zlib_roundtrip]
+stage: {sm: moves, zlib: a step on the way, fuse: TPU}
+code: |
+  import cmath, hashlib, os, re, zlib
+  chnk = lambda *x: print('CHNK|' + '|'.join(str(i) for i in x))
+  D = os.path.dirname(os.path.abspath(Y['file'])); eq = lambda b: '==' if b else '!='
+  fire = os.environ.get('FIRE', 'local')
+  chnk('experiment', Y['experiment'], 'fire=%s' % fire, 'root=%s' % Y['ROOT'], 'env=%s' % Y['ENV'])
+
+  # sm: the five lines as they stand, each one a shot of monad.sm that stopped at its own point
+  raw = open(os.path.join(D, Y['sm']['file']), 'rb').read()
+  pts = []
+  for ln in raw.decode().strip().splitlines():
+      m = re.match(r'CHNK\|drive\|form=(\d+)\|rounds=(\d+)\|s=([-\d.]+)([+-][\d.]+)j', ln)
+      if m: pts.append(complex(float(m[3]), float(m[4])))
+  fixed = all(abs(cmath.log(p) - p) < 1e-9 and abs(cmath.exp(p) - p) < 1e-9 for p in pts)
+  one = all(abs(p - pts[0]) < 1e-12 for p in pts)
+  chnk('sm', 'lines=%d' % len(pts), 'ply(s)==s and e^s==s %s' % eq(fixed), 'one point %s' % eq(one),
+       'angle=%.6f' % abs(cmath.phase(pts[0])), 'it moves')
+
+  # zlib: on the git object of the blob, level 0, as he has it elsewhere: no compression
+  obj = b'blob %d\0' % len(raw) + raw
+  oid = hashlib.sha1(obj).hexdigest()
+  z = zlib.compress(obj, 0)
+  back = zlib.decompress(z)
+  size = int(obj.split(b'\0', 1)[0].split()[1])
+  chnk('zlib', 'level=0', 'object bytes=%d' % len(obj), 'zlib bytes=%d' % len(z), 'roundtrip %s' % eq(back == obj),
+       'a step on the way')
+
+  # fuse: his three checks, and the fuse they give
+  row = {'identity': oid == Y['sm']['blob'], 'size_match': len(raw) == size, 'zlib_roundtrip': back == obj}
+  fuse = 'T' if all(row.values()) else 'F'
+  chnk('fuse', '|'.join('%s=%s' % (k, str(v).lower()) for k, v in row.items()), 'fuse=%s' % fuse, 'oid=%s' % oid[:8])
+  chnk('stage', 'sm=%s' % Y['stage']['sm'], 'zlib=%s' % Y['stage']['zlib'], 'fuse=%s' % Y['stage']['fuse'])
+  chnk('experiment', 'sm,zlib,fuse', 'fuse=%s' % fuse, 'exit=%d' % (0 if fuse == 'T' and fixed and one else 125))
+  raise SystemExit(0 if fuse == 'T' and fixed and one else 125)
