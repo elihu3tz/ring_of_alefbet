@@ -1,0 +1,45 @@
+# pi_2pi.pyaml: opened by PyYAML, its code runs pi and 2pi in parallel from pi_2pi.pyc, and ring.elogit.
+# Owner, 2026-12-31T02:01:12Z: "יאללה אז הרץ בהרצת pyaml ב$els $elohu3tz"
+# 01:50:08Z: "pi זה קשת fet ואול 2pi mos"; 01:51:58Z: "אחד בסיס 85 ושני 16/15"; 01:57:56Z: "לדחוף ביחד עם הpyc"
+# A simulation. Exit 0 when all of it meets, 125 when not.
+ROOT: $elihu3tz
+ENV: $els
+pyc: {file: pi_2pi.pyc, source: pi_2pi.py, build: build.py}
+elogit: {file: ring.elogit, code: elogit.py}
+modes: {pi: 85, 2pi: 16/15}
+mos: [78, 79, 80, 81, 82, 83, 84]
+runs: {all: [], one closed: ["off"]}
+code: |
+  import hashlib, os, subprocess, sys, tempfile
+  O = tempfile.mkdtemp(); rc = 0; ones = 0
+  here = lambda n: os.path.join(D, n)
+  data = lambda p: open(p, "rb").read()
+  def go(*a): return subprocess.run([sys.executable, "-I", *a], stdout=subprocess.PIPE, text=True)
+  def eq(ok):
+      global rc
+      rc = rc if ok else 125
+      return "==" if ok else "!="
+  c = lambda *x: print("CHNK|" + "|".join(map(str, x)), flush=True)
+
+  built = os.path.join(O, "built.pyc"); go(here(Y["pyc"]["build"]), here(Y["pyc"]["source"]), built)
+  b = data(here(Y["pyc"]["file"]))
+  c("pyc", "py -> pyc", "Python %d.%d.%d" % sys.version_info[:3], "md5=" + hashlib.md5(b).hexdigest(), "sha256=" + hashlib.sha256(b).hexdigest(), eq(os.path.exists(built) and data(built) == b))
+
+  E, f = here(Y["elogit"]["code"]), here(Y["elogit"]["file"])
+  again = os.path.join(O, "ring.elogit"); go(E, "write", again); p = go(E, "read", f); print(p.stdout, end="")
+  c("elogit", Y["elogit"]["file"], "sha256=" + hashlib.sha256(data(f)).hexdigest(), eq(p.returncode == 0 and data(again) == data(f)), "exit=%d" % p.returncode)
+
+  for name, off in Y["runs"].items():
+      for n in Y["mos"]:
+          outs = {m: os.path.join(O, "%s.%d.chnk" % (m, n)) for m in Y["modes"]}
+          ps = {m: subprocess.Popen([sys.executable, "-I", here(Y["pyc"]["file"]), m, str(n), *off], stdout=open(outs[m], "w")) for m in outs}
+          ex = {m: q.wait() for m, q in ps.items()}
+          for m in outs:
+              for l in open(outs[m]):
+                  if not l.startswith("CHNK|write|"): print(l, end="")
+                  ones += not off and "|1mA ==|" in l and not l.startswith("CHNK|write|")
+          p = go(here(Y["pyc"]["file"]), "meet", outs["pi"], outs["2pi"]); print(p.stdout, end="")
+          c("parallel", "n=%d" % n, "joined=%d" % (n - Y["mos"][0]), name, *("%s in base %s exit=%d" % (m, Y["modes"][m], ex[m]) for m in outs), "meet exit=%d" % p.returncode, eq(not any(ex.values()) and p.returncode == 0))
+  want = len(Y["mos"]) * len(Y["modes"])
+  c("pi-2pi", "1mA in %d of %d" % (ones, want), eq(ones == want), "exit=%d" % rc)
+  sys.exit(rc)

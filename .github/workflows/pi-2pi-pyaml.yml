@@ -1,0 +1,42 @@
+# pi-2pi-pyaml.yml: PyYAML opens pi-2pi/pi_2pi.pyaml and runs its code: the ring in two modes in parallel, from pi_2pi.pyc, and ring.elogit. A simulation, no physical measurement.
+# Beside pi-2pi.yml, which stays as it is and runs the same files through run.sh.
+# Owner, 2026-12-31T02:01:12Z: "יאללה אז הרץ בהרצת pyaml ב$els $elohu3tz". The structure of ring.elogit is Claude's reading, open for him to change.
+# Python 3.12.3, the version that built pi_2pi.pyc: a later 3.12 gives other line tables, so other bytes.
+# root=$elihu3tz, env=$els. Read only, no cron.
+name: pi-2pi-pyaml
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["pi-2pi/**", ".github/workflows/pi-2pi-pyaml.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: pi-2pi }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        id: py
+        with: { python-version: "3.12.3" }
+      - name: "pi_2pi.pyaml, $els $elihu3tz"
+        env: { PY312: "${{ steps.py.outputs.python-path }}" }
+        run: |
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          "$PY312" -m pip install -q pyyaml
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ngspice > /dev/null
+          cd "$GITHUB_WORKSPACE/this/pi-2pi"; status=0
+          "$PY312" - <<'PY' || status=$?
+          import os, yaml
+          Y = yaml.safe_load(open("pi_2pi.pyaml", encoding="utf-8"))
+          print("CHNK|pyaml|PyYAML " + yaml.__version__ + "|root=" + Y["ROOT"] + "|env=" + Y["ENV"], flush=True)
+          exec(compile(Y["code"], "pi_2pi.pyaml", "exec"), {"Y": Y, "D": os.getcwd()})
+          PY
+          printf 'CHNK | pi_2pi.pyaml | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
