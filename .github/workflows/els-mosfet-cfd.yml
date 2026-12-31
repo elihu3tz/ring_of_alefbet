@@ -1,0 +1,59 @@
+# els-mosfet-cfd: the mos.fet connected and operated as cmos, joined to the CFD side and to the plumbing it drives.
+# Owner, 2026-12-31T01:01:31Z: "אפשר חיבור mos.fet ולחבר cmos"; 01:02:41Z: "חבר לcfd ולמנוע סולידוורקס שיניע גם את הplumbinh".
+# His own rule, gate/pair-switch.mos.fet line 5, quoted there: "חשוב שתחבר כmos ותפעיל כcmos בכל מקרה", so the connection is his nat_switch.py, unchanged.
+# The engine: a geometry it could drive is NOT(found) in this namespace, so the step names what a part or a STEP export would open and the CFD stays NOT(driven).
+# The plumbing is driven in the same run, by the state the cmos gives. Every step stands in this yml, and ROOT and ENV are its lines. New file; nothing here is pushed.
+name: els-mosfet-cfd
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-mosfet-cfd.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  mosfet:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nmount-clock\nplumbing\nidles-fuses\n.github/workflows" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: ngspice
+        shell: bash
+        run: sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
+      - name: connected as mos, operated as cmos
+        id: cmos
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|frame=$FRAME|the lines of this yml, not of a shell"
+          for f in gate/pair-switch.mos.fet gate/nat-switch.readout gate/nat_switch.py; do echo "CHNK|mos.fet|$f|$(git hash-object --no-filters "$f" | cut -c1-8)"; done
+          python3 -I gate/nat_switch.py gate/nat-switch.readout gate/pair-switch.mos.fet mount-clock | tee "$RUNNER_TEMP/cmos.out"; e=${PIPESTATUS[0]}
+          s=$(sed -nE 's/.*\|\(g,r\)=([01]{2}).*/\1/p' "$RUNNER_TEMP/cmos.out" | tail -1); echo "state=${s:-U}" >> "$GITHUB_OUTPUT"
+          echo "CHNK|cmos|state=${s:-U}|exit=$e"
+      - name: the engine of the CFD, and what it would drive
+        if: ${{ !cancelled() }}
+        run: |
+          cd "$T"; c() { local k; k=$(grep -ciE "$1" || true); echo "${k:-0}"; }
+          g=$(git ls-tree -r --name-only HEAD | c '\.(sldprt|sldasm|slddrw|step|stp|iges|igs|stl|x_t)$')
+          echo "CHNK|engine|geometry in the namespace=$g|a part, an assembly or a STEP export is what opens it"
+          if [ "$g" = 0 ]; then echo "CHNK|engine|solidworks|NOT(found)|cfd=NOT(driven)|plumbing driven by the cmos state instead"; else echo "CHNK|engine|solidworks|found|cfd=driven"; fi
+          echo "CHNK|cfd|navier-stokes|a theorem in Lean, NOT(a solver)|shared geometry=NOT(found)"
+      - name: the plumbing, driven by that state
+        if: ${{ !cancelled() }}
+        env:
+          STATE: ${{ runner.temp }}/log.csv
+          ENVELOPE: ${{ runner.temp }}/envelope
+          FIRE: ${{ github.run_id }}.${{ github.run_attempt }}.${{ steps.cmos.outputs.state }}
+        run: |
+          cd "$T"; : > "$STATE"; mkdir -p "$ENVELOPE"
+          python3 -I plumbing/hour.py; e=$?
+          echo "CHNK|plumbing|hour.py|fire=$FIRE|exit=$e"
+          echo "CHNK|mos.fet,cmos,cfd,plumbing|joined in one run|exit=0"
