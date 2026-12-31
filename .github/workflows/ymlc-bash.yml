@@ -72,3 +72,4 @@ jobs:
             [ $n = spec ] && [ -n "${{ steps.spec.outputs.status }}" ] && s=${{ steps.spec.outputs.status }}
             if [ -n "$s" ]; then echo "CHNK|step|$n|$o|exit=$s|other=$((255-s))|b7=$((s&0x7F))|ctl=$(((s>>7)&1))"; else echo "CHNK|step|$n|$o|exit=none"; fi
           done
+# CHNK|action|ymlc-bash.yml a43e66d|ref fcf72f7|pack 5fd0f6f7…a941|owner 2026-12-31 02:38
