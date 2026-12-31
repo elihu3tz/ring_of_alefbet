@@ -1,0 +1,109 @@
+CHNK|cir|chart.turned.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|chart|turned|now|root -> pack|+0.000000mA
+CHNK|arc64|chart|turned|now|root -> torus|+0.000000mA
+CHNK|arc64|chart|turned|now|pack -> ymlc|+0.000000mA
+CHNK|arc64|chart|turned|now|ymlc -> bin|+0.000000mA
+CHNK|arc64|chart|turned|now|ymlc -> adapter|+0.000000mA
+CHNK|arc64|chart|turned|now|adapter -> fuse|+1.000000mA
+CHNK|arc64|chart|turned|now|fuse -> rest|+1.000000mA
+CHNK|arc64|chart|turned|now|rest -> fet|+1.000000mA
+CHNK|arc64|chart|turned|now|fet -> links|+1.000000mA
+CHNK|arc64|chart|turned|now|links -> bind|+1.000000mA
+CHNK|arc64|chart|turned|now|bind -> state|+0.000000mA
+CHNK|arc64|chart|turned|now|bind -> adapter|+1.000000mA
+CHNK|arc64|chart|turned|now|state -> root|+0.000000mA
+CHNK|cir|chart.turned.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|chart|turned|bound|root -> pack|+0.171429mA
+CHNK|arc64|chart|turned|bound|root -> torus|+0.000000mA
+CHNK|arc64|chart|turned|bound|pack -> ymlc|+0.171429mA
+CHNK|arc64|chart|turned|bound|ymlc -> bin|+0.000000mA
+CHNK|arc64|chart|turned|bound|ymlc -> adapter|+0.171429mA
+CHNK|arc64|chart|turned|bound|adapter -> fuse|+1.028571mA
+CHNK|arc64|chart|turned|bound|fuse -> rest|+1.028571mA
+CHNK|arc64|chart|turned|bound|rest -> fet|+1.028571mA
+CHNK|arc64|chart|turned|bound|fet -> links|+1.028571mA
+CHNK|arc64|chart|turned|bound|links -> bind|+1.028571mA
+CHNK|arc64|chart|turned|bound|bind -> state|+0.171429mA
+CHNK|arc64|chart|turned|bound|bind -> adapter|+0.857143mA
+CHNK|arc64|chart|turned|bound|state -> root|+0.171429mA
+CHNK|cir|chart.return.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|chart|return|now|root -> pack|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|root -> torus|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|pack -> ymlc|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|ymlc -> bin|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|ymlc -> adapter|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|adapter -> fuse|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|fuse -> rest|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|rest -> fet|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|fet -> links|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|links -> bind|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|now|bind -> state|63: +0.000000mA|64: +0.000000mA|sum: +0.000000mA
+CHNK|cir|chart.return.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|chart|return|bound|root -> pack|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|root -> torus|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|pack -> ymlc|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|ymlc -> bin|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|ymlc -> adapter|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|adapter -> fuse|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|fuse -> rest|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|rest -> fet|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|fet -> links|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|links -> bind|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|chart|return|bound|bind -> state|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|cir|manifest.turned.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|manifest|turned|now|root -> pack|+0.000000mA
+CHNK|arc64|manifest|turned|now|root -> torus|+0.000000mA
+CHNK|arc64|manifest|turned|now|pack -> ymlc|+0.000000mA
+CHNK|arc64|manifest|turned|now|ymlc -> bin|+0.000000mA
+CHNK|arc64|manifest|turned|now|ymlc -> adapter|+0.000000mA
+CHNK|arc64|manifest|turned|now|adapter -> fuse|+1.000000mA
+CHNK|arc64|manifest|turned|now|fuse -> rest|+1.000000mA
+CHNK|arc64|manifest|turned|now|rest -> fet|+1.000000mA
+CHNK|arc64|manifest|turned|now|fet -> fet.not|+1.000000mA
+CHNK|arc64|manifest|turned|now|fet.not -> links|+1.000000mA
+CHNK|arc64|manifest|turned|now|links -> bind|+1.000000mA
+CHNK|arc64|manifest|turned|now|bind -> state|+0.000000mA
+CHNK|arc64|manifest|turned|now|bind -> adapter|+1.000000mA
+CHNK|arc64|manifest|turned|now|state -> root|+0.000000mA
+CHNK|cir|manifest.turned.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|manifest|turned|bound|root -> pack|+0.170732mA
+CHNK|arc64|manifest|turned|bound|root -> torus|+0.000000mA
+CHNK|arc64|manifest|turned|bound|pack -> ymlc|+0.170732mA
+CHNK|arc64|manifest|turned|bound|ymlc -> bin|+0.000000mA
+CHNK|arc64|manifest|turned|bound|ymlc -> adapter|+0.170732mA
+CHNK|arc64|manifest|turned|bound|adapter -> fuse|+1.024390mA
+CHNK|arc64|manifest|turned|bound|fuse -> rest|+1.024390mA
+CHNK|arc64|manifest|turned|bound|rest -> fet|+1.024390mA
+CHNK|arc64|manifest|turned|bound|fet -> fet.not|+1.024390mA
+CHNK|arc64|manifest|turned|bound|fet.not -> links|+1.024390mA
+CHNK|arc64|manifest|turned|bound|links -> bind|+1.024390mA
+CHNK|arc64|manifest|turned|bound|bind -> state|+0.170732mA
+CHNK|arc64|manifest|turned|bound|bind -> adapter|+0.853659mA
+CHNK|arc64|manifest|turned|bound|state -> root|+0.170732mA
+CHNK|cir|manifest.return.now|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|manifest|return|now|root -> pack|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|root -> torus|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|pack -> ymlc|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|ymlc -> bin|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|ymlc -> adapter|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|adapter -> fuse|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|fuse -> rest|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|rest -> fet|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|fet -> fet.not|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|fet.not -> links|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|links -> bind|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|now|bind -> state|63: +0.000000mA|64: +0.000000mA|sum: +0.000000mA
+CHNK|cir|manifest.return.bound|Kirchhoff,ngspice==nodal|exit=0
+CHNK|arc64|manifest|return|bound|root -> pack|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|root -> torus|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|pack -> ymlc|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|ymlc -> bin|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|ymlc -> adapter|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|adapter -> fuse|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|fuse -> rest|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|rest -> fet|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|fet -> fet.not|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|fet.not -> links|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|links -> bind|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|arc64|manifest|return|bound|bind -> state|63: +1.000000mA|64: -1.000000mA|sum: +0.000000mA
+CHNK|net64|exit=0
