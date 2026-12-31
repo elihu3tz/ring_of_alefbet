@@ -1,0 +1,295 @@
+CHNK|exit|forward 0..255|came back==256/256
+CHNK|exit|reverse 255..0|came back==256/256
+CHNK|exit|$status=0|255-$status=255|mod3|0->0|sum mod3=0
+CHNK|exit|$status=1|255-$status=254|mod3|1->2|sum mod3=0
+CHNK|exit|$status=2|255-$status=253|mod3|2->1|sum mod3=0
+CHNK|exit|$status=3|255-$status=252|mod3|0->0|sum mod3=0
+CHNK|exit|$status=4|255-$status=251|mod3|1->2|sum mod3=0
+CHNK|exit|$status=5|255-$status=250|mod3|2->1|sum mod3=0
+CHNK|exit|$status=6|255-$status=249|mod3|0->0|sum mod3=0
+CHNK|exit|$status=7|255-$status=248|mod3|1->2|sum mod3=0
+CHNK|exit|$status=8|255-$status=247|mod3|2->1|sum mod3=0
+CHNK|exit|$status=9|255-$status=246|mod3|0->0|sum mod3=0
+CHNK|exit|$status=10|255-$status=245|mod3|1->2|sum mod3=0
+CHNK|exit|$status=11|255-$status=244|mod3|2->1|sum mod3=0
+CHNK|exit|$status=12|255-$status=243|mod3|0->0|sum mod3=0
+CHNK|exit|$status=13|255-$status=242|mod3|1->2|sum mod3=0
+CHNK|exit|$status=14|255-$status=241|mod3|2->1|sum mod3=0
+CHNK|exit|$status=15|255-$status=240|mod3|0->0|sum mod3=0
+CHNK|exit|$status=16|255-$status=239|mod3|1->2|sum mod3=0
+CHNK|exit|$status=17|255-$status=238|mod3|2->1|sum mod3=0
+CHNK|exit|$status=18|255-$status=237|mod3|0->0|sum mod3=0
+CHNK|exit|$status=19|255-$status=236|mod3|1->2|sum mod3=0
+CHNK|exit|$status=20|255-$status=235|mod3|2->1|sum mod3=0
+CHNK|exit|$status=21|255-$status=234|mod3|0->0|sum mod3=0
+CHNK|exit|$status=22|255-$status=233|mod3|1->2|sum mod3=0
+CHNK|exit|$status=23|255-$status=232|mod3|2->1|sum mod3=0
+CHNK|exit|$status=24|255-$status=231|mod3|0->0|sum mod3=0
+CHNK|exit|$status=25|255-$status=230|mod3|1->2|sum mod3=0
+CHNK|exit|$status=26|255-$status=229|mod3|2->1|sum mod3=0
+CHNK|exit|$status=27|255-$status=228|mod3|0->0|sum mod3=0
+CHNK|exit|$status=28|255-$status=227|mod3|1->2|sum mod3=0
+CHNK|exit|$status=29|255-$status=226|mod3|2->1|sum mod3=0
+CHNK|exit|$status=30|255-$status=225|mod3|0->0|sum mod3=0
+CHNK|exit|$status=31|255-$status=224|mod3|1->2|sum mod3=0
+CHNK|exit|$status=32|255-$status=223|mod3|2->1|sum mod3=0
+CHNK|exit|$status=33|255-$status=222|mod3|0->0|sum mod3=0
+CHNK|exit|$status=34|255-$status=221|mod3|1->2|sum mod3=0
+CHNK|exit|$status=35|255-$status=220|mod3|2->1|sum mod3=0
+CHNK|exit|$status=36|255-$status=219|mod3|0->0|sum mod3=0
+CHNK|exit|$status=37|255-$status=218|mod3|1->2|sum mod3=0
+CHNK|exit|$status=38|255-$status=217|mod3|2->1|sum mod3=0
+CHNK|exit|$status=39|255-$status=216|mod3|0->0|sum mod3=0
+CHNK|exit|$status=40|255-$status=215|mod3|1->2|sum mod3=0
+CHNK|exit|$status=41|255-$status=214|mod3|2->1|sum mod3=0
+CHNK|exit|$status=42|255-$status=213|mod3|0->0|sum mod3=0
+CHNK|exit|$status=43|255-$status=212|mod3|1->2|sum mod3=0
+CHNK|exit|$status=44|255-$status=211|mod3|2->1|sum mod3=0
+CHNK|exit|$status=45|255-$status=210|mod3|0->0|sum mod3=0
+CHNK|exit|$status=46|255-$status=209|mod3|1->2|sum mod3=0
+CHNK|exit|$status=47|255-$status=208|mod3|2->1|sum mod3=0
+CHNK|exit|$status=48|255-$status=207|mod3|0->0|sum mod3=0
+CHNK|exit|$status=49|255-$status=206|mod3|1->2|sum mod3=0
+CHNK|exit|$status=50|255-$status=205|mod3|2->1|sum mod3=0
+CHNK|exit|$status=51|255-$status=204|mod3|0->0|sum mod3=0
+CHNK|exit|$status=52|255-$status=203|mod3|1->2|sum mod3=0
+CHNK|exit|$status=53|255-$status=202|mod3|2->1|sum mod3=0
+CHNK|exit|$status=54|255-$status=201|mod3|0->0|sum mod3=0
+CHNK|exit|$status=55|255-$status=200|mod3|1->2|sum mod3=0
+CHNK|exit|$status=56|255-$status=199|mod3|2->1|sum mod3=0
+CHNK|exit|$status=57|255-$status=198|mod3|0->0|sum mod3=0
+CHNK|exit|$status=58|255-$status=197|mod3|1->2|sum mod3=0
+CHNK|exit|$status=59|255-$status=196|mod3|2->1|sum mod3=0
+CHNK|exit|$status=60|255-$status=195|mod3|0->0|sum mod3=0
+CHNK|exit|$status=61|255-$status=194|mod3|1->2|sum mod3=0
+CHNK|exit|$status=62|255-$status=193|mod3|2->1|sum mod3=0
+CHNK|exit|$status=63|255-$status=192|mod3|0->0|sum mod3=0
+CHNK|exit|$status=64|255-$status=191|mod3|1->2|sum mod3=0
+CHNK|exit|$status=65|255-$status=190|mod3|2->1|sum mod3=0
+CHNK|exit|$status=66|255-$status=189|mod3|0->0|sum mod3=0
+CHNK|exit|$status=67|255-$status=188|mod3|1->2|sum mod3=0
+CHNK|exit|$status=68|255-$status=187|mod3|2->1|sum mod3=0
+CHNK|exit|$status=69|255-$status=186|mod3|0->0|sum mod3=0
+CHNK|exit|$status=70|255-$status=185|mod3|1->2|sum mod3=0
+CHNK|exit|$status=71|255-$status=184|mod3|2->1|sum mod3=0
+CHNK|exit|$status=72|255-$status=183|mod3|0->0|sum mod3=0
+CHNK|exit|$status=73|255-$status=182|mod3|1->2|sum mod3=0
+CHNK|exit|$status=74|255-$status=181|mod3|2->1|sum mod3=0
+CHNK|exit|$status=75|255-$status=180|mod3|0->0|sum mod3=0
+CHNK|exit|$status=76|255-$status=179|mod3|1->2|sum mod3=0
+CHNK|exit|$status=77|255-$status=178|mod3|2->1|sum mod3=0
+CHNK|exit|$status=78|255-$status=177|mod3|0->0|sum mod3=0
+CHNK|exit|$status=79|255-$status=176|mod3|1->2|sum mod3=0
+CHNK|exit|$status=80|255-$status=175|mod3|2->1|sum mod3=0
+CHNK|exit|$status=81|255-$status=174|mod3|0->0|sum mod3=0
+CHNK|exit|$status=82|255-$status=173|mod3|1->2|sum mod3=0
+CHNK|exit|$status=83|255-$status=172|mod3|2->1|sum mod3=0
+CHNK|exit|$status=84|255-$status=171|mod3|0->0|sum mod3=0
+CHNK|exit|$status=85|255-$status=170|mod3|1->2|sum mod3=0
+CHNK|exit|$status=86|255-$status=169|mod3|2->1|sum mod3=0
+CHNK|exit|$status=87|255-$status=168|mod3|0->0|sum mod3=0
+CHNK|exit|$status=88|255-$status=167|mod3|1->2|sum mod3=0
+CHNK|exit|$status=89|255-$status=166|mod3|2->1|sum mod3=0
+CHNK|exit|$status=90|255-$status=165|mod3|0->0|sum mod3=0
+CHNK|exit|$status=91|255-$status=164|mod3|1->2|sum mod3=0
+CHNK|exit|$status=92|255-$status=163|mod3|2->1|sum mod3=0
+CHNK|exit|$status=93|255-$status=162|mod3|0->0|sum mod3=0
+CHNK|exit|$status=94|255-$status=161|mod3|1->2|sum mod3=0
+CHNK|exit|$status=95|255-$status=160|mod3|2->1|sum mod3=0
+CHNK|exit|$status=96|255-$status=159|mod3|0->0|sum mod3=0
+CHNK|exit|$status=97|255-$status=158|mod3|1->2|sum mod3=0
+CHNK|exit|$status=98|255-$status=157|mod3|2->1|sum mod3=0
+CHNK|exit|$status=99|255-$status=156|mod3|0->0|sum mod3=0
+CHNK|exit|$status=100|255-$status=155|mod3|1->2|sum mod3=0
+CHNK|exit|$status=101|255-$status=154|mod3|2->1|sum mod3=0
+CHNK|exit|$status=102|255-$status=153|mod3|0->0|sum mod3=0
+CHNK|exit|$status=103|255-$status=152|mod3|1->2|sum mod3=0
+CHNK|exit|$status=104|255-$status=151|mod3|2->1|sum mod3=0
+CHNK|exit|$status=105|255-$status=150|mod3|0->0|sum mod3=0
+CHNK|exit|$status=106|255-$status=149|mod3|1->2|sum mod3=0
+CHNK|exit|$status=107|255-$status=148|mod3|2->1|sum mod3=0
+CHNK|exit|$status=108|255-$status=147|mod3|0->0|sum mod3=0
+CHNK|exit|$status=109|255-$status=146|mod3|1->2|sum mod3=0
+CHNK|exit|$status=110|255-$status=145|mod3|2->1|sum mod3=0
+CHNK|exit|$status=111|255-$status=144|mod3|0->0|sum mod3=0
+CHNK|exit|$status=112|255-$status=143|mod3|1->2|sum mod3=0
+CHNK|exit|$status=113|255-$status=142|mod3|2->1|sum mod3=0
+CHNK|exit|$status=114|255-$status=141|mod3|0->0|sum mod3=0
+CHNK|exit|$status=115|255-$status=140|mod3|1->2|sum mod3=0
+CHNK|exit|$status=116|255-$status=139|mod3|2->1|sum mod3=0
+CHNK|exit|$status=117|255-$status=138|mod3|0->0|sum mod3=0
+CHNK|exit|$status=118|255-$status=137|mod3|1->2|sum mod3=0
+CHNK|exit|$status=119|255-$status=136|mod3|2->1|sum mod3=0
+CHNK|exit|$status=120|255-$status=135|mod3|0->0|sum mod3=0
+CHNK|exit|$status=121|255-$status=134|mod3|1->2|sum mod3=0
+CHNK|exit|$status=122|255-$status=133|mod3|2->1|sum mod3=0
+CHNK|exit|$status=123|255-$status=132|mod3|0->0|sum mod3=0
+CHNK|exit|$status=124|255-$status=131|mod3|1->2|sum mod3=0
+CHNK|exit|$status=125|255-$status=130|mod3|2->1|sum mod3=0
+CHNK|exit|$status=126|255-$status=129|mod3|0->0|sum mod3=0
+CHNK|exit|$status=127|255-$status=128|mod3|1->2|sum mod3=0
+CHNK|exit|$status=128|255-$status=127|mod3|2->1|sum mod3=0
+CHNK|exit|$status=129|255-$status=126|mod3|0->0|sum mod3=0
+CHNK|exit|$status=130|255-$status=125|mod3|1->2|sum mod3=0
+CHNK|exit|$status=131|255-$status=124|mod3|2->1|sum mod3=0
+CHNK|exit|$status=132|255-$status=123|mod3|0->0|sum mod3=0
+CHNK|exit|$status=133|255-$status=122|mod3|1->2|sum mod3=0
+CHNK|exit|$status=134|255-$status=121|mod3|2->1|sum mod3=0
+CHNK|exit|$status=135|255-$status=120|mod3|0->0|sum mod3=0
+CHNK|exit|$status=136|255-$status=119|mod3|1->2|sum mod3=0
+CHNK|exit|$status=137|255-$status=118|mod3|2->1|sum mod3=0
+CHNK|exit|$status=138|255-$status=117|mod3|0->0|sum mod3=0
+CHNK|exit|$status=139|255-$status=116|mod3|1->2|sum mod3=0
+CHNK|exit|$status=140|255-$status=115|mod3|2->1|sum mod3=0
+CHNK|exit|$status=141|255-$status=114|mod3|0->0|sum mod3=0
+CHNK|exit|$status=142|255-$status=113|mod3|1->2|sum mod3=0
+CHNK|exit|$status=143|255-$status=112|mod3|2->1|sum mod3=0
+CHNK|exit|$status=144|255-$status=111|mod3|0->0|sum mod3=0
+CHNK|exit|$status=145|255-$status=110|mod3|1->2|sum mod3=0
+CHNK|exit|$status=146|255-$status=109|mod3|2->1|sum mod3=0
+CHNK|exit|$status=147|255-$status=108|mod3|0->0|sum mod3=0
+CHNK|exit|$status=148|255-$status=107|mod3|1->2|sum mod3=0
+CHNK|exit|$status=149|255-$status=106|mod3|2->1|sum mod3=0
+CHNK|exit|$status=150|255-$status=105|mod3|0->0|sum mod3=0
+CHNK|exit|$status=151|255-$status=104|mod3|1->2|sum mod3=0
+CHNK|exit|$status=152|255-$status=103|mod3|2->1|sum mod3=0
+CHNK|exit|$status=153|255-$status=102|mod3|0->0|sum mod3=0
+CHNK|exit|$status=154|255-$status=101|mod3|1->2|sum mod3=0
+CHNK|exit|$status=155|255-$status=100|mod3|2->1|sum mod3=0
+CHNK|exit|$status=156|255-$status=99|mod3|0->0|sum mod3=0
+CHNK|exit|$status=157|255-$status=98|mod3|1->2|sum mod3=0
+CHNK|exit|$status=158|255-$status=97|mod3|2->1|sum mod3=0
+CHNK|exit|$status=159|255-$status=96|mod3|0->0|sum mod3=0
+CHNK|exit|$status=160|255-$status=95|mod3|1->2|sum mod3=0
+CHNK|exit|$status=161|255-$status=94|mod3|2->1|sum mod3=0
+CHNK|exit|$status=162|255-$status=93|mod3|0->0|sum mod3=0
+CHNK|exit|$status=163|255-$status=92|mod3|1->2|sum mod3=0
+CHNK|exit|$status=164|255-$status=91|mod3|2->1|sum mod3=0
+CHNK|exit|$status=165|255-$status=90|mod3|0->0|sum mod3=0
+CHNK|exit|$status=166|255-$status=89|mod3|1->2|sum mod3=0
+CHNK|exit|$status=167|255-$status=88|mod3|2->1|sum mod3=0
+CHNK|exit|$status=168|255-$status=87|mod3|0->0|sum mod3=0
+CHNK|exit|$status=169|255-$status=86|mod3|1->2|sum mod3=0
+CHNK|exit|$status=170|255-$status=85|mod3|2->1|sum mod3=0
+CHNK|exit|$status=171|255-$status=84|mod3|0->0|sum mod3=0
+CHNK|exit|$status=172|255-$status=83|mod3|1->2|sum mod3=0
+CHNK|exit|$status=173|255-$status=82|mod3|2->1|sum mod3=0
+CHNK|exit|$status=174|255-$status=81|mod3|0->0|sum mod3=0
+CHNK|exit|$status=175|255-$status=80|mod3|1->2|sum mod3=0
+CHNK|exit|$status=176|255-$status=79|mod3|2->1|sum mod3=0
+CHNK|exit|$status=177|255-$status=78|mod3|0->0|sum mod3=0
+CHNK|exit|$status=178|255-$status=77|mod3|1->2|sum mod3=0
+CHNK|exit|$status=179|255-$status=76|mod3|2->1|sum mod3=0
+CHNK|exit|$status=180|255-$status=75|mod3|0->0|sum mod3=0
+CHNK|exit|$status=181|255-$status=74|mod3|1->2|sum mod3=0
+CHNK|exit|$status=182|255-$status=73|mod3|2->1|sum mod3=0
+CHNK|exit|$status=183|255-$status=72|mod3|0->0|sum mod3=0
+CHNK|exit|$status=184|255-$status=71|mod3|1->2|sum mod3=0
+CHNK|exit|$status=185|255-$status=70|mod3|2->1|sum mod3=0
+CHNK|exit|$status=186|255-$status=69|mod3|0->0|sum mod3=0
+CHNK|exit|$status=187|255-$status=68|mod3|1->2|sum mod3=0
+CHNK|exit|$status=188|255-$status=67|mod3|2->1|sum mod3=0
+CHNK|exit|$status=189|255-$status=66|mod3|0->0|sum mod3=0
+CHNK|exit|$status=190|255-$status=65|mod3|1->2|sum mod3=0
+CHNK|exit|$status=191|255-$status=64|mod3|2->1|sum mod3=0
+CHNK|exit|$status=192|255-$status=63|mod3|0->0|sum mod3=0
+CHNK|exit|$status=193|255-$status=62|mod3|1->2|sum mod3=0
+CHNK|exit|$status=194|255-$status=61|mod3|2->1|sum mod3=0
+CHNK|exit|$status=195|255-$status=60|mod3|0->0|sum mod3=0
+CHNK|exit|$status=196|255-$status=59|mod3|1->2|sum mod3=0
+CHNK|exit|$status=197|255-$status=58|mod3|2->1|sum mod3=0
+CHNK|exit|$status=198|255-$status=57|mod3|0->0|sum mod3=0
+CHNK|exit|$status=199|255-$status=56|mod3|1->2|sum mod3=0
+CHNK|exit|$status=200|255-$status=55|mod3|2->1|sum mod3=0
+CHNK|exit|$status=201|255-$status=54|mod3|0->0|sum mod3=0
+CHNK|exit|$status=202|255-$status=53|mod3|1->2|sum mod3=0
+CHNK|exit|$status=203|255-$status=52|mod3|2->1|sum mod3=0
+CHNK|exit|$status=204|255-$status=51|mod3|0->0|sum mod3=0
+CHNK|exit|$status=205|255-$status=50|mod3|1->2|sum mod3=0
+CHNK|exit|$status=206|255-$status=49|mod3|2->1|sum mod3=0
+CHNK|exit|$status=207|255-$status=48|mod3|0->0|sum mod3=0
+CHNK|exit|$status=208|255-$status=47|mod3|1->2|sum mod3=0
+CHNK|exit|$status=209|255-$status=46|mod3|2->1|sum mod3=0
+CHNK|exit|$status=210|255-$status=45|mod3|0->0|sum mod3=0
+CHNK|exit|$status=211|255-$status=44|mod3|1->2|sum mod3=0
+CHNK|exit|$status=212|255-$status=43|mod3|2->1|sum mod3=0
+CHNK|exit|$status=213|255-$status=42|mod3|0->0|sum mod3=0
+CHNK|exit|$status=214|255-$status=41|mod3|1->2|sum mod3=0
+CHNK|exit|$status=215|255-$status=40|mod3|2->1|sum mod3=0
+CHNK|exit|$status=216|255-$status=39|mod3|0->0|sum mod3=0
+CHNK|exit|$status=217|255-$status=38|mod3|1->2|sum mod3=0
+CHNK|exit|$status=218|255-$status=37|mod3|2->1|sum mod3=0
+CHNK|exit|$status=219|255-$status=36|mod3|0->0|sum mod3=0
+CHNK|exit|$status=220|255-$status=35|mod3|1->2|sum mod3=0
+CHNK|exit|$status=221|255-$status=34|mod3|2->1|sum mod3=0
+CHNK|exit|$status=222|255-$status=33|mod3|0->0|sum mod3=0
+CHNK|exit|$status=223|255-$status=32|mod3|1->2|sum mod3=0
+CHNK|exit|$status=224|255-$status=31|mod3|2->1|sum mod3=0
+CHNK|exit|$status=225|255-$status=30|mod3|0->0|sum mod3=0
+CHNK|exit|$status=226|255-$status=29|mod3|1->2|sum mod3=0
+CHNK|exit|$status=227|255-$status=28|mod3|2->1|sum mod3=0
+CHNK|exit|$status=228|255-$status=27|mod3|0->0|sum mod3=0
+CHNK|exit|$status=229|255-$status=26|mod3|1->2|sum mod3=0
+CHNK|exit|$status=230|255-$status=25|mod3|2->1|sum mod3=0
+CHNK|exit|$status=231|255-$status=24|mod3|0->0|sum mod3=0
+CHNK|exit|$status=232|255-$status=23|mod3|1->2|sum mod3=0
+CHNK|exit|$status=233|255-$status=22|mod3|2->1|sum mod3=0
+CHNK|exit|$status=234|255-$status=21|mod3|0->0|sum mod3=0
+CHNK|exit|$status=235|255-$status=20|mod3|1->2|sum mod3=0
+CHNK|exit|$status=236|255-$status=19|mod3|2->1|sum mod3=0
+CHNK|exit|$status=237|255-$status=18|mod3|0->0|sum mod3=0
+CHNK|exit|$status=238|255-$status=17|mod3|1->2|sum mod3=0
+CHNK|exit|$status=239|255-$status=16|mod3|2->1|sum mod3=0
+CHNK|exit|$status=240|255-$status=15|mod3|0->0|sum mod3=0
+CHNK|exit|$status=241|255-$status=14|mod3|1->2|sum mod3=0
+CHNK|exit|$status=242|255-$status=13|mod3|2->1|sum mod3=0
+CHNK|exit|$status=243|255-$status=12|mod3|0->0|sum mod3=0
+CHNK|exit|$status=244|255-$status=11|mod3|1->2|sum mod3=0
+CHNK|exit|$status=245|255-$status=10|mod3|2->1|sum mod3=0
+CHNK|exit|$status=246|255-$status=9|mod3|0->0|sum mod3=0
+CHNK|exit|$status=247|255-$status=8|mod3|1->2|sum mod3=0
+CHNK|exit|$status=248|255-$status=7|mod3|2->1|sum mod3=0
+CHNK|exit|$status=249|255-$status=6|mod3|0->0|sum mod3=0
+CHNK|exit|$status=250|255-$status=5|mod3|1->2|sum mod3=0
+CHNK|exit|$status=251|255-$status=4|mod3|2->1|sum mod3=0
+CHNK|exit|$status=252|255-$status=3|mod3|0->0|sum mod3=0
+CHNK|exit|$status=253|255-$status=2|mod3|1->2|sum mod3=0
+CHNK|exit|$status=254|255-$status=1|mod3|2->1|sum mod3=0
+CHNK|exit|$status=255|255-$status=0|mod3|0->0|sum mod3=0
+CHNK|mod3|0->0=86|1->2=85|2->1=85
+CHNK|output|forward|begin
+N=256 | hist_a=[86, 85, 85] chi2=0.01 tvd=0.003
+N=256 | hist_b=[86, 85, 85] chi2=0.01 tvd=0.003
+inv_score(k=0)=+0.000
+
+[Shift scan: k -> (sum_mod3_0_share, inv_score)]
+k=-8: len=248 (a+b)%3==0:0.000 inv_score:+0.000 <-- best_sum0
+k=-7: len=249 (a+b)%3==0:0.000 inv_score:+0.000
+k=-6: len=250 (a+b)%3==0:1.000 inv_score:+0.000 <-- best_sum0
+k=-5: len=251 (a+b)%3==0:0.000 inv_score:+0.000
+k=-4: len=252 (a+b)%3==0:0.000 inv_score:+0.000
+k=-3: len=253 (a+b)%3==0:1.000 inv_score:+0.000
+k=-2: len=254 (a+b)%3==0:0.000 inv_score:+0.000
+k=-1: len=255 (a+b)%3==0:0.000 inv_score:+0.000
+k=+0: len=256 (a+b)%3==0:1.000 inv_score:+0.000
+k=+1: len=255 (a+b)%3==0:0.000 inv_score:+0.000
+k=+2: len=254 (a+b)%3==0:0.000 inv_score:+0.000
+k=+3: len=253 (a+b)%3==0:1.000 inv_score:+0.000
+k=+4: len=252 (a+b)%3==0:0.000 inv_score:+0.000
+k=+5: len=251 (a+b)%3==0:0.000 inv_score:+0.000
+k=+6: len=250 (a+b)%3==0:1.000 inv_score:+0.000
+k=+7: len=249 (a+b)%3==0:0.000 inv_score:+0.000
+k=+8: len=248 (a+b)%3==0:0.000 inv_score:+0.000
+best_shift_for_sum0=-6
+
+[Rolling windows: size=51]
+[0:51] inv_score=+0.000
+[51:102] inv_score=+0.000
+[102:153] inv_score=+0.000
+[153:204] inv_score=+0.000
+[204:255] inv_score=+0.000
+
+perm_p_value=1.0000 (n_perm=2000)
+CHNK|output|forward|end
+CHNK|256|forward==reverse|the whole output of the program
+CHNK|mod3-exit|exit=0
