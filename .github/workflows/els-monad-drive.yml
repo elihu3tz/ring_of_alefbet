@@ -1,0 +1,36 @@
+# els-monad-drive: the drive of his monad.sm, run on the cmos state, the plumbing and the CFD side.
+# Owner, 2026-12-31T01:12:43Z: "קובץ step קיים בnamespace"; 01:14:13Z, on the file he sent: "יש שם פונקציית הנעה".
+# His file is added verbatim as monad/monad.sm and nothing in it is changed. New files only; nothing here is pushed.
+# Every step stands in this yml, and ROOT and ENV are its lines.
+name: els-monad-drive
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["monad/**", ".github/workflows/els-monad-drive.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+      CMOS_STATE: "11"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the drive, on the cmos state
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|frame=$FRAME|the lines of this yml, not of a shell"
+          c() { local k; k=$(grep -ciE "$1" || true); echo "${k:-0}"; }
+          g=$(git ls-tree -r --name-only HEAD | c '\.(step|stp|sldprt|sldasm|iges|igs|stl|x_t|3mf|dxf)$')
+          echo "CHNK|geometry|in this branch=$g"
+          GEOMETRY=$g python3 -I monad/drive.py "$CMOS_STATE"
