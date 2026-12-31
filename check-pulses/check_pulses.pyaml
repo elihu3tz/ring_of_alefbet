@@ -1,0 +1,55 @@
+# check_pulses.pyaml: the owner's check_pulses, as he sent it, held by PyYAML in place of check_pulses.py.
+# Owner, 2026-12-31T00:06:16Z: the code. 00:09:46Z: "הפוך py לpyaml ודחוף עם שורש וסביבה $els ו$elihu3tz"
+# pulses: Claude's reading, not an owner definition: the two sides of "fuse a→b" in fuse_pulse.chnk, 19 hops.
+ROOT: $elihu3tz
+ENV: $els
+pulses:
+  a: [3, 6, 9, 14, 17, 18, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 55]
+  b: [4, 7, 10, 15, 18, 19, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 0]
+code: |
+  from collections import Counter
+  import math
+
+  def check_pulses(pulses: list[int], moduli: range = range(2, 31)) -> None:
+      gaps = [b - a for a, b in zip(pulses, pulses[1:])]
+      n = len(gaps)
+      if n < 4:
+          print("Not enough gaps")
+          return
+
+      # 1. מחזוריות במרווחים (autocorrelation מנורמלת על lags)
+      mean = sum(gaps) / n
+      var = sum((g - mean) ** 2 for g in gaps)
+      best_lag = None
+      best_corr = 0.0
+      if var > 0:
+          for lag in range(1, min(n // 2, 64) + 1):
+              cov = sum((gaps[i] - mean) * (gaps[i + lag] - mean) for i in range(n - lag))
+              corr = cov / var
+              if corr > best_corr:
+                  best_corr, best_lag = corr, lag
+      print(f"best_lag={best_lag} corr={best_corr:.3f}")
+
+      # 2. שאריות מודולריות על ערכי הפעימות (כמה ערכים ייחודיים מתוך m)
+      for m in moduli:
+          res = Counter(p % m for p in pulses)
+          # יחס בין מספר השאריות המופיעות בפועל לבין m (נמוך = סינון/חסימה חזקה)
+          coverage = len(res) / m
+          # בדיקת אחידות פשוטה (chi-square מול התפלגות אחידה)
+          expected = len(pulses) / m
+          chi2 = sum((cnt - expected) ** 2 / expected for cnt in res.values()) + (m - len(res)) * expected
+          if coverage < 0.5 or chi2 > 2.5 * (m - 1):
+              top = res.most_common(3)
+              print(f"mod={m:2d} cov={coverage:.2f} chi2={chi2:.1f} top={top}")
+
+      # 3. חפיפה מול קבוצת ראשוניים (בדיקה מהירה לסדרה של אינדקסים/ערכים)
+      limit = max(pulses)
+      sieve = [True] * (limit + 1)
+      sieve[0] = sieve[1] = False
+      for i in range(2, math.isqrt(limit) + 1):
+          if sieve[i]:
+              for j in range(i * i, limit + 1, i):
+                  sieve[j] = False
+      primes = {i for i, is_p in enumerate(sieve) if is_p}
+      hit_primes = sum(1 for p in pulses if p in primes)
+      print(f"prime_hits={hit_primes}/{len(pulses)}")
