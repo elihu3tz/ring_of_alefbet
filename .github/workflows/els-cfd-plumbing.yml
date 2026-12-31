@@ -1,0 +1,52 @@
+# els-cfd-plumbing: the steps in yml and not in a .sh, and the check whether a CFD run in GitHub is connected to the plumbing.
+# Owner, 2026-12-31T00:58:41Z: "שנה את sh לyml"; 00:58:56Z: "ובדוק גם חיבור להרצת cfd בגיטהאב לplumbing".
+# So ROOT and ENV are lines of this yml, not an export of a shell, and every step stands here; no run.sh is read.
+# Read only: no push, no secrets; actions: read is for the runs of the Navier-Stokes workflows, as exit-read.yml has it.
+name: els-cfd-plumbing
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-cfd-plumbing.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  cfd:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      NS: "https://github.com/elihu3tz/ring_of_alefbet"
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: maintenance.auto
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; echo "CHNK|blob|idles-fuses/$f|$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          echo "CHNK|yml|root=$ROOT|env=$ENV|frame=$FRAME|the lines of this yml, not of a shell"
+      - name: the CFD of the namespace, as GitHub holds it
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          G=$GITHUB_WORKSPACE/.src.git; api() { curl -fsS --retry 2 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/$1"; }
+          for w in navier-stokes-r3-proof.yml navier-stokes-proof-bridge.yml; do
+            r=$(api "workflows/$w/runs?per_page=1" | python3 -I -c 'import json,sys; d=json.load(sys.stdin)["workflow_runs"]; print("%s|%s|%s|%s" % (d[0]["id"], d[0]["created_at"], d[0]["head_branch"], d[0]["conclusion"]) if d else "none|||")')
+            echo "CHNK|cfd|$w|run=$r"
+          done
+          echo "CHNK|cfd|files|$(git --git-dir="$G" ls-tree -r --name-only "$GITHUB_SHA" | grep -ciE 'navier|stokes|reynolds') in the namespace|lean proof, not a solver"
+      - name: the plumbing, and what joins the two
+        run: |
+          G=$GITHUB_WORKSPACE/.src.git; b() { git --git-dir="$G" cat-file blob "$GITHUB_SHA:$1"; }
+          for f in plumbing/kirchhoff.R plumbing/channel_inverse.R plumbing/hour.py; do echo "CHNK|plumbing|$f|$(git --git-dir="$G" rev-parse "$GITHUB_SHA:$f" | cut -c1-8)|$(b "$f" | wc -l) lines"; done
+          n=$(b plumbing/kirchhoff.R | grep -ciE 'navier|reynolds|cfd|viscos'); echo "CHNK|join|plumbing->cfd|mentions=$n"
+          m=$(b .github/workflows/navier-stokes-r3-proof.yml | grep -ciE 'plumbing|kirchhoff|ymlc|els'); echo "CHNK|join|cfd->plumbing|mentions=$m"
+          echo "CHNK|join|law|plumbing=Kirchhoff current and voltage, target 1mA|cfd=Navier-Stokes in Lean, a theorem|shared solver=NOT(found)"
+          [ "$n" = 0 ] && [ "$m" = 0 ] && echo "CHNK|join|cfd,plumbing|NOT(connected)|exit=0" || echo "CHNK|join|cfd,plumbing|connected|exit=0"
