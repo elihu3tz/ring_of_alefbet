@@ -1,0 +1,71 @@
+CHNK|hops|19|check_pulses.pyaml==first 56 rows of the pack
+CHNK|a|3,6,9,14,17,18,19,22,25,28,31,34,37,40,43,46,49,52,55
+CHNK|b|4,7,10,15,18,19,20,23,26,29,32,35,38,41,44,47,50,53,0
+CHNK|b==a+1|18/19|the last hop closes the ring, 55->0
+CHNK|run|19|forward|hops=19|inv_score=+1.000=+19/19|best_shift=-2|perm_p=0.0020
+CHNK|run|19|reverse|hops=19|inv_score=-1.000=-19/19|best_shift=-2|perm_p=0.0015
+CHNK|output|19|forward|begin
+N=19 | hist_a=[4, 13, 2] chi2=10.84 tvd=0.351
+N=19 | hist_b=[3, 4, 12] chi2=7.68 tvd=0.298
+inv_score(k=0)=+1.000
+
+[Shift scan: k -> (sum_mod3_0_share, inv_score)]
+k=-8: len= 11 (a+b)%3==0:0.455 inv_score:+1.091 <-- best_sum0
+k=-7: len= 12 (a+b)%3==0:0.500 inv_score:+1.167 <-- best_sum0
+k=-6: len= 13 (a+b)%3==0:0.538 inv_score:+1.231 <-- best_sum0
+k=-5: len= 14 (a+b)%3==0:0.571 inv_score:+1.214 <-- best_sum0
+k=-4: len= 15 (a+b)%3==0:0.667 inv_score:+1.133 <-- best_sum0
+k=-3: len= 16 (a+b)%3==0:0.750 inv_score:+1.062 <-- best_sum0
+k=-2: len= 17 (a+b)%3==0:0.824 inv_score:+1.059 <-- best_sum0
+k=-1: len= 18 (a+b)%3==0:0.778 inv_score:+1.056
+k=+0: len= 19 (a+b)%3==0:0.632 inv_score:+1.000
+k=+1: len= 18 (a+b)%3==0:0.722 inv_score:+1.056
+k=+2: len= 17 (a+b)%3==0:0.765 inv_score:+1.118
+k=+3: len= 16 (a+b)%3==0:0.688 inv_score:+1.188
+k=+4: len= 15 (a+b)%3==0:0.600 inv_score:+1.200
+k=+5: len= 14 (a+b)%3==0:0.500 inv_score:+1.214
+k=+6: len= 13 (a+b)%3==0:0.462 inv_score:+1.308
+k=+7: len= 12 (a+b)%3==0:0.417 inv_score:+1.250
+k=+8: len= 11 (a+b)%3==0:0.364 inv_score:+1.182
+best_shift_for_sum0=-2
+
+perm_p_value=0.0020 (n_perm=2000)
+CHNK|output|19|forward|end
+CHNK|output|19|reverse|begin
+N=19 | hist_a=[3, 4, 12] chi2=7.68 tvd=0.298
+N=19 | hist_b=[4, 13, 2] chi2=10.84 tvd=0.351
+inv_score(k=0)=-1.000
+
+[Shift scan: k -> (sum_mod3_0_share, inv_score)]
+k=-8: len= 11 (a+b)%3==0:0.455 inv_score:-1.091 <-- best_sum0
+k=-7: len= 12 (a+b)%3==0:0.500 inv_score:-1.167 <-- best_sum0
+k=-6: len= 13 (a+b)%3==0:0.538 inv_score:-1.231 <-- best_sum0
+k=-5: len= 14 (a+b)%3==0:0.571 inv_score:-1.214 <-- best_sum0
+k=-4: len= 15 (a+b)%3==0:0.667 inv_score:-1.133 <-- best_sum0
+k=-3: len= 16 (a+b)%3==0:0.750 inv_score:-1.062 <-- best_sum0
+k=-2: len= 17 (a+b)%3==0:0.824 inv_score:-1.059 <-- best_sum0
+k=-1: len= 18 (a+b)%3==0:0.778 inv_score:-1.056
+k=+0: len= 19 (a+b)%3==0:0.632 inv_score:-1.000
+k=+1: len= 18 (a+b)%3==0:0.722 inv_score:-1.056
+k=+2: len= 17 (a+b)%3==0:0.765 inv_score:-1.118
+k=+3: len= 16 (a+b)%3==0:0.688 inv_score:-1.188
+k=+4: len= 15 (a+b)%3==0:0.600 inv_score:-1.200
+k=+5: len= 14 (a+b)%3==0:0.500 inv_score:-1.214
+k=+6: len= 13 (a+b)%3==0:0.462 inv_score:-1.308
+k=+7: len= 12 (a+b)%3==0:0.417 inv_score:-1.250
+k=+8: len= 11 (a+b)%3==0:0.364 inv_score:-1.182
+best_shift_for_sum0=-2
+
+perm_p_value=0.0015 (n_perm=2000)
+CHNK|output|19|reverse|end
+CHNK|19|forward against reverse|sum0 on every k|==|arithmetic
+CHNK|19|forward against reverse|inv_score on every k|x==-x|arithmetic
+CHNK|19|forward!=reverse|inv_score|+1.000|-1.000
+CHNK|run|19|sides swapped|hops=19|inv_score=-1.000=-19/19|best_shift=2|perm_p=0.0030
+CHNK|run|19|order reversed|hops=19|inv_score=+1.000=+19/19|best_shift=2|perm_p=0.0000
+CHNK|run|19|1<->2 turned|hops=19|inv_score=-1.000=-19/19|best_shift=-2|perm_p=0.0020
+CHNK|run|63|forward|hops=26|inv_score=+0.731=+19/26|best_shift=-2|perm_p=0.0045
+CHNK|run|63|reverse|hops=26|inv_score=-0.731=-19/26|best_shift=-2|perm_p=0.0065
+CHNK|run|64|forward|hops=27|inv_score=+0.704=+19/27|best_shift=-1|perm_p=0.0040
+CHNK|run|64|reverse|hops=27|inv_score=-0.704=-19/27|best_shift=-1|perm_p=0.0050
+CHNK|63 forward!=64 reverse|inv_score|+0.731|-0.704|sign|turned|count before dividing by hops|19==19
