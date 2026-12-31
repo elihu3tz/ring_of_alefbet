@@ -15,6 +15,7 @@ import argparse, contextlib, csv, hashlib, io, json, os, queue, re, shutil, sign
 from pathlib import Path
 sys.dont_write_bytecode = True; HERE = Path(__file__).resolve().parent; ROOT = HERE.parent; PLUMB = ROOT / "plumbing"; sys.path[:0] = [str(PLUMB), str(ROOT / "stream")]
 import transcend as T, hour, points
+sys.path.append(str(HERE)); import helpers   # owner, 2026-12-31T01:16:10Z: "חבר גם את ההלפרים למערכת"
 S, TURN, SLOT, EARLY, KEEP = 10**9, 48, 14400, 3600, 5000; LABEL = "root=$elihu3tz|env=$els"
 stamp = lambda s: time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(s))
 def sec(t): return int(time.mktime(time.strptime(t, "%Y-%m-%dT%H:%M:%SZ"))) - time.timezone
@@ -37,6 +38,7 @@ class Shots:
         for f in ("mount-tpu.sh", "mos_tpu.py"): shutil.copy(HERE / "tpu" / f, self.d / "tpu" / f)
         self.bare, self.seen, self.ready, self.gen = self.d / "bare.git", None, None, 0; self.n = self.fired = self.gaps = 0; self.n = None; self.first = None; self.sum = ""; self.before = None; self.merged = not a.prev
         os.environ.update(STATE=str(self.d), REPO_URL=os.environ.get("REPO_URL", ""), BARE=str(self.bare), ELS=str(self.d / "els"), PLUMB=str(PLUMB), LOG=str(self.d / "mos-tpu.chnk")); (self.d / "els").mkdir(exist_ok=True)
+        self.helpers = helpers.Helpers(self.bare)
     def say(self, *n): print("CHNK|utc-shot|" + "|".join(map(str, n)), flush=True)
     def bad(self, *n): self.rc = 125; self.say(*n, "exit=125")
     # the envelope of this moment
@@ -48,6 +50,8 @@ class Shots:
         if self.seen is None: r = subprocess.run(["bash", str(PLUMB / "activate.sh"), "bare"], capture_output=True, text=True)
         else: r = subprocess.run(["git", "-C", str(self.bare), "fetch", "-q", "--depth", "1", "--no-tags", "--filter=blob:none", "--prune", "origin", "+refs/heads/*:refs/heads/*", "^refs/heads/foldo1*", "^refs/heads/foldo1/*"], capture_output=True, text=True)
         if r.returncode: self.say("branches", "fetch", "exit=%d" % r.returncode, "the envelope stays"); return
+        try: [print(l, flush=True) for l in self.helpers.look()]
+        except Exception as e: print("CHNK|helpers|unread|%s|the shots go on" % type(e).__name__, flush=True)
         old = self.ready[0] if self.ready else self.d / "none"; new = self.d / ("ymlc.%d" % (self.gen + 1))
         r = subprocess.run([sys.executable, str(PLUMB / "plumb.py"), "init", "--bare", str(self.bare), "--prev", str(old), "--out", str(new)], capture_output=True, text=True)
         if r.returncode: self.say("init", "exit=%d" % r.returncode, "the envelope stays"); return
@@ -97,7 +101,7 @@ class Shots:
         with self.runs.open("a", encoding="utf-8") as f: f.write("CHNK|RUN|%s|%s|YMLC_STATE=%s|YMLC_SHA256=%s\n" % (fire, head, state, sha))
         eq = re.search(r"mos-tpu\|assert\|end to start\|\d+\.\.1\|md5\+sha2\|==(\d+)\|!=(\d+)", out); mA = re.search(r"\|(0mA==0mA)", out); N = len(man["mos"]); ok = rc == 0 and gap == 0 and meet and bool(mA) and eq and eq[1] == str(N) and eq[2] == "0"
         self.n = n; self.first = self.first if self.first is not None else n; self.fired += 1; self.gaps += gap > 0; self.rc = self.rc if ok else 125
-        self.say("fire=" + fire, "at=" + stamp(s), "theta=" + th, "VA %s VB" % ("==" if meet else "!="), "late=%.1fms" % (late / 1e6), "gap=%ds" % gap, "%s==%d" % (eq[1] if eq else "?", N), mA[1] if mA else "mA ?", "ymlc=%s|%s" % (sha[:12], state), "took=%.1fs" % (time.time() - t0), "exit=%d" % (rc if ok or rc else 125), LABEL)
+        self.say("fire=" + fire, "at=" + stamp(s), "theta=" + th, "VA %s VB" % ("==" if meet else "!="), "late=%.1fms" % (late / 1e6), "gap=%ds" % gap, "%s==%d" % (eq[1] if eq else "?", N), mA[1] if mA else "mA ?", self.helpers.state, "ymlc=%s|%s" % (sha[:12], state), "took=%.1fs" % (time.time() - t0), "exit=%d" % (rc if ok or rc else 125), LABEL)
         c = self.audit()
         if c.split("same_head_sha_changed", 1)[-1].split("|same_head_sha_same")[0] != self.sum or self.fired % 75 == 0: print("CHNK|audit|" + c + "|" + LABEL, flush=True)
         self.sum = c.split("same_head_sha_changed", 1)[-1].split("|same_head_sha_same")[0]; self.wake.set()
