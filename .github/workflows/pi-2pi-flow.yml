@@ -1,0 +1,43 @@
+# pi-2pi-flow.yml: pi-2pi on the current of plumbing. It starts when a fire of "plumbing hourly" ends, and reads the ring that fire left in its artifact "hour".
+# On a push it reads the last fire that answered exit=0. A simulation, no physical measurement.
+# Owner, 2026-12-31T02:10:37Z: "הזרם בplumbing"; 02:10:51Z: "למה לא לחבר לזרם?"
+# plumbing/ and pi-2pi/ stay as they are. root=$elihu3tz, env=$els. Read only, no cron of its own.
+name: pi-2pi-flow
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["pi-2pi-flow/**", ".github/workflows/pi-2pi-flow.yml"]
+  workflow_run: { workflows: [plumbing hourly], types: [completed] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  flow:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "pi-2pi\npi-2pi-flow" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        id: py
+        with: { python-version: "3.12" }
+      - name: "the current of a fire, $els $elihu3tz"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FIRE: ${{ github.event.workflow_run.id }}
+          PY312: ${{ steps.py.outputs.python-path }}
+        run: |
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ngspice > /dev/null
+          [ -n "$FIRE" ] || FIRE=$(gh run list -R "$GITHUB_REPOSITORY" -w plumbing-hourly.yml -s success -L 1 --json databaseId -q '.[0].databaseId')
+          echo "CHNK|flow|fire=$FIRE"; status=0; H="$RUNNER_TEMP/hour"; mkdir -p "$H"
+          gh run download "$FIRE" -R "$GITHUB_REPOSITORY" -n hour -D "$H" || echo "CHNK|flow|artifact hour|gh exit=$?"
+          "$PY312" -I "$GITHUB_WORKSPACE/this/pi-2pi-flow/flow.py" "$H" "$GITHUB_WORKSPACE/this/pi-2pi/pi_2pi.pyc" "$RUNNER_TEMP/flow" || status=$?
+          printf 'CHNK | pi-2pi-flow | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
