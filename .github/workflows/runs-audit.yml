@@ -1,0 +1,47 @@
+# runs-audit.yml: the owner's audit.py (2026-12-31T00:45:15Z, verbatim) on the runs*.chnk of both rings.
+# Owner, 2026-12-31T00:46:57Z: "אז בצע בדיקת רציפות" and the two audit.py lines.
+# The open runs-watch job keeps its log to itself until it ends. So this takes the last carried state, if there is one,
+# lets runs-watch/watch.sh read one page more (MAX_POLLS=1) into this job's own copy, and audits it. The state of the watch is not written.
+# "uv python" manages interpreters and runs no file, so the first line is run as "uv run --no-project python".
+# Again at the end of every runs-watch shift. Read only. root=$elihu3tz, env=$els.
+name: runs-audit
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["runs-audit/**", ".github/workflows/runs-audit.yml"]
+  workflow_run: { workflows: [runs-watch], types: [completed] }
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: runs-audit, cancel-in-progress: false }
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  audit:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion != 'cancelled'
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "runs-watch\nruns-audit" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: astral-sh/setup-uv@v6
+        with: { enable-cache: false }
+      - uses: actions/cache/restore@v4
+        with: { path: runs-state, key: "runs-audit-reads-only", restore-keys: runs-watch- }
+      - name: "one page of both rings, $els $elihu3tz"
+        env: { GH_TOKEN: "${{ github.token }}", MAX_POLLS: 1, PAGE: 100 }
+        run: |
+          S="$RUNNER_TEMP/els/runs"; K="$GITHUB_WORKSPACE/runs-state"; mkdir -p "$S" "$K"; cp -a "$K/." "$S/"; status=0
+          for r in ring_of_alefbet ring-of-ma; do REPO="elihu3tz/$r" bash "$GITHUB_WORKSPACE/this/runs-watch/watch.sh" || status=$?; done
+          printf 'CHNK | runs-audit page | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
+      - name: "audit.py on both rings, $els $elihu3tz"
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/this/runs-audit"; a=0; b=0
+          echo ring_of_alefbet; uv run --no-project python audit.py "${RUNNER_TEMP:-/tmp}/els/runs/ring_of_alefbet/runs*.chnk" || a=$?
+          echo ring-of-ma; python3 audit.py "${RUNNER_TEMP:-/tmp}/els/runs/ring-of-ma/runs*.chnk" || b=$?
+          printf 'CHNK | runs-audit | $els | $elihu3tz | exit=%s\n' "$((a | b))"; exit "$((a | b))"
