@@ -1,0 +1,41 @@
+# els-degenerate: the experiment of degenerate/degenerate.pyaml, fired on $els.
+# Owner, 2026-12-31T11:57:58Z: "נסה בpyaml כי זה ההפעלה בתווך היריה"; 11:58:25Z: "יאללה / הגדר כניסוי ונראה איך עובד"; 12:03:21Z: "לדחוף ולהריץ".
+# The pyaml is opened by PyYAML and its code is run, as his utc-shots/shots.pyaml and pi-2pi/pi_2pi.pyaml are.
+# A yml is what starts a run here, so this one stands beside the two files of the experiment. New files; nothing is pushed from the run.
+name: els-degenerate
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["degenerate/**", ".github/workflows/els-degenerate.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  degenerate:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ACTIVE_ENV: .els
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "degenerate\nmonad" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the experiment, fired
+        env:
+          FIRE: ${{ github.run_id }}.${{ github.run_attempt }}
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|active_env=$ACTIVE_ENV|frame=$FRAME|fire=$FIRE"
+          for f in degenerate/degenerate.pyaml degenerate/drive.chnk; do echo "CHNK|blob|$f|$(git hash-object --no-filters "$f" | cut -c1-8)"; done
+          echo "CHNK|same|degenerate/drive.chnk==monad/drive.chnk|$([ "$(git hash-object --no-filters degenerate/drive.chnk)" = "$(git hash-object --no-filters monad/drive.chnk)" ] && echo == || echo !=)"
+          python3 -I -c 'import yaml' 2>/dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          cd degenerate
+          e=0; python3 -I -c 'import sys, yaml; f = sys.argv.pop(1); Y = yaml.safe_load(open(f, encoding="utf-8")); Y["file"] = f; exec(compile(Y["code"], "code", "exec"))' degenerate.pyaml || e=$?
+          echo "CHNK|experiment|run|exit=$e"
+          exit $e
