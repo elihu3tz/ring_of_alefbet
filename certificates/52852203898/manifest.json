@@ -1,0 +1,43 @@
+{
+  "run": 52852203898,
+  "repo": "elihu3tz/ring_of_alefbet",
+  "workflow": "els-alpoge",
+  "commit": "1e63e8165a2315f3454e25df1773d3ce7e06d313",
+  "name": "Elihu Atzmoni",
+  "country": "Israel",
+  "root": "$elihu3tz",
+  "env": "$els",
+  "issued_utc": "2026-12-31T00:50:14Z",
+  "gha256": {
+    "run": 52872602302,
+    "commit": "2751d4bdde361712602f0b1abc0e8ee416b5a81b",
+    "fingerprint_sha256": "344f397121dc1e2d2b4819dead7425222363a391710ea75c26aa77c7e8dcbe73",
+    "classification": "UNASSESSED"
+  },
+  "certificates": [
+    {
+      "name": "rh-compiled",
+      "file": "rh-compiled.md",
+      "job": 163612394344,
+      "bytes": 2748,
+      "md5": "bd5617f5e79bdb9252e3f616852b22e6",
+      "sha256": "d2efe5fc65b488e8383a9424978028a0ed660d648572f1f1063608be24cedb88"
+    },
+    {
+      "name": "rh-source",
+      "file": "rh-source.md",
+      "job": 163612394269,
+      "bytes": 1254,
+      "md5": "346e42db39afd8be6df80a99e05064c7",
+      "sha256": "3b075e6c2752c845328aadaf9c039c8d6ddc099b440bc598f44ed9dd7bea35bd"
+    },
+    {
+      "name": "ns-source",
+      "file": "ns-source.md",
+      "job": 163612393735,
+      "bytes": 1656,
+      "md5": "fdf6c07d72a6b6709411538c4bc62dc4",
+      "sha256": "ec22acfb66df6fe8c699e6b212d803c8ae14b274de9bc012d23f32706dea8d07"
+    }
+  ]
+}
