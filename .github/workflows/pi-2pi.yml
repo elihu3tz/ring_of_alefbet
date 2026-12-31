@@ -1,0 +1,34 @@
+# pi-2pi.yml: the ring in two modes in parallel, from pi_2pi.pyc, and ring.elogit. A simulation, no physical measurement.
+# Owner, 2026-12-31T01:50:08Z: "pi זה קשת fet ואול 2pi mos"; 01:51:58Z: "אחד בסיס 85 ושני 16/15"; 01:54:26Z: "דחוף PYC וELOGIT".
+# 01:56:48Z: "פורמט מותאם אישית"; 01:57:56Z: "לדחוף ביחד עם הpyc". The structure of ring.elogit is Claude's reading, open for him to change.
+# root=$elihu3tz, env=$els. Read only, no cron.
+name: pi-2pi
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["pi-2pi/**", ".github/workflows/pi-2pi.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: pi-2pi }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        id: py
+        with: { python-version: "3.12" }
+      - name: "pi and 2pi, $els $elihu3tz"
+        env: { PY312: "${{ steps.py.outputs.python-path }}" }
+        run: |
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ngspice > /dev/null
+          status=0; bash "$GITHUB_WORKSPACE/this/pi-2pi/run.sh" "$PY312" "$RUNNER_TEMP/pi-2pi" || status=$?
+          printf 'CHNK | pi-2pi | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
