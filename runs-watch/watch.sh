@@ -4,6 +4,9 @@
 # Completed: REPO from outside (one state folder a repo), every completed run of the page and not the last one alone, MAX_POLLS and MAX_MINUTES (0 = his endless loop),
 # an API error is said and the loop goes on, SHA256SUMS is looked for inside each artifact's folder, this run does not read itself.
 # YMLC_STATE=UNREAD: the run has artifacts and the download did not hand them over (expired, or not open to this token).
+# Owner, 2026-12-31T01:31:09Z: "כן, לבנות ולדחוף", on reading the pack from the commit of each run. Lines were only added.
+# Where no artifact holds a ymlc.pack, the one of the run's own commit is read (PACK_PATH). BASELINE, SAME and CHANGED are then kept a branch,
+# because two branches may hold two packs. A commit without a pack leaves the state as the artifact gave it.
 set -euo pipefail
 
 REPO="${REPO:-elihu3tz/ring_of_alefbet}"
@@ -34,6 +37,39 @@ rotate_chnk_if_needed() {
     fi
     CURRENT_DAY="$today"
   fi
+}
+
+PACK_PATH="${PACK_PATH:-idles-fuses/ymlc.pack}"
+touch "$OUT_ROOT/.page" "$OUT_ROOT/.pack_heads"
+
+# commit_pack <run id>: sets C_SHA (sha256 of the pack in the run's commit, or NONE) and C_LAST (the last one of its branch). 1 = API error.
+commit_pack() {
+  local row full branch blob rc=0 e="$OUT_ROOT/.err" f="$OUT_ROOT/.pack.tmp"
+  C_SHA=NONE; C_LAST=""
+  if ! grep -q "^$1"$'\t' "$OUT_ROOT/.page"; then
+    gh api "repos/${REPO}/actions/runs?status=completed&per_page=${PAGE}" \
+      --jq '.workflow_runs[] | "\(.id)\t\(.head_sha)\t\(.head_branch // "-")"' < /dev/null > "$OUT_ROOT/.page" || return 1
+  fi
+  row="$(grep -m 1 "^$1"$'\t' "$OUT_ROOT/.page" || true)"; [[ -n "$row" ]] || return 0
+  full="$(cut -f2 <<< "$row")"; branch="$(cut -f3 <<< "$row")"
+  C_LAST="$OUT_ROOT/.last_commit_pack.$(printf '%s' "$branch" | sha1sum | cut -c1-12)"
+  C_SHA="$(awk -v h="$full" '$1 == h {print $2; exit}' "$OUT_ROOT/.pack_heads")"
+  if [[ -z "$C_SHA" ]]; then
+    blob="$(gh api "repos/${REPO}/contents/${PACK_PATH}?ref=${full}" --jq .sha < /dev/null 2> "$e")" || rc=$?
+    if [[ "$rc" -ne 0 ]]; then
+      grep -q 'HTTP 404' "$e" || { cat "$e" >&2; C_SHA=NONE; return 1; }
+      C_SHA=NONE
+    else
+      C_SHA="$(awk -v b="$blob" '$3 == b {print $2; exit}' "$OUT_ROOT/.pack_heads")"
+      if [[ -z "$C_SHA" ]]; then
+        gh api -H 'Accept: application/vnd.github.raw+json' "repos/${REPO}/git/blobs/${blob}" < /dev/null > "$f" || return 1
+        [[ "$(git hash-object --no-filters "$f")" == "$blob" ]] || return 1
+        C_SHA="$(sha256sum < "$f" | cut -c1-64)"; rm -f "$f"
+      fi
+    fi
+    printf '%s %s %s\n' "$full" "$C_SHA" "${blob:--}" >> "$OUT_ROOT/.pack_heads"
+  fi
+  return 0
 }
 
 read_run() {
@@ -84,6 +120,16 @@ read_run() {
     CUR_PACK_SHA="NONE"
     STATE="NO_ARTIFACT"
     printf 'run=%s artifacts=0 (no artifact to download)\n' "$RUN_ID"
+  fi
+
+  if [[ "$CUR_PACK_SHA" == "NONE" || "$CUR_PACK_SHA" == "MISSING" ]]; then
+    commit_pack "$RUN_ID" || return 1
+    if [[ "$C_SHA" != "NONE" ]]; then
+      CUR_PACK_SHA="$C_SHA"; PREV_PACK_SHA="$(cat "$C_LAST" 2>/dev/null || true)"
+      if [[ -z "$PREV_PACK_SHA" ]]; then STATE="BASELINE"; elif [[ "$CUR_PACK_SHA" == "$PREV_PACK_SHA" ]]; then STATE="SAME"; else STATE="CHANGED"; fi
+      printf '%s\n' "$CUR_PACK_SHA" > "$C_LAST"
+      printf 'run=%s ymlc_pack=%s state=%s from=commit\n' "$RUN_ID" "$CUR_PACK_SHA" "$STATE"
+    fi
   fi
 
   rotate_chnk_if_needed
