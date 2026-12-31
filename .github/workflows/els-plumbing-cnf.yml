@@ -1,0 +1,29 @@
+# els-plumbing-cnf: join.js with els_elihu3tz_base85.cnf in place, z3 on what it writes, and the plumbing text read back (plumbing-cnf/run.sh).
+# Owner, 2026-12-31T02:10:37Z: "הזרם בplumbing"; 02:23:45Z: "כן, לדחוף ולהריץ".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-plumbing-cnf
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["plumbing-cnf/**", ".github/workflows/els-plumbing-cnf.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", FILES: c57772d1a72628cd836934e5a526f97858f9c2e0 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+      - name: join.js, z3, and the text read back
+        run: |
+          python3 -m venv .v && .v/bin/pip install -q z3-solver==5.5.0.0
+          G=$GITHUB_WORKSPACE/.src.git; bash <(git --git-dir="$G" cat-file blob "$GITHUB_SHA:plumbing-cnf/run.sh") "$G" "$GITHUB_SHA" "$FILES" "$PWD/.v"
