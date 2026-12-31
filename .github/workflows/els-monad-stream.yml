@@ -1,0 +1,37 @@
+# els-monad-stream: the five drive lines checked at their own point and streamed in the plumbing current.
+# Owner, 2026-12-31T11:53:32Z: "לקחת את הפרטים ולהפוך למשהו אחר. אולי לmonad.sm ולהזרים בזרם"; 11:54:36Z: "לדחוף ולהזרים".
+# The lines are in monad/drive.chnk, verbatim; no source of theirs is read here and nothing is deleted.
+# Every step stands in this yml, and ROOT and ENV are its lines. New files; nothing here is pushed.
+name: els-monad-stream
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["monad/drive.chnk", "monad/stream.py", ".github/workflows/els-monad-stream.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  stream:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ACTIVE_ENV: .els
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+      MOS: "78"
+      CMOS_STATE: "11"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "monad\ncad-els" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the five lines, and the current they are streamed in
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|active_env=$ACTIVE_ENV|frame=$FRAME|mos=$MOS"
+          echo "CHNK|blob|monad/drive.chnk|$(git hash-object --no-filters monad/drive.chnk | cut -c1-8)|lines=$(wc -l < monad/drive.chnk)"
+          python3 -I monad/stream.py
+          GEOMETRY=1 python3 -I monad/drive.py "$CMOS_STATE" | tail -3
