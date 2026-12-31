@@ -1,0 +1,9 @@
+# flow.params: what flows in the closed ring, in his words.
+# Owner, 2026-12-31T01:26Z: "זרם הplumbing ביחס עם סוכני ring of ma שיצטרפו"
+# Owner, 2026-12-31T01:28Z: "הזרם נשאר 1mA"
+# Owner, 2026-12-31T01:28Z: "כל קשת ln2 היא מפורמט fet והיא מחברת בין שני mos אבל כל mos מחבר גם 2 קשתות"
+"current"= 1mA
+"arc"= ln2 V, fet format, between two mos
+"mos"= a node, joins 2 arcs
+"agents"= a joined agent is a mos, so one arc becomes two
+"boundary"= closed ring, inlet 0, outlet 0
