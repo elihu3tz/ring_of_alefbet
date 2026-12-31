@@ -1,0 +1,36 @@
+# els-monad-arrival: one fire of the plumbing driven by his monad.sm, and the CFD ring read from that fire, by monad-arrival.json.
+# Owner, 2026-12-31T01:33:32Z, with monad-arrival.json attached: "עדכן זרם plumbing וcfd בהתאם".
+# Base: monad-fire/fire.py and cad-els/ring_flow.py (7d08789), both as they are. A new status is a new monad-arrival.json, and it runs this again.
+# A state of its own in RUNNER_TEMP: no cache, no artifact, no concurrency group. Read-only.
+name: els-monad-arrival
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["monad-arrival/**", ".github/workflows/els-monad-arrival.yml"]
+permissions:
+  contents: read
+jobs:
+  arrival:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      ACTIVE_ENV: $els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+      T: ${{ github.workspace }}/this
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "monad\nmonad-fire\nmonad-arrival\nplumbing\ngate\nledger\ncad-els" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core ngspice python3-yaml > /dev/null
+      - name: the arrival, one fire, and the CFD ring of that fire
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          S="$RUNNER_TEMP/monad-arrival"; mkdir -p "$S/prev"
+          export STATE="$S/state" ELS="$S" BARE="$S/bare.git" PREV="$S/prev" ENVELOPE="$S/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$T" PYTHONDONTWRITEBYTECODE=1
+          echo "CHNK|monad-arrival|root=\$elihu3tz|env=$ACTIVE_ENV|plumbing/ cad-els/ at HEAD|$(git -C "$T" diff --quiet HEAD -- plumbing monad monad-fire cad-els && echo == || echo !=)"
+          /usr/bin/python3 -B "$T/monad-arrival/arrival.py" read
+          /usr/bin/python3 -B "$T/monad-fire/fire.py"
+          /usr/bin/python3 -B "$T/monad-arrival/arrival.py" join "$OUT"

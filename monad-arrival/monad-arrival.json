@@ -1,0 +1,9 @@
+{
+  "checked_utc": "2026-12-31T01:31:13.534536+00:00",
+  "status": "WAITING",
+  "roots": [
+    "/workspace",
+    "/tmp/codex-remote-attachments"
+  ],
+  "pid": 1093
+}
