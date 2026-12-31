@@ -1,0 +1,36 @@
+# els-cfd-ring: the torus as a closed ring, read and measured, up to the point his definition of the flow is needed.
+# Owner, 2026-12-31T01:23:45Z, on how the flow enters: "טבעת סגורה". So no cut: no inlet, no outlet, and the wall is the whole surface.
+# What flows and what drives it are NOT(defined), so this run picks neither and leaves the solve NOT(executed) until cad-els/flow.params exists.
+# Every step stands in this yml, and ROOT and ENV are its lines. New files; nothing here is pushed.
+name: els-cfd-ring
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["cad-els/**", ".github/workflows/els-cfd-ring.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  ring:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ACTIVE_ENV: .els
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+      CMOS_STATE: "11"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "cad-els\nmonad" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the ring, and the drive that turns it
+        run: |
+          cd "$T"; echo "CHNK|yml|root=$ROOT|env=$ENV|active_env=$ACTIVE_ENV|frame=$FRAME"
+          for f in cad-els/exports/torus.step cad-els/exports/torus.stl cad-els/torus.params; do echo "CHNK|blob|$f|$(git hash-object --no-filters "$f" | cut -c1-8)"; done
+          python3 -I cad-els/cfd_ring.py
+          GEOMETRY=$(ls cad-els/exports/*.step 2>/dev/null | wc -l) python3 -I monad/drive.py "$CMOS_STATE"
