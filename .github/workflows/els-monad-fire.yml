@@ -1,0 +1,34 @@
+# els-monad-fire: his monad.sm drives one fire of the plumbing on $els (monad-fire/fire.py).
+# Owner, 2026-12-31T01:13:57Z, with monad.sm attached; 01:16:27Z: "כן, לדחוף ולהריץ", to s = one fire of the plumbing and to the adapter for $els.
+# In els-monad-drive.yml ply is log. Here ply is the fire itself. Those files stay as they are.
+# A state of its own in RUNNER_TEMP: no cache, no artifact and no concurrency group, so the hourly fires and the wave are untouched. Read-only.
+name: els-monad-fire
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["monad-fire/**", ".github/workflows/els-monad-fire.yml"]
+permissions:
+  contents: read
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      ACTIVE_ENV: $els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+      T: ${{ github.workspace }}/this
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "monad\nmonad-fire\nplumbing\ngate\nledger" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core ngspice python3-yaml > /dev/null
+      - name: one fire, driven by monad.sm
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          S="$RUNNER_TEMP/monad-fire"; mkdir -p "$S/prev"
+          export STATE="$S/state" ELS="$S" BARE="$S/bare.git" PREV="$S/prev" ENVELOPE="$S/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$T" PYTHONDONTWRITEBYTECODE=1
+          echo "CHNK|monad-fire|root=\$elihu3tz|env=$ACTIVE_ENV|plumbing/ at HEAD|$(git -C "$T" diff --quiet HEAD -- plumbing monad && echo == || echo !=)"
+          /usr/bin/python3 -B "$T/monad-fire/fire.py"
