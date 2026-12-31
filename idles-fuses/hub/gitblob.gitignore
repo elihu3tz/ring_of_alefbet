@@ -1,0 +1,130 @@
+# gitblob.gitignore: the blobs of the idles' ring, none ignored. Pair: githistory.gitblob (one crossing each).
+# At the owner's word: "חבר בgitblob.gitignore וgithistory.gitblob" (2026-12-26T23:23:36Z)
+# not(ignore) main/RadixMount_Node.fet.i.mos.shc.ghc -- idle main, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/main/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) main/main.mos -- idle main, blob 87ca9d6c5ac5674ba0351e97002ca8a0e60171c2 ⟶ githistory.gitblob
+!/main/main.mos
+# not(ignore) main/mos.fet.c.stdout.txt -- idle main, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/main/mos.fet.c.stdout.txt
+# not(ignore) main/mos.fet.cpp.stdout.txt -- idle main, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/main/mos.fet.cpp.stdout.txt
+# not(ignore) register/RadixMount_Node.fet.i.mos.shc.ghc -- idle register, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/register/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) register/mos.fet.c.stdout.txt -- idle register, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/register/mos.fet.c.stdout.txt
+# not(ignore) register/mos.fet.cpp.stdout.txt -- idle register, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/register/mos.fet.cpp.stdout.txt
+# not(ignore) tn/RadixMount_Node.fet.i.mos.shc.ghc -- idle tn, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/tn/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) tn/mos.fet.c.stdout.txt -- idle tn, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/tn/mos.fet.c.stdout.txt
+# not(ignore) tn/mos.fet.cpp.stdout.txt -- idle tn, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/tn/mos.fet.cpp.stdout.txt
+# not(ignore) א/RadixMount_Node.fet.i.mos.shc.ghc -- idle א, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/א/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) א/mos.fet.c.stdout.txt -- idle א, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/א/mos.fet.c.stdout.txt
+# not(ignore) א/mos.fet.cpp.stdout.txt -- idle א, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/א/mos.fet.cpp.stdout.txt
+# not(ignore) א/א.mos -- idle א, blob d116606244d48fcf995a622249ffa941b920bca7 ⟶ githistory.gitblob
+!/א/א.mos
+# not(ignore) א/ב.mos -- idle א, blob 8fb05f1a627fb06c9fe1f8d52abc17fa51e37b57 ⟶ githistory.gitblob
+!/א/ב.mos
+# not(ignore) ב/RadixMount_Node.fet.i.mos.shc.ghc -- idle ב, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ב/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ב/mos.fet.c.stdout.txt -- idle ב, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ב/mos.fet.c.stdout.txt
+# not(ignore) ב/mos.fet.cpp.stdout.txt -- idle ב, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ב/mos.fet.cpp.stdout.txt
+# not(ignore) ג/ג.mos -- idle ג, blob 1572394f78bcead3503e753f3e4d5a05dd8f4cb0 ⟶ githistory.gitblob
+!/ג/ג.mos
+# not(ignore) ד/ד.mos -- idle ד, blob 6ddfb74b4c0fd94c0d9984f634d22c7db2f619aa ⟶ githistory.gitblob
+!/ד/ד.mos
+# not(ignore) ח/RadixMount_Node.fet.i.mos.shc.ghc -- idle ח, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ח/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ח/mos.fet.c.stdout.txt -- idle ח, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ח/mos.fet.c.stdout.txt
+# not(ignore) ח/mos.fet.cpp.stdout.txt -- idle ח, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ח/mos.fet.cpp.stdout.txt
+# not(ignore) ט/RadixMount_Node.fet.i.mos.shc.ghc -- idle ט, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ט/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ט/mos.fet.c.stdout.txt -- idle ט, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ט/mos.fet.c.stdout.txt
+# not(ignore) ט/mos.fet.cpp.stdout.txt -- idle ט, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ט/mos.fet.cpp.stdout.txt
+# not(ignore) כ/RadixMount_Node.fet.i.mos.shc.ghc -- idle כ, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/כ/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) כ/mos.fet.c.stdout.txt -- idle כ, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/כ/mos.fet.c.stdout.txt
+# not(ignore) כ/mos.fet.cpp.stdout.txt -- idle כ, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/כ/mos.fet.cpp.stdout.txt
+# not(ignore) ל/RadixMount_Node.fet.i.mos.shc.ghc -- idle ל, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ל/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ל/mos.fet.c.stdout.txt -- idle ל, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ל/mos.fet.c.stdout.txt
+# not(ignore) ל/mos.fet.cpp.stdout.txt -- idle ל, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ל/mos.fet.cpp.stdout.txt
+# not(ignore) מ/RadixMount_Node.fet.i.mos.shc.ghc -- idle מ, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/מ/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) מ/mos.fet.c.stdout.txt -- idle מ, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/מ/mos.fet.c.stdout.txt
+# not(ignore) מ/mos.fet.cpp.stdout.txt -- idle מ, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/מ/mos.fet.cpp.stdout.txt
+# not(ignore) נ/RadixMount_Node.fet.i.mos.shc.ghc -- idle נ, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/נ/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) נ/mos.fet.c.stdout.txt -- idle נ, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/נ/mos.fet.c.stdout.txt
+# not(ignore) נ/mos.fet.cpp.stdout.txt -- idle נ, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/נ/mos.fet.cpp.stdout.txt
+# not(ignore) ס/RadixMount_Node.fet.i.mos.shc.ghc -- idle ס, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ס/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ס/mos.fet.c.stdout.txt -- idle ס, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ס/mos.fet.c.stdout.txt
+# not(ignore) ס/mos.fet.cpp.stdout.txt -- idle ס, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ס/mos.fet.cpp.stdout.txt
+# not(ignore) ע/RadixMount_Node.fet.i.mos.shc.ghc -- idle ע, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ע/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ע/mos.fet.c.stdout.txt -- idle ע, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ע/mos.fet.c.stdout.txt
+# not(ignore) ע/mos.fet.cpp.stdout.txt -- idle ע, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ע/mos.fet.cpp.stdout.txt
+# not(ignore) פ/RadixMount_Node.fet.i.mos.shc.ghc -- idle פ, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/פ/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) פ/mos.fet.c.stdout.txt -- idle פ, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/פ/mos.fet.c.stdout.txt
+# not(ignore) פ/mos.fet.cpp.stdout.txt -- idle פ, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/פ/mos.fet.cpp.stdout.txt
+# not(ignore) ר/RadixMount_Node.fet.i.mos.shc.ghc -- idle ר, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ר/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ר/mos.fet.c.stdout.txt -- idle ר, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ר/mos.fet.c.stdout.txt
+# not(ignore) ר/mos.fet.cpp.stdout.txt -- idle ר, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ר/mos.fet.cpp.stdout.txt
+# not(ignore) ש/RadixMount_Node.fet.i.mos.shc.ghc -- idle ש, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ש/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ש/mos.fet.c.stdout.txt -- idle ש, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ש/mos.fet.c.stdout.txt
+# not(ignore) ש/mos.fet.cpp.stdout.txt -- idle ש, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ש/mos.fet.cpp.stdout.txt
+# not(ignore) ת/RadixMount_Node.fet.i.mos.shc.ghc -- idle ת, blob aa51f61d8a4153c2312c1437a1eb42ee7b20eb52 ⟶ githistory.gitblob
+!/ת/RadixMount_Node.fet.i.mos.shc.ghc
+# not(ignore) ת/mos.fet.c.stdout.txt -- idle ת, blob 26b4559a4daaaa947d51ea38f8ca27924ec8e0f8 ⟶ githistory.gitblob
+!/ת/mos.fet.c.stdout.txt
+# not(ignore) ת/mos.fet.cpp.stdout.txt -- idle ת, blob 4401108b23b22f1099b7d55dd17823272a150e0c ⟶ githistory.gitblob
+!/ת/mos.fet.cpp.stdout.txt
+# not(ignore) out/icq/mos27/E9-י.mos -- idle י, blob 765dd27d722666bfa6670981adac6e4dbd8a092f ⟶ githistory.gitblob
+!/out/icq/mos27/E9-י.mos
+# not(ignore) tmp/tmp.mos -- idle tmp, blob 87c4bdbafdfba7cfd8d40fcda1752b483d71cad8 ⟶ githistory.gitblob
+!/tmp/tmp.mos
+# not(ignore) out/icq/mos27/F6-צ.mos -- idle צ, blob 2dd3e135053429139864cc3ac05e69a238faff52 ⟶ githistory.gitblob
+!/out/icq/mos27/F6-צ.mos
+# not(ignore) out/icq/mos27/F7-ק.mos -- idle ק, blob 1b578cf395e4d3083c4a1965819f2bbdce88cf1d ⟶ githistory.gitblob
+!/out/icq/mos27/F7-ק.mos
+# not(ignore) std/anchors/ה.mos -- idle ה, blob bbf45254697f280bf29525a7f01cb9e140b20260 ⟶ githistory.gitblob
+!/std/anchors/ה.mos
+# not(ignore) ז.mos -- idle ז, blob d2ea761f6e56af5ebc80f6c58cccf1a6189c0768 ⟶ githistory.gitblob
+!/ז.mos
+# not(ignore) out/icq/mos27/E5-ו.mos -- idle ו, blob 02548111e38298a998c953bcef122e80f6c0a557 ⟶ githistory.gitblob
+!/out/icq/mos27/E5-ו.mos
+# not(ignore) std/anchors/n.mos -- idle n, blob b0ec0b0e93c447e606d99c7033d96f8fbb802b15 ⟶ githistory.gitblob
+!/std/anchors/n.mos
