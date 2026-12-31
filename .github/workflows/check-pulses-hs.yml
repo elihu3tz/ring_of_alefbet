@@ -1,0 +1,44 @@
+# check-pulses-hs.yml: GHC builds the owner's Main.hs as he sent it, runs it (direction b->a), and its lines are read against check-pulses/check_pulses.pyaml.
+# Owner, 2026-12-31T00:17:21Z: "מדוד אותה לפי module Main where"; 00:18:56Z: "לדחוף את שניהם". root=$elihu3tz, env=$els.
+# The one difference taken out before md5 and sha2 is the space Python prints after a comma in top. Shell: idles-fuses/ymlc.sh on ymlc.pack. Read only, no cron.
+name: check-pulses-hs
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["check-pulses-hs/**", ".github/workflows/check-pulses-hs.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "check-pulses\ncheck-pulses-hs" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: "Main.hs, $els $elihu3tz"
+        run: |
+          command -v ghc > /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ghc > /dev/null; }
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          T="$RUNNER_TEMP/hs"; mkdir -p "$T"; cd "$GITHUB_WORKSPACE/this"; status=0
+          echo "CHNK | ghc | $(ghc --numeric-version)"
+          ghc -v0 -O1 -outputdir "$T" -o "$T/main" check-pulses-hs/Main.hs
+          "$T/main" > "$T/hs.txt" || status=$?; cat "$T/hs.txt"
+          python3 - > "$T/py.txt" <<'PY'
+          import yaml
+          Y = yaml.safe_load(open("check-pulses/check_pulses.pyaml", encoding="utf-8")); ns = {}
+          exec(compile(Y["code"], "check_pulses.pyaml", "exec"), ns)
+          for k in "ba":
+              print("CHNK|pulses|" + k); ns["check_pulses"](Y["pulses"][k])
+          PY
+          tail -n +3 "$T/hs.txt" > "$T/h"; sed 's/, /,/g' "$T/py.txt" > "$T/p"
+          for s in md5sum sha256sum; do
+            x=$($s < "$T/h" | cut -d' ' -f1); y=$($s < "$T/p" | cut -d' ' -f1)
+            if [ "$x" = "$y" ]; then echo "CHNK | $s | $x | =="; else echo "CHNK | $s | $x | != | $y"; status=125; fi
+          done
+          printf 'CHNK | Main.hs | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
