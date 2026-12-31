@@ -1,0 +1,35 @@
+# utc-shots-ma.yml: two shots of the plumbing through shots.pyaml and helpers.pyc, linked to ring-of-ma, on .els. root=$elihu3tz, env=$els.
+# Owner, 2026-12-31T01:27:30Z: "בדוק חיבור לring of ma בhelpers.pyc וshots.pyaml". Runs beside the shots of utc-shots.yml and leaves them as they are; no cron.
+# Python 3.12, the one of ring-of-ma's .pyc files. Shell: idles-fuses/ymlc.sh on ymlc.pack. Reads both repositories, writes nothing to either. foldo1 is left out here.
+name: utc shots ma
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["utc-shots/helpers.pyc", "utc-shots/shots.pyaml", ".github/workflows/utc-shots-ma.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ma:
+    runs-on: ubuntu-latest
+    environment: { name: .els, deployment: false }
+    timeout-minutes: 15
+    env:
+      ACTIVE_ENV: .els
+      RAN: .els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "utc-shots\nplumbing\nstream" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 -m pip install -q PyYAML==6.0.3 mpmath numpy
+      - name: helpers.pyc and shots.pyaml, ring-of-ma
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          set +e
+          python3 -B -c 'import sys, yaml; f = sys.argv.pop(1); Y = yaml.safe_load(open(f, encoding="utf-8")); Y["file"] = f; exec(compile(Y["link"], "link", "exec"))' "$GITHUB_WORKSPACE/this/utc-shots/shots.pyaml" "$RUNNER_TEMP/ma" --id "$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" --cycles 2 | tee "$RUNNER_TEMP/ma.chnk"; rc=${PIPESTATUS[0]}
+          grep -E 'CHNK\|(ma|helpers)\||fire=|end\|' "$RUNNER_TEMP/ma.chnk" | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"; exit $rc
