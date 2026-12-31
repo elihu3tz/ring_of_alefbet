@@ -1,0 +1,45 @@
+# utc-shots.yml: the shot of the plumbing, fired by UTC at its discrete seconds through the logistic wave, without a stop, on .els. root=$elihu3tz, env=$els.
+# Owner, 2026-12-31: 00:42:20Z "נסה לחווט לשעון utc בשניות הבדידות כטריגר המפעיל גל לוגיסטי ואז לא צריך להשאיר פתוח"; 00:45:15Z audit.py and abba.py; 00:47:32Z "החל מעכשיו רציף".
+# One shot every 48 s, on the second where VA == VB (utc-shots/shots.py). One job on GitHub's machines may run 6 hours, so the day has six slots of 4 hours:
+# the clock starts each job in the hour before its slot, it waits for the slot's first second, and the one before goes on until it shoots.
+# New files only; plumbing-hourly.yml, wave-console.yml and runs-watch.yml stay as they are. Reads the repository and writes nothing to it. foldo1 is left out here.
+# To stop it: disable this workflow, then cancel its run.
+name: utc shots
+on:
+  schedule: [{ cron: "25 3,7,11,15,19,23 * * *" }]
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["utc-shots/**", ".github/workflows/utc-shots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read   # which job shoots, and the lines of the job before
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    environment: { name: .els, deployment: false }
+    timeout-minutes: 358
+    env:
+      ACTIVE_ENV: .els
+      RAN: .els
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "utc-shots\nplumbing\nstream" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends python3-mpmath python3-numpy python3-venv > /dev/null
+      - name: utc shots
+        run: |
+          set +e
+          export OTHERS='W=repos/$GITHUB_REPOSITORY/actions; gh api "$W/workflows/utc-shots.yml/runs?status=in_progress&per_page=10" -q ".workflow_runs[]|[.id,.created_at,.event]|@tsv" | while IFS="	" read -r i c e; do [ "$i" = "$GITHUB_RUN_ID" ] || [ "$(gh api "$W/runs/$i/jobs" -q "[.jobs[].steps[]|select(.name==\"utc shots\" and .status==\"in_progress\")]|length" < /dev/null)" = 0 ] || printf "%s\t%s\t%s\n" "$i" "$c" "$e"; done'
+          export PREV='W=repos/$GITHUB_REPOSITORY/actions; for i in $(gh api "$W/workflows/utc-shots.yml/runs?status=completed&per_page=6" -q ".workflow_runs[].id"); do gh run download "$i" -R "$GITHUB_REPOSITORY" -n utc-shots -D "$PREV_DIR/$i" && [ -s "$PREV_DIR/$i/runs.chnk" ] && exit 0; rm -rf "${PREV_DIR:?}/$i"; done; exit 0'
+          python3 -B "$GITHUB_WORKSPACE/this/utc-shots/shots.py" "$RUNNER_TEMP/shots" --id "$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" --event "$GITHUB_EVENT_NAME" --others "$OTHERS" --prev "$PREV" | tee "$RUNNER_TEMP/utc-shots.chnk"; rc=${PIPESTATUS[0]}
+          { grep -E 'start|handover|WAIT|exit=125|end\|' "$RUNNER_TEMP/utc-shots.chnk"; grep 'CHNK|audit' "$RUNNER_TEMP/utc-shots.chnk" | tail -1; } | sed 's/$/  /' >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/out"; cp "$RUNNER_TEMP/utc-shots.chnk" "$RUNNER_TEMP"/els/runs/runs*.chnk "$RUNNER_TEMP"/shots/{log.csv,audit.txt,mos-tpu.chnk} "$RUNNER_TEMP/out/" 2> /dev/null; exit $rc
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: utc-shots, path: "${{ runner.temp }}/out", retention-days: 7, if-no-files-found: ignore }
