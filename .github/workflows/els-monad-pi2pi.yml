@@ -1,0 +1,84 @@
+# els-monad-pi2pi: one fire of the plumbing driven by his monad.sm, then its ring in mode pi, in mode 2pi and with both, side by side.
+# Owner, 2026-12-31T01:49:13Z: "נסו במוד pi ו2pi במקביל".
+# Base: monad-fire/fire.py, monad-arrival/arrival.py, plumbing/plumb.py cir and plumbing/kirchhoff.R, all as they are; monad-pi2pi/mode.py is new.
+# The ring goes from job to job as an artifact of this run only: no cache, no concurrency group. Read-only.
+name: els-monad-pi2pi
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["monad-pi2pi/**", ".github/workflows/els-monad-pi2pi.yml"]
+permissions:
+  contents: read
+env:
+  ACTIVE_ENV: $els
+  T: ${{ github.workspace }}/this
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      REPO_URL: ${{ github.server_url }}/${{ github.repository }}.git
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "monad\nmonad-fire\nmonad-arrival\nplumbing\ngate\nledger\ncad-els" }
+      - &pack
+        name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - &apt
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core ngspice python3-yaml > /dev/null
+      - name: one fire, and its ring by the arrival
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          S="$RUNNER_TEMP/fire"; mkdir -p "$S/prev"
+          export STATE="$S/state" ELS="$S" BARE="$S/bare.git" PREV="$S/prev" ENVELOPE="$S/envelope" MOS_MOUNT="$S/mos" OUT="$S/out" SRC="$T"
+          /usr/bin/python3 -B "$T/monad-fire/fire.py"
+          /usr/bin/python3 -B "$T/monad-arrival/arrival.py" join "$OUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: ring, path: "${{ runner.temp }}/fire/out/ring.els.cir", retention-days: 7, if-no-files-found: error }
+  mode:
+    needs: fire
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mode: pi, mA: "0.5" }
+          - { mode: 2pi, mA: "0.5" }
+          - { mode: both, mA: "1" }
+    name: ${{ matrix.mode }}
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env: { MODE: "${{ matrix.mode }}", MA: "${{ matrix.mA }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "monad-pi2pi\nplumbing" }
+      - *pack
+      - *apt
+      - uses: actions/download-artifact@v4
+        with: { name: ring, path: "${{ runner.temp }}/ring" }
+      - name: the ring in this mode, ngspice and kirchhoff.R
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          O="$RUNNER_TEMP/$MODE"; /usr/bin/python3 -B "$T/monad-pi2pi/mode.py" cut "$MODE" "$RUNNER_TEMP/ring/ring.els.cir" "$O"
+          cd "$O"; echo "CHNK|mode|$MODE|start=$(date -u +%H:%M:%SZ)"; ngspice -b ring.els.cir > ring.els.log 2>&1; mv ring.els.out "$MODE.out"
+          Rscript "$T/plumbing/kirchhoff.R" ring.els.cir "$MODE.out" "$MA"
+      - uses: actions/upload-artifact@v4
+        with: { name: "mode-${{ matrix.mode }}", path: "${{ runner.temp }}/${{ matrix.mode }}/${{ matrix.mode }}.out", retention-days: 7, if-no-files-found: error }
+  sum:
+    needs: mode
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: monad-pi2pi }
+      - *pack
+      - uses: actions/download-artifact@v4
+        with: { pattern: "mode-*", merge-multiple: true, path: "${{ runner.temp }}/modes" }
+      - name: I_pi + I_2pi against the parallel run
+        shell: bash pack/idles-fuses/ymlc.sh {0}
+        run: |
+          cd "$RUNNER_TEMP/modes"; /usr/bin/python3 -B "$T/monad-pi2pi/mode.py" sum pi.out 2pi.out both.out
