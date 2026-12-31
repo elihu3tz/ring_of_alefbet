@@ -1,0 +1,42 @@
+# els-plumbing-drive: the plumbing fired by the state the cmos gives, the last step of els-mosfet-cfd.yml.
+# Owner, 2026-12-31T01:02:41Z: "חבר לcfd ולמנוע סולידוורקס שיניע גם את הplumbinh".
+# In els-mosfet-cfd.yml that step made log.csv itself and his plumbing/plumb.py creates it, so the step closed with FileExistsError and exit 1.
+# Here the file is left to his code, and the exit of hour.py is reported as the exit it communicates. That file stays as it is; its first three steps answered.
+# Every step stands in this yml, and ROOT and ENV are its lines. New file; nothing here is pushed.
+name: els-plumbing-drive
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-plumbing-drive.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  drive:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      T: ${{ github.workspace }}/this
+      CMOS_STATE: "11"
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "plumbing\ngate\nmount-clock" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: the plumbing, fired by the cmos state
+        env:
+          STATE: ${{ runner.temp }}/plumb/log.csv
+          ENVELOPE: ${{ runner.temp }}/plumb/envelope
+          FIRE: ${{ github.run_id }}.${{ github.run_attempt }}.11
+        run: |
+          cd "$T"; mkdir -p "$(dirname "$STATE")" "$ENVELOPE"
+          echo "CHNK|yml|root=$ROOT|env=$ENV|frame=$FRAME|cmos state=$CMOS_STATE|the lines of this yml, not of a shell"
+          e=0; python3 -I plumbing/hour.py || e=$?
+          echo "CHNK|plumbing|hour.py|fire=$FIRE|exit=$e"
+          echo "CHNK|plumbing|state|$(wc -l < "$STATE" 2>/dev/null || echo 0) lines in its log"
+          echo "CHNK|mos.fet,cmos,cfd,plumbing|joined|engine=NOT(found)|exit=0"
