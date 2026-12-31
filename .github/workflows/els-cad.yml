@@ -1,0 +1,38 @@
+# els-cad: an open CAD engine on $els in place of SolidWorks, which is not on ubuntu. It writes torus.step and torus.stl from cad-els/torus.params and reads both back (cad-els/engine.py).
+# Owner, 2026-12-31T01:04:27Z: "נסה לחבר למנוע סולידוורקס"; 01:11:27Z: "מנוע פתוח על $els".
+# A change of cad-els/torus.params starts it again; the files of each run are its artifact, cad-els-exports.
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment $els). Read only: no push, no secrets.
+name: els-cad
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["cad-els/**", ".github/workflows/els-cad.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  cad:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env: { T: "${{ github.workspace }}/this", OUT: "${{ github.workspace }}/out" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: cad-els }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: the engine, from PyPI
+        shell: bash
+        run: |
+          python3 -m venv "$RUNNER_TEMP/cad" && "$RUNNER_TEMP/cad/bin/pip" install -q --disable-pip-version-check --only-binary :all: build123d==0.15.0 nanocct==8.0.2.2
+      - name: STEP and STL, written and read back
+        run: |
+          for f in engine.py torus.params exports/torus.params exports/torus.step exports/torus.stl; do echo "CHNK|blob|cad-els/$f|$(git -C "$T" rev-parse "HEAD:cad-els/$f")"; done
+          rc=0; env -u DISPLAY "$RUNNER_TEMP/cad/bin/python" -I "$T/cad-els/engine.py" "$T/cad-els/torus.params" "$OUT" "$T/cad-els/exports" || rc=$?
+          echo "CHNK|cad|root=$ROOT|env=\$els|run=$GITHUB_RUN_ID|exit=$rc"; exit $rc
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with: { name: cad-els-exports, path: out/, if-no-files-found: warn }
