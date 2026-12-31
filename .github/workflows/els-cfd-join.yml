@@ -1,0 +1,48 @@
+# els-cfd-join: the join step of els-cfd-plumbing.yml, with each count that may be 0 kept from ending the step, and SolidWorks counted beside it.
+# Owner, 2026-12-31T00:58:56Z: "ובדוק גם חיבור להרצת cfd בגיטהאב לplumbing"; 01:00:46Z, on the SolidWorks that is in GitHub: "למנף אותו".
+# In els-cfd-plumbing.yml a grep -c with no match ended the step under bash -e, so its third step closed with exit 1; the two steps before it answered.
+# Added beside that file, which stays. Every step stands in this yml, and ROOT and ENV are its lines. Read only: no push, no secrets.
+name: els-cfd-join
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-cfd-join.yml"]
+permissions:
+  contents: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 10
+    env:
+      ROOT: $elihu3tz
+      ENV: $els
+      FRAME: CHNK
+      NS: "https://github.com/elihu3tz/ring_of_alefbet"
+      GIT_CONFIG_COUNT: 1
+      GIT_CONFIG_KEY_0: maintenance.auto
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          echo "CHNK|yml|root=$ROOT|env=$ENV|frame=$FRAME|the lines of this yml, not of a shell"
+      - name: what joins the CFD and the plumbing, and what SolidWorks gives it
+        run: |
+          G=$GITHUB_WORKSPACE/.src.git; b() { git --git-dir="$G" cat-file blob "$GITHUB_SHA:$1"; }
+          c() { local k; k=$(grep -ciE "$1" || true); echo "${k:-0}"; }
+          n=$(b plumbing/kirchhoff.R | c 'navier|reynolds|cfd|viscos')
+          m=$(b .github/workflows/navier-stokes-r3-proof.yml | c 'plumbing|kirchhoff|ymlc|\.els')
+          echo "CHNK|join|plumbing->cfd|mentions=$n"; echo "CHNK|join|cfd->plumbing|mentions=$m"
+          echo "CHNK|join|law|plumbing=Kirchhoff current and voltage, target 1mA|cfd=Navier-Stokes in Lean, a theorem|shared solver=NOT(found)"
+          if [ "$n" = 0 ] && [ "$m" = 0 ]; then echo "CHNK|join|cfd,plumbing|NOT(connected)"; else echo "CHNK|join|cfd,plumbing|connected"; fi
+          f=$(git --git-dir="$G" ls-tree -r --name-only "$GITHUB_SHA" | c '\.(sldprt|sldasm|slddrw|step|stp|iges|igs|stl|x_t)$')
+          s=$(git --git-dir="$G" grep -liI 'solidworks' "$GITHUB_SHA" 2>/dev/null | c '.')
+          echo "CHNK|solidworks|geometry files=$f|files naming it=$s|in this namespace"
+          if [ "$f" = 0 ] && [ "$s" = 0 ]; then echo "CHNK|solidworks|to leverage|NOT(found) here|a part, an assembly or a STEP export opens the geometry for the CFD"; fi
+          echo "CHNK|cfd,plumbing,solidworks|exit=0"
