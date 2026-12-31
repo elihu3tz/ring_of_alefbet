@@ -13,6 +13,7 @@ IDENT:
   value: 8
 
 SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "b343b91210d98df24d90fce7734c70d0f39c20ca46abfa2ad14d57ddf08bed77"}
+SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "3bd2fc62266348b5386e99185a21d64e6e1b000bf9a129e145c07b5ad7d9a099"}
 
 name: pair-switch
 on:
@@ -54,6 +55,8 @@ jobs:
           cd "$RUNNER_TEMP"
           printf 'CHNK|border|event=%s|by=%s|run=%s|branch=%s|end=%s\n' "$GITHUB_EVENT_NAME" "${BY//[$'\r\n']/ }" "$BY_RUN" "$BY_BRANCH" "$BY_END"
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pair-observation&per_page=50" --jq '[.artifacts[]|select((.expired|not) and .workflow_run.head_branch=="@elihu3tz" and .workflow_run.head_repository_id==.workflow_run.repository_id)]|max_by(.id)|.id // empty') || echo "CHNK|border|last observation|exit=$?"
+          # CHNK|border|last observation|read|id|T|the newest by created_at: an artifact id is not in the order of time (18250097737 of 14:42 over 18250021895 of 14:45, 2026-12-30)
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pair-observation&per_page=50" --jq '[.artifacts[]|select((.expired|not) and .workflow_run.head_branch=="@elihu3tz" and .workflow_run.head_repository_id==.workflow_run.repository_id)]|max_by(.created_at)|.id // empty') || echo "CHNK|border|last observation|exit=$?"
           if [ -n "$id" ]; then gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > last.zip && python3 -I -m zipfile -e last.zip last; fi
           mkdir -p zips border
           if [ "$SAME" = true ]; then gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BY_RUN/artifacts?per_page=100" --jq '.artifacts[]|select((.expired|not) and .size_in_bytes<5000000)|"\(.id) \(.name)"' | while read -r i n; do gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$i/zip" > "zips/${n//\//_}.zip" < /dev/null || echo "CHNK|border|artifact|$n|exit=$?"; done; fi
