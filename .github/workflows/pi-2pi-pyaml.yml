@@ -26,9 +26,16 @@ jobs:
       - uses: actions/setup-python@v5
         id: py
         with: { python-version: "3.12.3" }
+        continue-on-error: true
       - name: "pi_2pi.pyaml, $els $elihu3tz"
         env: { PY312: "${{ steps.py.outputs.python-path }}" }
         run: |
+          # setup-python has no 3.12.3 for Ubuntu 26.04: then uv brings 3.12.3, the same bytes
+          if [ -z "$PY312" ]; then
+            U="$RUNNER_TEMP/uv"; python3 -m pip install -q --target "$U" uv; export PYTHONPATH="$U"
+            python3 -m uv venv -q --seed --managed-python --python 3.12.3 "$RUNNER_TEMP/py3123"; unset PYTHONPATH
+            PY312="$RUNNER_TEMP/py3123/bin/python"; "$PY312" -V
+          fi
           python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
           "$PY312" -m pip install -q pyyaml
           sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq ngspice > /dev/null
