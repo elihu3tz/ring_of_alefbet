@@ -1,0 +1,43 @@
+# els-gha256: the owner's gha256-git-fingerprint.py over the result lines of els-alpoge. Owner, 2026-12-30T22:18:41Z: "לאחר מכן בצע gha256"; 22:22Z: "$elihu3tz $els" / "בלבד".
+# No U/T/F sequence is supplied, so the classification is the script's own UNASSESSED. The one change in the script is identity_label, which is not part of the fingerprint.
+name: els-gha256
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["gha256/**", ".github/workflows/els-gha256.yml"]
+permissions:
+  contents: read
+env:
+  NS: https://github.com/elihu3tz/ring_of_alefbet
+defaults:
+  run:
+    shell: bash /home/runner/work/_temp/els.sh {0}
+jobs:
+  gha256:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - name: the namespace shell
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"; git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK"; mkdir -p idles-fuses
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          printf '%s\n' '{ printf "cd %q\n" "$PWD"; cat "$1"; } > "$1.els" && exec bash "$RUNNER_TEMP/idles-fuses/ymlc.sh" "$1.els"' > els.sh
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: gha256
+          persist-credentials: false
+      - name: gha256
+        run: |
+          set -euo pipefail
+          m=gha256/els-alpoge.chnk; o="$RUNNER_TEMP/g"; mkdir -p "$o"; p() { python3 gha256/gha256-git-fingerprint.py "$@"; }; f() { python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["fingerprint_sha256"])' "$1"; }
+          cat "$m"
+          p "$m" --repo . --output "$o/1.json"; p "$m" --repo . --output "$o/2.json" > /dev/null
+          cat "$o/1.json"
+          test "$(f "$o/1.json")" = "$(f "$o/2.json")"; echo "CHNK|gha256|fingerprint=$(f "$o/1.json")|second run|=="
+          echo "CHNK|gha256|mapping=$m|md5=$(md5sum < "$m" | cut -c1-32)|sha256=$(sha256sum < "$m" | cut -c1-64)"
+          { cat "$m"; echo; } > "$o/els-alpoge.chnk"; p "$o/els-alpoge.chnk" --output "$o/3.json" > /dev/null
+          test "$(f "$o/1.json")" != "$(f "$o/3.json")"; echo "CHNK|gha256|one byte added|fingerprint=$(f "$o/3.json")|!="
