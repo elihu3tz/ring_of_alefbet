@@ -1,0 +1,9 @@
+CHNK|sha256|.els log|lines=215|ee06e56b34a3ee704ca7d94483cd319c4bc0ec974f50f22789b4e5130e09454f
+CHNK|sha256|ymlc log|lines=233|3c3f6ee95880a6629f5d7de2807588261b5bc24c2138d31b96f078f55c7beb62
+CHNK|sha256|envelope lines|.els 0|0 == 0
+CHNK|sha256|envelope lines|ymlc 6x3|18 == 18
+CHNK|sha256|run-id lines|6 == 6
+CHNK|sha256|run-id lines, run= left out|dbffef8eee1fb7de85d1a66eaf479db233d99c84b11cbff1c1b3175ceb7452f5 == dbffef8eee1fb7de85d1a66eaf479db233d99c84b11cbff1c1b3175ceb7452f5
+CHNK|sha256|shared lines|209 == 209
+CHNK|sha256|shared content|8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66 == 8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66
+CHNK|sha256|exit=0

@@ -1,0 +1,5 @@
+CHNK | Node.js | ident=2 | LSB only | bytes
+CHNK | Node.jl | ident=8 | MSB only | snippets verbatim
+CHNK | Node.jl | $els | $elihu3tz
+CHNK | marshal | ident=4 | MSB+LSB
+CHNK | mapping | defined

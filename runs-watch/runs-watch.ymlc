@@ -1,0 +1,69 @@
+.WRITING: YMLC
+
+ARCH: UINT8
+
+ROOT: "$elihu3tz"
+
+ENV: ".els"
+
+IDENT:
+  domain: "positive integer"
+  value: 8
+
+SOURCE: {file: .github/workflows/runs-watch.yml, sha256: "eb0fe26d2f730d1641f5ba2fbca0c79cc3e4093bae53dc31eff691c7198c5729"}
+
+# runs-watch.yml: without a stop, every 30 s, every completed run of ring_of_alefbet and of ring-of-ma that was not read yet, by runs-watch/watch.sh.
+# Owner, 2026-12-31T00:25:52Z: "להשלים לymlc עם ..." and the script; 00:26:12Z: "חבר גם לring of ma את השארית"; 00:33:07Z: "לא כל שעה אלא ברציפות".
+# Claude's reading, not an owner definition: "השארית" is this same watch, on the runs of ring-of-ma. The ymlc form is runs-watch/runs-watch.ymlc.
+# One job on GitHub's machines may run 6 hours, so a watch runs 5.5 hours. The cron puts the next one in the queue of the group, and it starts when this one ends;
+# a run that ended in between is read by the next one, because .seen_runs, .last_ymlc_pack.sha256 and runs*.chnk are carried by the cache.
+# Read only: nothing is pushed. To stop it: disable this workflow, then cancel its run. root=$elihu3tz, env=$els.
+name: runs-watch
+on:
+  schedule: [{ cron: "52 */2 * * *" }]
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["runs-watch/**", ".github/workflows/runs-watch.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency: { group: runs-watch, cancel-in-progress: false }
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: runs-watch }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/cache/restore@v4
+        with: { path: runs-state, key: "runs-watch-${{ github.run_id }}", restore-keys: runs-watch- }
+      - name: "watch.sh on both rings, $els $elihu3tz"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MAX_MINUTES: 330
+        run: |
+          S="$RUNNER_TEMP/els/runs"; K="$GITHUB_WORKSPACE/runs-state"; mkdir -p "$S" "$K"; cp -a "$K/." "$S/"; status=0
+          REPO=elihu3tz/ring_of_alefbet bash "$GITHUB_WORKSPACE/this/runs-watch/watch.sh" & a=$!
+          REPO=elihu3tz/ring-of-ma bash "$GITHUB_WORKSPACE/this/runs-watch/watch.sh" & b=$!
+          wait $a || status=$?
+          wait $b || status=$?
+          printf 'CHNK | runs-watch | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"
+      - name: carry the state
+        if: always()
+        run: |
+          for r in ring_of_alefbet ring-of-ma; do
+            d="$GITHUB_WORKSPACE/runs-state/$r"; mkdir -p "$d"
+            [ ! -d "$RUNNER_TEMP/els/runs/$r" ] || find "$RUNNER_TEMP/els/runs/$r" -maxdepth 1 -type f -exec cp -a {} "$d/" \;
+            { echo "$r"; tail -n 40 "$d/runs.chnk" 2> /dev/null | sed 's/$/  /'; } >> "$GITHUB_STEP_SUMMARY"
+          done
+      - if: always()
+        uses: actions/cache/save@v4
+        with: { path: runs-state, key: "runs-watch-${{ github.run_id }}-${{ github.run_attempt }}" }
+
+.END: YMLC

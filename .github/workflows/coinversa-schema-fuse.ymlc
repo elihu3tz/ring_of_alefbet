@@ -1,0 +1,75 @@
+name: coinversa-schema-fuse
+# The 7 status fields that were at the top of this file (root, desired_env, mcp_server,
+# runtime_connected, reason, execution, disposition) are now env, and the gate measures them.
+# Exit codes are K3: 0 = T (pass), 125 or 1 = F (fail), 126 or 2 = U (warning, run still passes).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['@elihu3tz', els/schema-fuse]
+    paths:
+      - fuse-schema/**
+      - .github/workflows/coinversa-schema-fuse.yml
+
+permissions:
+  contents: read
+
+env:
+  ROOT: '@elihu3tz'
+  DESIRED_ENV: .els
+  MCP_SERVER: T
+  RUNTIME_CONNECTED: U
+  REASON: NODE_ADAPTER_TUNNEL_NOT_BOUND
+  EXECUTION: NOT_EXECUTED
+  DISPOSITION: HOLD_UNVERIFIED
+  TZ: UTC
+
+jobs:
+  codes-gate:
+    runs-on: ubuntu-latest          # no runner is labelled ymlc or .els
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chunkic
+          sparse-checkout: gate/codes.x
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: codes.x (200 443 403 404 407 444 447 -> 7 fields)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          bash gate/codes.x | tee codes.out
+          rc=${PIPESTATUS[0]}
+          { echo '### codes.x'; echo '```'; cat codes.out; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          case $rc in
+            0) echo "CHNK|gate|T" ;;
+            126) echo "::warning::codes.x U (HOLD_UNVERIFIED): $(grep -o '"reason": "[^"]*"' codes.out)"; exit 0 ;;
+            *) echo "::error::codes.x F rc=$rc"; exit 1 ;;
+          esac
+
+  schema-fuse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: NOT gate over fuse records
+        run: python3 fuse-schema/not_gate.py check
+      - name: jsonschema
+        run: python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q jsonschema
+      - name: schema fuse
+        run: |
+          set +e
+          "$RUNNER_TEMP/v/bin/python" fuse-schema/schema_fuse.py fuse-schema/coinversa-body.json
+          rc=$?
+          case $rc in
+            0) echo "CHNK|fuse|schema|T" ;;
+            2) echo "::warning::schema fuse U (schema could not be read or used)"; exit 0 ;;
+            *) echo "::error::schema fuse F rc=$rc"; exit 1 ;;
+          esac

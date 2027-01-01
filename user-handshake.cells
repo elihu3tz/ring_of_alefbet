@@ -1,0 +1,11 @@
+honeycomb=@elihu3tz|user-handshake
+user=elihu3tz|role=handshake agent, evaluator (grades the agents)
+channel.in=the owner writes in Hebrew, in ל's chat or the honeycomb agent's window
+filter=chnk_filter.py (root of @elihu3tz): Hebrew -> chunkic, BEFORE any send to the letters
+filter.out=CHNK|owner|all|say|<TASK>|T|he=<words verbatim, | as ¦>|int8=<ISO-8859-8 hex>|src=owner
+filter.grade=<letter>=<n> or <letter>: <n> -> CHNK|owner|<letter>|grade|<TASK>|T|score=<n>|src=owner
+filter.rule=verbatim only: no reading, no translation, no additions; text that is not Hebrew/ASCII -> int8=U
+relay=source ל (session_01Hk3Nrxj89Q16H55azPaCvx) or the honeycomb agent (session_01Hk3NrzUNSkBZfN9tDMVT4F) runs the filter and sends its output, unchanged, to all letters by messages
+grade.meaning=a grade is the owner's evaluation of an agent; it is information to that agent, not an approval of any action
+grade.log=exp710/grades.cells on exp710/honeycomb, append only
+state=T

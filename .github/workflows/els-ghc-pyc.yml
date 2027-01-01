@@ -1,0 +1,33 @@
+# els-ghc-pyc: a .pyc run on compare.ghc (sha256 a6c3487c...6162, the C marshal of the two logs), as chunkic.ghc holds a .pyc beside its .shc (els-ghc-pyc/pyc.sh).
+# Owner, 2026-12-30T23:34:40Z: "נסה להריץ pyc על הghc"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-ghc-pyc
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["els-ghc-pyc/**", ".github/workflows/els-ghc-pyc.yml"]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in els-ghc-pyc/pyc.sh els-ghc-pyc/compare.ghc els-seven/run-52536415746-2.txt els-seven/rerun-4cdc0ddb.txt; do blob "$GITHUB_SHA" "$f"; done
+          m=$RUNNER_TEMP/in; mkdir -p "$m"; w=$PWD
+          grep -vE '^CHNK\|[a-z.]+\|environment=\.els\|run=[^|]+\|exit=' els-seven/run-52536415746-2.txt > "$m/shared.txt"
+          echo "$m/shared.txt" > "$m/shared"; echo "$w/els-seven/run-52536415746-2.txt" > "$m/els"; echo "$w/els-seven/rerun-4cdc0ddb.txt" > "$m/ymlc"
+          command -v tcsh || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends tcsh > /dev/null; }
+      - name: a .pyc on the .ghc
+        run: bash "$GITHUB_WORKSPACE/els-ghc-pyc/pyc.sh" "$GITHUB_WORKSPACE/els-ghc-pyc/compare.ghc" "$RUNNER_TEMP/compare-pyc.ghc" "$RUNNER_TEMP/in"

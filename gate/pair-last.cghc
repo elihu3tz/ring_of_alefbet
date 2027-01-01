@@ -1,0 +1,52 @@
+#!/bin/tcsh -f
+# CHNK|pair-switch|border|read|last observation|T|frame=MARSHAL|format=CGHC,C shell|ident=4|MSB+LSB|target=ymlc|root=$elihu3tz|env=$els
+# owner 2026-12-30T14:44:27Z "רק append only על $els $elihu3tz"
+# owner 2026-12-30T14:54:56Z "החריגה מוגדרת מעטפת ymlc בc marshal והפעלת bash"
+# The frame carries two lines verbatim and puts them after the line "id=" of pair-switch.yml and of pair-switch.ymlc,
+# and puts the new SOURCE line of the ymlc after the old one (the last one is read). It takes no line out.
+# usage, from bash in the ymlc.pack shell: tcsh -f pair-last.cghc <pair-switch.yml> <pair-switch.ymlc> <out dir>
+# exit: 0 written | 2 bad input | 125 a sum is !=
+set before = ( b343b91210d98df24d90fce7734c70d0f39c20ca46abfa2ad14d57ddf08bed77 04177e825193de34a7ccdb62b6df9d31e483a6098808cf78108b7ac414856663 )
+set after  = ( 3bd2fc62266348b5386e99185a21d64e6e1b000bf9a129e145c07b5ad7d9a099 319ab0d0c92b270bb4e6c9814245cd061f564afbfefaceb11b9eb7c84df11c34 )
+set md5    = e9ff5015a6c4450d3e56fd1455ac4f72
+set sha2   = bb0aa16f244733d35b64ab54308f32ee9341b6f3cea9e24f67aef0033241dac1
+if (! $?ROOT || ! $?ENV) then
+    echo "CHNK|pair-switch|marshal|open|envelope|F|run it through ymlc.pack|exit=2"
+    exit 2
+endif
+if ("$ROOT" != '$elihu3tz' || "$ENV" != ".els" || $#argv != 3) then
+    echo "CHNK|pair-switch|marshal|open|envelope|F|root, env or arguments|exit=2"
+    exit 2
+endif
+set tmp = "`mktemp`"
+cat > "$tmp" << 'MARSHAL'
+          # CHNK|border|last observation|read|id|T|the newest by created_at: an artifact id is not in the order of time (18250097737 of 14:42 over 18250021895 of 14:45, 2026-12-30)
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=pair-observation&per_page=50" --jq '[.artifacts[]|select((.expired|not) and .workflow_run.head_branch=="@elihu3tz" and .workflow_run.head_repository_id==.workflow_run.repository_id)]|max_by(.created_at)|.id // empty') || echo "CHNK|border|last observation|exit=$?"
+'MARSHAL'
+set m = `md5sum < "$tmp"`
+set s = `sha256sum < "$tmp"`
+set a = `sha256sum < "$argv[1]"`
+set b = `sha256sum < "$argv[2]"`
+if ("$m[1]" != "$md5" || "$s[1]" != "$sha2" || "$a[1]" != "$before[1]" || "$b[1]" != "$before[2]") then
+    echo "CHNK|pair-switch|marshal|read|frame|F|a sum of the frame or of the two files is !=|exit=125"
+    exit 125
+endif
+echo "CHNK|pair-switch|marshal|read|frame|T|lines=2|ident=4|md5==|sha2=="
+set y = "$argv[3]/pair-switch.yml"
+set c = "$argv[3]/pair-switch.ymlc"
+set n = `grep -n '^          id=' "$argv[1]" | cut -d: -f1`
+@ rest = $n + 1
+( head -n $n "$argv[1]" ; cat "$tmp" ; tail -n +$rest "$argv[1]" ) > "$y"
+set n = `grep -n '^SOURCE:' "$argv[2]" | cut -d: -f1`
+set i = `grep -n '^          id=' "$argv[2]" | cut -d: -f1`
+@ rest = $n + 1
+@ last = $i + 1
+( head -n $n "$argv[2]" ; sed -n "$n p" "$argv[2]" | sed "s/$before[1]/$after[1]/" ; sed -n "$rest,$i p" "$argv[2]" ; cat "$tmp" ; tail -n +$last "$argv[2]" ) > "$c"
+set a = `sha256sum < "$y"`
+set b = `sha256sum < "$c"`
+if ("$a[1]" != "$after[1]" || "$b[1]" != "$after[2]") then
+    echo "CHNK|pair-switch|marshal|write|pair-switch|F|sha2 !=|exit=125"
+    exit 125
+endif
+echo "CHNK|pair-switch|marshal|write|pair-switch|T|yml added=2|ymlc added=3|deleted=0|sha2==|exit=0"
+exit 0

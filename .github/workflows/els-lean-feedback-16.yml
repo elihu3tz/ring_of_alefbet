@@ -1,0 +1,43 @@
+# els-lean-feedback-16: the logs of the Lean runs of els-lean go to base 16 in bash on ymlc and come back, with md5, sha2 and the exit of each (feedback-16/feedback.sh).
+# Owner, 2026-12-30T21:47:21Z: "בצע feadback בבסיס 16 bash על ymlc בשורש $elihu3tz להרצות הlean"; 21:51:29Z: "כן על $els (תתקן מנקודה לדולר)".
+# LEAN_RUN is the owner's "עכשיו הרץ את lean3 lean4 שבהרצות בגיטהאב" of 21:45:42Z: 17 Lean runs, all at once. The first step waits until it is completed.
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz). Read only: no push, no secrets; actions: read is for the logs, as in exit-read.yml.
+name: els-lean-feedback-16
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["feedback-16/**", ".github/workflows/els-lean-feedback-16.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    environment: $els
+    timeout-minutes: 15
+    env:
+      NS: https://github.com/elihu3tz/ring_of_alefbet
+      LEAN_RUN: "52846803135"
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in feedback-16/feedback.sh receipts-3/base.js; do blob "$GITHUB_SHA" "$f"; done
+      - name: the logs of the Lean runs
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          d="$RUNNER_TEMP/lean"; mkdir -p "$d"; api="repos/$GITHUB_REPOSITORY/actions"
+          until gh api "$api/runs/$LEAN_RUN" > "$d/run.json" && [ "$(jq -r .status "$d/run.json")" = completed ]; do sleep 20; done
+          gh api "$api/runs/$LEAN_RUN/attempts/$(jq -r .run_attempt "$d/run.json")/jobs?per_page=100" > "$d/jobs.json"
+          for j in $(jq -r '.jobs[].id' "$d/jobs.json"); do
+            curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" "$GITHUB_API_URL/$api/jobs/$j/logs" -o "$d/$j.log" || rm -f "$d/$j.log"
+          done
+          echo "CHNK|logs|run=$LEAN_RUN|$(ls "$d" | grep -c '\.log$')/$(jq '.jobs | length' "$d/jobs.json")"
+      - name: base 16 and back, md5 and sha2
+        run: bash "$GITHUB_WORKSPACE/feedback-16/feedback.sh" "$RUNNER_TEMP/lean" "$GITHUB_WORKSPACE/receipts-3/base.js"

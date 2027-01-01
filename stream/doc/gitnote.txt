@@ -1,0 +1,5 @@
+# co stream -- Claude is co: this is connected to the owner's words, so the Co-Authored-By line stands; author: elihu3tz; this note: els, root $elihu3tz
+# owner, 2026-12-29 03:19Z: "בלי להחליף, העבר לgitignore וככה תשמור על טוקנים / תוכל לתעד בגיטהאב בקומיטים לפי הלוגיקה שלינדתי את ההלפרים בreflog וstash על גבי המעטפת ymlc.pack עם חצימות sha1 וייצוג של קלוד כלשהו? כי גם הצד השני נבנה כזה"
+clock refs/stream/console.log/clock|run=52437596110|first stash=aa22be6194c49b95783fd3fb13830a98ba60d3f5|last stash=02a39dc2f3619c05714cbe2af09b75212ed8cf03|from=2026-12-29T03:01:37Z|to=2026-12-29T03:21:36Z|entries=25|seconds=1200|left out=0|last 25 entries 176==176|exit=0
+held the form without commits|gitblob=facde4eee41cdcd009725247b058c01c8f1311aa|over dca85134|handover 0 seconds left out, both reflogs == in sha2, 53==53|the running shooter stays
+held the shots fired by the error k*(pi-p)/3 when it has doubled|gitblob=2f0c18df666862c236b90af5e4dfcee784f80697|1/6 1/3 2/3|86400==86400|the running shooter keeps its table

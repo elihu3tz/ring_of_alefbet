@@ -1,0 +1,82 @@
+# els: runs the .els R environment on GitHub's machine and exports it as ymlc.pack.
+# Read-only: no git writes to the repository, no secrets, nothing runs on a personal computer.
+name: els
+on:
+  push:
+    paths: [".github/workflows/els.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  els:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      ELS_ENV: .els
+    defaults:
+      run:
+        shell: /bin/bash -leo pipefail {0}
+        working-directory: elihu3tz.ymlc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+          persist-credentials: false
+      - name: setup script (R)
+        id: setup
+        run: |
+          command -v Rscript >/dev/null || sudo apt-get install -y r-base-core || (sudo apt-get update -qq && sudo apt-get install -y r-base-core)
+          Rscript --version
+      - name: activate .els
+        id: els
+        run: |
+          mkdir -p out/.els
+          cat > out/.els/els_init.R <<'R'
+          if (!exists(".els", inherits = FALSE)) .els <- new.env()
+          local({
+              root <- Sys.getenv("ROOT")
+              namespace <- Sys.getenv("NAMESPACE")
+              author <- namespace
+              environment <- Sys.getenv("ELS_ENV")
+              runtime <- "R"
+              pack <- "ymlc.pack"
+              cwd <- getwd()
+              git.branch <- Sys.getenv("GITHUB_REF_NAME")
+              git.head <- Sys.getenv("GITHUB_SHA")
+              git.run <- Sys.getenv("GITHUB_RUN_ID")
+          }, envir = .els)
+          stopifnot(is.environment(.els), .els$root == "@elihu3tz", nzchar(.els$git.head))
+          keys <- sort(ls(.els))
+          CHNK <- c(paste0("CHNK|els|", keys, "|", unlist(mget(keys, envir = .els))),
+                    paste0("CHNK|R|", getRversion(), "|T"))
+          writeLines(CHNK, "out/.els/els.chnk")
+          cat("=== סביבת .els אותחלה בהצלחה ===", CHNK, sep = "\n")
+          R
+          Rscript out/.els/els_init.R
+      - name: pack as ymlc.pack
+        id: pack
+        run: |
+          P="$(mktemp -d)"; git init -q "$P"; cp -a out/. "$P"/
+          git -C "$P" add -A
+          git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "els ${GITHUB_SHA::7}"
+          git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects -q --stdout > ymlc.pack
+          git -C "$P" rev-parse HEAD > ymlc.pack.head
+          git index-pack -o "$P/check.idx" ymlc.pack
+          sha256sum ymlc.pack
+      - name: CHNK
+        if: always()
+        run: |
+          echo "CHNK|step|setup|${{ steps.setup.outcome }}"
+          echo "CHNK|step|els|${{ steps.els.outcome }}"
+          echo "CHNK|step|pack|${{ steps.pack.outcome }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: els
+          include-hidden-files: true
+          path: |
+            elihu3tz.ymlc/out/
+            elihu3tz.ymlc/ymlc.pack
+            elihu3tz.ymlc/ymlc.pack.head

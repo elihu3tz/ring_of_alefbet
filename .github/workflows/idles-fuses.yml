@@ -1,0 +1,122 @@
+name: idles to fuses, .els around ubuntu points
+on:
+  push:
+    branches: [els/idles-fuses]
+permissions:
+  contents: read
+jobs:
+  idle:
+    name: idle ${{ matrix.station }}
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        station: ["main", "register", "tn", "א", "ב", "ג", "ד", "ח", "ט", "כ", "ל", "מ", "נ", "ס", "ע", "פ", "ר", "ש", "ת", "י", "tmp", "n", "צ", "ק", "ה", "ז", "ו"]
+    env:
+      STATION: ${{ matrix.station }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: python3 -m pip install -q -U numpy "jax[tpu]"
+      - name: fuses of this idle in the ymlc.pack shell, UTC clock, CPU reference
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          python3 code/clock.py "$STATION"
+          rc=0; python3 code/station.py "$STATION" --blobs blobs --backend cpu || rc=$?
+          echo "CHNK|idle|$STATION|CPU|exit=$rc"
+          exit $rc
+      - name: jax devices, then TPU, strict (reports its exit, never falls back)
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          echo "CHNK|idle|$STATION|jax.devices|$(timeout 60 python3 -c 'import jax; print(jax.devices())' 2>/dev/null)"
+          rc=0; timeout 120 python3 code/station.py "$STATION" --blobs blobs --backend tpu || rc=$?
+          echo "CHNK|idle|$STATION|TPU|exit=$rc"
+  arcs:
+    name: fuses and arcs, compiled, in the ymlc.pack shell
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }   # the .pyc are CPython 3.13
+      - run: python3 -m pip install -q numpy jax
+      - name: REST arc 444 and 447, 56 fuses both ways, JAX on CPU (no TPU here)
+        run: idles-fuses/pyc/arcs.shc cpu
+      - name: socket paths, one for the arc and one per station
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: python3 "$GITHUB_WORKSPACE/idles-fuses/arc_socket.py" --dir "$RUNNER_TEMP/els" --blobs blobs
+  ring:
+    name: ring of all the fuses on the jax clock
+    needs: idle
+    if: always()
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: python3 -m pip install -q -U numpy "jax[tpu]"
+      - name: every fuse joined to its 2 neighbours, in the ymlc.pack shell
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: python3 code/ring.py
+      - name: the ring on the jax clock, one tick per fuse, cpu device
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: python3 code/jax_ring.py cpu
+      - name: the ring on the jax clock, TPU, strict (reports its exit, never falls back)
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: |
+          rc=0; timeout 120 python3 code/jax_ring.py tpu || rc=$?
+          echo "CHNK|ring|jax|TPU|exit=$rc"
+  r:
+    name: idles in the R runtime
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env:
+      IDLES: ${{ github.workspace }}/idles-fuses
+      GITHISTORY: ${{ github.workspace }}/idles-fuses/hub/githistory.gitblob
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: command -v Rscript >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core > /dev/null; }
+      - name: idles.R in the ymlc.pack shell
+        shell: bash idles-fuses/ymlc.sh {0}
+        run: Rscript --vanilla "$IDLES/idles.R"
+  hub:
+    name: ring of the idles through Node.jl and $rest
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { ref: ma/main, path: node, persist-credentials: false, sparse-checkout: scripts }
+      - uses: actions/checkout@v4
+        with: { ref: els/node-adapter, path: adapter, persist-credentials: false, sparse-checkout: "node-adapter\nmount-haskell\nmount-chnk\ngate" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends r-base-core r-base-dev > /dev/null
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1.11" }
+      - uses: julia-actions/cache@v2
+      - name: R library and Julia packages of Node.jl
+        run: |
+          cc -std=c11 -O2 -fPIC -shared node/scripts/NodeRuntime/libdyn.c -lm -o node/scripts/NodeRuntime/libdyn.so
+          julia --project=node/scripts/NodeRuntime --startup-file=no -e 'using Pkg; Pkg.instantiate()'
+      - name: ring of the idles, closed through Node.jl
+        env:
+          REST: http://localhost:8787
+          NODEJL: ${{ github.workspace }}/node
+          HUB: ${{ github.workspace }}/idles-fuses/hub
+          REPO: ${{ github.workspace }}
+          OUT: ${{ runner.temp }}/x.channel.jsonl
+        run: |
+          PORTS=8762 node adapter/node-adapter/node_adapter.mjs & node adapter/node-adapter/rest/rest_x.mjs &
+          for i in $(seq 20); do curl -fso /dev/null http://localhost:8762/els_status && curl -fso /dev/null "$REST/x" && break; sleep 1; done
+          bash idles-fuses/ymlc.sh idles-fuses/hub/hub.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: x.channel, path: "${{ runner.temp }}/x.channel.jsonl", retention-days: 7 }

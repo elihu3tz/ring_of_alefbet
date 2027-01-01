@@ -1,0 +1,64 @@
+.WRITING: YMLC
+
+ARCH: NAT
+
+ROOT: $elihu3tz
+
+ENV: .els
+
+# Owner, 2026-12-30T14:13:49Z: "מתג לפי זה רק בבסיס e במקום 2 וnat במקום byte". ARCH is NAT in place of UINT8; EXP is in gate/nat_switch.py.
+# Owner, 2026-12-29T18:36:28Z: "לדחוף לאחר שינוי ידני של הפורמט מyml לymlc וident=8 כדי שיקלט במעטפת". Form: gate/pair-switch.ymlc.
+IDENT:
+  domain: "positive integer"
+  value: 8
+
+SOURCE: {file: .github/workflows/nat-switch.yml, sha256: "d72193b63222775b95694a8ec2d40e1f6c75d02df1b5a5461c40b6a9488e0ccf"}
+
+name: nat-switch
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["gate/nat*", ".github/workflows/nat-switch.yml"]
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  nat:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env:
+      ACTIVE_ENV: .els
+      T: ${{ github.workspace }}/this
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: "gate\nmount-clock" }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: ngspice
+        run: sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
+      - name: switch in nat
+        run: |
+          cd "$T"; python3 -I gate/nat_switch.py gate/nat-switch.readout gate/pair-switch.mos.fet mount-clock
+      - name: nat-switch.ymlc in the envelope
+        if: always()
+        run: |
+          cd "$T"; git show HEAD:.github/workflows/nat-switch.yml > "$RUNNER_TEMP/nat-switch.yml"
+          python3 -I -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          python3 -I - gate/nat-switch.ymlc "$RUNNER_TEMP/nat-switch.yml" <<'PY'
+          import hashlib, json, os, sys, yaml
+          raw = [open(p, 'rb').read() for p in sys.argv[1:3]]; y, w = (yaml.safe_load(b) for b in raw)
+          head = {k: y.pop(k, None) for k in ('.WRITING', 'ARCH', 'ROOT', 'ENV', 'IDENT', 'SOURCE', '.END')}
+          a, b = (json.dumps({str(k): v for k, v in d.items()}, sort_keys=True, ensure_ascii=False).encode() for d in (y, w))
+          eq = lambda x, z: '==' if x == z else '!='
+          said = [('writing', eq((head['.WRITING'], head['ARCH'], head['.END']), ('YMLC', 'NAT', 'YMLC'))),
+                  ('root', eq(head['ROOT'], os.environ['ROOT'])), ('env', eq(head['ENV'], os.environ['ENV'])),
+                  ('ident=8', eq((head['IDENT'] or {}).get('value'), 8)),
+                  ('source', eq((head['SOURCE'] or {}).get('sha256'), hashlib.sha256(raw[1]).hexdigest())),
+                  ('yml md5', eq(hashlib.md5(a).digest(), hashlib.md5(b).digest())), ('yml sha2', eq(hashlib.sha256(a).digest(), hashlib.sha256(b).digest()))]
+          rc = 0 if all(s == '==' for _, s in said) else 125
+          print('CHNK|envelope|nat-switch.ymlc|' + '|'.join(n + s for n, s in said) + '|exit=%d' % rc); sys.exit(rc)
+          PY
+
+.END: YMLC

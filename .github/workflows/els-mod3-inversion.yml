@@ -1,0 +1,33 @@
+# els-mod3-inversion: the owner's analyze_inversion, unchanged, forward and in reverse (mod3-inversion/run.sh).
+# Owner, 2026-12-31T00:11:50Z: "דחוף ובדוק בהרצה הפוכה" + mod3-inversion/mod3_inversion.py; 00:03:36Z: "64 זה הכיוון ההפוך על הכל"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-mod3-inversion
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["mod3-inversion/**", ".github/workflows/els-mod3-inversion.yml"]
+permissions:
+  contents: read
+jobs:
+  inversion:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", OLDER: 5f04f0012e0a97923e23011d2a5f02728749b0e9 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$OLDER"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in mod3-inversion/{mod3_inversion.py,run.py,run.sh,cells.chnk} check-pulses/check_pulses.pyaml; do blob "$GITHUB_SHA" "$f"; done
+          mkdir -p older; for f in ymlc.pack ymlc.pack.head; do git cat-file blob "$OLDER:idles-fuses/$f" > "older/$f"; echo "CHNK|blob|older $f|$(git rev-parse "$OLDER:idles-fuses/$f")"; done
+          python3 -c 'import yaml' 2> /dev/null || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends python3-yaml > /dev/null; }
+      - name: forward and reverse
+        run: |
+          rc=0; W=$GITHUB_WORKSPACE; bash "$W/mod3-inversion/run.sh" "$W/older/ymlc.pack" "$(cat "$W/older/ymlc.pack.head")" "$W/check-pulses/check_pulses.pyaml" "$RUNNER_TEMP/mod3-inversion" || rc=$?
+          echo "CHNK|mod3-inversion|root=$ROOT|env=\$els|run=$GITHUB_RUN_ID|exit=$rc"; exit $rc

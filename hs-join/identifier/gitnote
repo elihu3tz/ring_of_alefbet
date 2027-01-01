@@ -1,0 +1,5 @@
+CHNK|identifier|INPUT_ACCEPTED
+CHNK|Luhn|mod10=0|PASS
+CHNK|marshal|payload|PASS_ONLY
+CHNK|identifier|NOT_DISCLOSED
+CHNK|Node.jl|transmission|PENDING_CONNECTION

@@ -1,0 +1,41 @@
+# the commit through the fet: the owner's contract ring-of-ma/fet-mos/1 (scripts/NodeRuntime/fet.mos, blob 152387c0, 4dbc21b), as els/node-adapter filled it for lines (TOML syntax)
+# our reading: source = the shot, drain = the envelope, the gate = the shot answered exit=0 and both ends stand on the same control bit of UTC
+schema = "ring-of-ma/fet-mos/1"
+id = "ELS-ENVELOPE-FET-001"
+mode = "projection_collision"
+unit = "line"
+current_changed = false
+fuse_changed = false
+
+[source]
+runtime = ".github/workflows/plumbing-hourly.yml"
+path = "the fire, run id.attempt"
+abi = "text/plain"
+quantity = "lines_of_the_fire"
+
+[drain]
+runtime = "ymlc.pack"
+path = "refs/heads/doc:fire.pack1"
+abi = "MOS1"
+quantity = "lines_of_the_fire"
+
+[gate]
+type = "MOS-FET semantic gate"
+signal = "observed_and_same_frame"
+reference = "GitHub pinned commit + common event ID"
+tolerance = 0
+operation = "delta = drain - source"
+missing = "UNOBSERVED"
+zero = "MEASURED_ZERO"
+conflict = "RESIDUAL"
+match = "MATCH"
+physical_electronics = false
+
+[boundary]
+allow_collision = true
+same_quantity_required = true
+same_unit_required = true
+same_event_required = true
+overwrite_binary = false
+load_unbound_library = false
+preserve_both_projections = true

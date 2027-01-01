@@ -1,0 +1,19 @@
+.WRITING: YMLC
+
+ARCH: UINT8
+
+ROOT: $elihu3tz
+
+ENV: $els
+
+# Owner, 2026-12-30T13:53:46Z: "בצע על ident=8 וbase85 שורש $elihu3tz סביבת $els"
+# Form: gate/pair-switch.ymlc (IDENT, SOURCE, .END); base 85: order/pack.py (zlib level 0, RFC 1924).
+IDENT:
+  domain: "positive integer"
+  value: 8
+
+SOURCE: {file: ק/RadixMount_Node.fet.i.mos.zlib.b85, sha256: "5041c43af1c7910020ad9d4773d02090174c70c7303b946733ed111e67356667"}
+
+MOS: {blob: aa51f61d8a4153c2312c1437a1eb42ee7b20eb52, md5: "8f8861f5ff1fd317219accd915efaf53", sha2: "b7f28b2f6140483eb4173c679cdd4ca47b700528e47cac9895dff4f1bfce78bc"}
+
+.END: YMLC

@@ -1,0 +1,34 @@
+# check-pulses.yml: PyYAML opens check-pulses/check_pulses.pyaml and runs the owner's code on each list in it.
+# Owner, 2026-12-31: "הפוך py לpyaml ודחוף עם שורש וסביבה $els ו$elihu3tz". Shell: idles-fuses/ymlc.sh on ymlc.pack. Read only, no cron.
+name: check-pulses
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["check-pulses/**", ".github/workflows/check-pulses.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: this, persist-credentials: false, sparse-checkout: check-pulses }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: 23661b86c18160eb79cd3f3477c25ab1b2ca57bd, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: "check_pulses.pyaml, $els $elihu3tz"
+        run: |
+          python3 -c 'import yaml' 2> /dev/null || sudo apt-get install -y -qq python3-yaml > /dev/null
+          cd "$GITHUB_WORKSPACE/this/check-pulses"; status=0
+          python3 - <<'PY' || status=$?
+          import yaml
+          Y = yaml.safe_load(open("check_pulses.pyaml", encoding="utf-8")); ns = {}
+          exec(compile(Y["code"], "check_pulses.pyaml", "exec"), ns)
+          for k, v in Y["pulses"].items():
+              print("CHNK | pulses |", k, "|", len(v)); ns["check_pulses"](v)
+          PY
+          printf 'CHNK | check_pulses.pyaml | $els | $elihu3tz | exit=%s\n' "$status"; exit "$status"

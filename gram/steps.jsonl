@@ -1,0 +1,12 @@
+{"step":0,"id":"GRANT-01","what":"the owner's standing grant, written once: every step pre-approved except deleting or overwriting data","by":"elihu3tz","kind":"grant","ref":"refs/heads/keep/grant-01","feasible":"T","note":"an approval is recorded once, with the owner's own time; the automation cites it, it never mints a new approval in his name"}
+{"step":1,"id":"REQ","what":"a request = a git note on a commit","ref":"refs/notes/requests","fetch":"+refs/notes/requests:refs/notes/requests","feasible":"T","note":"Actions (GITHUB_TOKEN) can push refs/notes/*; from the Claude cloud only refs/heads/* push, so there it goes as refs/heads/notes/requests"}
+{"step":2,"id":"KEEP","what":"the automation attaches a git keep to each request: grant id + UTC time","ref":"refs/keep/<request-sha>","fetch":"+refs/keep/*:refs/keep/*","feasible":"T"}
+{"step":3,"id":"BLOB","what":"note + keep complete one blob = an open task","ref":"refs/tasks/open/<blob-sha>","rule":"note blob == keep blob","feasible":"T"}
+{"step":4,"id":"MONITOR","what":"a monitor that applies GRANT-01 to new requests","schedule":"*/5 * * * *","feasible":"U","note":"every 3 minutes = F on GitHub Actions (the shortest schedule is 5 minutes, and runs can lag); 3 minutes needs a push trigger or an outside clock"}
+{"step":5,"id":"GUARD","what":"refuse any step that deletes or overwrites: no force, no ref delete, append only","feasible":"T","check":"git push without --force; receive fast-forward only"}
+{"step":6,"id":"IDENT2","what":"at the end of every pre-approved step: is ident=2?","out":{"T":"ident is 2","F":"ident is not 2","U":"not measurable"},"feasible":"T"}
+{"step":7,"id":"SPLIT3","what":"a closed task splits into 3 by the ident-2 check: T / F / U","ref":"refs/tasks/closed/{T,F,U}/<blob-sha>","feasible":"T"}
+{"step":8,"id":"IGNORE","what":"ident=2 (T): append a not(ignore) line to .gitignore","then":"send to ש as a git bare (bundle)","ref":"refs/heads/ש","feasible":"T"}
+{"step":9,"id":"PYC","what":"a .py on the way to ש goes as .pyc (py_compile, checked-hash)","feasible":"T","needs":"python on the runner"}
+{"step":10,"id":"TSC","what":"a .py that passed (ran, exit 0): send to tsc as .yml","ref":"refs/heads/ל-fork-tsc","feasible":"U","note":"what the .yml holds is undefined: the run record (cmd, exit, sha) is the proposal"}
+{"step":11,"id":"ZLIB","what":"not run: the blob stays in place, wrapped in zlib","feasible":"T","note":"git keeps every blob zlib-wrapped already; the explicit form is the loose object file"}

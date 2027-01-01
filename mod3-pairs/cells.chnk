@@ -1,0 +1,13 @@
+CHNK|pairs|fuse a->b|forward|inv_score=+1.000|1->2=12|2->1=0|1<->2=12/19
+CHNK|pairs|fuse a->b|forward|all|0->1=4|1->0=1|1->2=12|2->0=2
+CHNK|pairs|fuse a->b|reverse|inv_score=-1.000|1->2=0|2->1=12|1<->2=12/19
+CHNK|pairs|fuse a->b|reverse|all|0->1=1|0->2=2|1->0=4|2->1=12
+CHNK|pairs|fuse a->b|forward!=reverse|1->2|12|0|2->1|0|12
+CHNK|pairs|fuse a->b|1->2 forward==2->1 reverse, and the other way|arithmetic
+CHNK|pairs|exit 0..255|forward|inv_score=+0.000|1->2=85|2->1=85|1<->2=170/256
+CHNK|pairs|exit 0..255|forward|all|0->0=86|1->2=85|2->1=85
+CHNK|pairs|exit 0..255|reverse|inv_score=+0.000|1->2=85|2->1=85|1<->2=170/256
+CHNK|pairs|exit 0..255|reverse|all|0->0=86|1->2=85|2->1=85
+CHNK|pairs|exit 0..255|forward==reverse|1->2|85|85|2->1|85|85
+CHNK|pairs|exit 0..255|1->2 forward==2->1 reverse, and the other way|arithmetic
+CHNK|mod3-pairs|exit=0

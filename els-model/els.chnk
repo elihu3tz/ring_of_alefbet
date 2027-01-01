@@ -1,0 +1,54 @@
+CHNK|els|C++|write|C.marshal=46085B|E.marshal=24485B|F in F.py=56165B|ran=container
+CHNK|els|pyaml, F.ymlc|@els: log(s)+#F gives e^s bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|pyaml, F.ymlc|e^s-log(s) gives #F bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python, F.pyc|@els: log(s)+#F gives e^s bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python, F.pyc|e^s-log(s) gives #F bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python and C++|C.marshal of Python and of C++, bytes that differ of 46085|0==0|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python and C++|E.marshal of Python and of C++, bytes that differ of 24485|0==0|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python and C++|F of Python and of C++, bytes that differ of 56165|0==0|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python|F.pyc made again from F.py, same bytes|True==True|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python|as exact fractions, e^s-log(s)-F is 0|2880==2880|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python|F that is 0|0==0|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Python|turning points of abs(F) for C from 0 to 1|1==1|co-authored|ran=container
+CHNK|els|Python|the turn: (pi/2-sin(x))*cos(x)=(log(x)-cos(x))*(sin(x)+1/x), x=pi*C|between C=617/1440 and C=618/1440|co-authored|ran=container
+CHNK|els|clipy|F.clipy: json.loads and dumps again, no decimal in it, C as fractions|True==True|co-authored|ran=container
+CHNK|els|base 16 and 15|the hex digits that meet in base 15|['0,F']==['0,F']|co-authored|ran=container
+CHNK|els|base 64 and 85|codes with no value: base 64, 4 digits|0==0|co-authored|ran=container
+CHNK|els|base 64 and 85|codes with no value: base 85, 5 digits|142085829==142085829|co-authored|ran=container
+CHNK|els|base 64 and 85|F: 56165 bytes, 74888 digits in base 64, 70207 in base 85|co-authored|ran=container
+CHNK|status|as written|$status py=0, yml=0|8000 80FF|bit=0|closed|ran=container
+CHNK|status|as written|$status py=0, yml=0|80FF 8000|bit=1|closed|ran=container
+CHNK|els|C++|@els: log(s)+F gives e^s bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|C++|e^s-log(s) gives F bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|C++|bytes of F in F.ymlc (base 85) as in F.pyc|56165==56165|root=$elihu3tz|env=$els|ran=container
+CHNK|els|C++|F in one double instead of two|556 of 1440|co-authored|ran=container
+CHNK|els|C++|counter: bits of C.marshal turned one at a time, each exit=125|368680==368680|root=$elihu3tz|env=$els|ran=container
+CHNK|els|C++|counter: bits of F turned one at a time, each exit=125|449320==449320|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|@els: log(s)+#F gives e^s bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|e^s-log(s) gives #F bit for bit|1440==1440|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|bytes of #F in F.ymlc (base 85) as in F.pyc|56165==56165|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|files that are valid utf-8 (C.marshal, F.pyc)|0==0|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|files that are valid utf-8 (F.py, F.ymlc)|2==2|root=$elihu3tz|env=$els|ran=container
+CHNK|els|Zig|its own cos, sin beside the bytes|1359 of 1440|its own log|1296 of 1440|co-authored|ran=container
+CHNK|counter|C++|one bit of F turned, C=720/1440|exit=125|ran=container
+CHNK|counter|Python|one bit of F turned, C=720/1440|exit=125|ran=container
+CHNK|counter|Zig|one bit of F turned, C=720/1440|exit=125|ran=container
+CHNK|status|one bit of F turned, C=720/1440|$status py=125, yml=0|857D 80FF|bit=0|stops|ran=container
+CHNK|status|one bit of F turned, C=720/1440|$status py=125, yml=0|8A82 8000|bit=1|stops|ran=container
+CHNK|counter|C++|one byte of C.marshal changed, C=720/1440|exit=125|ran=container
+CHNK|counter|Python|one byte of C.marshal changed, C=720/1440|exit=125|ran=container
+CHNK|counter|Zig|one byte of C.marshal changed, C=720/1440|exit=125|ran=container
+CHNK|counter|C++|one byte of C.marshal changed, a type byte|exit=125|ran=container
+CHNK|counter|Python|one byte of C.marshal changed, a type byte|exit=125|ran=container
+CHNK|counter|Zig|one byte of C.marshal changed, a type byte|exit=125|ran=container
+CHNK|counter|C++|a base 85 code with no value in F.ymlc|exit=125|ran=container
+CHNK|counter|Python|a base 85 code with no value in F.ymlc|exit=125|ran=container
+CHNK|counter|Zig|a base 85 code with no value in F.ymlc|exit=125|ran=container
+CHNK|status|a base 85 code with no value in F.ymlc|$status py=0, yml=125|8000 8A82|bit=0|stops|ran=container
+CHNK|status|a base 85 code with no value in F.ymlc|$status py=0, yml=125|80FF 857D|bit=1|stops|ran=container
+CHNK|counter|C++|one digit of F.ymlc changed|exit=125|ran=container
+CHNK|counter|Python|one digit of F.ymlc changed|exit=125|ran=container
+CHNK|counter|Zig|one digit of F.ymlc changed|exit=125|ran=container
+CHNK|status|one digit of F.ymlc changed|$status py=0, yml=125|8000 8A82|bit=0|stops|ran=container
+CHNK|status|one digit of F.ymlc changed|$status py=0, yml=125|80FF 857D|bit=1|stops|ran=container
+CHNK|els|exit=0|ran=container

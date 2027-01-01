@@ -1,0 +1,38 @@
+# els-receipt: the GitHub receipt of the gitkeep in hs-join/place, tied to gate/pair-switch.mos.fet, on ymlc.pack (hs-join/receipt.sh).
+# Owner, 2026-12-30T16:36:06Z: "קשור לmos fet github recipt". Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els).
+# Read only: contents and the run's own record; no push, no secrets.
+name: els-receipt
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["hs-join/receipt.sh", "hs-join/place/receipt", ".github/workflows/els-receipt.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in .gitignore gate/pair-switch.mos.fet hs-join/receipt.sh hs-join/place/receipt hs-join/place/gitnote hs-join/place/gitkeep; do blob "$GITHUB_SHA" "$f"; done
+          field() { sed -n "s/^CHNK|receipt|github|.*|$1=\([0-9]*\)|.*/\1/p" hs-join/place/receipt; }
+          GIT_DIR= gh api "repos/$GITHUB_REPOSITORY/actions/runs/$(field run_id)/attempts/$(field attempt)" > run.json
+          sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null 2>&1 || { sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends ngspice > /dev/null; }
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: the receipt, the place, the gate
+        run: cd "$GITHUB_WORKSPACE" && bash hs-join/receipt.sh hs-join/place .gitignore gate/pair-switch.mos.fet run.json
+      - name: another attempt gives 125
+        run: |
+          cd "$GITHUB_WORKSPACE" && mkdir -p w && cp hs-join/place/* w/ && sed -i 's/attempt=1/attempt=2/' w/receipt; rc=0; bash hs-join/receipt.sh w .gitignore gate/pair-switch.mos.fet run.json | grep -E '!=|exit' || rc=$?
+          test $rc = 125 && echo "CHNK|receipt|attempt=2|exit=$rc|expected=125"

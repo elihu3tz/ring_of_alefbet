@@ -1,0 +1,32 @@
+# els-converted: the eight files of 5a99b18 in the formats of their new names, each against its source (bind-5a99b18/check.sh). Owner, 2026-12-30T22:32:16Z: the eight names; 22:35:49Z: "להמיר באמת".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets; the run's own token reads runs and jobs.
+name: els-converted
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["bind-5a99b18/**", ".github/workflows/els-converted.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", FILES: c57772d1a72628cd836934e5a526f97858f9c2e0 }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES" 5a99b18facc6a0bd8cd517838a6fdeed0c489d22; git fetch -q --depth=3 --filter=blob:none origin 2fbf8d70cab97ab258bc4552b3627f7891e803a9
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do mkdir -p idles-fuses; git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: converted against source
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 -m venv .v && .v/bin/pip install -q z3-solver==5.5.0.0 pyyaml==6.0.5
+          G=$GITHUB_WORKSPACE/.src.git; bash <(git --git-dir="$G" cat-file blob "$GITHUB_SHA:bind-5a99b18/check.sh") "$G" "$GITHUB_SHA" "$FILES" "$PWD/.v"

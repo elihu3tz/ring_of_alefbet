@@ -1,0 +1,31 @@
+# els-hs-join: joins the mos run and its dumps/mos-tpu.ymlc in a gitnote, in the owner's order, on ymlc.pack (hs-join/chain.sh).
+# Owner, 2026-12-30: "חבר אותו בgitnote בהוצאת sha1 ואז sha3 על שניהם", "את הרצת ה־mos", "אם עובר עטוף בzlib בלי דחיסה"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, cwd elihu3tz.ymlc, environment .els). Files are read as git blobs, each checked by its id.
+# Read only: no push, no secrets.
+name: els-hs-join
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["hs-join/**", ".github/workflows/els-hs-join.yml"]
+permissions:
+  contents: read
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd MOS=28a8091832a0eff3bfbb2ca8fe8759ec607d904a
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$MOS" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in chain.sh run.sh mos-tpu/gitnote mos-tpu/record; do blob "$GITHUB_SHA" "hs-join/$f"; done
+          blob "$MOS" dumps/mos-tpu.ymlc
+      - name: the order on the mos run, both branches
+        run: bash "$GITHUB_WORKSPACE/hs-join/run.sh" mos-tpu "$GITHUB_WORKSPACE/.src.git" "$GITHUB_WORKSPACE/out"

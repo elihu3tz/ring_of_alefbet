@@ -1,0 +1,192 @@
+# els-alpoge: the Lean of Levent Alpöge (Anthropic), at the commits pinned in research/lean. Owner, 2026-12-30T22:13:13Z: "הרץ גם את הlean של אפולגה מאנתרופיק"; root and environment as he set: "$els $elihu3tz".
+# rh-compiled: the published Riemann source with its published compiled files (4.94 GB); the axioms are printed from them and Main.lean is compiled again here. The compiled files are not a check of the whole proof.
+# rh-source: the same source with Mathlib's cache only, compiled here for a fixed time; the count of compiled modules is printed.
+# ns-source: the Navier-Stokes package, statement files and then the library for a fixed time; the count is printed.
+# Read only: no push, no secrets.
+name: els-alpoge
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: [".github/workflows/els-alpoge.yml"]
+permissions:
+  contents: read
+env:
+  NS: https://github.com/elihu3tz/ring_of_alefbet
+  RH: 40e56bab026552e089d7afcfeff08d2defb9c005
+  NSC: ad53419de079eb8f95f60313473374624a348546
+  LEAN_ABORT_ON_PANIC: "1"
+defaults:
+  run:
+    shell: bash /home/runner/work/_temp/els.sh {0}
+jobs:
+  rh-compiled:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 240
+    steps:
+      - name: the namespace shell
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"; git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK"; mkdir -p idles-fuses
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          printf '%s\n' '{ printf "cd %q\n" "$PWD"; cat "$1"; } > "$1.els" && exec bash "$RUNNER_TEMP/idles-fuses/ymlc.sh" "$1.els"' > els.sh
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA:research/lean/riemann-hypothesis")" = "$RH"; test "$(git rev-parse "$GITHUB_SHA:research/lean/navier-stokes")" = "$NSC"
+          echo "CHNK|pin|research/lean/riemann-hypothesis=$RH|research/lean/navier-stokes=$NSC|=="
+      - name: room on the runner disk
+        run: |
+          set +e -u
+          df -h / | tail -1; nproc; free -g | head -2
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache /usr/share/swift /usr/local/share/boost /usr/local/julia* /usr/share/miniconda /usr/lib/google-cloud-sdk /usr/lib/jvm /opt/microsoft /opt/google /usr/local/share/powershell /usr/local/share/chromium
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          df -h / | tail -1; df -i / | tail -1
+      - uses: actions/checkout@v4
+        with:
+          repository: homeowmorphism/riemann-hypothesis-original
+          ref: dfb571ff830b527224f1af09b00c7cccfc3b7ab3
+          path: rh
+          persist-credentials: false
+      - name: elan
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/elan"; cd "$RUNNER_TEMP/elan"
+          curl -fsSL --retry 2 -o e.tgz https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  e.tgz" | sha256sum -c -
+          tar xzf e.tgz; ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: the source is the pinned one
+        run: |
+          set -euo pipefail
+          cd rh; git fetch -q --depth=1 origin "$RH"
+          d=$(git diff --name-status "$RH" HEAD -- src lean-toolchain lake-manifest.json); echo "$d"
+          test "$d" = "$(printf 'A\tsrc/Challenge.lean')"
+          echo "CHNK|rh|source==$RH|added=src/Challenge.lean|files=$(git ls-tree -r --name-only "$RH" src | wc -l)|tree=$(git rev-parse "$RH:src")"
+          for f in src/Main.lean src/Statements.lean; do echo "CHNK|rh|$f|md5=$(md5sum < $f | cut -c1-32)|sha256=$(sha256sum < $f | cut -c1-64)"; done
+          echo "CHNK|rh|files with the word sorry, Challenge.lean aside=$( { git grep -lw sorry "$RH" -- src || true; } | wc -l)|sorryAx=$( { git grep -lw sorryAx "$RH" -- src || true; } | wc -l)|axiom lines=$( { git grep -hE '^ *axiom ' "$RH" -- src || true; } | wc -l)"
+      - name: the compiled files
+        run: |
+          set -euo pipefail
+          cd rh; lean --version
+          time lake exe cache get 2>&1 | tr '\r' '\n' | tail -40
+          df -h / | tail -1
+      - name: nothing left to compile
+        run: |
+          set +e -uo pipefail
+          cd rh; time lake build --no-build Main 2>&1 | tail -8; echo "CHNK|rh|lake build --no-build Main|exit=${PIPESTATUS[0]}"
+      - name: the axioms
+        run: |
+          set +e -uo pipefail
+          cd rh; mkdir -p "$RUNNER_TEMP/audit"
+          cat > "$RUNNER_TEMP/audit/Audit.lean" <<'LEAN'
+          import Main
+          example : RiemannHypothesis := riemannHypothesis
+          #print RiemannHypothesis
+          #check @riemannHypothesis
+          #check @LFunction_eq_zero_re
+          #print axioms riemannHypothesis
+          #print axioms riemannZeta_eq_zero_re
+          #print axioms LFunction_ne_zero_of_half_lt_re
+          #print axioms LFunction_eq_zero_re
+          #print axioms LFunction_eq_zero_re_of_isPrimitive
+          LEAN
+          /usr/bin/time -v timeout 90m lake env lean --tstack=400000 "$RUNNER_TEMP/audit/Audit.lean" > "$RUNNER_TEMP/audit/out" 2> "$RUNNER_TEMP/audit/err"; rc=$?
+          cat "$RUNNER_TEMP/audit/out"; grep -E 'Elapsed|Maximum resident|error' "$RUNNER_TEMP/audit/err"
+          echo "CHNK|rh|axioms|exit=$rc|md5=$(md5sum < "$RUNNER_TEMP/audit/out" | cut -c1-32)|sha256=$(sha256sum < "$RUNNER_TEMP/audit/out" | cut -c1-64)"; exit $rc
+      - name: Main.lean compiled here
+        run: |
+          set +e -uo pipefail
+          cd rh; time timeout 60m lake env lean --tstack=400000 src/Main.lean; rc=$?; echo "CHNK|rh|src/Main.lean|compiled here|exit=$rc"
+          sed 's/:= rhOfAll/:= allChi/' src/Main.lean > "$RUNNER_TEMP/audit/Turned.lean"
+          timeout 60m lake env lean --tstack=400000 "$RUNNER_TEMP/audit/Turned.lean" > "$RUNNER_TEMP/audit/t" 2>&1; t=$?; head -5 "$RUNNER_TEMP/audit/t"; echo "CHNK|rh|Main.lean with the wrong proof term|exit=$t"; exit $rc
+  rh-source:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 90
+    steps:
+      - name: the namespace shell
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"; git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK"; mkdir -p idles-fuses
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          printf '%s\n' '{ printf "cd %q\n" "$PWD"; cat "$1"; } > "$1.els" && exec bash "$RUNNER_TEMP/idles-fuses/ymlc.sh" "$1.els"' > els.sh
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA:research/lean/riemann-hypothesis")" = "$RH"; test "$(git rev-parse "$GITHUB_SHA:research/lean/navier-stokes")" = "$NSC"
+          echo "CHNK|pin|research/lean/riemann-hypothesis=$RH|research/lean/navier-stokes=$NSC|=="
+      - uses: actions/checkout@v4
+        with:
+          repository: leanprover-community/riemann-hypothesis
+          ref: 40e56bab026552e089d7afcfeff08d2defb9c005
+          path: rh
+          persist-credentials: false
+      - name: elan
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/elan"; cd "$RUNNER_TEMP/elan"
+          curl -fsSL --retry 2 -o e.tgz https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  e.tgz" | sha256sum -c -
+          tar xzf e.tgz; ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Alpöge's source, compiled here
+        env:
+          LAKE_ARTIFACT_CACHE: "false"
+        run: |
+          set +e -uo pipefail
+          cd rh; lean --version
+          MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4 lake exe mathlib/cache get 2>&1 | tr '\r' '\n' | tail -4
+          time lake build +Statements 2>&1 | grep -vE '^ *(linter|Note)' | tail -30; a=${PIPESTATUS[0]}
+          echo "CHNK|rh-source|+Statements|compiled here|exit=$a"
+          timeout 2700 lake build Main > "$RUNNER_TEMP/b.log" 2>&1; b=$?
+          tail -5 "$RUNNER_TEMP/b.log" | cut -c1-300
+          n=$(find .lake/build/lib -name '*.olean' | wc -l); t=$(git ls-files src | grep -c '\.lean$')
+          echo "CHNK|rh-source|lake build Main|box=2700s|exit=$b|compiled=$n|lean files=$t|error lines=$(grep -c '^error' "$RUNNER_TEMP/b.log")|sorry lines=$(grep -c 'declaration uses' "$RUNNER_TEMP/b.log")"
+          df -h / | tail -1
+          test "$a" = 0 && { test "$b" = 0 || test "$b" = 124; }
+  ns-source:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 90
+    steps:
+      - name: the namespace shell
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"; git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK"; mkdir -p idles-fuses
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do git cat-file blob "$PACK:idles-fuses/$f" > "idles-fuses/$f"; test "$(git hash-object --no-filters "idles-fuses/$f")" = "$(git rev-parse "$PACK:idles-fuses/$f")"; done
+          printf '%s\n' '{ printf "cd %q\n" "$PWD"; cat "$1"; } > "$1.els" && exec bash "$RUNNER_TEMP/idles-fuses/ymlc.sh" "$1.els"' > els.sh
+          git fetch -q --depth=1 --filter=blob:none origin "$GITHUB_SHA"
+          test "$(git rev-parse "$GITHUB_SHA:research/lean/riemann-hypothesis")" = "$RH"; test "$(git rev-parse "$GITHUB_SHA:research/lean/navier-stokes")" = "$NSC"
+          echo "CHNK|pin|research/lean/riemann-hypothesis=$RH|research/lean/navier-stokes=$NSC|=="
+      - uses: actions/checkout@v4
+        with:
+          repository: tristanbuckmaster/navier-stokes
+          ref: ad53419de079eb8f95f60313473374624a348546
+          path: ns
+          persist-credentials: false
+      - name: elan
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/elan"; cd "$RUNNER_TEMP/elan"
+          curl -fsSL --retry 2 -o e.tgz https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "f81c2e48c1588d4612cd2c8851947898a45ac8d72748a07dff3a5694f1cf589b  e.tgz" | sha256sum -c -
+          tar xzf e.tgz; ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Navier-Stokes, compiled here
+        env:
+          LAKE_ARTIFACT_CACHE: "false"
+        run: |
+          set +e -uo pipefail
+          cd ns/lean; lean --version
+          MATHLIB_CACHE_GET_URL=https://cache.mathlib.org/mathlib4 lake exe mathlib/cache get 2>&1 | tr '\r' '\n' | tail -4
+          time lake build Challenge CertificateChallenge CoerciveChallenge ExtendedCertificateChallenge ExtendedCoerciveChallenge FractionalChallenge FractionalCertificateChallenge FractionalCellSystemChallenge CellLayerChallenge 2>&1 | grep -vE '^ *(linter|Note)' | tail -30; a=${PIPESTATUS[0]}
+          echo "CHNK|ns-source|Challenge CertificateChallenge CoerciveChallenge ExtendedCertificateChallenge ExtendedCoerciveChallenge FractionalChallenge FractionalCertificateChallenge FractionalCellSystemChallenge CellLayerChallenge|compiled here|exit=$a"
+          timeout 2700 lake build Solution > "$RUNNER_TEMP/b.log" 2>&1; b=$?
+          tail -5 "$RUNNER_TEMP/b.log" | cut -c1-300
+          n=$(find .lake/build/lib -name '*.olean' | wc -l); t=$(git ls-files . | grep -c '\.lean$')
+          echo "CHNK|ns-source|lake build Solution|box=2700s|exit=$b|compiled=$n|lean files=$t|error lines=$(grep -c '^error' "$RUNNER_TEMP/b.log")|sorry lines=$(grep -c 'declaration uses' "$RUNNER_TEMP/b.log")"
+          df -h / | tail -1
+          test "$a" = 0 && { test "$b" = 0 || test "$b" = 124; }

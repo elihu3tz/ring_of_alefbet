@@ -1,0 +1,39 @@
+# els-shc: every .shc of the namespace run as its own .sh source documents it, each compared with that source, and the crypto100 of his lines (shc/run.sh).
+# Owner, 2026-12-30T23:56:13Z: "הרץ shc"; and 2026-12-30T23:51:33Z, on his CHNK|PAIR lines: "בצע על זה crypto100".
+# The .shc are his own, compiled by his own workflows; nothing here is rebuilt. chunkic.shc runs in debian:stable-slim, as chunkic.yml has it.
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Files are read as git blobs, each checked by its id. Read only: no push, no secrets.
+name: els-shc
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["shc/**", ".github/workflows/els-shc.yml"]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  shc:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", GIT_CONFIG_COUNT: 1, GIT_CONFIG_KEY_0: maintenance.auto, GIT_CONFIG_VALUE_0: "false" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in shc/run.sh shc/crypto100.sh shc/pairs.chnk; do blob "$GITHUB_SHA" "$f"; done
+          for f in chunkic.shc hs/hs.shc envelope-z3/ids.shc plumbing/hour.shc idles-fuses/pyc/arcs.shc; do echo "CHNK|blob|$f|$(git rev-parse "$GITHUB_SHA:$f")|size=$(git cat-file -s "$GITHUB_SHA:$f")"; done
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }   # the .pyc beside arcs.shc are CPython 3.13
+      - run: python3 -m pip install -q numpy jax
+        shell: bash
+      - run: npm install -g --silent typescript@5
+        shell: bash
+      - name: the .shc of the namespace, and crypto100
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash <(git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$GITHUB_SHA:shc/run.sh") "$GITHUB_WORKSPACE/.src.git" "$GITHUB_SHA"

@@ -1,0 +1,67 @@
+
+.WRITING: YMLC
+
+ROOT: $elihu3tz
+
+YMLC:
+
+  role: shell
+
+  architecture: pack
+
+  processor: foldo1
+
+  environment:
+
+    $els: {}
+
+  channels:
+
+    Debian: {}
+
+    Ubuntu: {}
+
+  agents:
+
+    GPT: {}
+
+    Claude: {}
+
+  movement:
+
+    agents: [GPT, Claude]
+
+    channels: [Debian, Ubuntu]
+
+  x:
+
+    entry: {}
+
+    exit: {}
+
+  execution:
+
+    on_shell:
+
+      entry_required: false
+
+    in_environment:
+
+      environment: $els
+
+      entry: x
+
+      exit: x
+
+MCP:
+
+  adapter: clipy
+
+  anchor:
+
+    card:
+
+      host: Windows
+
+.END: YMLC
+

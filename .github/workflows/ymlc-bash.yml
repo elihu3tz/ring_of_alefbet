@@ -1,0 +1,139 @@
+# CHNK|ymlc-bash|root=$elihu3tz|env=$els|lang=CHNK
+# CHNK|owner|2026-12-30 13:11|"חבר ל$els על root $elihu3tz ושפת קוד CHNK במקום claude code"
+# CHNK|from|main 9a977cd ymlc.yml|runs-on els→ubuntu-latest+environment .els|shell ymlc.pack fcf72f7
+name: ymlc-bash
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "@elihu3tz" ]
+    paths: [ ".github/workflows/ymlc-bash.yml" ]
+permissions:
+  contents: read
+jobs:
+  ymlc:
+    runs-on: ubuntu-latest
+    environment: .els
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      ACTIVE_ENV: .els
+      NAMESPACE_URL: "https://github.com/elihu3tz"
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: "bash ../pack/idles-fuses/ymlc.sh {0}"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - name: Verify gate hashes and run frame_handler
+        id: gate
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
+      - name: Install PyYAML
+        id: pip
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
+          python3 -c "import yaml; print(yaml.__version__, yaml.__file__, yaml.safe_load('a: [1, 2]'))"
+      - name: Verify TOML, TTL, MMD, x86 and encode Base85
+        id: spec
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          set +e
+          julia --startup-file=no fet/Node.jl fet
+          status=$?
+          echo "STATUS=$status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: "CHNK|step|exit|other=255-$status|b7|ctl"
+        if: always()
+        shell: bash
+        run: |
+          for p in gate:${{ steps.gate.outcome }} diff_pip:${{ steps.diff_pip.outcome }} pip:${{ steps.pip.outcome }} spec:${{ steps.spec.outcome }}; do
+            n=${p%%:*}; o=${p#*:}; case $o in success) s=0;; skipped) s=;; *) s=1;; esac
+            [ $n = spec ] && [ -n "${{ steps.spec.outputs.status }}" ] && s=${{ steps.spec.outputs.status }}
+            if [ -n "$s" ]; then echo "CHNK|step|$n|$o|exit=$s|other=$((255-s))|b7=$((s&0x7F))|ctl=$(((s>>7)&1))"; else echo "CHNK|step|$n|$o|exit=none"; fi
+          done
+# CHNK|action|ymlc-bash.yml a43e66d|ref fcf72f7|pack 5fd0f6f7…a941|owner 2026-12-31 02:38
+# CHNK|action|environment=$els|not .els|owner 2026-12-31 02:51 "את $els ולא .els נסה שנית"
+  ymlc_els:
+    runs-on: ubuntu-latest
+    environment: $els
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      ACTIVE_ENV: $els
+      NAMESPACE_URL: "https://github.com/elihu3tz"
+    defaults:
+      run:
+        working-directory: elihu3tz.ymlc
+        shell: "bash ../pack/idles-fuses/ymlc.sh {0}"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ github.token }}
+          path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - name: Verify gate hashes and run frame_handler
+        id: gate
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
+      - name: Install PyYAML
+        id: pip
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
+          python3 -c "import yaml; print(yaml.__version__, yaml.__file__, yaml.safe_load('a: [1, 2]'))"
+      - name: Verify TOML, TTL, MMD, x86 and encode Base85
+        id: spec
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          set +e
+          julia --startup-file=no fet/Node.jl fet
+          status=$?
+          echo "STATUS=$status"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: "CHNK|step|exit|other=255-$status|b7|ctl"
+        if: always()
+        shell: bash
+        run: |
+          for p in gate:${{ steps.gate.outcome }} diff_pip:${{ steps.diff_pip.outcome }} pip:${{ steps.pip.outcome }} spec:${{ steps.spec.outcome }}; do
+            n=${p%%:*}; o=${p#*:}; case $o in success) s=0;; skipped) s=;; *) s=1;; esac
+            [ $n = spec ] && [ -n "${{ steps.spec.outputs.status }}" ] && s=${{ steps.spec.outputs.status }}
+            if [ -n "$s" ]; then echo "CHNK|step|$n|$o|exit=$s|other=$((255-s))|b7=$((s&0x7F))|ctl=$(((s>>7)&1))"; else echo "CHNK|step|$n|$o|exit=none"; fi
+          done
+# CHNK|action|branch=@elihu3tz|owner 2026-12-31 02:55 "נסה על ענף $elihu3tz"

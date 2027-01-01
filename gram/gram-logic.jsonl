@@ -1,0 +1,22 @@
+{"kind":"enc","U":"00","F":"10","T":"11","B":"01","bits":"validity|value"}
+{"kind":"gate","name":"NOT","rule":"flip value iff validity=1","T":"F","F":"T","U":"U","B":"B"}
+{"kind":"gate","name":"AND","rule":"meet in the order F < U,B < T","F_any":"F","T_x":"x","x_x":"x","U_B":"F"}
+{"kind":"gate","name":"OR","rule":"NOT(AND(NOT a, NOT b))"}
+{"kind":"gate","name":"NAND","rule":"NOT(AND(a,b))"}
+{"kind":"gate","name":"XOR","rule":"OR(AND(a,NOT b), AND(NOT a,b))"}
+{"kind":"active","ident":2,"live":["NOT","AND","OR","NAND","XOR"]}
+{"kind":"active","ident":4,"live":["NOT","AND","OR","NAND","XOR"]}
+{"kind":"active","ident":8,"live":["NOT","NAND"]}
+{"kind":"active","ident":"other","live":[],"inactive_returns":"U"}
+{"kind":"path","i":"gitignore matches","r":"repo tracks","00":"U","01":"T","10":"F","11":"B"}
+{"kind":"flow","n":0,"if":"grant-01 exists","then":"go","else":"U, stop"}
+{"kind":"flow","n":1,"if":"note on commit","then":"request","else":"U, stop"}
+{"kind":"flow","n":2,"do":"keep = cite(grant) + utc","key":"hash(commit:path)","if":"keep exists","then":"F, stop (no overwrite)"}
+{"kind":"flow","n":3,"do":"task = blob(note + keep)","state":"open"}
+{"kind":"flow","n":6,"do":"unit = gcd(leading spaces)","0":"U","2":"T","other":"F"}
+{"kind":"flow","n":7,"do":"closed/<k3>/task","open":"kept"}
+{"kind":"flow","n":8,"if":"ident=T","then":"bare(bundle) to ש; line to .gitignore, and to .githistory if it exists; a line in either is not written again"}
+{"kind":"flow","n":9,"if":"py and ident=T","then":"pyc (checked hash) to ש"}
+{"kind":"flow","n":10,"if":"py and exit=0","then":"tsc = runner envelope {cmd, exit, commit, path, task, output, utc} as yml"}
+{"kind":"flow","n":11,"if":"py and exit!=0","then":"blob stays, zlib (the loose object)"}
+{"kind":"law","rule":"append only: a ref is created only if absent; nothing deleted, nothing overwritten"}

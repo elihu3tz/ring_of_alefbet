@@ -1,0 +1,35 @@
+# els-ghc-shc: the .ghc archives of the namespace opened and the .shc they hold run, his Main.hs built with the ghc of the runner,
+# and his mod 3 program on the pulses and on the bytes of the .shc (ghc-shc/run.sh).
+# Owner, 2026-12-31T00:12:39Z: "הרץ ghc על shc", with his python program; and 2026-12-31T00:17:47Z, his Main.hs.
+# compare.ghc holds shared.shc, els.shc and ymlc.shc, the three binaries of his manifest, so they are read from the namespace itself.
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets, nothing rebuilt but his own Main.hs.
+name: els-ghc-shc
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["ghc-shc/**", ".github/workflows/els-ghc-shc.yml"]
+permissions:
+  contents: read
+jobs:
+  ghc:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet", GIT_CONFIG_COUNT: 1, GIT_CONFIG_KEY_0: maintenance.auto, GIT_CONFIG_VALUE_0: "false" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in ghc-shc/run.sh ghc-shc/inv.py ghc-shc/Main.hs ghc-shc/pulses.txt; do blob "$GITHUB_SHA" "$f"; done
+          for f in chunkic.ghc els-ghc-pyc/compare.ghc; do echo "CHNK|blob|$f|$(git rev-parse "$GITHUB_SHA:$f")|size=$(git cat-file -s "$GITHUB_SHA:$f")"; done
+          command -v tcsh || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends tcsh > /dev/null; }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }   # chunkic.pyc beside its .shc is CPython 3.13
+      - name: the .ghc of the namespace on their .shc
+        run: bash <(git --git-dir="$GITHUB_WORKSPACE/.src.git" cat-file blob "$GITHUB_SHA:ghc-shc/run.sh") "$GITHUB_WORKSPACE/.src.git" "$GITHUB_SHA"

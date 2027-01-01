@@ -1,0 +1,20 @@
+CHNK|shell|ymlc.pack|sha256=71cb1302eeea4df59d995e01c0e9a9ab98a2bf10f588d130f9d88207e2df09a9|head=c7271e61a5dfcb96a26051d8c7924cafbf41cb6f|root=$elihu3tz|env=.els|cwd=elihu3tz.ymlc
+CHNK|marshal|shared|.els log, ymlc log|8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66 == 8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66
+CHNK|marshal|shared.cghc|tcsh|exit=0|lines=209
+CHNK|marshal|shared|in, C marshal|8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66 == 8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66
+CHNK|marshal|shared.shc|shc|exit=0
+CHNK|marshal|els.cghc|tcsh|exit=0|lines=215
+CHNK|marshal|els|in, C marshal|ee06e56b34a3ee704ca7d94483cd319c4bc0ec974f50f22789b4e5130e09454f == ee06e56b34a3ee704ca7d94483cd319c4bc0ec974f50f22789b4e5130e09454f
+CHNK|marshal|els.shc|shc|exit=0
+CHNK|marshal|ymlc.cghc|tcsh|exit=0|lines=233
+CHNK|marshal|ymlc|in, C marshal|3c3f6ee95880a6629f5d7de2807588261b5bc24c2138d31b96f078f55c7beb62 == 3c3f6ee95880a6629f5d7de2807588261b5bc24c2138d31b96f078f55c7beb62
+CHNK|marshal|ymlc.shc|shc|exit=0
+CHNK|marshal|compare.ghc|shared.shc|exit=0
+CHNK|marshal|shared|in, out of the .ghc|8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66 == 8dbe7f35a30373c9135ac627197bbe9eabfa32e3d9aa64edc8f96517692fdd66
+CHNK|marshal|compare.ghc|els.shc|exit=0
+CHNK|marshal|els|in, out of the .ghc|ee06e56b34a3ee704ca7d94483cd319c4bc0ec974f50f22789b4e5130e09454f == ee06e56b34a3ee704ca7d94483cd319c4bc0ec974f50f22789b4e5130e09454f
+CHNK|marshal|compare.ghc|ymlc.shc|exit=0
+CHNK|marshal|ymlc|in, out of the .ghc|3c3f6ee95880a6629f5d7de2807588261b5bc24c2138d31b96f078f55c7beb62 == 3c3f6ee95880a6629f5d7de2807588261b5bc24c2138d31b96f078f55c7beb62
+CHNK|ghc|compare.ghc|bytes=194560|members=6|md5=4260f536d497c3602ad2a4102fa3bc12|sha1=47030c430e3b58432024b5fffd6b8ead0f97debb|sha256=a6c3487cb242f2b1bd3f248a8f44f736f7f8a5fb7397c0901995ad6346f36162
+CHNK|marshal|ident=8|root=$elihu3tz|env=.els|exit=0
+CHNK|shell|ymlc.pack|exit=0

@@ -1,0 +1,28 @@
+# ============================================================
+# SCH-LEDGER / .githistory
+# LOGIC  : SCH-GITIGNORE.ymlc   XOR works or AND works -> githistory
+# FIELDS : GATE | PAIR(g,r) | MODE | PATH
+# XOR and AND are evaluated only where ident == 2.
+# ============================================================
+
+# AND — matched by a rule and present in the repository: history wins.
+AND|11|POSSIBLE|GITNOTE
+AND|11|POSSIBLE|mos.fet
+AND|11|POSSIBLE|fet.mos
+
+# XOR — matched by a rule and absent: gitignore and githistory in parallel.
+XOR|10|PARALLEL|COMMIT_JSON
+XOR|10|PARALLEL|COMMIT_XML
+XOR|10|PARALLEL|404/mos.fet
+XOR|10|PARALLEL|404/fet.mos
+XOR|10|PARALLEL|reg
+XOR|10|PARALLEL|registers/R1
+XOR|10|PARALLEL|refs/incoming/merge
+XOR|10|PARALLEL|layer/SCH-ISLANDS.src
+XOR|10|PARALLEL|layer-2/SCH-ISLANDS.src_2
+XOR|10|PARALLEL|stack/SCH-ISLANDS.src
+XOR|10|PARALLEL|SCH-ISLANDS.src
+XOR|10|PARALLEL|SCH-ISLANDS.src_2
+
+# NOT — between repositories only. No second repository is connected: U.
+# git history itself: no commit exists yet. evidence: U.

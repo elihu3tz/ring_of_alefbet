@@ -1,0 +1,19 @@
+CHNK|els-alpoge|run=52852203898|commit=1e63e8165a2315f3454e25df1773d3ce7e06d313|the result lines of the run, as logged
+CHNK|pin|research/lean/riemann-hypothesis=40e56bab026552e089d7afcfeff08d2defb9c005|research/lean/navier-stokes=ad53419de079eb8f95f60313473374624a348546|==
+CHNK|rh|source==40e56bab026552e089d7afcfeff08d2defb9c005|added=src/Challenge.lean|files=175187|tree=b41b516b1f7baee4d83ced235ecc71fd43c97695
+CHNK|rh|src/Main.lean|md5=3e957bf6a747eead6f5c2a80e8f661ca|sha256=017645ca448f2fd1f6fd5c4c2cb2c6e96e472725be13f6e180ca6e1574360939
+CHNK|rh|src/Statements.lean|md5=98d1d918d05d19043752989890a20c6f|sha256=79ef7ca776e42abe1f46caee13ea09bd19f1e2d0b1620d8d5d200258f33b47bf
+CHNK|rh|files with the word sorry, Challenge.lean aside=0|sorryAx=0|axiom lines=0
+CHNK|rh|lake build --no-build Main|exit=0
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'riemannZeta_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_ne_zero_of_half_lt_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LFunction_eq_zero_re_of_isPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+CHNK|rh|axioms|exit=0|md5=da5a321377813cda8d7bd227c35fcdf8|sha256=78c5b0c0bcab4e980170663bbd696076009a7ed6bdcb32d830bd9b0a7cc24609
+CHNK|rh|src/Main.lean|compiled here|exit=0
+CHNK|rh|Main.lean with the wrong proof term|exit=1
+CHNK|rh-source|+Statements|compiled here|exit=0
+CHNK|rh-source|lake build Main|box=2700s|exit=124|compiled=881|lean files=174793|error lines=0|sorry lines=0
+CHNK|ns-source|Challenge CertificateChallenge CoerciveChallenge ExtendedCertificateChallenge ExtendedCoerciveChallenge FractionalChallenge FractionalCertificateChallenge FractionalCellSystemChallenge CellLayerChallenge|compiled here|exit=0
+CHNK|ns-source|lake build Solution|box=2700s|exit=124|compiled=854|lean files=2271|error lines=0|sorry lines=0

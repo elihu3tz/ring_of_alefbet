@@ -1,0 +1,27 @@
+CHNK|hs|gitnote|sha1|b79e5486==b79e5486
+CHNK|hs|gitnote|sha3|ecc67376==ecc67376
+CHNK|hs|gitkeep|sha3|9be25ec5==9be25ec5
+CHNK|hs|gitnote|md5|1f7705a9==1f7705a9
+CHNK|hs|gitkeep|md5|c869c4db==c869c4db
+CHNK|hs|gitblob|hs.shc|exit=0
+CHNK|hs|gitblob|md5|ae389cb35a185f5e6b78183abcc51ce6==ae389cb35a185f5e6b78183abcc51ce6
+CHNK|hs|sha256|9a9b3896e1e8309846f9c37f51dbfbb573067909b9a7cec7951b59b31e387eec|==|zlib=6fb68832f8c5a6c6668d6d7147709dc5dc2f10d7|exit=0
+CHNK|hs|gitnote|sha1|b79e5486==b79e5486
+CHNK|hs|gitnote|sha3|ecc67376==ecc67376
+CHNK|hs|gitkeep|sha3|9be25ec5==9be25ec5
+CHNK|hs|gitnote|md5|1f7705a9==1f7705a9
+CHNK|hs|gitkeep|md5|c869c4db==c869c4db
+CHNK|hs|gitblob|hs.shc|exit=0
+CHNK|hs|gitblob|md5|ae389cb35a185f5e6b78183abcc51ce6==ae389cb35a185f5e6b78183abcc51ce6
+CHNK|hs|sha256|9a9b3896e1e8309846f9c37f51dbfbb573067909b9a7cec7951b59b31e387eec|==|zlib=6fb68832f8c5a6c6668d6d7147709dc5dc2f10d7|exit=0
+CHNK|hs|gitnote|sha1|b79e5486==b79e5486
+CHNK|hs|gitnote|sha3|ecc67376==ecc67376
+CHNK|hs|gitkeep|sha3|9be25ec5==9be25ec5
+CHNK|hs|gitnote|md5|1f7705a9==1f7705a9
+CHNK|hs|gitkeep|md5|c869c4db==c869c4db
+CHNK|hs|gitblob|hs.shc|exit=0
+CHNK|hs|gitblob|md5|ae389cb35a185f5e6b78183abcc51ce6==ae389cb35a185f5e6b78183abcc51ce6
+CHNK|hs|sha256|9a9b3896e1e8309846f9c37f51dbfbb573067909b9a7cec7951b59b31e387eec|==|zlib=6fb68832f8c5a6c6668d6d7147709dc5dc2f10d7|exit=0
+CHNK|hs|rounds|3/3 ==|zlib=6fb68832f8c5a6c6668d6d7147709dc5dc2f10d7|exit=0
+CHNK|hs|sha2|e7db042def85cf807d12f11a007ee0dc6b1868707d83c54bc0f8c6db50d55636|state=WAIT|for=one more gitblob
+CHNK|hs|a gitnote with one byte changed|exit=125|expected=125

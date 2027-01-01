@@ -1,0 +1,76 @@
+# dot-hf: after each shot of plumbing hourly, hf-cli reads talk/dot.cells of the public model repo Elihu3tz/ring-of-alefbet,
+# and the new lines of DOT go to talk/dot.cells on handshake/dot, each after a line that says who carried it (clipy-hf/dot_relay.py).
+# Owner, 2026-12-29T13:13:45Z: "השתמשו בhf-cli והיריות"; 13:17:15Z: "אין חלק שלי". So: no token, no secret and no step of the owner.
+# read runs hf-cli and can write nothing; carry can write contents and installs nothing. Nothing is written on Hugging Face.
+# A push with the job's own token starts no workflow, so carry writes the receipts itself, with receipts/receipts.py as it stands on handshake/dot.
+# The clock (wave-console) and plumbing hourly are only observed: this starts when the shot is over. Every step enters through the ymlc.pack shell.
+name: dot-hf
+on:
+  workflow_run:
+    workflows: ["plumbing hourly"]
+    types: [completed]
+    branches: ["@elihu3tz"]
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["clipy-hf/**", ".github/workflows/dot-hf.yml"]
+permissions: {}
+concurrency: { group: dot-hf, cancel-in-progress: false }
+defaults: { run: { shell: "bash pack/idles-fuses/ymlc.sh {0}" } }
+jobs:
+  # CHNK|pair-switch|huggingface|connect|dot-hf|F|owner 2026-12-30T12:23:59Z "לא לחבר את hugging face" "אסור לחבר"|hf=NOT(run)|read, carry need hf=skipped|root=$elihu3tz|env=$els
+  hf:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps: [{ run: "true" }]
+  read:
+    needs: hf
+    if: github.repository == 'elihu3tz/ring_of_alefbet'
+    runs-on: ubuntu-latest
+    environment: { name: .els, deployment: false }
+    timeout-minutes: 10
+    permissions: { contents: read }
+    outputs: { found: "${{ steps.hf.outputs.found }}" }
+    env: { ACTIVE_ENV: .els, T: "${{ github.workspace }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: this, sparse-checkout: clipy-hf, persist-credentials: false }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: hf-cli
+        id: hf
+        run: |
+          set -o pipefail; python3 -m venv "$RUNNER_TEMP/hf"; export PY="$RUNNER_TEMP/hf/bin/python"
+          "$PY" -m pip install -q huggingface_hub==2.8.0 || exit $?
+          bash "$T/this/clipy-hf/read.sh" "$RUNNER_TEMP/dot" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.hf.outputs.found == '1'
+        uses: actions/upload-artifact@v4
+        with: { name: dot-hf, path: "${{ runner.temp }}/dot/out", retention-days: 7 }
+  carry:
+    needs: read
+    if: needs.read.outputs.found == '1'
+    runs-on: ubuntu-latest
+    environment: { name: .els, deployment: false }
+    timeout-minutes: 5
+    permissions: { contents: write }
+    env: { ACTIVE_ENV: .els, T: "${{ github.workspace }}" }
+    steps:
+      - name: talk/ and receipts/ of handshake/dot
+        uses: actions/checkout@v4
+        with: { ref: refs/heads/handshake/dot, path: this, sparse-checkout: "receipts\ntalk" }
+      - name: order/ and clipy-hf/ of @elihu3tz
+        uses: actions/checkout@v4
+        with: { ref: "refs/heads/@elihu3tz", path: gate, sparse-checkout: "order\nclipy-hf", persist-credentials: false }
+      - name: ymlc.pack shell
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: dot-hf, path: dot }
+      - name: carry
+        run: |
+          set -o pipefail
+          python3 -I "$T/gate/clipy-hf/dot_relay.py" "$T/this" "$T/dot/dot.cells" "$(cat "$T/dot/revision")" "$T/this/receipts" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: receipts
+        run: |
+          set -o pipefail
+          python3 -I "$T/this/receipts/receipts.py" "$T/this" "$T/gate/order/gate_line.sh" | tee -a "$GITHUB_STEP_SUMMARY"

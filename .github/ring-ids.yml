@@ -1,0 +1,31 @@
+# ring ids, Windows-1255 bytes: the owner's table, given in ש's chat (ID-001)
+# ring letters only (finals EA ED EF F3 F5 are not ring letters); neighbours are cyclic
+# pipe key (KEY-01) = prev self next as 3 bytes, then the 3-byte unit; 7-bit id = self - 0xE0
+letters:
+  א: {code: E0, prev: FA, next: E1}
+  ב: {code: E1, prev: E0, next: E2}
+  ג: {code: E2, prev: E1, next: E3}
+  ד: {code: E3, prev: E2, next: E4}
+  ה: {code: E4, prev: E3, next: E5}
+  ו: {code: E5, prev: E4, next: E6}
+  ז: {code: E6, prev: E5, next: E7}
+  ח: {code: E7, prev: E6, next: E8}
+  ט: {code: E8, prev: E7, next: E9}
+  י: {code: E9, prev: E8, next: EB}
+  כ: {code: EB, prev: E9, next: EC}
+  ל: {code: EC, prev: EB, next: EE}
+  מ: {code: EE, prev: EC, next: F0}
+  נ: {code: F0, prev: EE, next: F1}
+  ס: {code: F1, prev: F0, next: F2}
+  ע: {code: F2, prev: F1, next: F4}
+  פ: {code: F4, prev: F2, next: F6}
+  צ: {code: F6, prev: F4, next: F7}
+  ק: {code: F7, prev: F6, next: F8}
+  ר: {code: F8, prev: F7, next: F9}
+  ש: {code: F9, prev: F8, next: FA}
+  ת: {code: FA, prev: F9, next: E0}
+rails:  # U: the owner named no neighbours for these; taken from the waves (ת > main > א, א > tmp > tn > n > א)
+  main: {code: FB, prev: FA, next: E0}
+  tmp: {code: FC, prev: E0, next: FE}
+  tn: {code: FE, prev: FC, next: FD}
+  n: {code: FD, prev: FE, next: E0}

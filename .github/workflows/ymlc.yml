@@ -1,0 +1,215 @@
+# ymlc — runs ymlc/spec.ymlc by its own K3 tables and exports spec + run as a YMLC artifact.
+# Read-only: no git writes, no gate activation (EXECUTION: EXPLICIT_ONLY).
+# Root and cwd fixed to the owner's namespace: checkout in elihu3tz.ymlc, every run step works there.
+# Every run step enters through bash -lc (format of ymlc/lc: the whole inner command as one string) into the
+# ymlc.pack shell (idles-fuses/ymlc.sh), env=.els.
+name: ymlc
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["ymlc/**", "ledger/**", "gate/**", ".github/workflows/ymlc.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ymlc:
+    runs-on: ubuntu-latest
+    environment: .els
+    env:
+      ROOT: "@elihu3tz"
+      NAMESPACE: elihu3tz
+      NAMESPACE_URL: github.com/elihu3tz
+    defaults:
+      run:
+        shell: '/bin/bash -lc "bash pack/idles-fuses/ymlc.sh {0}"'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: elihu3tz.ymlc
+      - name: ymlc.pack shell (els/idles-fuses)
+        uses: actions/checkout@v4
+        with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false }
+      - name: root / cwd / namespace
+        id: root
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          echo "CHNK|root|$ROOT"
+          echo "CHNK|cwd|$(pwd -P)"
+          echo "CHNK|namespace|$GITHUB_REPOSITORY_OWNER|$NAMESPACE_URL"
+      - name: "owner command: ghc / shc probe (gate/ghc-probe.sh, as given)"
+        id: ghcprobe
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          echo "CHNK|cwd|before|$(pwd -P)"
+          bash gate/ghc-probe.sh; rc=$?
+          echo "CHNK|ghcprobe|exit=$rc"
+          exit $rc
+      - name: "ymlc/lc: chmod-xor-chown-nand.sh (from pardes dbe10a8)"
+        id: lc_sh
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum ymlc/lc/chmod-xor-chown-nand.sh
+          t0=$(date +%s%N); bash ymlc/lc/chmod-xor-chown-nand.sh; rc=$?; t1=$(date +%s%N)
+          echo "CHNK|lc|chmod-xor-chown-nand.sh|exit=$rc|$(( (t1-t0)/1000000 ))ms"
+          exit $rc
+      - name: "ymlc/lc: ChmodXorChownNand.hs (ghc from ghcup)"
+        id: lc_hs
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          export PATH="/usr/local/.ghcup/bin:$PATH"
+          sha256sum ymlc/lc/ChmodXorChownNand.hs
+          echo "CHNK|ghc|$(command -v ghc)|$(ghc --numeric-version 2>&1)"
+          b="$RUNNER_TEMP/lc-hs"; mkdir -p "$b"
+          ghc -O -outputdir "$b" -o "$b/ChmodXorChownNand" ymlc/lc/ChmodXorChownNand.hs; bc=$?
+          echo "CHNK|lc|ghc -O ChmodXorChownNand.hs|exit=$bc"
+          rc=U
+          if [ $bc -eq 0 ]; then "$b/ChmodXorChownNand"; rc=$?; fi
+          echo "CHNK|lc|ChmodXorChownNand|exit=$rc"
+          [ "$rc" = U ] && exit $bc
+          exit $rc
+      - name: "gate: channel.x (.x entry point)"
+        id: gate
+        if: false  # held: its loop reaches a private repository
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/channel.x
+          bash gate/channel.x
+      - name: "gate 444: frame.asm HANDLER (read-only) + gate444.x"
+        id: gate444
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          sha256sum gate/bad444.spec gate/frame.asm gate/gate444.x gate/frame_handler.py
+          python3 -I gate/frame_handler.py gate/frame.asm
+      - name: "owner diff: uv python -m pip install -q pyyaml"
+        id: diff_pip
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          uv python -m pip install -q pyyaml
+      - id: pip
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 -m pip install -q pyyaml
+      - name: run spec.ymlc
+        id: spec
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          mkdir -p out
+          cp ymlc/spec.ymlc out/spec.ymlc
+          python3 ymlc/run.py ymlc/spec.ymlc out/run.ymlc | tee out/verdict.txt
+      - name: "cnot-circuit.ymlc: CNOT + XOR over spec.ymlc"
+        id: cnot
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          rc=0; python3 ymlc/cnot_circuit.py ymlc/spec.ymlc ymlc/cnot-circuit.ymlc > out/cnot.chnk || rc=$?
+          cat out/cnot.chnk
+          exit $rc
+      - name: "owner diff: R ymlc/ledgerc py ledger out/ledger"
+        id: diff_ledger
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          R ymlc/ledgerc py ledger out/ledger
+      - name: run ledger (ran / failed)
+        id: ledger
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          python3 ymlc/ledger.py ledger out/ledger
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: "4.4"
+      - name: SCH-K3 in the R runtime
+        id: sch_k3
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          Rscript --version && Rscript ymlc/sch_k3.R out/r
+      - name: "gitblob gate/channel.x in the R runtime"
+        id: gitblob
+        continue-on-error: true
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          Rscript gate/gitblob.R
+      - name: "@elihu3tz"
+        id: cachemf
+        env:
+          KEY: ymlc-${{ hashFiles('elihu3tz.ymlc/ymlc/**', 'elihu3tz.ymlc/ledger/**', 'elihu3tz.ymlc/.github/workflows/ymlc.yml') }}
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          echo "key=$KEY" >> "$GITHUB_OUTPUT"
+          {
+            echo ".WRITING: YMLC"
+            echo "cache:"
+            echo "  key: $KEY"
+            echo "  restore-keys: [ymlc-]"
+            echo "  path: [out/]"
+            echo "  root: '$ROOT'"
+            echo "  cwd: $(pwd -P)"
+            echo "  source: {namespace: $GITHUB_REPOSITORY_OWNER, repository: $GITHUB_REPOSITORY, ref: $GITHUB_REF_NAME, sha: $GITHUB_SHA, run: $GITHUB_RUN_ID}"
+            echo "  files:"
+            (cd out && find . -type f ! -name cache.yml -printf '%P\n' | LC_ALL=C sort | while IFS= read -r f; do
+              echo "    - {path: '$f', bytes: $(stat -c %s "$f"), sha256: $(sha256sum "$f" | cut -c1-64)}"; done)
+            echo ".END: YMLC"
+          } > out/cache.yml
+          cat out/cache.yml
+      - name: yml cache
+        uses: actions/cache/save@v4
+        with:
+          key: ${{ steps.cachemf.outputs.key }}
+          path: elihu3tz.ymlc/out/
+      - name: pack as ymlc.pack (git packfile of the run tree)
+        id: pack
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          P="$RUNNER_TEMP/pk"; git init -q "$P"; cp -a out/. "$P"/
+          git -C "$P" add -A
+          git -C "$P" -c user.name=ymlc -c user.email=ymlc@localhost commit -q -m "ymlc ${GITHUB_SHA::7}"
+          git -C "$P" rev-list --objects HEAD | git -C "$P" pack-objects --stdout > ymlc.pack
+          git -C "$P" rev-parse HEAD > ymlc.pack.head
+          ls -l ymlc.pack; cat ymlc.pack.head
+      - name: CHNK
+        if: always()
+        run: |
+          cd "$GITHUB_WORKSPACE/elihu3tz.ymlc"
+          echo "CHNK|step|root|${{ steps.root.outcome }}"
+          echo "CHNK|step|gate|${{ steps.gate.outcome }}"
+          echo "CHNK|step|ghcprobe|${{ steps.ghcprobe.outcome }}"
+          echo "CHNK|step|lc_sh|${{ steps.lc_sh.outcome }}"
+          echo "CHNK|step|lc_hs|${{ steps.lc_hs.outcome }}"
+          echo "CHNK|step|gate444|${{ steps.gate444.outcome }}"
+          echo "CHNK|step|gitblob|${{ steps.gitblob.outcome }}"
+          echo "CHNK|step|diff_pip|${{ steps.diff_pip.outcome }}"
+          echo "CHNK|step|pip|${{ steps.pip.outcome }}"
+          echo "CHNK|step|spec|${{ steps.spec.outcome }}"
+          echo "CHNK|step|cnot|${{ steps.cnot.outcome }}"
+          echo "CHNK|step|diff_ledger|${{ steps.diff_ledger.outcome }}"
+          echo "CHNK|step|ledger|${{ steps.ledger.outcome }}"
+          echo "CHNK|step|sch_k3|${{ steps.sch_k3.outcome }}"
+          echo "CHNK|step|cachemf|${{ steps.cachemf.outcome }}"
+          echo "CHNK|step|pack|${{ steps.pack.outcome }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ymlc
+          include-hidden-files: true
+          path: |
+            elihu3tz.ymlc/out/
+            elihu3tz.ymlc/ymlc.pack
+            elihu3tz.ymlc/ymlc.pack.head

@@ -1,0 +1,22 @@
+#!/bin/tcsh -f
+# root: $elihu3tz
+# frame: C shell printf (marshal). ident: 2 (field). u8: 8 bits
+set frame = "CHNK"
+set frame_u8 = ( 67 72 78 75 )
+set root = '$elihu3tz'
+set ident = 2
+setenv payload 'CHNK|diffs|ident|22=22|24=24\
+CHNK|diffs|I_bits|22=1110111101000101000010|24=001110111101000101000010\
+CHNK|diffs|H_bits|22=0001000010111010111101|24=000001000010111010111101\
+CHNK|diffs|NAND|22=4194303|24=16777215\
+CHNK|diffs|NAND_bits|22=1111111111111111111111|24=111111111111111111111111\
+CHNK|diffs|NAND_ones|22=22/22|24=24/24\
+CHNK|diffs|XOR_ones|22=22/22|24=22/24\
+CHNK|diffs|XOR==NAND|22=True|24=False\
+CHNK|diffs|lap(I) both ways|22=33,33|24=37,37\
+CHNK|diffs|lap(H) both ways|22=33,33|24=37,37\
+CHNK|diffs|places where both wait|22=0|24=2\
+CHNK|diffs|residue(I)|22=274109|24=12857021\
+CHNK|diffs|residue(H)|22=3920194|24=16503106\
+'
+bash -l -c 'printf "%s" "$payload"'

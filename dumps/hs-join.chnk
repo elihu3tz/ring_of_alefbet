@@ -1,0 +1,54 @@
+CHNK|join|ok|sha1|gitnote|3afbaa78==3afbaa78
+CHNK|join|ok|sha1|dumps/mos-tpu.ymlc|1199ec61==1199ec61
+CHNK|join|ok|sha3|gitnote|1ee04c9b==1ee04c9b
+CHNK|join|ok|sha3|dumps/mos-tpu.ymlc|41d19c1d==41d19c1d
+CHNK|join|ok|md5|gitnote|c25c9b34==c25c9b34
+CHNK|join|ok|md5|dumps/mos-tpu.ymlc|331be70e==331be70e
+CHNK|join|ok|gitblob|00e951261f172fadd042d816806e8ee4b00b9811|md5=7b3c1317718bb1ed96cbd7682b8f57d2
+CHNK|join|ok|sha256|all|2072e908==2072e908
+CHNK|join|zlib|level=0|raw=12264|zlib=12275
+CHNK|join|ok|chain.zlib|sha2=a9816cbaa30d0b7fb847747540935da7c30c7f32b22b7271ebbc5675c0be3be0|exit=0
+CHNK|join|case ok|exit=0==0
+CHNK|join|sha3|sha1|gitnote|3afbaa78==3afbaa78
+CHNK|join|sha3|sha1|dumps/mos-tpu.ymlc|1199ec61==1199ec61
+CHNK|join|sha3|sha3|gitnote|ee04c9bb!=1ee04c9b
+CHNK|join|sha3|sha3|dumps/mos-tpu.ymlc|41d19c1d==41d19c1d
+CHNK|join|sha3|sha2|gitnote|8a01bf92==8a01bf92
+CHNK|join|sha3|sha2|dumps/mos-tpu.ymlc|eed5205b==eed5205b
+CHNK|join|sha3|md5|gitnote|c25c9b34==c25c9b34
+CHNK|join|sha3|md5|dumps/mos-tpu.ymlc|331be70e==331be70e
+CHNK|join|sha3|gitblob|d9559fa2f9202af0b54ffd61eaecc00162451823|md5=c277a43300996966e79016cb261b6317
+CHNK|join|sha3|sha256|all|2072e908==2072e908
+CHNK|join|zlib|level=0|raw=12369|zlib=12380
+CHNK|join|sha3|chain.zlib|sha2=2e53d51906abedbcb587aded314b5be8a2faa12d538fca2c3288195019941de3|exit=0
+CHNK|join|case sha3|exit=0==0
+CHNK|join|note|sha1|gitnote|3afbaa78!=b18e9ac6
+CHNK|join|note|sha1|dumps/mos-tpu.ymlc|1199ec61==1199ec61
+CHNK|join|note|sha3|gitnote|1ee04c9b!=e385b784
+CHNK|join|note|sha3|dumps/mos-tpu.ymlc|41d19c1d==41d19c1d
+CHNK|join|note|sha2|gitnote|8a01bf92!=6141144c
+CHNK|join|note|sha2|dumps/mos-tpu.ymlc|eed5205b==eed5205b
+CHNK|join|note|md5|gitnote|c25c9b34!=4d54b862
+CHNK|join|note|md5|dumps/mos-tpu.ymlc|331be70e==331be70e
+CHNK|join|note|gitblob|2b304e953dac8bd261d64dea1bb6588865626c31|md5=de42d10abc735379934a169289607f5c
+CHNK|join|note|sha256|all|2072e908!=e85c83f0
+CHNK|join|note|sha2|e85c83f067454182dff66c9a9cc1cccab1a64d91b430bdb9256d2d4b661a8eb7|one more gitblob
+CHNK|join|note|gitblob 2|3afbaa78d479d777f327ac4185be195c61c12f98|md5=c25c9b34f152b3cff431f433535d1aa6
+CHNK|join|note|sha256|all|2072e908==2072e908
+CHNK|join|zlib|level=0|raw=12516|zlib=12527
+CHNK|join|note|chain.zlib|sha2=7aa528dca349fec5de545bb4bcb605e6b542cdad01a8a1da85f9685dae69bdd3|exit=0
+CHNK|join|case note|exit=0==0
+CHNK|join|gone|sha1|gitnote|3afbaa78!=b18e9ac6
+CHNK|join|gone|sha1|dumps/mos-tpu.ymlc|1199ec61==1199ec61
+CHNK|join|gone|sha3|gitnote|1ee04c9b!=e385b784
+CHNK|join|gone|sha3|dumps/mos-tpu.ymlc|41d19c1d==41d19c1d
+CHNK|join|gone|sha2|gitnote|8a01bf92!=6141144c
+CHNK|join|gone|sha2|dumps/mos-tpu.ymlc|eed5205b==eed5205b
+CHNK|join|gone|md5|gitnote|c25c9b34!=4d54b862
+CHNK|join|gone|md5|dumps/mos-tpu.ymlc|331be70e==331be70e
+CHNK|join|gone|gitblob|d51ecbad7f4804349091040da6ee8c3128f96ff5|md5=8fea45b343e0b314c586c7b10cb4e14f
+CHNK|join|gone|sha256|all|2072e908!=e85c83f0
+CHNK|join|gone|sha2|e85c83f067454182dff66c9a9cc1cccab1a64d91b430bdb9256d2d4b661a8eb7|one more gitblob
+CHNK|join|gone|gitblob 2|3afbaa78d479d777f327ac4185be195c61c12f98|not in the store|exit=125
+CHNK|join|case gone|exit=125==125
+CHNK|join|mos-tpu|exit=0

@@ -1,0 +1,7 @@
+# pair_states.chnk: the states (g,r) of the gitignore/githistory pair that really occurred. g = a rule matches, r = present in the repository.
+# Read 2026-12-28: every ymlc.yml run of ring_of_alefbet that printed ymlc/ledger.py (38 jobs, runs 50095397615..52388068486),
+# and the ledger/ pair on 34 public branch tips. env: jobs with "environment: .els" / jobs without one. exit: of the ledger step.
+CHNK|state|00|seen=190|jobs=38|els=35|other=155|exit=0|declared=NAND
+CHNK|state|01|seen=152|jobs=38|els=28|other=124|exit=0|declared=NAND
+CHNK|state|10|seen=567|jobs=38|els=105|other=462|exit=0|declared=XOR 456, AND 111
+CHNK|state|11|seen=0|jobs=38|els=0|other=0|exit=-|declared=AND, 3 paths in each of 37 jobs, every one read as 10

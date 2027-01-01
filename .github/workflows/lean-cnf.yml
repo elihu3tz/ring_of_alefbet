@@ -1,0 +1,62 @@
+# lean-cnf: files/chnk_branch.cnf of agents/bus, as it stands at c57772d, checked in Lean 3.51.1 and 4.33.1 (the engines of els-lean.yml).
+# Owner, 2026-12-30: "לפתור את ה־CNF" / "פתור בlean" / "לדחוף את הוכחת ה־CNF".
+# lean-cnf/Certificate.lean (Lean 4): sat, and unique: every satisfying assignment is the model. lean-cnf/lanes.py: the sat lanes, forward and reverse.
+# Shell: idles-fuses/ymlc.sh. Read only: no push, no secrets.
+name: lean-cnf
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["lean-cnf/**", ".github/workflows/lean-cnf.yml"]
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: ["3", "4"]
+    env:
+      NS: https://github.com/elihu3tz/ring_of_alefbet
+      FILES: c57772d1a72628cd836934e5a526f97858f9c2e0
+      ENGINE: ${{ matrix.engine }}
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$FILES"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in Certificate.lean lanes.py model.bits; do blob "$GITHUB_SHA" "lean-cnf/$f"; done
+          blob "$FILES" files/chnk_branch.cnf; cp files/chnk_branch.cnf lean-cnf/
+          mkdir -p "$RUNNER_TEMP/lean"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fsSL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean"
+          else
+            curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean"
+          fi
+      - name: Lean on chnk_branch.cnf
+        run: |
+          cd "$GITHUB_WORKSPACE/lean-cnf"; L=$(ls "$RUNNER_TEMP"/lean/*/bin/lean); rc=0; P=$PWD
+          say() { echo "CHNK|lean-cnf|$1"; }
+          say "$("$L" --version)"
+          h=$(sha256sum < chnk_branch.cnf | cut -c1-64); w=58d059e5162afe4756321e8d9a3555e7bebd129b66ffb1252bb0c8098fa1522e
+          [ "$h" = "$w" ] || { say "chnk_branch.cnf|$h|!=|$w|exit=125"; exit 125; }
+          say "chnk_branch.cnf|sha256=$h|=="
+          m=$(python3 -c 'b=open("model.bits").read().strip(); print(end=" ".join(str(i if x=="1" else -i) for i,x in enumerate(b,1)))' | sha256sum | cut -c1-16)
+          if [ "$m" = eecb4b8c193c1443 ]; then say "model_sha256=$m|=="; else say "model_sha256=$m|!="; rc=125; fi
+          for d in forward reverse; do
+            python3 lanes.py "$ENGINE" $d chnk_branch.cnf model.bits $d.lean
+            e=0; "$L" "$P/$d.lean" || e=$?; say "sat ($ENGINE, $d)|records=16|exit=$e"; [ $e = 0 ] || rc=125
+          done
+          python3 lanes.py "$ENGINE" forward chnk_branch.cnf model.bits turned.lean 30
+          e=0; "$L" "$P/turned.lean" > turned.log 2>&1 || e=$?; say "one bit turned|exit=$e|refused=$(grep -ci 'type mismatch' turned.log || true)"; [ $e != 0 ] && grep -qi 'type mismatch' turned.log || rc=125
+          if [ "$ENGINE" = 4 ]; then
+            e=0; "$L" "$P/Certificate.lean" > cert.log 2>&1 || e=$?; cat cert.log; say "Certificate.lean|sat, unique|sorry=$(grep -ci sorry cert.log || true)|exit=$e"; [ $e = 0 ] && ! grep -qi sorry cert.log || rc=125
+          fi
+          say "engine=$ENGINE|exit=$rc"; exit $rc

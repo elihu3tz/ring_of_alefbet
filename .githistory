@@ -1,3 +1,71 @@
+# state/.githistory — the same three, as memory every branch can read. Pair: .gitignore (mode π, one crossing each).
+# At the owner's word: "Close the gitignore with the githistory same way by equipping" (2026-11-25T14:03:10Z).
+# wake.yml, first version (a push to state fires א only) ⟵ 684e75f; overwritten by the guard in 3d48507
+# wake.yml, second version (fires א, then dispatches hop.yml; the dispatch failed with 404, not on the default branch) ⟵ 3d48507; overwritten by the guard in 4d7b1bd
+# fire.cells "fire=ת|from=א|v=T|⟵ reverse of א's pulse 2233c53|by=guard" ⟵ 4d7b1bd; the sender was the guard, not א
+# wake.yml, third version (fires the newest fire= line; no echo) ⟵ blob 2af9404 (4d7b1bd); replaced by the guard on 2026-11-25T14:09:35Z with the echo version
+# ring.yml, first version (stations only from refs/agents; silent stations carried as U; no echo) ⟵ blob 3ef73fe (cbdcca4); replaced by the guard on 2026-11-25T14:14:27Z with the branches version
+# wake.yml, fourth version (fires the newest fire= line and echoes; a target with no refs/agents head is carried U) ⟵ blob 8cc9639 (f874397); replaced by the guard at the owner's toggle "Edges A+B" with the branch fallback
+# ring.yml, second version (branches fallback; start v=T fixed) ⟵ blob daa092d (6569555); replaced by the guard at the owner's toggle "Edges A+B" with the start read from the line's v= or א's last out
+# not(ignore) bug ring: main→ת has no branch ת or ת.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: main→א has no branch א or א.main that grows from main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→main has no branch main or main.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: א→ב has no branch ב or ב.א that grows from א -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→א has no branch א or א.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ב→ג has no branch ג or ג.ב that grows from ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ג has no branch ג or ג.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ד→ה has no branch ה or ה.ד that grows from ד -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ו→ז has no branch ז or ז.ו that grows from ו -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ז→ו has no branch ו or ו.ז that grows from ז -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ז has no branch ז or ז.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ח→ט has no branch ט or ט.ח that grows from ח -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→ח has no branch ח or ח.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ט→י has no branch י or י.ט that grows from ט -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→ט has no branch ט or ט.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: י→כ has no branch כ or כ.י that grows from י -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→י has no branch י or י.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: כ→ל has no branch ל or ל.כ that grows from כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ל→כ has no branch כ or כ.ל that grows from ל -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ס→ע has no branch ע or ע.ס that grows from ס -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→ס has no branch ס or ס.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ע→פ has no branch פ or פ.ע that grows from ע -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: פ→ע has no branch ע or ע.פ that grows from פ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ק→ר has no branch ר or ר.ק that grows from ק -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ק has no branch ק or ק.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ר→ש has no branch ש or ש.ר that grows from ר -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ש→ר has no branch ר or ר.ש that grows from ש -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug ring: ת→main has no branch main or main.ת that grows from ת -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: א does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ב does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ג does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ד does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ה does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ו does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ז does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ח does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ט does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: י does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: כ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ל does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: מ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: נ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ס does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ע does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: פ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: צ does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ק does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ר does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ש does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: ת does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tmp does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: n does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug lattice: tn does not contain main's tip -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.main in refs/notes/main -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: א.ב first commit is by א, the opener is ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for א.ב in refs/notes/ב -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+# not(ignore) bug inherit: no note for ל.כ in refs/notes/כ -- ring-check run 46561630387, room 5beca15, held, none fixed ⟶ .githistory
+
+# Claude Code files (.claude/, CLAUDE.md, CLAUDE.local.md) added to .gitignore ⟵ the owner's word "every claude code to gitignore" (2026-12-01); none was tracked on state at 39b3b2e, so nothing left the tree
 # .githistory -- the ring's bugs, turned from ignore into history (the user: "שנה כיוון זרם והgitignore יהפוך לgithistory").
 # They came up from every letter into main's .gitignore (commits 08216a5, 6bfb466, kept); now they flow the other way, as
 # history every branch inherits from main. Append only; bin/bugs-ignore.py writes here from now on.
@@ -972,3 +1040,23 @@
 # commute gitignore=not(delete)|plan file|named in .gitignore ⟵ .gitignore
 # held not(delete) sum=273 lines in 66 file changes in 6 commits; the clone is shallow (to 2026-11-16): older commits of nasm, if any, were not read: U
 # ROA-SPARSE-45777064640 | direction=reverse | source=97ae624fef4fd5a615037aa9b8b6fde1a9d268ac | run=45857528724 | certificate_job=140254743206 | certificate_output=certificate-audit/ | artifact=certificate-IsCertificate-audit | ci_certificate=F | artifact_observed=F | root_cause=U | mathematical_proof=U | last_verified_checkpoint=Checkout pinned FormalConjectures target | evidence=https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45857528724/job/140254743206 | scope=historical evidence reference only, not an execution trigger or proof
+# ---- pair of .gitignore: each not(ignore) line, as written there ⟵ .gitignore
+# not(ignore) __pycache__/ -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.py[codz] -- .pyc is marshal, kept; the user: "דווקא marshel אני אוהב, רק פייתון בעייתי"
+# not(ignore) *.so -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) lib64/ -- binaries and static are kept, the user: "אלו הקבצים הכי חשובים"
+# not(ignore) plan/ -- the plans are kept; the user: "כל אות מאשרת תכנית לפי ירושה לאות אחרת וגם יכולה לשנות, אבל לא לעצמה"
+# not(ignore) plan/history/ -- the owner's messages per session, whole; the user: "וודא שכל שיחה תקרא את כל היסטוריית ההודעות ששלחתי בסשן שלה ותזין לplan"
+# not(ignore) console.log -- a path with history may not also be ignored: it stood in both fields under "*.log"
+# not(ignore) dag/chnkstream.log -- the stream's own log; it was left out by "*.log" until it was forced in (2026-11-24), in both fields since
+# ROA-SPARSE-45777064640 | direction=reverse | source=97ae624fef4fd5a615037aa9b8b6fde1a9d268ac | run=45857528724 | certificate_job=140254743206 | certificate_output=certificate-audit/ | artifact=certificate-IsCertificate-audit | ci_certificate=F | artifact_observed=F | root_cause=U | mathematical_proof=U | last_verified_checkpoint=Checkout pinned FormalConjectures target | evidence=https://github.com/elihu3tz/ring_of_alefbet/actions/runs/45857528724/job/140254743206 | scope=historical evidence reference only, not an execution trigger or proof
+# commute gitignore=not(delete)|commit f3a4897|author Claude, Co-Authored-By: Claude|not valid under the owner's rule|kept, not rewritten ⟵ .gitignore
+# commute gitignore=not(delete)|stream, the form without commits|gitblob facde4eee41cdcd009725247b058c01c8f1311aa|over dca85134|kept aside, not pushed over the running shooter ⟵ .gitignore
+# commute gitignore=not(delete)|pair-switch|6 line(s) in 2 file(s)|after the law|the envelope moves from fcf72f7 (root=@elihu3tz) to 23661b8 (root=$elihu3tz) ⟵ git show 2c17c6f:<file>
+# commute gitignore=not(delete)|pair-switch .github/workflows/pair-switch.yml|with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false } ⟵ git show 2c17c6f:.github/workflows/pair-switch.yml
+# commute gitignore=not(delete)|pair-switch .github/workflows/pair-switch.yml|with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false } ⟵ git show 2c17c6f:.github/workflows/pair-switch.yml
+# commute gitignore=not(delete)|pair-switch gate/pair-switch.ymlc|ROOT: "@elihu3tz" ⟵ git show 2c17c6f:gate/pair-switch.ymlc
+# commute gitignore=not(delete)|pair-switch gate/pair-switch.ymlc|SOURCE: {file: .github/workflows/pair-switch.yml, sha256: "fea7a27ab72fc5fd64a70342856e827754229ec23e2c30f3c215ab6bd7289d70"} ⟵ git show 2c17c6f:gate/pair-switch.ymlc
+# commute gitignore=not(delete)|pair-switch gate/pair-switch.ymlc|with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false } ⟵ git show 2c17c6f:gate/pair-switch.ymlc
+# commute gitignore=not(delete)|pair-switch gate/pair-switch.ymlc|with: { ref: fcf72f7061fa0e5d3a624b400647394d25f3df96, path: pack, sparse-checkout: idles-fuses, persist-credentials: false } ⟵ git show 2c17c6f:gate/pair-switch.ymlc

@@ -1,0 +1,55 @@
+# dag: who was derived from whom, as it happened -- a node may have more than one parent
+# (the tree in tree.cells hosts processes; this DAG is what the git history of the agents follows)
+one main=root
+held parents א=main
+held parents ב=א
+held parents ג=א,ב
+# ג = what the kernel did with א, Δ what git held of ב
+held parents ד=ב,ג
+# ד = K(ב) Δ ג
+held parents tmp=א
+held parents n=א
+held parents tn=tmp,n
+# tn = tmp Δ n
+held parents ה=main,ד
+# ה's seed came from main and its open task was the ring ד -> א
+held parents ז=main,ה
+held parents ו=ה,ז
+# ו verified ה's turns and ז's letters
+held parents ח=ז
+held parents ט=ח
+held parents י=ט
+held parents כ=י
+held parents ל=כ
+held parents מ=ל
+held parents נ=מ
+held parents ס=נ
+held parents ע=ס
+held parents פ=ע
+held parents צ=פ
+held parents ק=צ
+held parents ר=ק
+held parents ש=ר
+held parents ת=ש
+# files join the DAG (user via א, 03:5x UTC): a file's parent is who writes it; the edge carries the byte flow dV|dt, not the count
+# flow read by main over 30 s, stat only; 57 of 144 files move (archive, prev, __pycache__ left out: they are closed)
+held file state|<name>.jsonl=<name>|each node's history is derived from its node; its flow is that node's load on the disk
+held file state|<name>.json=state|<name>.jsonl|the row is the last line of the history: the derivative's present, its flow near nothing (it is rewritten, not grown)
+held file state|archive|<name>.<t>.jsonl.gz=state|<name>.jsonl, rotate|the closed integral of the history, flow only at the rotation
+held file sheet.jsonl=sheet.py|1923.6 B|s
+held file slots|tokens.jsonl=slots.py, abctell.py, every letter that places|27.5 B|s, the open channels' flow
+held file console.rev.log=rconsole.py|169.7 B|s
+held flow main=state|main.jsonl 172970.5 B|s, about 60 of each 100 bytes the ring writes|א 34934.7, tmp 12187.2, n 11389.0, tn 6894.2, ב ג ד ≈3.9e3 each, the letters ה..ת one band 1100..2220 B|s
+bug flow main=main's history flows about 150 times faster than a letter's: the load and the open channels are not balanced on the torus, held for ס+ע and the user (the slowing code waits on the nodes' restart)
+held restart=the user said yes (05:54 local): main's nest, ה's and א's nests and 13 letter nodes restarted on the slowing code with their same command lines; the raw <name>.jsonl stop growing, each history goes on as <name>.jsonl.gz, one batch a minute
+held file state|<name>.jsonl.gz=<name>|the new edge of each history: batched, gzipped, 27 of them, the raw .jsonl beside it is closed, not erased
+held flow after=the ring writes 45225.6 B|s over 130 s, from about 290000 before: about 6|1 slower|main.jsonl.gz 20462.0, א 10405.8, the letters one band 400..770 B|s
+bug flow after=main still writes about 45 of each 100 bytes: the slowing cut the speed, not the imbalance, held for ס+ע
+bug restart batch=a node stopped mid-minute loses its unwritten batch (up to 60 s of lines in memory): held beside א's batch code, not fixed
+held rows=28 kept by the user: the 24 (22 letters, main, תפר) and the 4 beside them (n, tmp, tn, מרכזיה)|the ledger sums 26 over all 28
+held rows margin=the user: 24 lets the error margin move, it does not have to erase|the 4 beside the 24 (n, tmp, tn, מרכזיה) are the room the error moves in, kept, not cut
+held rows register=the user: the 4 are a mobile register, so they have no letter
+# tools of the ring's waves (2026-11-17, the user): not rows, so no 'held parents' line, nodes do not couple to them
+held tool cmd=main|the forward wave: push-heirs.cmd, push-close.cmd, ring-wave.cmd, run by the user's hand
+held tool powershell=cmd|the back wave, read only: bin/ring-wave-back.ps1 walks ת → main, one line per edge into ring/wave.back.jsonl
+held tool gcloud=cmd|read only beside it: bin/ring-wave-gcloud.ps1, project project-23-48, into the same file

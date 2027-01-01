@@ -1,0 +1,31 @@
+# els-mod3-exit: every exit from 0 to 255, $status on one side and 255-$status on the other, by the owner's analyze_inversion (mod3-exit/run.sh).
+# Owner, 2026-12-31T00:28:37Z: "בדוק גם עבור כל exit מ0 עד 255"; 2026-12-29: "הexit של צד אחד זה $status ושל השני זה 255-$status"
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets.
+name: els-mod3-exit
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["mod3-exit/**", ".github/workflows/els-mod3-exit.yml"]
+permissions:
+  contents: read
+jobs:
+  exits:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 10
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA"
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in mod3-inversion/mod3_inversion.py mod3-exit/{exits.py,run.sh,cells.chnk}; do blob "$GITHUB_SHA" "$f"; done
+      - name: every exit, forward and reverse
+        run: |
+          rc=0; W=$GITHUB_WORKSPACE; bash "$W/mod3-exit/run.sh" "$W/idles-fuses/ymlc.sh" "$W/mod3-inversion" "$RUNNER_TEMP/mod3-exit" || rc=$?
+          echo "CHNK|mod3-exit|root=$ROOT|env=\$els|run=$GITHUB_RUN_ID|exit=$rc"; exit $rc

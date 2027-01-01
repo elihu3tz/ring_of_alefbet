@@ -1,0 +1,40 @@
+# Owner, 2026-12-30T14:05:06Z: "הוצא עוד 12 קבצי not על המקוריים וחבר כchain"
+# Owner, 2026-12-30T14:12:18Z: "ל$elihu3tz כCNOT בקוד CHNK"
+# CNOT(control,target): (a,b)→(a,b XOR a)   ymlc/cnot-circuit.ymlc DEFINED.CNOT, from ring-of-ma DELTA/MA-CTX-REG-004.reg
+# CHNK|agent|scope|kind|key|tri|value       handshake/chnk-handshake.mlc, law: chnk_accum.sh; base 85: order/pack.py
+# Agent reading: control FF on the mos u8[], control T on a record, the form of the links. Order: next in ring/channels.cells, the six alone.
+CHNK|cnot|צ|label|root|U|$elihu3tz
+CHNK|cnot|צ|label|env|U|$els
+CHNK|cnot|צ|label|ident|U|8
+CHNK|cnot|צ|label|base|U|85
+CHNK|cnot|צ|control|mos.a|U|FF
+CHNK|cnot|צ|target|mos.b|U|צ/RadixMount_Node.fet.i.mos.zlib.b85 md5=8f8861f5ff1fd317219accd915efaf53 sha2=b7f28b2f6140483eb4173c679cdd4ca47b700528e47cac9895dff4f1bfce78bc
+CHNK|cnot|צ|result|mos.b^a|U|צ/RadixMount_Node.fet.i.mos.cnot.zlib.b85 md5=1868f78f29d92547c129f3f86c85bdf9 sha2=78c0aa68d179a18db6533348396313eeea1acbaa1821cd236c76290d43fe8167
+CHNK|cnot|צ|file|mos.b^a|U|sha256=9a992aa3742606aa8c41482448130a03ab86dfadfd693db656643b1eb43a6fbf
+CHNK|cnot|צ|control|record.a|T|T
+CHNK|mos-fet|fuse|identity|צ/RadixMount_Node.fet.i.mos.zlib.b85|T|0bfc22a2981c585aaa500c400f3684e3c1ed2900
+CHNK|mos-fet|CNOT(fuse)|identity|צ/RadixMount_Node.fet.i.mos.zlib.b85|F|0bfc22a2981c585aaa500c400f3684e3c1ed2900
+CHNK|mos-fet|fuse|identity|צ/RadixMount_Node.ymlc|T|0870caedf116465c15600007cbb8bb0ef881a6b8
+CHNK|mos-fet|CNOT(fuse)|identity|צ/RadixMount_Node.ymlc|F|0870caedf116465c15600007cbb8bb0ef881a6b8
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:01|U|.WRITING: YMLC
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:02|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:03|U|ARCH: UINT8
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:04|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:05|U|ROOT: $elihu3tz
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:06|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:07|U|ENV: $els
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:08|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:09|U|# Owner, 2026-12-30T13:53:46Z: "בצע על ident=8 וbase85 שורש $elihu3tz סביבת $els"
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:10|U|# Form: gate/pair-switch.ymlc (IDENT, SOURCE, .END); base 85: order/pack.py (zlib level 0, RFC 1924).
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:11|U|IDENT:
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:12|U|  domain: "positive integer"
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:13|U|  value: 8
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:14|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:15|U|SOURCE: {file: צ/RadixMount_Node.fet.i.mos.zlib.b85, sha256: "5041c43af1c7910020ad9d4773d02090174c70c7303b946733ed111e67356667"}
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:16|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:17|U|MOS: {blob: aa51f61d8a4153c2312c1437a1eb42ee7b20eb52, md5: "8f8861f5ff1fd317219accd915efaf53", sha2: "b7f28b2f6140483eb4173c679cdd4ca47b700528e47cac9895dff4f1bfce78bc"}
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:18|U|
+CHNK|cnot|צ|snippet|RadixMount_Node.ymlc:19|U|.END: YMLC
+CHNK|chain|צ|prev|י/RadixMount_Node.cnot.chnk|U|sha256=a2f11f6e7035a5c4962bcbd45525a4e29bc602d07c6f9526109d0b821164cc2d of the lines above CHNK chain
+CHNK|chain|צ|here|צ/RadixMount_Node.fet.i.mos.cnot.zlib.b85|U|צ/RadixMount_Node.cnot.chnk
+CHNK|chain|צ|next|ק/RadixMount_Node.cnot.chnk|U|closes

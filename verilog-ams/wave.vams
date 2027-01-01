@@ -1,0 +1,160 @@
+// wave.vams: the logistic wave, its shots and its control bit as one circuit, continuous and discrete together. Owner, 2026-12-29 03:00Z: "לבנות Verilog-AMS".
+// Taken from the namespace elihu3tz/ring_of_alefbet, as it stands there:
+//   node-adapter/clk/kernel8_clock.vams      the electrical VA, VB, CLK; "KVL: VA+VB=VDD"; the swap of VA and VB; TICK, DUTY and the line of V(CLK); @(timer(0, TICK))
+//   node-adapter/clk/ATOM_CLOCK_MEASURED.H8  "FIXED 1/6 2/3 1/3 PI"; the Verilog clock h8_atom_clock: one append a tick, ref_period = 1.0
+//   sch-k3-cnot-exit.vams                    transition(level, 0, TR) on every output that comes from a bit
+//   stream/stream.py                         the rows of the console.log and the count: 8 cycles, values 1..7 and then 0
+// His words for the numbers: "e^i*pi*C=i*pi*C=log(i*pi*C) / שC נע בין 0 ל1 והוא גם ייצוג של שכבת הגבול אבל לא רק, כי תמיד יש שגיאה"; "שים לב ש1 זה אנפליטודה" (VDD = 1);
+//   "תשתמש ביחסים 1/6 2/3 1/3 במקום 24/25"; "זה גם יכול להיות יריה/אין יריה ואז זה מחזורי 2pi"; "אפשר שיריה 8 תהיה ביט בקרה ומתואמת עם utc".
+// Our reading (co-authored): one cycle of 2*pi is 6 s; the part $abstime carries is simulated, so UTC gives the start alone, T0, a second that divides by 48.
+// Two modules: wave_ams is the circuit, continuous, with the crossings between the two sides; wave_shots is the discrete side and writes the console.log.
+// A simulator of digital Verilog alone reads wave_shots with +define+WAVE_DISCRETE.
+`timescale 1s/1us
+
+`ifndef WAVE_DISCRETE
+`include "constants.vams"
+`include "disciplines.vams"
+module wave_ams #(
+    parameter real    VDD   = 1.0,          // the amplitude
+    parameter real    CYCLE = 6.0,          // seconds in 2*pi
+    parameter real    TICK  = CYCLE/6,      // six equal steps, the smallest number that holds 1/6, 1/3 and 2/3
+    parameter real    DUTY  = 0.5,
+    parameter real    TR    = 1u,
+    parameter integer T0    = 0,
+    parameter integer ELS   = 0
+)(
+    output electrical VA, output electrical VB, output electrical CLK, output electrical TURN,
+    output electrical RE, output electrical IM, output electrical ERR,
+    output electrical SHOT, output electrical CTL
+);
+    real theta, c;
+    reg  clk, turn;
+    wire shot, ctl;
+    wave_shots #(.T0(T0), .ELS(ELS)) shots(.clk(clk), .turn(turn), .shot(shot), .ctl(ctl));
+
+    // continuous
+    analog begin
+        @(timer(0, TICK)) ;                                                             // a solution exactly on every step
+        theta = `M_TWO_PI*$abstime/CYCLE;
+        c     = 1.0/(1.0 + pow(40000.0*ln(2.0), cos(theta)));
+        V(VA)   <+ VDD*c;                                                               // C(theta)
+        V(VB)   <+ VDD - V(VA);                                                         // KVL: VA+VB=VDD, and VB is C(theta+pi)
+        V(CLK)  <+ (($abstime/TICK) - floor($abstime/TICK)) < DUTY ? VDD : 0.0;
+        V(TURN) <+ sin(theta) < 0.0 ? VDD : 0.0;                                        // the swap: up at theta=pi, where the sign turns
+        V(RE)   <+ `M_PI*c*(cos(`M_PI_2 - `M_PI*c)*cos(`M_PI*c) - sin(`M_PI_2 - `M_PI*c)*sin(`M_PI*c));  // A*e^(i*pi*C), A=pi*C*e^(i*(pi/2-pi*C)): real part
+        V(IM)   <+ `M_PI*c*(sin(`M_PI_2 - `M_PI*c)*cos(`M_PI*c) + cos(`M_PI_2 - `M_PI*c)*sin(`M_PI*c));  // its imaginary part, == pi*C
+        V(ERR)  <+ `M_PI_2 - `M_PI*c;                                                   // the error with A=pi*C: i*(pi/2-pi*C)
+        V(SHOT) <+ transition(VDD*shot, 0, TR);
+        V(CTL)  <+ transition(VDD*ctl, 0, TR);
+    end
+
+    // continuous to discrete
+    initial begin clk = 1'b1; turn = 1'b0; end
+    always @(cross(V(CLK) - VDD/2.0, +1))  clk  = 1'b1;
+    always @(cross(V(CLK) - VDD/2.0, -1))  clk  = 1'b0;
+    always @(cross(V(TURN) - VDD/2.0, +1)) turn = 1'b1;
+    always @(cross(V(TURN) - VDD/2.0, -1)) turn = 1'b0;
+endmodule
+`endif
+
+// discrete: a shot is 1, no shot is 0
+module wave_shots #(
+    parameter integer T0  = 0,
+    parameter integer ELS = 0               // where the process ran: 1 in .els, 0 in a container
+)(
+    input  wire clk,                        // one rise a step; the level at the start is the boundary before the first step
+    input  wire turn,                       // one rise a cycle, at theta=pi
+    output reg  shot,                       // a pulse, up on its step and down at half of it, so two shots in a row are two pulses
+    output reg  ctl
+);
+    localparam real PI = 3.14159265358979323846, B = 40000.0*$ln(2.0), TOL = 1.0e-5;
+    integer fd[0:1];                        // 0: console.log, with the stash. 1: console.live.log, the open line, without it
+    integer sec, n, k, v, f, i, turns, acc, seen, N;
+    integer hist[0:7];
+    reg     armed, run, ok1, ok2, ok3;
+    real    c, c2, x, y, ar, ai, pr, pim, qr, qi;
+
+    initial begin
+        fd[0] = $fopen("console.log", "w"); fd[1] = $fopen("console.live.log", "w");
+        sec = T0; turns = T0/6; acc = 0; seen = 0; shot = 1'b0; ctl = 1'b0; armed = 1'b0;
+        for (i = 0; i < 8; i = i + 1) hist[i] = 0;
+    end
+
+    always @(negedge clk) begin shot = 1'b0; ctl = 1'b0; armed = 1'b1; end   // the first rise that counts comes after the first fall: the level at the start is no step
+    always @(posedge turn) turns = turns + 1;   // the branch of log, counted from the wave itself
+
+    function integer gcd; input integer a, b; integer p, q, r; begin p = a; q = b; while (q != 0) begin r = p % q; p = q; q = r; end gcd = p; end endfunction
+    function real mag; input real a; begin mag = a < 0.0 ? -a : a; end endfunction
+    function near; input real a, b; begin near = mag(a - b) < TOL*(1.0 + mag(b)); end endfunction
+    function real C; input real t; begin C = 1.0/(1.0 + $pow(B, $cos(t))); end endfunction
+
+    task ang; input integer o, a, b; integer g, p, q; begin        // the angle pi*a/b as text
+        g = gcd(a, b); p = a/g; q = b/g;
+        if (p == 0) $fwrite(o, "0"); else if (q == 1 && p == 1) $fwrite(o, "pi"); else if (q == 1) $fwrite(o, "pi*%0d", p);
+        else if (p == 1) $fwrite(o, "pi/%0d", q); else $fwrite(o, "%0d*pi/%0d", p, q);
+    end endtask
+    task Ctext; input integer o, a, b; begin $fwrite(o, "1/(1+(40000*log(2))^cos("); ang(o, a, b); $fwrite(o, "))"); end endtask
+    task frac; input integer o, a, b; integer g; begin g = gcd(a, b); if (b/g == 1) $fwrite(o, "%0d", a/g); else $fwrite(o, "%0d/%0d", a/g, b/g); end endtask
+    task sign; input integer o; input ok; begin if (ok) $fwrite(o, "=="); else $fwrite(o, "!="); end endtask
+    task head; input integer o; integer z, e, d, a, m, s; begin    // UTC of the second, from the count since 1970
+        s = sec % 86400; z = sec/86400 + 719468; e = z - (z/146097)*146097; a = (e - e/1460 + e/36524 - e/146096)/365; d = e - (365*a + a/4 - a/100); m = (5*d + 2)/153;
+        $fwrite(o, "C  %04d-%02d-%02dT%02d:%02d:%02dZ   CHNK|", a + (z/146097)*400 + (m < 10 ? 0 : 1), m < 10 ? m + 3 : m - 9, d - (153*m + 2)/5 + 1, s/3600, (s/60) % 60, s % 60);
+    end endtask
+    task tail; input integer o; input integer form; input ok; input els; begin
+        if (!ok) $fwrite(o, "|exit=125"); else begin
+            $fwrite(o, "|root=$elihu3tz"); if (form == 1) $fwrite(o, "|co-authored");
+            if (els) $fwrite(o, "|env=$els"); else $fwrite(o, "|env=ubuntu");
+        end
+        if (ELS == 1) $fwrite(o, "|ran=.els\n"); else $fwrite(o, "|ran=container\n");
+    end endtask
+    task place; input integer o; begin if (k == 1) $fwrite(o, "2*pi*1/6"); else if (k == 2) $fwrite(o, "2*pi*1/3"); else $fwrite(o, "2*pi*2/3"); end endtask
+
+    // A = y*e^(i*(pi/2-y)); p = A*e^(i*y), which is i*y; q = i*y/A, which is e^(i*y)
+    task amplitude; input real yy; real g; begin
+        ar = yy*$cos(PI/2 - yy); ai = yy*$sin(PI/2 - yy); pr = ar*$cos(yy) - ai*$sin(yy); pim = ar*$sin(yy) + ai*$cos(yy);
+        g = ar*ar + ai*ai; qr = yy*ai/g; qi = yy*ar/g;
+    end endtask
+
+    task decimal; input integer o, form, a, b, q; real d, w, r; begin   // C to 12 digits on the ubuntu side, and what the rounding left
+        d = C(PI*a/b); w = d > 0.5 ? 1.0/(1.0 + $pow(B, -$cos(PI*a/b))) : d; r = $floor(w*1.0e12 + 0.5) - w*1.0e12; if (d > 0.5) r = -r;
+        head(o); $fwrite(o, "decimal|C at "); frac(o, q, 6); $fwrite(o, "|%.12f|gap to ", d); Ctext(o, a, b); $fwrite(o, "=%.2e", r*1.0e-12); tail(o, form, 1'b1, 1'b0);
+    end endtask
+
+    always @(posedge clk) if (armed) begin
+        sec = sec + 1; n = (sec - 1)/6; k = (sec - 1) % 6 + 1; v = (n + 1) % 8;
+        run = (k == 1 || k == 2 || k == 4);                          // 1/6, 1/3, 2/3
+        shot = 1'b0; ctl = 1'b0;
+        if (run) begin i = k == 1 ? 0 : k == 2 ? 1 : 2; shot = ((v >> i) & 1) != 0; if (shot) seen = seen | (1 << i); end
+        if (k == 6) begin
+            for (i = 0; i < 7; i = i + 1) hist[i] = hist[i + 1];
+            hist[7] = seen;                                          // read from the shots that were fired, not from v
+            if (sec % 48 == 0) begin acc = 0; for (i = 0; i < 7; i = i + 1) acc = acc ^ hist[i]; ctl = 1'b1; end
+        end
+        for (f = 0; f < 2; f = f + 1) begin
+            c = C(PI*k/3); c2 = C(PI*k/3 + PI); y = PI*c; amplitude(y);
+            head(fd[f]); $fwrite(fd[f], "wave|theta="); ang(fd[f], k, 3); $fwrite(fd[f], "|C="); Ctext(fd[f], k, 3); tail(fd[f], f, near(c2, 1.0 - c), 1'b1);
+            ok1 = near(pr, 0.0) && near(pim, y); ok2 = near($ln($sqrt(qr*qr + qi*qi)), 0.0) && near($atan2(qi, qr), y); ok3 = near(PI*(0.5 - c2), -PI*(0.5 - c));
+            head(fd[f]); $fwrite(fd[f], "C|A=pi*C*e^(i*(pi/2-pi*C))|A*e^(i*pi*C) "); sign(fd[f], ok1); $fwrite(fd[f], " i*pi*C|log(i*pi*C/A) "); sign(fd[f], ok2); $fwrite(fd[f], " i*pi*C"); tail(fd[f], f, ok1 && ok2, 1'b1);
+            head(fd[f]); $fwrite(fd[f], "error|A=pi*C|i*(pi/2-pi*C)|at theta+pi "); sign(fd[f], ok3); $fwrite(fd[f], " with the sign turned"); tail(fd[f], f, ok3, 1'b1);
+            if (run) begin head(fd[f]); $fwrite(fd[f], "shot|cycle=%0d|at=", n); place(fd[f]); $fwrite(fd[f], "|shot=%0d", shot); tail(fd[f], f, 1'b1, 1'b1); end
+            if (run || k == 6) begin
+                x = PI*k/3; y = 2.0*PI*n + x; amplitude(y); N = $rtoi($floor((y - $atan2(qi, qr))/(2.0*PI) + 0.5));
+                ok1 = near(pr/y, 0.0) && near(pim, y); ok2 = near($ln($sqrt(qr*qr + qi*qi)), 0.0) && near($atan2(qi, qr) + 2.0*PI*N, y);
+                head(fd[f]); $fwrite(fd[f], "s|s=i*pi*(2*%0d+", n); frac(fd[f], k, 3); $fwrite(fd[f], ")|A=s*e^(-s)|A*e^s "); sign(fd[f], ok1); $fwrite(fd[f], " s|log(s/A)+2*pi*i*branch "); sign(fd[f], ok2);
+                $fwrite(fd[f], " s|branch=%0d", N); tail(fd[f], f, ok1 && ok2 && N == turns, 1'b1);
+                // e^(i*x) as the square of e^(i*x/2); log(i*x) from its size and its angle
+                qr = $cos(x/2)*$cos(x/2) - $sin(x/2)*$sin(x/2); qi = 2.0*$sin(x/2)*$cos(x/2) - x; ok3 = near(qr, $cos(x)) && near(qi, $sin(x) - x) && near($atan2(x, 0.0) - x, PI/2 - x);
+                head(fd[f]); $fwrite(fd[f], "left|A=1, x="); ang(fd[f], k, 3); $fwrite(fd[f], "|e^(i*x)-i*x == cos(x)+i*(sin(x)-x)|log(i*x)-i*x == log(x)+i*(pi/2-x)"); tail(fd[f], f, ok3, 1'b1);
+            end
+            if (k == 6) begin head(fd[f]); $fwrite(fd[f], "boundary|cycle=%0d|at=2*pi|shots=%0d%0d%0d|value=%0d", n, seen & 1, (seen >> 1) & 1, (seen >> 2) & 1, seen); tail(fd[f], f, seen == v, 1'b1); end
+            if (ctl) begin                                           // any eight in a row close by XOR; that the eighth is 0 on this second is what ties the count to UTC
+                head(fd[f]); $fwrite(fd[f], "control|frame=%0d|values=%0d,%0d,%0d,%0d,%0d,%0d,%0d+%0d|XOR of 7 == value 8|e^(2*pi*i) == 1|e^(i*pi) == -1", n/8, hist[0], hist[1], hist[2], hist[3], hist[4], hist[5], hist[6], hist[7]);
+                tail(fd[f], f, acc == hist[7] && hist[7] == 0 && near($cos(PI), -1.0) && near($cos(2.0*PI), 1.0), 1'b1);
+                head(fd[f]); $fwrite(fd[f], "wave of the hour|theta="); ang(fd[f], sec % 3600, 1800); $fwrite(fd[f], "|C="); Ctext(fd[f], sec % 3600, 1800); tail(fd[f], f, 1'b1, 1'b1);
+                decimal(fd[f], f, 1, 3, 1); decimal(fd[f], f, 2, 3, 2); decimal(fd[f], f, 4, 3, 4); decimal(fd[f], f, 6, 3, 6);
+            end
+            $fflush(fd[f]);
+        end
+        if (k == 6) seen = 0;
+    end
+endmodule

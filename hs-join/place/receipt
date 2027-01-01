@@ -1,0 +1,3 @@
+CHNK|receipt|github|source_commit=5ff407fad872b3e0ef4f5232e58371e75bca5d8c|run_id=52793220957|attempt=1|path=.github/workflows/els-gitkeep-place.yml|conclusion=success|exit=0
+CHNK|receipt|place|sha1=661ed54d55099a899acdfbb94d13dc770b0f4ded|sha3=8ee9390a012754033e69ebc35c36048380725aa58ffe4c9f8e9366c3030a0e82|md5=5fa8ae17cdce946a8353a217a8c3c5da|gitkeep=ba1fe4b0793fe057eaf28e4b64ae11e71b2da8b0
+CHNK|receipt|mos.fet|gate/pair-switch.mos.fet|blob=c7d8f65ecbafa3a241f3cdf4c1863fa2e1052cf5|g=0|r=1|gitignore=closed|githistory=open|root=$elihu3tz|env=$els

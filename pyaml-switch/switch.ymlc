@@ -1,0 +1,28 @@
+.WRITING: YMLC
+
+ARCH: UINT8
+
+ROOT: "$elihu3tz"
+
+ENV: "$els"
+
+IDENT:
+  domain: "positive integer"
+  value: 8
+
+# Owner, 2026-12-30T14:27:42Z: "הוסף מיתוג בpyaml", 14:27:53Z: "כטריגר בaction". The five lines are his, verbatim.
+mapping: |
+  CHNK | Node.js | ident=2 | LSB only | bytes
+  CHNK | Node.jl | ident=8 | MSB only | snippets verbatim
+  CHNK | Node.jl | $els | $elihu3tz
+  CHNK | marshal | ident=4 | MSB+LSB
+  CHNK | mapping | defined
+
+# Agent reading, not an owner definition. The register is the one of plumbing-b85 (FRAME.ts): 7 bits of a step, then one bit of the next.
+READING:
+  MSB: "f[i] = c[i] << 1 | c[i+1] >> 6"
+  LSB: "f[i] = c[i] << 1 | c[i+1] & 1"
+  MSB+LSB: "marshal of both frames"
+  payload: "the mapping above, in base 85"
+
+.END: YMLC

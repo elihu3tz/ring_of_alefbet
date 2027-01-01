@@ -1,0 +1,215 @@
+CHNK|adapter|listen|http://127.0.0.1:8762
+CHNK|adapter|listen|http://127.0.0.1:404
+CHNK|adapter|listen|http://127.0.0.1:444
+CHNK|adapter|GET /els_status|200|environment=.els|head=4cdc0dd
+CHNK|adapter|root|name = els-elihu3tz
+CHNK|adapter|root|runtime = .els
+CHNK|adapter|root|root = @elihu3tz
+CHNK|adapter|root|uri = https://api.github.com/repos/elihu3tz/ring_of_alefbet/actions/runs/51154911015
+CHNK|adapter|root|uuid = d14b99d2-5b81-58f0-9860-0054f0b33cda
+CHNK|adapter|root|namespace.URI = https://github.com/elihu3tz
+CHNK|adapter|root|namespace.uuid = 7d56035f-9182-527a-b3ae-f3d6926b499e
+CHNK|adapter|root|els.env_id = env_01XNK9fGD7LSi6fTtjKqzGW9
+CHNK|adapter|root|els.server_uri = U
+CHNK|adapter|root|els.uuid = U
+CHNK|adapter|root|http://<host>:404/gate/channel.x
+CHNK|adapter|root|http://<host>:444/gate/channel.x
+CHNK|adapter|uuid|d14b99d2-5b81-58f0-9860-0054f0b33cda == d14b99d2-5b81-58f0-9860-0054f0b33cda
+CHNK|adapter|namespace.uuid|7d56035f-9182-527a-b3ae-f3d6926b499e == 7d56035f-9182-527a-b3ae-f3d6926b499e
+CHNK|adapter|root lines in ElsRuntimeBridge.hs|true == true
+CHNK|adapter|GET junction|200 == 200
+CHNK|adapter|GET /asdk_app_sites_83b74956ae44819185fbe5d4d17cd5b2/link_6b2ad80b57b481919a75986a226a7e0e/namespace_status|200 == 200
+CHNK|adapter|namespace_status|MOS1|bytes=687
+CHNK|adapter|namespace_status.mos|md5|1abb8105674173ccb83ed7bb5f39ff3d == 1abb8105674173ccb83ed7bb5f39ff3d
+CHNK|adapter|namespace_status.mos|sha2|c1118e4fbfcba02cab62d460529b55f7f8911323657b356f40bcec782a85ad45 == c1118e4fbfcba02cab62d460529b55f7f8911323657b356f40bcec782a85ad45
+CHNK|fuse|forward|0|namespace_status.mos|687 B|blob a648fed5 == a648fed5
+CHNK|fuse|forward|1|namespace_status.json|665 B|blob 2f0bd12e == 2f0bd12e
+CHNK|fuse|forward|2|request.json|139 B|blob 92daed74 == 92daed74
+CHNK|fuse|reverse|2|request.json|139 B|blob 92daed74 == 92daed74
+CHNK|fuse|reverse|1|namespace_status.json|665 B|blob 2f0bd12e == 2f0bd12e
+CHNK|fuse|reverse|0|namespace_status.mos|687 B|blob a648fed5 == a648fed5
+CHNK|fuse|canonical|forward 3109bbfba0534d31 == reverse 3109bbfba0534d31
+CHNK|fuse|NOT|rows=3|NOT(fuses.chnk) == fuses.not.chnk
+CHNK|fuse|namespace_status.mos|exit=0
+CHNK|adapter|fuse exit|0 == 0
+CHNK|adapter|http://<host>:404/gate/channel.x -> http://127.0.0.1:404/gate/channel.x 200 md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|adapter|http://<host>:444/gate/channel.x -> http://127.0.0.1:444/gate/channel.x 200 md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|adapter|clk|ATOM_CLOCK_MEASURED.H8|200|md5|564da549c49bd897f125fd6c16430db3 == 564da549c49bd897f125fd6c16430db3
+CHNK|adapter|clk|ATOM_CLOCK_MEASURED.H8|200|sha2|c23abc7a9856c5fef5a6a79b9cf2e8cb60f6a28d717ddde8571c5b9f9b810948 == c23abc7a9856c5fef5a6a79b9cf2e8cb60f6a28d717ddde8571c5b9f9b810948
+CHNK|adapter|clk|CLOCKCHAIN_KERNEL8_BIOS_UTC.clockchain|200|md5|fdde93ff677de594cd801e32ced31f5a == fdde93ff677de594cd801e32ced31f5a
+CHNK|adapter|clk|CLOCKCHAIN_KERNEL8_BIOS_UTC.clockchain|200|sha2|18346d72e95386dd0b53231b59403f9fedf5c5e0b60f5ba6db72d541e4e1e230 == 18346d72e95386dd0b53231b59403f9fedf5c5e0b60f5ba6db72d541e4e1e230
+CHNK|adapter|clk|UTC.clk|200|md5|04a03824014c4b9631e1bc6ac433c772 == 04a03824014c4b9631e1bc6ac433c772
+CHNK|adapter|clk|UTC.clk|200|sha2|2977beb5efceafe5a2a774a06a6d47c3b98c6f59689b30f64a900480a1fbd764 == 2977beb5efceafe5a2a774a06a6d47c3b98c6f59689b30f64a900480a1fbd764
+CHNK|adapter|clk|clk_chain.gix|200|md5|c44dbb85e834cbb9928e37afbbdcf848 == c44dbb85e834cbb9928e37afbbdcf848
+CHNK|adapter|clk|clk_chain.gix|200|sha2|1efa5282e0985d07915120e1b4404447447ebb8263e898908fac4f296996a084 == 1efa5282e0985d07915120e1b4404447447ebb8263e898908fac4f296996a084
+CHNK|adapter|clk|clk_unified.trig|200|md5|3a905e17cdff0245f9f5973d205bcc69 == 3a905e17cdff0245f9f5973d205bcc69
+CHNK|adapter|clk|clk_unified.trig|200|sha2|80ad880f42d5e6409906823559487194c0a70a194a7092a2c0a03906deaee15e == 80ad880f42d5e6409906823559487194c0a70a194a7092a2c0a03906deaee15e
+CHNK|adapter|clk|clock.luhn.partition.jsonl|200|md5|c469a469f23d234c8ff223edd6174385 == c469a469f23d234c8ff223edd6174385
+CHNK|adapter|clk|clock.luhn.partition.jsonl|200|sha2|eb0c1eba7f2d07ec8d40f8b7ac7db370824f28fc1e89d25859953eca230dff8c == eb0c1eba7f2d07ec8d40f8b7ac7db370824f28fc1e89d25859953eca230dff8c
+CHNK|adapter|clk|clockchain_live.jsonl|200|md5|921ebff7bd973d7dc020c6c7d6f35a75 == 921ebff7bd973d7dc020c6c7d6f35a75
+CHNK|adapter|clk|clockchain_live.jsonl|200|sha2|7a06ccddedd5f2263df2d3a8bed76381bf67fcd244199ea46c61d2100ff9bce4 == 7a06ccddedd5f2263df2d3a8bed76381bf67fcd244199ea46c61d2100ff9bce4
+CHNK|adapter|clk|clockchain_quantum.hard|200|md5|c98d31a8fe4f67e6c2c15a4d67265c53 == c98d31a8fe4f67e6c2c15a4d67265c53
+CHNK|adapter|clk|clockchain_quantum.hard|200|sha2|329a23d0a9528a108a627c36c701599ec05c5ff088619d4c8945eb27d099eb20 == 329a23d0a9528a108a627c36c701599ec05c5ff088619d4c8945eb27d099eb20
+CHNK|adapter|clk|cpu_shared_clk7_feed_API.card|listed only|404 == 404
+CHNK|adapter|clk|election_clock_pi.vhd|listed only|404 == 404
+CHNK|adapter|clk|kernel8_clock.vams|200|md5|d179812b7c2551b0a7d08e49c620f89b == d179812b7c2551b0a7d08e49c620f89b
+CHNK|adapter|clk|kernel8_clock.vams|200|sha2|a3c4a3de6751c5aa1c51ec426bd8332c19611c004fdf6b2b0c4242ec70b89662 == a3c4a3de6751c5aa1c51ec426bd8332c19611c004fdf6b2b0c4242ec70b89662
+CHNK|adapter|clk|raspberry_pi_cloud_clock_boot.graphml|200|md5|3e2c368d243efad6ededc3a8aeef5e72 == 3e2c368d243efad6ededc3a8aeef5e72
+CHNK|adapter|clk|raspberry_pi_cloud_clock_boot.graphml|200|sha2|125df2c01d3fdc5eb8b8a28d3e0ecccf97b725cafe3ce0090f03df998d4a310b == 125df2c01d3fdc5eb8b8a28d3e0ecccf97b725cafe3ce0090f03df998d4a310b
+CHNK|adapter|clk|two_clocks.orig|200|md5|6fb5459de9e4e98e6511c2bd987bc205 == 6fb5459de9e4e98e6511c2bd987bc205
+CHNK|adapter|clk|two_clocks.orig|200|sha2|81087f899d68603d074417d65d010d901b772081efac5bff7dfc0a3921bcab11 == 81087f899d68603d074417d65d010d901b772081efac5bff7dfc0a3921bcab11
+CHNK|adapter|POST /els_status|405 == 405
+CHNK|adapter|GET /clk/../node_adapter.mjs|404 == 404
+CHNK|adapter|GET /clk/%|404 == 404
+CHNK|adapter|tunnel|NODE_ADAPTER_TUNNEL_NOT_BOUND
+CHNK|adapter|differ|0
+CHNK|adapter|environment=.els|run=52536415746|exit=0
+CHNK|adapter|listen|http://127.0.0.1:8762
+CHNK|rest|listen|http://127.0.0.1:8787
+CHNK|rest|GET http://localhost:8762/els_status|200 == 200
+CHNK|rest|els_status|uuid=d14b99d2-5b81-58f0-9860-0054f0b33cda|environment=.els
+CHNK|rest|GET http://localhost:8787/x|200 == 200
+CHNK|rest|x|application/x-ndjson|lines=0
+CHNK|rest|POST http://localhost:8787/x|200 == 200
+CHNK|rest|< ./x.channel.jsonl|lines=96|bytes=17835
+CHNK|rest|received md5|153974a5037868305452a5470b088338 == 153974a5037868305452a5470b088338
+CHNK|rest|received sha2|e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611 == e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611
+CHNK|rest|GET http://localhost:8787/x after POST|200 == 200
+CHNK|rest|x|lines=96
+CHNK|rest|x md5|153974a5037868305452a5470b088338 == 153974a5037868305452a5470b088338
+CHNK|rest|x sha2|e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611 == e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611
+CHNK|rest|lines of x joined, md5 of gate/channel.x|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|rest|differ|0|exit=0
+CHNK|rest|environment=.els|run=52536415746|exit=0
+CHNK|fet|contract|ring-of-ma/fet-mos/1|ELS-NODE-ADAPTER-FET-001|blob=e18e0dce
+CHNK|fet|schema|ring-of-ma/fet-mos/1 == ring-of-ma/fet-mos/1
+CHNK|fet|quantity|lines_of_gate_channel_x == lines_of_gate_channel_x
+CHNK|adapter|listen|http://127.0.0.1:8762
+CHNK|rest|listen|http://127.0.0.1:8787
+CHNK|fet|frame, head of the adapter|4cdc0dd == 4cdc0dd
+CHNK|fet|before|source=96|drain=MEASURED_ZERO|delta=-96|RESIDUAL
+CHNK|fet|source -> drain, POST http://localhost:8787/x|200 == 200
+CHNK|fet|rows md5, rest/x.channel.jsonl|153974a5037868305452a5470b088338 == 153974a5037868305452a5470b088338
+CHNK|fet|rows sha2, rest/x.channel.jsonl|e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611 == e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611
+CHNK|fet|after|source=96|drain=96|delta=0|MATCH
+CHNK|fet|gate|MATCH == MATCH
+CHNK|fet|md5 drain, source|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|fet|sha2 drain, source|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|fet|md5 adapter, gate/channel.x|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|fet|differ|0|exit=0
+CHNK|fet|environment=.els|run=52536415746|exit=0
+CHNK|fet|contract|ring-of-ma/fet-mos/1|ELS-NODE-ADAPTER-FET-NOT-001|blob=cd486161
+CHNK|fet|schema|ring-of-ma/fet-mos/1 == ring-of-ma/fet-mos/1
+CHNK|fet|quantity|lines_of_gate_channel_x == lines_of_gate_channel_x
+CHNK|fet|NOT(source, drain), fet.mos|('http://localhost:8762/gate/channel.x', 'http://localhost:8787/x') == ('http://localhost:8762/gate/channel.x', 'http://localhost:8787/x')
+CHNK|rest|listen|http://127.0.0.1:8787
+CHNK|adapter|listen|http://127.0.0.1:8762
+CHNK|fet|frame, head of the adapter|4cdc0dd == 4cdc0dd
+CHNK|fet|before|source=MEASURED_ZERO|drain=96|delta=96|RESIDUAL
+CHNK|fet|rest/x.channel.jsonl -> source, POST http://localhost:8787/x|200 == 200
+CHNK|fet|rows md5, rest/x.channel.jsonl|153974a5037868305452a5470b088338 == 153974a5037868305452a5470b088338
+CHNK|fet|rows sha2, rest/x.channel.jsonl|e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611 == e0f59fa5db4e74bb9c9ca0710dd4e3497342ec8f6d38dfa5fe6eb8fb2db84611
+CHNK|fet|after|source=96|drain=96|delta=0|MATCH
+CHNK|fet|gate|MATCH == MATCH
+CHNK|fet|md5 drain, source|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|fet|sha2 drain, source|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|fet|lines 96 -> 1, sha2 ==|96 == 96
+CHNK|fet|md5 NOT(NOT(lines)), drain|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|fet|md5 adapter, gate/channel.x|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|fet|differ|0|exit=0
+CHNK|fet.not|environment=.els|run=52536415746|exit=0
+CHNK|links|END|rest|POST|200 == 200
+CHNK|links|END|adapter|http://127.0.0.1:8762/els_status|200 == 200
+CHNK|links|END|gate404|http://127.0.0.1:404/gate/channel.x|200 == 200
+CHNK|links|END|gate444|http://127.0.0.1:444/gate/channel.x|200 == 200
+CHNK|links|END|rest|http://127.0.0.1:8787/x|200 == 200
+CHNK|links|SRC|mos.fet.mos|gitblob sha1|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|SRC|channel.x|gitblob sha1|c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5 == c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5
+CHNK|links|LINK|adapter|mos.fet.mos|inodes|3 == 3
+CHNK|links|LINK|adapter|mos.fet.mos|md5|f61177e9a390d03fed8d9462f009eccd == f61177e9a390d03fed8d9462f009eccd
+CHNK|links|LINK|adapter|mos.fet.mos|zlib, gitblob|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|LINK|gate404|mos.fet.mos|inodes|3 == 3
+CHNK|links|LINK|gate404|mos.fet.mos|md5|f61177e9a390d03fed8d9462f009eccd == f61177e9a390d03fed8d9462f009eccd
+CHNK|links|LINK|gate404|mos.fet.mos|zlib, gitblob|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|END|gate404|answer, channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|gate404|channel.x|inodes|3 == 3
+CHNK|links|LINK|gate404|channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|gate404|channel.x|zlib, gitblob|c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5 == c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5
+CHNK|links|LINK|gate444|mos.fet.mos|inodes|3 == 3
+CHNK|links|LINK|gate444|mos.fet.mos|md5|f61177e9a390d03fed8d9462f009eccd == f61177e9a390d03fed8d9462f009eccd
+CHNK|links|LINK|gate444|mos.fet.mos|zlib, gitblob|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|END|gate444|answer, channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|gate444|channel.x|inodes|3 == 3
+CHNK|links|LINK|gate444|channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|gate444|channel.x|zlib, gitblob|c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5 == c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5
+CHNK|links|LINK|rest|mos.fet.mos|inodes|3 == 3
+CHNK|links|LINK|rest|mos.fet.mos|md5|f61177e9a390d03fed8d9462f009eccd == f61177e9a390d03fed8d9462f009eccd
+CHNK|links|LINK|rest|mos.fet.mos|zlib, gitblob|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|END|rest|answer, channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|rest|channel.x|inodes|3 == 3
+CHNK|links|LINK|rest|channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|rest|channel.x|zlib, gitblob|c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5 == c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5
+CHNK|links|LINK|bridge|mos.fet.mos|inodes|3 == 3
+CHNK|links|LINK|bridge|mos.fet.mos|md5|f61177e9a390d03fed8d9462f009eccd == f61177e9a390d03fed8d9462f009eccd
+CHNK|links|LINK|bridge|mos.fet.mos|zlib, gitblob|aafc919ba44a7fbcf71693d516d1163fe5ade253 == aafc919ba44a7fbcf71693d516d1163fe5ade253
+CHNK|links|END|bridge|answer, channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|bridge|channel.x|inodes|3 == 3
+CHNK|links|LINK|bridge|channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|links|LINK|bridge|channel.x|zlib, gitblob|c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5 == c475d7e2d887f11aed1914ef59d5a2d6bd9c52c5
+CHNK|links|PAIR|adapter--bridge.from|uuid|d14b99d2-5b81-58f0-9860-0054f0b33cda == d14b99d2-5b81-58f0-9860-0054f0b33cda
+CHNK|links|PAIR|adapter--bridge.from|namespace.uuid|7d56035f-9182-527a-b3ae-f3d6926b499e == 7d56035f-9182-527a-b3ae-f3d6926b499e
+CHNK|links|PAIR|mos.fet.mos|adapter--gate404|sha2|e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8 == e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8
+CHNK|links|PAIR|mos.fet.mos|gate404--gate444|sha2|e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8 == e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8
+CHNK|links|PAIR|mos.fet.mos|gate444--rest|sha2|e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8 == e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8
+CHNK|links|PAIR|mos.fet.mos|rest--bridge|sha2|e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8 == e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8
+CHNK|links|PAIR|mos.fet.mos|bridge--adapter|sha2|e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8 == e2e34a3bdde2056478b304d44ed0cb307fec162b636e9e40bb85e6148b8780e8
+CHNK|links|CYCLE|mos.fet.mos|pairs|5 == 5
+CHNK|links|CYCLE|mos.fet.mos|links=5|sha1=b5e6d0642515c052c54fad6008c88af3121dc11a|sha256_with_mount=bceac8b7c3ab256a4139feb1fb32f739c98792c5d945ab86fd1a6f2bfa33130d
+CHNK|links|PAIR|channel.x|gate404--gate444|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|links|PAIR|channel.x|gate444--rest|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|links|PAIR|channel.x|rest--bridge|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|links|PAIR|channel.x|bridge--gate404|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|links|CYCLE|channel.x|pairs|4 == 4
+CHNK|links|CYCLE|channel.x|links=4|sha1=83cd1686b71448d3fb129f1c6d07296bc9603d8a|sha256_with_mount=1a498d2ab16b9682d49bbb2d461573fb24531ce4c412db9513cbd0cee0a3c9f5
+CHNK|links|bridge|receipt=52185215456/2
+CHNK|links|bridge|local_match|True == True
+CHNK|links|bridge|external_binding, els.server_uri on the root|U == U
+CHNK|links|differ|0|exit=0
+CHNK|links|environment=.els|run=52536415746|exit=0
+CHNK|adapter|listen|http://127.0.0.1:8762
+CHNK|adapter|listen|http://127.0.0.1:404
+CHNK|adapter|listen|http://127.0.0.1:444
+CHNK|rest|listen|http://127.0.0.1:8787
+CHNK|bind|adapter|http://127.0.0.1:8762/els_status|200 == 200
+CHNK|bind|adapter|head|4cdc0ddbbb3f72d33ef9b61245081da11c3451e7 == 4cdc0ddbbb3f72d33ef9b61245081da11c3451e7
+CHNK|bind|adapter|uuid|d14b99d2-5b81-58f0-9860-0054f0b33cda == d14b99d2-5b81-58f0-9860-0054f0b33cda
+CHNK|bind|adapter|namespace.uuid|7d56035f-9182-527a-b3ae-f3d6926b499e == 7d56035f-9182-527a-b3ae-f3d6926b499e
+CHNK|bind|gate404|http://127.0.0.1:404/gate/channel.x|200 == 200
+CHNK|bind|gate404|gate/channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|bind|gate404|gate/channel.x|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|bind|gate444|http://127.0.0.1:444/gate/channel.x|200 == 200
+CHNK|bind|gate444|gate/channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|bind|gate444|gate/channel.x|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|bind|rest|POST http://127.0.0.1:8787/x|200 == 200
+CHNK|bind|rest|GET http://127.0.0.1:8787/x|200 == 200
+CHNK|bind|rest|media_type|application/x-ndjson == application/x-ndjson
+CHNK|bind|rest|gate/channel.x|md5|396b527860c8a8303b2a9afcc2295d8c == 396b527860c8a8303b2a9afcc2295d8c
+CHNK|bind|rest|gate/channel.x|sha2|3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911 == 3963f473bc1a39e947d1138b164511e109c211a00df45db449b4014796a6f911
+CHNK|bind|bridge|forward|namespace|gitblob 2f0bd12e|md5|fadacde26ae15beaaafb895d8c07af88 == fadacde26ae15beaaafb895d8c07af88
+CHNK|bind|bridge|forward|namespace|gitblob 2f0bd12e|sha2|06b0d15b02c6b0d87d554a07c9f96a0a950c3f96d4243b7ce5eb2e812267126a == 06b0d15b02c6b0d87d554a07c9f96a0a950c3f96d4243b7ce5eb2e812267126a
+CHNK|bind|bridge|forward|mos.fet.mos|gitblob aafc919b|md5|86f093febe3bdb550143b3e837c06520 == 86f093febe3bdb550143b3e837c06520
+CHNK|bind|bridge|forward|mos.fet.mos|gitblob aafc919b|sha2|42194da2d69922630e781b599874eda3ed58e61ec4be88c2e0f1d102be868fb7 == 42194da2d69922630e781b599874eda3ed58e61ec4be88c2e0f1d102be868fb7
+CHNK|bind|bridge|forward|channel.x|gitblob c475d7e2|md5|41edeaac2dbc5e04a94196227ed14950 == 41edeaac2dbc5e04a94196227ed14950
+CHNK|bind|bridge|forward|channel.x|gitblob c475d7e2|sha2|837e84e48d6a3c180d76ebf6085b3c73167458030aee207786a08a570963c9ce == 837e84e48d6a3c180d76ebf6085b3c73167458030aee207786a08a570963c9ce
+CHNK|bind|bridge|reverse|channel.x|gitblob c475d7e2|md5|41edeaac2dbc5e04a94196227ed14950 == 41edeaac2dbc5e04a94196227ed14950
+CHNK|bind|bridge|reverse|channel.x|gitblob c475d7e2|sha2|837e84e48d6a3c180d76ebf6085b3c73167458030aee207786a08a570963c9ce == 837e84e48d6a3c180d76ebf6085b3c73167458030aee207786a08a570963c9ce
+CHNK|bind|bridge|reverse|mos.fet.mos|gitblob aafc919b|md5|86f093febe3bdb550143b3e837c06520 == 86f093febe3bdb550143b3e837c06520
+CHNK|bind|bridge|reverse|mos.fet.mos|gitblob aafc919b|sha2|42194da2d69922630e781b599874eda3ed58e61ec4be88c2e0f1d102be868fb7 == 42194da2d69922630e781b599874eda3ed58e61ec4be88c2e0f1d102be868fb7
+CHNK|bind|bridge|reverse|namespace|gitblob 2f0bd12e|md5|fadacde26ae15beaaafb895d8c07af88 == fadacde26ae15beaaafb895d8c07af88
+CHNK|bind|bridge|reverse|namespace|gitblob 2f0bd12e|sha2|06b0d15b02c6b0d87d554a07c9f96a0a950c3f96d4243b7ce5eb2e812267126a == 06b0d15b02c6b0d87d554a07c9f96a0a950c3f96d4243b7ce5eb2e812267126a
+CHNK|bind|bridge.mos|bytes=11684|sha1=d84f083b37fef435cfa04ceeebe7ec269353afd2|md5=017f910b76ecbff568f72350586ab5c8
+CHNK|bind|bridge|local_match|True == True
+CHNK|bind|bridge|external_binding, els.server_uri on the root|U == U
+CHNK|bind|bridge|tunnel|NODE_ADAPTER_TUNNEL_NOT_BOUND
+CHNK|bind|differ|0|exit=0
+CHNK|bind|environment=.els|run=52536415746|exit=0

@@ -1,0 +1,15 @@
+bash -lc /bin/bash -lc $PWL
+
+ls -l chnk_branch.cnf els_elihu3tz_base85.cnf
+
+for s in kissat cadical minisat glucose picosat cryptominisat5 z3; do command -v "$s" || true; done
+
+$els - <<'"'PYC'
+
+import importlib.util
+
+for m in ('pysat','pycosat','z3','sympy'):
+
+ print(m, bool(importlib.util.find_spec(m)))
+
+PYC"

@@ -1,0 +1,30 @@
+# els-ssh-link: the circle of the links in ssh-link/links, beside a link to the SSH keys that is not activated (ssh-link/run.sh).
+# Owner, 2026-12-30: "קשר את המפתחות לכאן בלי לפתוח"; "וודא אי פתיחה על ידי הקישור הזה"; "סגור מעגל עם מפתחות הSSH".
+# Shell: idles-fuses/ymlc.sh (root $elihu3tz, environment .els). Read only: no push, no secrets, no request to Hugging Face.
+name: els-ssh-link
+on:
+  push:
+    branches: ["@elihu3tz"]
+    paths: ["ssh-link/**", ".github/workflows/els-ssh-link.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: .els
+    timeout-minutes: 5
+    env: { NS: "https://github.com/elihu3tz/ring_of_alefbet" }
+    defaults: { run: { shell: "bash idles-fuses/ymlc.sh {0}" } }
+    steps:
+      - name: blobs of the namespace
+        shell: bash
+        run: |
+          git init -q --bare .src.git; export GIT_DIR=$PWD/.src.git; PACK=23661b86c18160eb79cd3f3477c25ab1b2ca57bd
+          git config maintenance.auto false; git config remote.origin.url "$NS"; git config remote.origin.promisor true; git config remote.origin.partialclonefilter blob:none
+          REF=33e1a34a0c531bc6f33e5cc58f8b4b502b018342
+          git fetch -q --depth=1 --filter=blob:none origin "$PACK" "$GITHUB_SHA" "$REF" +refs/heads/layer-2/mount-els-status:refs/links/els_status
+          blob() { mkdir -p "$(dirname "$2")"; git cat-file blob "$1:$2" > "$2"; test "$(git hash-object --no-filters "$2")" = "$(git rev-parse "$1:$2")"; echo "CHNK|blob|$2|$(git rev-parse "$1:$2")"; }
+          for f in ymlc.sh ymlc.pack ymlc.pack.head; do blob "$PACK" "idles-fuses/$f"; done
+          for f in ssh-link/links ssh-link/close ssh-link/close.sh ssh-link/run.sh dumps/ident24.cghc dumps/ident24.pyc dumps/ident24.chnk; do blob "$GITHUB_SHA" "$f"; done
+      - name: the blobs by name and id, the circle, its close
+        run: bash "$GITHUB_WORKSPACE/ssh-link/run.sh" "$GITHUB_WORKSPACE" "$GITHUB_WORKSPACE/.src.git"

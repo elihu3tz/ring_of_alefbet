@@ -1,0 +1,39 @@
+I = 3920194
+H = 274109
+
+I_bits = "1110111101000101000010"
+H_bits = "0001000010111010111101"
+
+I_letters = ["א", "ב", "ג", "ה", "ו", "ז", "ח", "י", "נ", "ע", "ש"]
+H_letters = ["ד", "ט", "כ", "ל", "מ", "ס", "פ", "צ", "ק", "ר", "ת"]
+
+I_count = 11
+H_count = 11
+ident = 22
+
+[swap]
+"I'" = 274109
+"H'" = 3920194
+
+[gates]
+AND = 0
+XOR = 4194303
+NAND = 4194303
+NAND_bits = "1111111111111111111111"
+
+[closure]
+gate = "NAND"
+verified = 9
+total = 9
+result = 0
+closed = true
+
+[audit]
+CHNK = [
+    "CHNK|XOR(I,H)=1 בכל 22 האותיות|T",
+    "CHNK|I'=274109, H'=3920194|T",
+    "CHNK|XOR(I',H')=XOR(I,H)|T",
+    "CHNK|NAND(I,H)|22/22|==",
+    "CHNK|closure|NAND|0|closed",
+    "CHNK|residue|preserved",
+]

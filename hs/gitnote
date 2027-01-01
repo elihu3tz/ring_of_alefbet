@@ -1,0 +1,4 @@
+CHNK|hs|open|sha1=5ab5cb04a15c909bd615ea7f1c9639820c9b315e|by=elihu3tz|run=52757518607.1|root=$elihu3tz|env=$els
+CHNK|hs|receipt|sha3=563b864a79da3e069d8b29bd8a412621a829a42eea13a31a0f0a49fab0bdc9d1|of=dumps/mos-tpu.ymlc|blob=b9457314ffbbecaacc4e2820a399a518f360a69f|on=5ab5cb0|re-runs=52757518607.2,52757518607.3,52757518607.4
+CHNK|hs|answer|md5=4893ae01693b14f03f657361135cec49|the 28 lines of the run|4/4 ==
+CHNK|hs|close|sha256=22f5785d69594b8ca5744c3dab50d4a9443e68a4351b02f163a614df7cee7ead|by=elihu3tz|2026-12-30T15:17:38Z "בצע סגירת hs בgitnote"
