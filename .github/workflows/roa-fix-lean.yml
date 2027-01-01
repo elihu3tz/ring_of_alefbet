@@ -1,0 +1,66 @@
+name: ROA FIX — complementary Lean 4 certificates
+on:
+  push:
+    branches: [publications/roa-45933899016-45934284029]
+    paths: [.github/workflows/roa-fix-lean.yml]
+permissions:
+  contents: read
+jobs:
+  fix-lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        direction: [forward, reverse]
+    env:
+      IDENT: '8'
+      DIRECTION: ${{ matrix.direction }}
+      INDEX_BLOB: 58630624f6d124cbabab8b04e87a0b5447907bd9
+      SOURCE_RUN: "45933899016"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Create isolated bare evidence repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p fix-receipt
+          git clone --bare --no-hardlinks "$GITHUB_WORKSPACE" "$RUNNER_TEMP/roa-fix.git"
+          git --git-dir "$RUNNER_TEMP/roa-fix.git" config user.name 'github-actions[bot]'
+          git --git-dir "$RUNNER_TEMP/roa-fix.git" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          test "$(git --git-dir "$RUNNER_TEMP/roa-fix.git" cat-file -t "$GITHUB_SHA")" = commit
+      - name: Close FIX gate using local note and verified pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/roa-fix/roa_fix.py link-local \
+            --bare "$RUNNER_TEMP/roa-fix.git" --commit "$GITHUB_SHA" \
+            --path results/PUBLICATIONS-ROA.json --blob "$INDEX_BLOB" \
+            | tee fix-receipt/gate.json
+      - name: Install pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/roa-lean"
+          curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/roa-lean"
+          "$RUNNER_TEMP/roa-lean/lean-4.33.1-linux/bin/lean" --version
+      - name: FIX executes complementary finite Lean certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/roa-fix/roa_fix.py fix-lean \
+            --bare "$RUNNER_TEMP/roa-fix.git" --commit "$GITHUB_SHA" \
+            --path results/PUBLICATIONS-ROA.json --blob "$INDEX_BLOB" \
+            --run-id "$SOURCE_RUN" --lane "lean-4-$DIRECTION" \
+            --lean-exe "$RUNNER_TEMP/roa-lean/lean-4.33.1-linux/bin/lean" \
+            | tee fix-receipt/execution.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fix-lean-4-${{ matrix.direction }}
+          path: fix-receipt/
+          if-no-files-found: error

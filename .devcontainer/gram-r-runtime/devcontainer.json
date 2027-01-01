@@ -1,0 +1,10 @@
+{
+  "name": "gram-r-runtime",
+  "image": "rocker/r-ver:4.4",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" }
+  },
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code && Rscript -e 'cat(R.version.string, \"\\n\")'",
+  "remoteUser": "root"
+}

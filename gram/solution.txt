@@ -1,0 +1,60 @@
+# activation (ident: gates live; inactive = U)
+ident 2 | NOT=T AND=T OR=T NAND=T XOR=T
+ident 4 | NOT=T AND=T OR=T NAND=T XOR=T
+ident 8 | NOT=T AND=F OR=F NAND=T XOR=F
+ident 3 | NOT=U AND=U OR=U NAND=U XOR=U
+
+# NOT (CX)
+NOT T = F · NOT(NOT T) = T
+NOT F = T · NOT(NOT F) = F
+NOT U = U · NOT(NOT U) = U
+NOT B = B · NOT(NOT B) = B
+
+# AND
+AND   | T F U B
+T     | T F U B
+F     | F F F F
+U     | U F U F
+B     | B F F B
+
+# OR
+OR    | T F U B
+T     | T T T T
+F     | T F U B
+U     | T U U T
+B     | T B T B
+
+# NAND
+NAND  | T F U B
+T     | F T U B
+F     | T T T T
+U     | U T U T
+B     | B T T B
+
+# XOR
+XOR   | T F U B
+T     | F T U B
+F     | T F U B
+U     | U U U F
+B     | B B F B
+
+# gitignore bit i, repo bit r
+i=0 r=0 -> U
+i=0 r=1 -> T
+i=1 r=0 -> F
+i=1 r=1 -> B
+
+# Hadamard spectra (rows ab, columns s.ab)
+H4 AND     0.5   0.5   0.5  -0.5
+H4 NAND   -0.5  -0.5  -0.5   0.5
+H4 XOR       0     0     0     1
+H4 NOR     0.5  -0.5  -0.5  -0.5
+
+# identities on the binary cases
+CHNK|ל|gram|check|NAND_XOR_eq_NOR|T
+CHNK|ל|gram|check|NOT_NAND_eq_AND|T
+CHNK|ל|gram|check|NOT_XOR_eq_XNOR|T
+CHNK|ל|gram|check|NOT_XOR_eq_AND|F
+CHNK|ל|gram|check|NOT_involution_4_codes|T
+CHNK|ל|gram|check|inactive_returns_U|U
+CHNK|ל|gram|solve|all|T

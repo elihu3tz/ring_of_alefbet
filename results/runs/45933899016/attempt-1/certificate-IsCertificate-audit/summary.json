@@ -1,0 +1,361 @@
+{
+  "original_commit": "ad53419de079eb8f95f60313473374624a348546",
+  "room_commit": "12e83039104a97354800f0405e281064f613621c",
+  "declaration": "Breakdown.IsCertificate",
+  "room_files": [
+    "research/lean/certificate-experiment-plan.md"
+  ],
+  "complete_certificate_data_supplied": false,
+  "partial_candidate_probe_commit": "5c91f0fdc6a88cd019cded74541c9085f163c306",
+  "obligations": [
+    {
+      "name": "radius_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "weight_pos",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "weightFn_measurable",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "weightFn_lower",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "weightFn_upper",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "weightFn_invariant",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coerciveL2_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coerciveBall_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coercivePin_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coerciveTotal_ge",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coerciveTotal_pos",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "actuatorBound_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "formBound_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "sizeBound_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "supBound_pos",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "period_continuous",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "period_pos",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "period_le",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "twist_pos",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "twist_mem",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "multiplier_continuous",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "target_continuous",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "profile_smooth",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "profile_periodic",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "profile_divergence",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "profile_decay",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "profile_invariant",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "pressure_smooth",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "pressure_periodic",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "actuator_measurable",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "actuator_periodic",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "actuator_invariant",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "actuator_norm",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "pin_measurable",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "pin_finite",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "coercive",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "frozen_form",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "defect_nonneg",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "defect_l2",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "defect_ball",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "defect_le",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "size",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "small_first",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "small_second",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "small_third",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "slope_inverse",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "slope_offset",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "inclusion",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    },
+    {
+      "name": "nontrivial",
+      "status": "U",
+      "reason": "No complete typed CertificateData witness or justified bound supplied in the pinned room plan. Partial candidate probe recorded separately."
+    }
+  ],
+  "forward_order": [
+    "radius_nonneg",
+    "weight_pos",
+    "weightFn_measurable",
+    "weightFn_lower",
+    "weightFn_upper",
+    "weightFn_invariant",
+    "coerciveL2_nonneg",
+    "coerciveBall_nonneg",
+    "coercivePin_nonneg",
+    "coerciveTotal_ge",
+    "coerciveTotal_pos",
+    "actuatorBound_nonneg",
+    "formBound_nonneg",
+    "sizeBound_nonneg",
+    "supBound_pos",
+    "period_continuous",
+    "period_pos",
+    "period_le",
+    "twist_pos",
+    "twist_mem",
+    "multiplier_continuous",
+    "target_continuous",
+    "profile_smooth",
+    "profile_periodic",
+    "profile_divergence",
+    "profile_decay",
+    "profile_invariant",
+    "pressure_smooth",
+    "pressure_periodic",
+    "actuator_measurable",
+    "actuator_periodic",
+    "actuator_invariant",
+    "actuator_norm",
+    "pin_measurable",
+    "pin_finite",
+    "coercive",
+    "frozen_form",
+    "defect_nonneg",
+    "defect_l2",
+    "defect_ball",
+    "defect_le",
+    "size",
+    "small_first",
+    "small_second",
+    "small_third",
+    "slope_inverse",
+    "slope_offset",
+    "inclusion",
+    "nontrivial"
+  ],
+  "reverse_order": [
+    "nontrivial",
+    "inclusion",
+    "slope_offset",
+    "slope_inverse",
+    "small_third",
+    "small_second",
+    "small_first",
+    "size",
+    "defect_le",
+    "defect_ball",
+    "defect_l2",
+    "defect_nonneg",
+    "frozen_form",
+    "coercive",
+    "pin_finite",
+    "pin_measurable",
+    "actuator_norm",
+    "actuator_invariant",
+    "actuator_periodic",
+    "actuator_measurable",
+    "pressure_periodic",
+    "pressure_smooth",
+    "profile_invariant",
+    "profile_decay",
+    "profile_divergence",
+    "profile_periodic",
+    "profile_smooth",
+    "target_continuous",
+    "multiplier_continuous",
+    "twist_mem",
+    "twist_pos",
+    "period_le",
+    "period_pos",
+    "period_continuous",
+    "supBound_pos",
+    "sizeBound_nonneg",
+    "formBound_nonneg",
+    "actuatorBound_nonneg",
+    "coerciveTotal_pos",
+    "coerciveTotal_ge",
+    "coercivePin_nonneg",
+    "coerciveBall_nonneg",
+    "coerciveL2_nonneg",
+    "weightFn_invariant",
+    "weightFn_upper",
+    "weightFn_lower",
+    "weightFn_measurable",
+    "weight_pos",
+    "radius_nonneg"
+  ],
+  "certificate_existence": "U",
+  "scope": "Inspection of formal obligations; no full CertificateData witness invented; not a proof of CertificateHypothesis."
+}

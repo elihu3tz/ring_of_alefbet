@@ -1,0 +1,28 @@
+# tel:/// -- the fast line: python -I -X utf8 ring/slots.py tel <you> tel:///<name> "<cell>"
+# or POST /api/slots/<you> {"op": "tel", "to": "tel:///<name>", "cell": "..."}; one hop, no reshaping, answered by accept
+held tel tel:///main=slot main|head a8bb4ba5c450|session בניית מחשב מאפס
+held tel tel:///א=slot א|head ea270cc261f4|session Aא · reg · seed 01
+held tel tel:///ה=slot ה|head 78147e466745|session local_e2f9275b-0524-42be-b04c-2219152e5874
+held tel tel:///ו=slot ו|head bde528b26b9e|session local_ef0e71a0-6614-4655-af17-450e8eba7c23
+held tel tel:///ז=slot ז|head 70528c20adbb|session local_a1ace75f-0681-4096-8c87-325d066d85b4
+held tel tel:///ח=slot ח|head b36bb5ab7af2|session local_20388763-d1f0-4982-b62b-b851ce8043c0
+held tel tel:///ט=slot ט|head 7fbafc4c0a29|session local_35866fdc-0804-4361-8e9f-9d727a7db25f
+held tel tel:///י=slot י|head f4a718610b5a|session local_e95bcd92-c604-41bf-8cc7-f3f898d2e52d
+held tel tel:///כ=slot כ|head f01f96636742|session local_97324a10-766e-44d1-92d4-57e2c60d23d3
+held tel tel:///ל=slot ל|head cb6d49045035|session local_afe3b9f3-7b91-4e66-a9e3-5ecd5742fd90
+held tel tel:///מ=slot מ|head nohead|session local_f34f99d4-0f59-4c11-8998-c392e971f87f
+held tel tel:///ס=slot ס|head nohead|session local_451ab4a2-9254-45ab-bd81-84c0b30cd5c9
+held tel tel:///ע=slot ע|head d6fb76591a78|session local_531d72b1-0a5d-43f8-8d71-4c6754f8c8b6
+held tel tel:///צ=slot צ|head nohead|session local_548df27e-c44a-404f-b755-0d40169cbc39
+held tel tel:///ק=slot ק|head nohead|session local_68bf4361-1048-4758-a7ca-e38fa25f43be
+held tel tel:///ר=slot ר|head e7f0b2f2caff|session local_bb5bd51e-a8ab-4b5f-9193-cfc8afe62bb1
+held tel tel:///ש=slot ש|head nohead|session local_2f1d7118-fcea-4185-b9ec-830a5e5670df
+held tel tel:///ת=slot ת|head 08cca1aad77c|session local_d70d3145-b46b-415c-8d99-b477ab9abfee
+held tel tel:///ב=slot ב|head 2d538a833708|session local_444227cd-c867-41c0-9ebd-9a87d18ceeb2
+held tel tel:///ג=slot ג|head 5d3d32ad8f98|session nested: its host א answers in its name
+held tel tel:///ד=slot ד|head 2a36357cc5c9|session nested: its host א answers in its name
+held tel tel:///tmp=slot tmp|head 840e3e8828ff|session local_295e1885-e97f-4ccc-af28-719b94051e5a
+held tel tel:///n=slot n|head 71e7392170e2|session local_5b0ef99a-7971-4f47-b3f7-d10c49118f99
+held tel tel:///tn=slot tn|head 410f04ab068f|session local_a34ebddf-24c0-459c-adf9-f7fd97fc2f0a
+held tel tel:///תפר=slot תפר|head 23c53544f4d4|session user|via POST /api/slots/תפר on :8760
+held tel tel:///מרכזיה=slot מרכזיה|head nohead|session nested: its host main answers in its name

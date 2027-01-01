@@ -1,0 +1,66 @@
+{
+  "run_id": "45767187242",
+  "source_theorem_commit": "ad53419de079eb8f95f60313473374624a348546",
+  "SAT": {
+    "solver": "PySAT Glucose3",
+    "cases": 30,
+    "variables": 90,
+    "clauses": 180,
+    "status": "SAT",
+    "negative_control": "UNSAT",
+    "scope": "CNF consistency of finite reported residual bounds; not PDE satisfiability"
+  },
+  "analytic_candidate_probes": [
+    {
+      "scale": "exp(a)",
+      "profile": [
+        "-y*exp(a)*exp(-pi**2*n**2*(x**2 + y**2 + z**2))",
+        "x*exp(a)*exp(-pi**2*n**2*(x**2 + y**2 + z**2))",
+        "0"
+      ],
+      "pressure": "0",
+      "domain": "a>1, r>0, n positive integer; time-independent profile",
+      "divergence_exact_zero": true,
+      "time_periodic_identity": true,
+      "nonzero_profile_witness": "r*exp(a)*exp(-pi**2*n**2*r**2)",
+      "similarity_residual": [
+        "(-x*exp(a) + y*(pi**2*n**2*x**2 + pi**2*n**2*y**2 + pi**2*n**2*z**2 + pi**2*n**2*(4*pi**2*n**2*x**2 - 2) + pi**2*n**2*(4*pi**2*n**2*y**2 - 6) + pi**2*n**2*(4*pi**2*n**2*z**2 - 2) - 1)*exp(pi**2*n**2*(x**2 + y**2 + z**2)))*exp(a - 2*pi**2*n**2*(x**2 + y**2 + z**2))",
+        "(x*(-pi**2*n**2*x**2 - pi**2*n**2*y**2 - pi**2*n**2*z**2 + pi**2*n**2*(-4*pi**2*n**2*x**2 + 6) + pi**2*n**2*(-4*pi**2*n**2*y**2 + 2) + pi**2*n**2*(-4*pi**2*n**2*z**2 + 2) + 1)*exp(pi**2*n**2*(x**2 + y**2 + z**2)) - y*exp(a))*exp(a - 2*pi**2*n**2*(x**2 + y**2 + z**2))",
+        "0"
+      ],
+      "nonzero_residual_witness": "-r*exp(2*a - 2*pi**2*n**2*r**2)",
+      "witness_identity": true,
+      "exact_profile": "F",
+      "IsCertificate": "U",
+      "coercivity": "U",
+      "rigorous_defect_bound": "U",
+      "scope": "Analytic diagnostic of this candidate only; nonzero defect does not exclude an approximate certificate."
+    },
+    {
+      "scale": "log(a)",
+      "profile": [
+        "-y*exp(-pi**2*n**2*(x**2 + y**2 + z**2))*log(a)",
+        "x*exp(-pi**2*n**2*(x**2 + y**2 + z**2))*log(a)",
+        "0"
+      ],
+      "pressure": "0",
+      "domain": "a>1, r>0, n positive integer; time-independent profile",
+      "divergence_exact_zero": true,
+      "time_periodic_identity": true,
+      "nonzero_profile_witness": "r*exp(-pi**2*n**2*r**2)*log(a)",
+      "similarity_residual": [
+        "(-x*log(a) + y*(pi**2*n**2*x**2 + pi**2*n**2*y**2 + pi**2*n**2*z**2 + pi**2*n**2*(4*pi**2*n**2*x**2 - 2) + pi**2*n**2*(4*pi**2*n**2*y**2 - 6) + pi**2*n**2*(4*pi**2*n**2*z**2 - 2) - 1)*exp(pi**2*n**2*(x**2 + y**2 + z**2)))*exp(-2*pi**2*n**2*(x**2 + y**2 + z**2))*log(a)",
+        "(x*(-pi**2*n**2*x**2 - pi**2*n**2*y**2 - pi**2*n**2*z**2 + pi**2*n**2*(-4*pi**2*n**2*x**2 + 6) + pi**2*n**2*(-4*pi**2*n**2*y**2 + 2) + pi**2*n**2*(-4*pi**2*n**2*z**2 + 2) + 1)*exp(pi**2*n**2*(x**2 + y**2 + z**2)) - y*log(a))*exp(-2*pi**2*n**2*(x**2 + y**2 + z**2))*log(a)",
+        "0"
+      ],
+      "nonzero_residual_witness": "-r*exp(-2*pi**2*n**2*r**2)*log(a)**2",
+      "witness_identity": true,
+      "exact_profile": "F",
+      "IsCertificate": "U",
+      "coercivity": "U",
+      "rigorous_defect_bound": "U",
+      "scope": "Analytic diagnostic of this candidate only; nonzero defect does not exclude an approximate certificate."
+    }
+  ],
+  "certificate_hypothesis": "U"
+}

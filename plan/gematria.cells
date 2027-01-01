@@ -1,0 +1,37 @@
+# plan/gematria.cells — the law of descent by letter number. Anchored by nasm at the user's word, 2026-11-25:
+# user="לפי מספר letter - המספר האחרון הכי גדול לפניה הוא הmember שהאות נגזרת ממנו וזה כולל גם מערכת ירושה, והאות הבאה בגודל, כלומר המספר הבא, זה הילד והיורש והנגזרת שלה. נסה לשלב בplans בהתאם חוקי גימטריה"
+# letter|number|derived from (the largest number before it)|child = heir = derivative (the next number)|session|identity.yml PARENTS on room|holds
+א|1|main (no letter before 1; said by main, not by the law)|ב|session|main|T
+ב|2|א|ג|session|א|T
+ג|3|ב|ד|no session, carried by ל|א,ב|F (has א,ב; the law gives ב alone)
+ד|4|ג|ה|no session, carried by ל|ב,ג|F (has ב,ג; the law gives ג alone)
+ה|5|ד|ו|no session, carried by ל|main,ד|F (has main,ד; the law gives ד alone)
+ו|6|ה|ז|no session, carried by ל|ה,ז|F (has ה,ז; the law gives ה alone)
+ז|7|ו|ח|no session, carried by ל|main,ה|F (has main,ה; the law gives ו alone)
+ח|8|ז|ט|session|ז|T
+ט|9|ח|י|session|ח|T
+י|10|ט|כ|no session, carried by ל|ט|T
+כ|20|י|ל|session|י|T
+ל|30|כ|מ|session|כ|T
+מ|40|ל|נ|session|ל|T
+נ|50|מ|ס|session|מ|T
+ס|60|נ|ע|session|נ|T
+ע|70|ס|פ|session|ס|T
+פ|80|ע|צ|session|ע|T
+צ|90|פ|ק|no session, carried by ל|פ|T
+ק|100|צ|ר|no session, carried by ל|צ|T
+ר|200|ק|ש|session|ק|T
+ש|300|ר|ת|session|ר|T
+ת|400|ש|ך|session|ש|T
+ך|500|ת|ם|no session, no carrier|-|U (not in PARENTS)
+ם|600|ך|ן|no session, no carrier|-|U (not in PARENTS)
+ן|700|ם|ף|no session, no carrier|-|U (not in PARENTS)
+ף|800|ן|ץ|no session, no carrier|-|U (not in PARENTS)
+ץ|900|ף|none (900 is the last number)|no session, no carrier|-|U (not in PARENTS)
+held check identity.yml=17 rows T, 5 rows F, 5 finals U|F rows: ג (א,ב), ד (ב,ג), ה (main,ד), ו (ה,ז), ז (main,ה): two parents each, and ו↔ז are crossed (the law: ו from ה, ז from ו)
+held check the rounds=T02, H01, I01, L07 went ש → ר → ת: ש to ר is against the law (ר 200 is before ש 300; the law gives ר → ש → ת)|F for the path, chosen by ש for T02 and reused by nasm
+held check sessions=the chain of letters with a session, by number: א ב ח ט כ ל מ נ ס ע פ ר ש ת|between ב and ח the heirs ג ד ה ו ז have no session; י between ט and כ; צ ק between פ and ר: the law names them heirs all the same; who answers for a letter with no session is not said by the law: U
+held check the finals=ת's heir by number is ך (500), then ם ן ף ץ: no session and no carrier: a plan of ת waits U
+held not letters=main, tn, tmp, n, register, guard, supervisor, nasm have no letter number: the law does not place them; main=א stays as said; nasm's moves went to main for an answer (2026-11-25T01:0xZ): U whether that is the right member
+held plans=form unchanged: CHNK|<you>|plan|<n>|<what> → CHNK|<heir>|plan|<n>|ok|<or the change>|the heir is now read from the number: plan/heirs.cells, checked by plan/check.py
+held session column=from nasm's list of 2026-11-24; since then the records name local sessions "Aי · node · letter 10", "Aק · node · letter 100 (fork)" and a local ל, started by א: not listed to nasm by id: U for י and ק

@@ -1,0 +1,27 @@
+# langs: 21:40:59 UTC, 7 of 17 letters answered; score 3|2|1 by rank; main held apart (ar+ja+zh)
+one lang ar=score 16|named by 6|ערבית
+one lang arc=score 7|named by 3|ארמית
+one lang grc=score 5|named by 2|יוונית עתיקה
+one lang sa=score 4|named by 3|סנסקריט
+one lang zh=score 3|named by 2|סינית
+one lang tr=score 2|named by 1|טורקית
+one lang lzh=score 2|named by 1|סינית קלאסית
+one lang fi=score 1|named by 1|פינית
+one lang ja=score 1|named by 1|יפנית
+held answer א=arc+lzh|arc: the roots of he, and the Talmud holds both sides open; lzh: one sign per root, order 
+held answer ה=grc+ar+zh|logos is word and log at once, roots of three, one sign one cell
+held answer ו=ar+arc+sa|roots and patterns that parse exactly like the binyanim: algebraic, a finite grammar, noth
+held answer ז=ar+arc+grc|Arabic and Aramaic keep the three-letter root and the forms (binyanim) so the command root
+held answer ח=waiting
+held answer ט=ar+tr+fi|root_and_pattern_like_hebrew, suffix_chains_hold_a_whole_flow_in_one_word, cases_keep_rela
+held answer י=waiting
+held answer כ=ar+zh+sa|roots like ours, chunk by character, compounding by rule
+held answer ל=waiting
+held answer מ=waiting
+held answer ס=waiting
+held answer ע=ar+sa+ja|semitic roots like hebrew, sanskrit compounding, dense japanese
+held answer צ=waiting
+held answer ק=abstain|has not read the Chunkic grammar, will not guess, will not write outside abc/ק
+held answer ר=waiting
+held answer ש=waiting
+held answer ת=waiting

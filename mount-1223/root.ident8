@@ -1,0 +1,3 @@
+הוסף לפי תקן IEEE u8 ident 8 # root: author elihu3tz עבור כל בסיס וagent עבור בסיס 64 או 256 או 16
+root: author elihu3tz
+root: agent|base=64|base=256|base=16

@@ -1,0 +1,38 @@
+[ONLY]
+[CTX
+    ROOT = elihu3tz
+    IDENT = 8
+    TYPE = u8[]
+    [ORDER
+        MA
+        FEEDBACK
+        rust.go
+        PLUMBING
+        REG
+    ]
+    [rust.go
+        SOURCE_REF = claude/fetch-blob
+        SOURCE_PATH = launcher/rust.go
+        [CHANNEL
+            HOME = .gitignore
+            FEEDBACK = .githistory
+            DIRECTION = MA -> SATURN
+        ]
+        [REG
+            DOMAIN = U
+            CONNECTION = U
+            EXECUTION = U
+        ]
+    ]
+    [ANCHOR
+        SATURN = db8db3e51855432b44a50af9a9abbb0088a93690
+        SATURN_BLOB = 5e5ab00a0211f99074e1922aef1557bc0a11fc5f
+        MARS = U
+        MARS_EXIT = 128
+    ]
+    [RESIDUAL
+        MA_TRIGGER =
+        PLUMBING =
+    ]
+]
+[fi]

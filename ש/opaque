@@ -1,0 +1,410 @@
+[ONLY]
+[FRAME
+    [RAW
+        #SOURCE = ORIGINAL
+        #MUTABLE = F
+    ]
+    [NESTING
+        #DEPTH = VARIABLE
+        #BOUNDARY = []
+        #ORDER = PRESERVED
+        #PARENT = PRESERVED
+    ]
+    [HIGHLIGHT
+        @NESTING
+        #COLOR = FUNCTION(DEPTH,CONTEXT)
+        #RAW_CHANGE = F
+    ]
+    [FOLD
+        @NESTING
+        @HIGHLIGHT
+        #VISIBLE = HEADER
+        #CONTENT = PRESERVED
+        #INFORMATION_LOSS = 0
+    ]
+    [UNFOLD
+        @FOLD
+        #VISIBLE = ALL
+        #CONTENT = ORIGINAL
+    ]
+    [RETURN
+        @UNFOLD
+        #IDENTITY = @RAW
+    ]
+]
+[OPERATORS]
+[] = CONTAIN
+@  = REFERENCE
+#  = REGISTER
+%  = REFRAME
+*  = EXPAND
+$  = CONTEXT
+~  = HIGHLIGHT
+-  = FOLD
++  = UNFOLD
+>  = FORWARD
+<  = BACKWARD
+[COMPOSITION]
+~@FRAME = HIGHLIGHT
+-@FRAME = FOLD
++@FRAME = UNFOLD
+*@FRAME = RECURSIVE_EXPANSION
+[CHAIN]
+@FRAME
+~@FRAME
+-@FRAME
++@FRAME
+<@FRAME
+[INVARIANT]
+UNFOLD(FOLD(FRAME)) = FRAME
+
+FRAME / NESTING / HIGHLIGHT
+
+18/18
+
+FOLDUNFOLD
+
+HIGHLIGHT
+
+STD
+
+IP
+
+RAW = ORIGINAL
+
+API
+
+FRAME
+
+IS
+
+BLACK
+
+BLUE
+
+NOT
+
+GOLD
+
+WHITE
+
+HALF_DERIVATIVE
+
+k + (1-k) = 1
+
+RETURN
+
+GIFT
+
+GIT
+
+BRANCH
+
+FORK
+
+RAW
+
+18
+
+VISIBLE
+
+18
+
+FOLDED
+
+0
+
+INFORMATION_LOSS = 0 · הקיפול משנה את התצוגה בלבד. עץ המקור נשמר.
+
+[DEPTH_REGISTER]
+DEPTH    COLOR
+0        WHITE
+1        BLUE
+2        GOLD
+3        GREEN
+4        PINK
+5        WHITE
+[FUNCTION]
+COLOR = PALETTE[DEPTH % LENGTH]
+[CONTEXT_OVERRIDE]
+$IS  = BLACK,BLUE
+$NOT = GOLD,WHITE
+[LAYERS]
+01 = RAW
+02 = NESTING
+03 = DEPTH
+04 = HIGHLIGHT
+05 = FOLD
+06 = UNFOLD
+07 = RETURN
+[CONSTRAINT]
+DEPTH_COLOR != VALUE_COLOR
+FOLDED != DELETED
+HIDDEN != null
+[UNFOLDED]
+[STD
+    [IP
+        [RAW]
+    ]
+    [API
+        [FRAME
+            [IS
+                [BLACK]
+                [BLUE]
+            ]
+            [NOT
+                [GOLD]
+                [WHITE]
+            ]
+            [HALF_DERIVATIVE]
+            [RETURN]
+        ]
+    ]
+    [GIFT]
+    [GIT
+        [BRANCH]
+        [FORK]
+    ]
+]
+[FOLDED]
+[STD
+    -@IP
+    -@API
+    -@GIFT
+    -@GIT
+]
+[RECURSIVE_FOLD]
+-@STD
+[RECURSIVE_UNFOLD]
+*@STD
+[RETURN]
++@STD
+[CONSTRAINT]
+FOLD = VIEW_TRANSFORMATION
+UNFOLD = VIEW_RESTORATION
+[PIXEL_FOLD]
+[RAW_PIXEL
+    #VALUE = S(t,f)
+    #POSITION = x,y
+    #DEPTH = d
+]
+[IS
+    #VALUE = S(t,f)*k(f)
+    $PALETTE = BLACK,BLUE
+]
+[NOT
+    #VALUE = S(t,f)*(1-k(f))
+    $PALETTE = GOLD,WHITE
+]
+[HIGHLIGHT
+    ~@IS
+    ~@NOT
+]
+[FOLD
+    -@IS
+    -@NOT
+    #VISIBLE = ORIGINAL
+    #HIDDEN = IS,NOT
+    #RAW = PRESERVED
+]
+[UNFOLD
+    +@IS
+    +@NOT
+]
+[RETURN
+    @IS.VALUE + @NOT.VALUE
+]
+[INVARIANT]
+S = IS + NOT
+[CONSTRAINT]
+FOLD != SUM
+FOLD != FILTER
+FOLD != COMPRESSION
+export type Truth = true | false | null;
+export interface Frame {
+    readonly id: string;
+    readonly name: string;
+    readonly value?: unknown;
+    readonly children: readonly Frame[];
+}
+export interface Highlight {
+    readonly id: string;
+    readonly depth: number;
+    readonly color: string;
+}
+export interface FrameView {
+    readonly raw: Frame;
+    readonly folded: ReadonlySet<string>;
+    readonly highlight: readonly Highlight[];
+}
+export const PALETTE = [
+    "#FFFFFF",
+    "#3274D9",
+    "#C18B32",
+    "#8ECF91",
+    "#E6A0CC"
+] as const;
+export function HIGHLIGHT(
+    frame: Frame,
+    depth = 0
+): Highlight[] {
+    return [
+        {
+            id: frame.id,
+            depth,
+            color: PALETTE[depth % PALETTE.length]
+        },
+        ...frame.children.flatMap(child =>
+            HIGHLIGHT(child, depth + 1)
+        )
+    ];
+}
+export function VIEW(raw: Frame): FrameView {
+    return {
+        raw,
+        folded: new Set<string>(),
+        highlight: HIGHLIGHT(raw)
+    };
+}
+export function FOLD(
+    view: FrameView,
+    id: string
+): FrameView {
+    return {
+        ...view,
+        folded: new Set([...view.folded, id])
+    };
+}
+export function UNFOLD(
+    view: FrameView,
+    id: string
+): FrameView {
+    const folded = new Set(view.folded);
+    folded.delete(id);
+    return {
+        ...view,
+        folded
+    };
+}
+export function EXPAND(view: FrameView): FrameView {
+    return {
+        ...view,
+        folded: new Set<string>()
+    };
+}
+export function VISIBLE(
+    frame: Frame,
+    folded: ReadonlySet<string>
+): Frame[] {
+    return [
+        frame,
+        ...(folded.has(frame.id)
+            ? []
+            : frame.children.flatMap(child =>
+                VISIBLE(child, folded)
+            ))
+    ];
+}
+export function RETURN(view: FrameView): Frame {
+    return view.raw;
+}
+export function NOT_TRUE(
+    original: Frame,
+    view: FrameView
+): boolean {
+    return Object.is(original, RETURN(view));
+}
+[FUNCTION]
+R = RAW
+N = NESTING(R)
+H = HIGHLIGHT(N)
+F = FOLD(N,H)
+U = UNFOLD(F)
+[FORWARD]
+R -> N -> H -> F
+[BACKWARD]
+F -> U -> R
+[HALF_DERIVATIVE]
+t=0   = RAW
+t=k   = NESTED_HIGHLIGHT
+t=1-k = FOLDED_HIGHLIGHT
+t=1   = RETURN
+[INVARIANT]
+RAW_BEFORE = RAW_AFTER
+[CAPACITY]
+TOTAL = VISIBLE + HIDDEN
+[LOSS]
+LOSS = TOTAL - (VISIBLE + HIDDEN)
+LOSS = 0
+[CONSTRAINT]
+HIDDEN_INFORMATION = PRESERVED
+VISIBLE_INFORMATION = VARIABLE
+[COMPLETE_CHAIN]
+                   RAW
+                    |
+                  FRAME
+                    |
+                 NESTING
+                    |
+                HIGHLIGHT
+                    |
+          +---------+---------+
+          |                   |
+         IS                  NOT
+          |                   |
+     BLACK,BLUE          GOLD,WHITE
+          |                   |
+          +---------+---------+
+                    |
+                   FOLD
+                    |
+                  [...]
+                    |
+                  UNFOLD
+                    |
+                HIGHLIGHT
+                    |
+                  RETURN
+                    |
+                NOT(true)
+[IDENTITY]
+FOLD(ALL) = [...]
+UNFOLD([...]) = ALL
+CONDITION = RAW_PRESERVED
+$CATEGORY: FRAME/NESTING/HIGHLIGHT/FOLD
+::NESTING::Frame containment{=[]}
+::REFERENCE::Frame reference{=@}
+::HIGHLIGHT::Visual transformation{=\~}
+::FOLD::Collapse operator{=-}
+::UNFOLD::Restore operator{=+}
+::EXPANSION::Recursive expansion{=*}
+::FOLD_DELETES_RAW::Folding deletes source data{F}
+::HIDDEN_IS_NULL::Hidden information equals null{F}
+::RAW_PRESERVED::View transformation preserves raw data{T}
+::HALF_DERIVATIVE::Both complementary representations are required{T}
+::RETURN::Return restores access to original frame{T}
+::INFORMATION_LOSS::Information loss under view-only folding{#0}
+[VERIFICATION]
+NESTING_DEFINED = T
+HIGHLIGHT_DEFINED = T
+FOLD_DEFINED = T
+UNFOLD_DEFINED = T
+[DISCLOSURE]
+FOLD_OPERATORS = PROPOSED
+DEPTH_PALETTE = SELECTED
+FOLD_MODE = VIEW_ONLY
+RAW_REFERENCE_PRESERVED = T
+RAW_DEEP_IMMUTABILITY_ENFORCED = F
+TYPESCRIPT_EXECUTED = #F
+PARSER_IMPLEMENTED = #F
+BYTE_FOR_BYTE_RETURN_TESTED = #F
+[CONSTRAINT]
+LOSSLESS_FOLD_REQUIRES_RAW_PRESERVATION = T
+[FINAL]
+FRAME     = CONTAIN
+NESTING   = STRUCTURE
+HIGHLIGHT = COLOR
+FOLD      = HIDE
+UNFOLD    = RESTORE
+RETURN    = RAW
+[EOF]

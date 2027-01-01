@@ -1,0 +1,503 @@
+{
+  "run_id": 45933899016,
+  "attempt": 1,
+  "head_sha": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+  "branch": "room",
+  "conclusion": "success",
+  "archive_verification": "24 archives independently SHA-256 matched across both runs; each listed member copied byte-for-byte",
+  "artifacts": [
+    {
+      "id": 15170595061,
+      "name": "certificate-IsCertificate-audit",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:6cbc790e79b21f6f569d2ca4bf66918b4e530110f61eb9ddf59670d597a179da",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "candidate-probe.json",
+          "size": 3194,
+          "sha256": "ce1db74a24d27a8a43720a46cec19bb7a54b21e079dd6add055ab14f9b385fa3"
+        },
+        {
+          "name": "disk-after-release.txt",
+          "size": 784,
+          "sha256": "9ce433c08cad8563d2cc5f9ac908ba61237daf1cd9206c8e899e760d30650715"
+        },
+        {
+          "name": "disk-before-release.txt",
+          "size": 784,
+          "sha256": "f8c248d529242a1711b5c3a38872ba080d344c56682b8066fee7af5ad42a2cc1"
+        },
+        {
+          "name": "engine.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "formal-conjectures-audit.json",
+          "size": 261,
+          "sha256": "19e1c779d2ccd767f2e15a72cac142cb78676f4653b0b1d86aae20d0b7c338e7"
+        },
+        {
+          "name": "formal-conjectures-disk-after.txt",
+          "size": 784,
+          "sha256": "99679781e48b6573c4a508a0edbfe6a79c23a32892c50f048d34a6acaed524d1"
+        },
+        {
+          "name": "formal-conjectures-lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 538,
+          "sha256": "ae9a6d2bd05d44fea2a42edc894cc2feeaa8e8f65c9c94aefc3c8c81bbf2f43b"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "summary.json",
+          "size": 13706,
+          "sha256": "99041e9b8e5906b9309cadab9af32596de4ede61b2141642086f084729e759d6"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15170300676,
+      "name": "riemann-reverse",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:4ef625420927b2917a35ef709f100d907316b40bf811d30ea7f7518086976367",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 4072,
+          "sha256": "2c561bb8868ac79e33116d1a7fc6d1438fd8e9dd89385a8a2592be0d010b3985"
+        },
+        {
+          "name": "engine.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 517,
+          "sha256": "d0319187cb7915e39b9f4a8a30a57185372ddad81c33053a57cf57ad3bcf4702"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "numeric-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 8779,
+          "sha256": "09ed2a5231a667408484b317785929f6dc87c770751244849b8c5b159e4b2fc5"
+        },
+        {
+          "name": "summary.json",
+          "size": 688,
+          "sha256": "d6eff5aa4c02e3bb2480363a8e8799c4c32dc11141691bcac1927643cc4af5cf"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15170126187,
+      "name": "sat-lean-4-reverse",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:ab295b3bf8705698b80e6edee9af5d07515bf8c4c87d15ac13c0df4f3162dca7",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 307416,
+          "sha256": "482555fd2b720d8b5423e76332936b5628cf397bca8aab91ec0dfadefc289126"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 508,
+          "sha256": "5cb517595265217d4463076615b8cada37e5a37a89d4004b2f566010d60c813b"
+        },
+        {
+          "name": "manifest.json",
+          "size": 5717,
+          "sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 113502,
+          "sha256": "e9af86aaaaa6d95347bee177667ce22b59e8931a1263accb1545d1e1a9438b3b"
+        },
+        {
+          "name": "summary.json",
+          "size": 2701,
+          "sha256": "eed54c6b3a245d3712b77265158189c432049cb9dc6389b91e471388e422294b"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15170121864,
+      "name": "sat-lean-3-reverse",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:1d1a35d4c86940d3899bbbf1ab01ec346d7e61471d493777cc0b88e81e136bdb",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 245725,
+          "sha256": "2349a1ba6e9567d989aa567626a519def05e693e705958f250c43ea6fc215bdb"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 508,
+          "sha256": "2e3798b74049f2581aec3476ef028f2a421c356f7e41ee83f0e9d3a9121f2891"
+        },
+        {
+          "name": "manifest.json",
+          "size": 5717,
+          "sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 113455,
+          "sha256": "ad62d5ffd91854ec6880c80ca919c33b823d836f5c17a254110544c6ec4b1d07"
+        },
+        {
+          "name": "summary.json",
+          "size": 2647,
+          "sha256": "15c68e01956de166e8bf63b3e75a56cf3ed2486d6b804309a37319f8f15c755a"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169811448,
+      "name": "lean-4-forward",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:3d9eaa366032ba123daf8a5fb2e3356f863fca0bc17bb9c0497d5890f9a774c4",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 3326,
+          "sha256": "d1d4868c69ed229e526bbb0410d7a273b328e8025e0330a32aa9a8cc226e7fa6"
+        },
+        {
+          "name": "engine.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 503,
+          "sha256": "5c680114199f9c30dc1bdae362fb63b954144ab960eb44ed2f932f5be3e983b4"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 11494,
+          "sha256": "195c5fc6123e4590abe709d437dd7e6ac3b90870f6dbef4393a1922039dc9d0f"
+        },
+        {
+          "name": "summary.json",
+          "size": 462,
+          "sha256": "fc3beb82747c4c61ef7cfa43f0e5cab7189334fb628feb7edfbb3c34c90b910f"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169657516,
+      "name": "riemann-forward",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:8b982caffc5091b29f1c10d11716bae6db2a6f86407c1480efe46fd6718f277f",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 4072,
+          "sha256": "468d5df0f60a4cd76183483bc6bfffa298ce54d17c20add9be47b79c9bcb7eae"
+        },
+        {
+          "name": "engine.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 517,
+          "sha256": "2158e7f7d641c83063b4421a464943c288f8d049bb2e4d98befcb4247cef91eb"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "numeric-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 8779,
+          "sha256": "dbf54a22837291320886e1fd5d21a514b6615fb2a7a0906617a74d2727aaf3d7"
+        },
+        {
+          "name": "summary.json",
+          "size": 688,
+          "sha256": "db2078ba41f3c0bd9348239ff24ecdc7d2c31e6212c143ab08cfc70772f645a6"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169457032,
+      "name": "sat-lean-3-forward",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:320fb4e728bfb4149c4111b2e9d665f2cb06435cca9604298f85d52acd895ad0",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 245572,
+          "sha256": "debcbd0bab6ef987145ade3bed9e28dd06d7050d81fd34e1e4f1b6cd0b976d0f"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 508,
+          "sha256": "4f20576508c65c89e537d88a0c20fe5268b3056d580e21c932e6339873d1ba8e"
+        },
+        {
+          "name": "manifest.json",
+          "size": 5717,
+          "sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 113471,
+          "sha256": "9d8916c9977fb0adbe3646d9e3050715a9f0398feecb41e1380e75d04b445d37"
+        },
+        {
+          "name": "summary.json",
+          "size": 2647,
+          "sha256": "d2130fb1a87b7e799dd0e7b2edfb9f28296fd1a26604466978e911c206b02c38"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169392148,
+      "name": "lean-4-reverse",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:509733589444ee60cef57344bcfae2d51a3cc1e227127adb6fdb91a001bcaacc",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 3326,
+          "sha256": "2ded3b1f319957b79cea492f876fd2cd9979e24932362a94d3ba51c9f597f8f0"
+        },
+        {
+          "name": "engine.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 503,
+          "sha256": "687fdeb208eacdd5f7fdf281c4ae8df48b76a3f94304582ad0645b4017654484"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 11494,
+          "sha256": "9c3e396cae75edde136e70815197ee5506f7015ce440a8e7d4fc040e95e759b0"
+        },
+        {
+          "name": "summary.json",
+          "size": 746,
+          "sha256": "880fb181b0611c98608fc5865c8a454ac8a97b0f634147506894a39c2b5ec0fb"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169222385,
+      "name": "lean-3-forward",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:5aefe58c66c53a5c20ddf58a399a87ecd95d9c94bc3b626af714bd281b9ea41c",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 3446,
+          "sha256": "78ac03e3f606e5b3fb59c95959f9befcc6fae29941a241b195ba23af96b951ee"
+        },
+        {
+          "name": "engine.txt",
+          "size": 52,
+          "sha256": "b688068b36f73a7610d2ca95d425a69912bcec4f85f50376022958484814bc48"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 503,
+          "sha256": "a5cd59f99f2b26b8a5985402128dad206ee1ddd20286ece899f74d6f9c255efa"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 11494,
+          "sha256": "195c5fc6123e4590abe709d437dd7e6ac3b90870f6dbef4393a1922039dc9d0f"
+        },
+        {
+          "name": "summary.json",
+          "size": 462,
+          "sha256": "267da81e6fadd17d375edfd7cc32101cf1cd35a791484963690397b617d96ede"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169163577,
+      "name": "lean-3-reverse",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:bb4d8b209111d380b5422707c1ce97c91f751dd58bac3033443fddc4df5eb841",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "Certificate.lean",
+          "size": 3446,
+          "sha256": "ea6019471320fbe792ca265d68eedb306267d4ddf028e66117601f1d559a5a2e"
+        },
+        {
+          "name": "engine.txt",
+          "size": 52,
+          "sha256": "b688068b36f73a7610d2ca95d425a69912bcec4f85f50376022958484814bc48"
+        },
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 503,
+          "sha256": "135e2f097e56c5c237b17585d7b6c7c9282ca01bd3757b3c678bae616cf65d31"
+        },
+        {
+          "name": "lean-exit.txt",
+          "size": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 11494,
+          "sha256": "9c3e396cae75edde136e70815197ee5506f7015ce440a8e7d4fc040e95e759b0"
+        },
+        {
+          "name": "summary.json",
+          "size": 745,
+          "sha256": "739660a1f43c54c56d35429fdc55911b397b62ba771eafa432d2fef9787cf26f"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169138716,
+      "name": "sat-lean-4-forward",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:e8e55d014769c968472e75537ffd613c27bf069959c637a4b1ea949fb9184d40",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "formal-conjectures-target.json",
+          "size": 508,
+          "sha256": "645608ff581bf0f51b519d5831163522f57b3aa4715ae2754b81ec93e1dbeb07"
+        },
+        {
+          "name": "Certificate.lean",
+          "size": 307263,
+          "sha256": "3a353ec6e7e0ed0465d564e0e0afe240c0bc9799c936f2bc7fbe934a231d685d"
+        },
+        {
+          "name": "manifest.json",
+          "size": 5717,
+          "sha256": "749c93425839cd1d860cd6be3d2b7f17443077910cdc4e6a3079505af7414941"
+        },
+        {
+          "name": "results.jsonl",
+          "size": 113430,
+          "sha256": "b6b275a18b5c0ad5bb897bad47fbe15846519b81bcc27c9cba94a6f8d2d83771"
+        },
+        {
+          "name": "summary.json",
+          "size": 2701,
+          "sha256": "e168a0601ac2c4a980c5803a9c97cab58feb11d8860b6f7669db66c8c436164b"
+        }
+      ],
+      "hash_verified": true
+    },
+    {
+      "id": 15169119857,
+      "name": "navier-stokes-r3-proof-audit",
+      "run": 45933899016,
+      "branch": "room",
+      "digest": "sha256:8ebddf9982cb94bea48bfd2fa6dbd552b8f39e03269d638d9ab993ffda9deb5d",
+      "commit": "91be83bfce01f069b5975fc0b6f7d401f05c0cda",
+      "files": [
+        {
+          "name": "TargetAudit.lean",
+          "size": 468,
+          "sha256": "65a80432aa9ca00e4b9c308b8f2dc8a1384b327a0c63768666ac49b31c2a3e44"
+        },
+        {
+          "name": "lean-version.txt",
+          "size": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        {
+          "name": "summary.json",
+          "size": 537,
+          "sha256": "286d6a1403df71ad185e9b84b51f09cef698a410ff80f354390ef342565f7e68"
+        },
+        {
+          "name": "toolchain.txt",
+          "size": 25,
+          "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+        }
+      ],
+      "hash_verified": true
+    }
+  ],
+  "mathematical_proof": "U"
+}

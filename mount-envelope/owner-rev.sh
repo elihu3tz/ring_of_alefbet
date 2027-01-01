@@ -1,0 +1,2 @@
+# owner 20:29 command, verbatim except /home/claude -> $ELIHU3TZ (owner 21:35: "החלף אותו בelihu3tz של הnamespace")
+mkdir -p /tmp/rev && cd /tmp/rev && tac $ELIHU3TZ/run/out.sh > rev.sh && sha1sum rev.sh | cut -c1-12 && bash rev.sh < $ELIHU3TZ/run/run.ymlc > rev.ymlc 2> rev.err; echo "exit=$?"; echo "--- stdout"; cat rev.ymlc; echo "--- stderr"; cat rev.err; echo "--- same script forward, output fed as stdin"; bash $ELIHU3TZ/run/out.shc < $ELIHU3TZ/run/run.ymlc 2>&1 | cmp - $ELIHU3TZ/run/run.ymlc && echo same-output

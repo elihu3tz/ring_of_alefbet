@@ -1,0 +1,41 @@
+# els-mount-status: mount on the owner's CHNK|ELS lines (Dec 26 11:26), mount-status/mount.chnk.
+# Runner: windows-latest, .els env, Node.jl (Julia) calls Rscript. Reads only ring_of_alefbet.
+# Nothing is bound or reset: tunnel, runtime, execution and reset stay as he wrote them.
+name: els-mount-status
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["mount-status/**", ".github/workflows/els-mount-status.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      ROOT: "@elihu3tz"
+      ACTIVE_ENV: ".els"
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { working-directory: elihu3tz.ymlc, shell: bash } }
+    steps:
+      - name: "@elihu3tz"
+        uses: actions/checkout@v4
+        with: { ref: chunkic, path: elihu3tz.ymlc, sparse-checkout: "mount-status\ngate\nmcp" }
+      - name: mount on .els
+        run: |
+          mkdir -p .els/ns .els/entry/gate .els/mcp .els/status
+          git ls-remote "https://github.com/elihu3tz/ring_of_alefbet" "refs/heads/@elihu3tz" > .els/ns/HEAD.ref; echo "CHNK|owner|all|mount|NS|@elihu3tz|exit=$?|$(cut -c1-7 .els/ns/HEAD.ref)"
+          cp gate/channel.x .els/entry/gate/channel.x; echo "CHNK|owner|all|mount|ENTRY|gate/channel.x|exit=$?"
+          cp -r mcp/els-elihu3tz .els/mcp/; echo "CHNK|owner|all|mount|MCP|mcp/els-elihu3tz|exit=$?|files=$(ls .els/mcp/els-elihu3tz | wc -l)"
+          cp mount-status/mount.chnk .els/status/; echo "CHNK|owner|all|mount|STATUS|mount.chnk|exit=$?|lines=$(wc -l < mount-status/mount.chnk)"
+          (cd .els && find . -type f ! -name sha256.txt -print0 | sort -z | xargs -0 sha256sum) > .els/sha256.txt; echo "CHNK|owner|all|mount|SHA256|files=$(wc -l < .els/sha256.txt)"
+          cat .els/sha256.txt
+      - uses: julia-actions/setup-julia@v2
+        with: { version: "1" }
+      - uses: r-lib/actions/setup-r@v2
+      - name: mount-status.R via Node.jl
+        run: |
+          rc=0; julia -e 'run(`Rscript mount-status/mount-status.R .els mount-status`)' || rc=$?
+          echo "CHNK|owner|all|mount|R|exit=$rc"

@@ -1,0 +1,151 @@
+-- CHUNKIC-DYN/1
+-- SOURCE_LANGUAGE=HASKELL; MODE=AUDIT_ONLY; AUTO_ACTIVATE=FALSE
+-- Native ABI: libchunkic.so / v1, optional external adapter (not loaded).
+-- Records: CHNK|agent|scope|operation|target|state|payload
+module Main where
+
+import qualified Data.ByteString as B
+import Data.List (intercalate)
+import Numeric (showHex)
+import System.Environment (getArgs)
+import System.Exit (ExitCode(..), die)
+import System.IO.Error (tryIOError)
+import System.IO (withBinaryFile, IOMode(ReadMode))
+
+data K3 = T | F | U deriving (Eq, Show, Read)
+type CHNK = (String, String, String, String, K3, String)
+
+-- Binary interpretation (only used on bounded header bytes).
+le :: B.ByteString -> Int -> Int -> Int
+le d o n = B.foldr (\w a -> a*256 + fromIntegral w) 0
+            (B.take n (B.drop o d))
+
+mach :: Int -> Maybe String
+mach 0x3e = Just "x86_64"
+mach 0xb7 = Just "aarch64"
+mach _    = Nothing
+
+hex2 :: Int -> String
+hex2 n = let h = showHex n "" in replicate (max 0 (2-length h)) '0' ++ h
+
+-- CHNK data and seven-field protocol. Payload may contain literal pipes.
+chnk :: String -> String -> String -> String -> K3 -> String -> CHNK
+chnk a s o t k p = (a,s,o,t,k,p)
+
+emit :: CHNK -> String
+emit (a,s,o,t,k,p) =
+    intercalate "|" ["CHNK",a,s,o,t,show k,map clean p]
+  where clean '\n' = ' '; clean '\r' = ' '; clean c = c
+
+split6 :: String -> [String]
+split6 = go (6 :: Int)
+  where
+    go 0 s = [s]
+    go n s = case break (=='|') s of
+      (a,'|':rest) -> a : go (n-1) rest
+      (a,_)        -> [a]
+
+parse :: String -> Maybe CHNK
+parse line = case split6 line of
+    ["CHNK",a,s,o,t,k,p]
+      | all (\x -> not (null x) && all (`notElem` "\r\n") x) [a,s,o,t]
+      , all (`notElem` "\r\n") p -> do
+        state <- case k of "T"->Just T; "F"->Just F; "U"->Just U; _->Nothing
+        return (a,s,o,t,state,p)
+    _ -> Nothing
+
+-- Human-language projection, not an authority grant.
+says :: K3 -> String
+says T = "יודע שזה נכון"
+says F = "יודע שזה לא נכון"
+says U = "עדיין לא יודע"
+
+prose :: CHNK -> String
+prose (a,s,o,t,k,p) =
+    a ++ " בודק את " ++ t ++ " דרך " ++ s ++ " (" ++ o ++ "), ו" ++ says k
+      ++ (if null p then "." else ": " ++ p ++ ".")
+
+-- Strong Kleene logic.
+knot :: K3 -> K3
+knot T=F
+knot F=T
+knot U=U
+
+kand, kor :: K3 -> K3 -> K3
+kand F _=F
+kand _ F=F
+kand T b=b
+kand a T=a
+kand _ _=U
+kor T _=T
+kor _ T=T
+kor F b=b
+kor a F=a
+kor _ _=U
+
+-- ELF inspection is a header observation, not binary validation.
+arch :: B.ByteString -> Maybe String
+arch d
+    | B.length d < 20 = Nothing
+    | B.take 4 d /= B.pack [127,69,76,70] = Nothing
+    | B.index d 4 `notElem` [1,2] = Nothing
+    | B.index d 5 /= 1 = Nothing
+    | B.length d < (if B.index d 4 == 1 then 52 else 64) = Nothing
+    | otherwise = mach (le d 18 2)
+
+inspect :: FilePath -> B.ByteString -> CHNK
+inspect f d = case arch d of
+    Just m  -> chnk "guard" "ELF" "arch" f T ("header_arch="++m)
+    Nothing -> chnk "guard" "ELF" "arch" f U "Unsupported or unresolved header"
+
+untouched :: FilePath -> CHNK
+untouched f = chnk "guard" "ELF" "arch" f U "NOT(read bytes)=T|gate=owner"
+
+-- Ring contexts; these are declarations, not executed commands.
+glibc, musl, stage, node :: CHNK
+glibc = chnk "guard" "GLIBC"  "preview" "SCH-RING7.csh" U "NOT_RUN"
+musl  = chnk "guard" "MUSL"   "preview" "SCH-RING7.csh" U "NOT_RUN"
+stage = chnk "guard" "MUSL"   "stage"   "SCH-RING7"     U "NOT_RUN"
+node  = chnk "guard" "ASSERT" "verify"  "SCH-RING7"     U "NOT_RUN"
+
+ring7 :: [CHNK]
+ring7 = [glibc,musl,stage,node]
+
+result :: ExitCode -> K3
+result ExitSuccess=T
+result (ExitFailure _)=F
+
+-- Nothing = no observed execution.
+observedResult :: Maybe ExitCode -> K3
+observedResult = maybe U result
+
+onehot :: K3 -> [Int]
+onehot k = map (fromEnum . (==k)) [T,F,U]
+
+matrix :: [CHNK] -> [[Int]]
+matrix = map (\(_,_,_,_,k,_) -> onehot k)
+
+announce :: Bool -> CHNK -> IO ()
+announce only c = do
+    putStrLn (emit c)
+    if only then pure () else putStrLn ("  " ++ prose c)
+
+-- Default does not read files. --no-bytes explicitly prohibits file reads.
+main :: IO ()
+main = do
+    args <- getArgs
+    let noBytes = "--no-bytes" `elem` args
+        only = "--records-only" `elem` args
+        files = filter (`notElem` ["--no-bytes","--records-only"]) args
+    if any (\s -> take 2 s == "--") files then die "Unknown option" else pure ()
+    if any (any (`elem` "|\r\n")) files then die "Invalid CHNK target" else pure ()
+    mapM_ (announce only) ring7
+    announce only (chnk "guard" "DYN" "matrix" "RING7" T (show (matrix ring7)))
+    announce only (chnk "guard" "K3" "not" "T,F,U" T (show (map knot [T,F,U])))
+    announce only (chnk "guard" "K3" "logic" "AND,OR" T (show (kand T U,kor F U)))
+    mapM_ (\f -> do
+        c <- if noBytes then pure (untouched f) else do
+            r <- tryIOError (withBinaryFile f ReadMode (\h -> B.hGet h 64))
+            pure (either (\_ -> chnk "guard" "ELF" "arch" f U "Read failed") (inspect f) r)
+        announce only c) files
+    announce only (chnk "guard" "ROOT" "authorization" "ACTIVATION" U "BLOCKED|execution=NOT_RUN")

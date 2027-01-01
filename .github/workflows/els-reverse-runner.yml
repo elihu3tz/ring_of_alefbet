@@ -1,0 +1,29 @@
+# els-reverse-runner: owner 05:33 "כן, תדחוף ותריץ" — his ELS Reverse Runner (Rscript, dry run) with
+# els_certificates_manifest.R (release certificates-46961527988 manifest.json), once on windows-latest.
+name: els-reverse-runner
+on:
+  workflow_dispatch:
+  push:
+    branches: [chunkic]
+    paths: ["reverse-runner/**", ".github/workflows/els-reverse-runner.yml"]
+permissions:
+  contents: read
+jobs:
+  r:
+    runs-on: windows-latest
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: core.protectNTFS
+      GIT_CONFIG_VALUE_0: "false"
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: chunkic, sparse-checkout: reverse-runner }
+      - uses: r-lib/actions/setup-r@v2
+      - name: Rscript --version
+        run: Rscript --version
+      - name: Rscript els_reverse_runner.R
+        working-directory: reverse-runner
+        run: |
+          rc=0; Rscript els_reverse_runner.R || rc=$?
+          echo "CHNK|owner|all|reverse-runner|Rscript|exit=$rc"

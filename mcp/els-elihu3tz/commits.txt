@@ -1,0 +1,48 @@
+a4877e4 elihu3tz | ymlc: gitblob check of gate/channel.x in the R runtime
+f49bd27 elihu3tz | CHNK|identity|fix|T|remove pasted terminal output from identity.yml; author root: elihu3tz
+3113c9a elihu3tz | ymlc: gate 444, owner's frame.asm + gate444.x verbatim, read-only HANDLER step
+4360391 elihu3tz | ymlc: gate/channel.x as .x entry point, run after root/cwd
+f23dc7e elihu3tz | ymlc: root @elihu3tz, cwd elihu3tz.ymlc, source namespace; owner diff lines run with their exits
+a7b63d4 elihu3tz | devcontainer: gram-r-runtime (R 4.4 + node + claude code), owner's file verbatim, beside clipy
+1a6497c elihu3tz | gram.yml: wave step indent
+2ea237e elihu3tz | gram: close the wave (o12..o18 NOT chain, b0=o18), ready=U, wave.sh check
+a91abee elihu3tz | gram.yml: add gram-flow.csh step with tcsh (flow-test.sh)
+e0f8c96 elihu3tz | gram.yml: run gram/ on every push to it
+4fa9a45 elihu3tz | gram: triggers.orc, triggers.nhc, sch-k3 (one machine-code file), gram.asm, gram.chnk, gram-logic.jsonl
+50b35ff elihu3tz | gram: gram-flow.csh (request -> keep -> blob -> ident-2 split -> bare/pyc/tsc/zlib) and steps.jsonl
+bac79eb elihu3tz | gram: gates, activation and solution (gates.sh, solution.txt, gram.clipy)
+7b5d5d9 elihu3tz | ymlc: cache key over all inputs, out/cache.yml lists every cached file
+59bd9b9 elihu3tz | ymlc: install R on the runner (setup-r)
+039a36e elihu3tz | ymlc: SCH-K3 (STATE, NOT(STATE), five circuits, H4) in the R runtime
+9eb8245 elihu3tz | ymlc: keep hidden ledger files in the artifact
+cd01bfa elihu3tz | ymlc: add SCH-LEDGER, run it into ran/failed, save as yml cache and in ymlc.pack
+24937b6 elihu3tz | ymlc: export the run as ymlc.pack
+53c87dd elihu3tz | ymlc: runner for spec.ymlc in Actions, exports spec + run as the ymlc artifact
+b0471f0 elihu3tz | jl-core: check the AND anchor on all 9 K3 pairs (FRAME.jl NAND(NAND) and the checker's NAND(NAND) against FRAME.jl AND)
+3b3fb02 elihu3tz | handshake: the checker's gate is NAND — SUCCESS = NAND(RESULT, SPECTRAL), plus NAND(NAND) and NAND(XOR) (an agent works in XOR/AND, the checker adds NOT); bash, Zig, Elixir, xmlc, mlc
+935e6a2 elihu3tz | jl-core: the verdict is NAND, not AND (the owner's word)
+6feea96 elihu3tz | jl-core: include FRAME.jl by absolute path
+585af9c elihu3tz | jl-core: Zig from ziglang.org; a missing Zig is U, not a stop
+0a6abad elihu3tz | jl-core: FRAME.jl from the default branch (@elihu3tz), not main
+4863dc6 elihu3tz | jl-core: all SCH-K3 runs (MOS-FET qasm, pyq, pyc, cache chain, handshake in 5 languages) with the verdict by launcher/FRAME.jl (CTX_FRAME.AND)
+4184134 elihu3tz | handshake/langs: the checker in Zig (check.zig) and Elixir (check.exs), same ACK/NAK and exit as bash on 6 wires; reglang (check.reg: HEAD, LINES, SPECTRAL; bytes and law U); esolang (spectral.bf, Brainfuck: 300-byte edge T/F) + bf.c
+2b98b31 elihu3tz | handshake: chnk-handshake on /bin/bash ([[ == ]], &&, LC_ALL=C.UTF-8, yml keys by ${k,,}); SPECTRAL (min 300) + GATE KAND; formats mlc/YAML/yml/wrapup; xmlc and mlc rebuilt
+b050c7a elihu3tz | handshake: chnk-handshake.mlc (MLC/1, the NOT of xmlc: dot-sections, IDENT 8, no CDATA) + unpack-mlc.sh; CHNK_FORMAT=mlc answers as .CHNK / .NOT_CHNK frames; xmlc rebuilt with the same files
+af9332d elihu3tz | handshake: chnk-handshake.xmlc (xmlc/1 packfile: chnk-handshake, chnk_accum.sh, weights_accum.chnk) + unpack.sh
+484397b elihu3tz | chunkic: send.sh — pass one CHNK line to a letter alone (verify, append to state:fire.cells, push)
+58e115f elihu3tz | chunkic.nhc: CHUNKIC.dyn, run.sh (--preview glibc, --local, --local --go), Go verify, libdyn
+9236af4 elihu3tz | CLIPY-02 (5): devcontainer for clipy, ג's draft verbatim (blob 272ff83)
+e7ed165 ב | 1100001 1000000 0000111
+bbd4af3 elihu3tz | 1100000 1000001 0000111
+e4ffb5f elihu3tz | 1100000 1000001 0000111
+77d0c5c elihu3tz | 1100000 1000001 0000111
+aebf4a9 elihu3tz | chunkic: devcontainer for the ring's codespace (׳’'s draft, as sent)
+fe17306 elihu3tz | chunkic: the context layer
+643120f elihu3tz | chunkic: restore the earlier chunkic.yml; mine moves to chunkic-env.yml
+6f8e67a elihu3tz | chunkic: add the owner's truth tables, observer and partition as the environment
+45ebf78 elihu3tz | BIT15.md: the owner's text, as given
+1e93336 elihu3tz | chunkic.ghc: chunkic.shc, chunkic.asmc, chunkic.pyc
+61f1104 elihu3tz | chunkic: run chunkic.shc in debian:stable-slim (busybox sh dispatches by argv[0]: applet not found)
+6df843a elihu3tz | chunkic: compiled chunkic.shc (shc), chunkic.asmc (nasm), chunkic.pyc (CPython 3.13); workflow runs the compiled forms
+3c80950 elihu3tz | chunkic: the owner's boolean observer (sh), truth tables and DAG (asm), masks and zlib partition (py); runs in busybox and python:alpine
+6476f7c Claude | ring-clock.yml: the ring clock on the namespace, hourly at minute 08

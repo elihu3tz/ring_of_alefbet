@@ -1,0 +1,174 @@
+# Repeat with identical mathematical inputs: 2026-11-26T06:17:34.630Z
+name: Lean 3 and 4 opposing directions + SAT + certificate probe
+
+on:
+  push:
+    branches: [experiment/anthropic-navier-stokes-lean]
+    paths: [.github/workflows/certificate-parallel-sat.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lean: ["3", "4"]
+        direction: [forward, reverse]
+    env:
+      PINNED_EXPERIMENT_COMMIT: 6248bea000ab023fe34322ab225630bc4020aa99
+      ROOM_INPUT_COMMIT: ee0251398be044edf93ec0f45ed03a43a3b53c86
+      ENGINE: ${{ matrix.lean }}
+      DIRECTION: ${{ matrix.direction }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 6248bea000ab023fe34322ab225630bc4020aa99
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: room-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install NumPy
+        run: python -m pip install numpy==2.3.5
+      - name: Install pinned Lean engine
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/lean-engine"
+          if [ "$ENGINE" = 3 ]; then
+            curl -fL --retry 2 https://github.com/leanprover-community/lean/releases/download/v3.51.1/lean-3.51.1-linux.tar.gz | tar -xz -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-3.51.1-linux/bin" >> "$GITHUB_PATH"
+          else
+            curl -fL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst | tar --zstd -x -C "$RUNNER_TEMP/lean-engine"
+            echo "$RUNNER_TEMP/lean-engine/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          fi
+      - name: Run numerical benchmark and Lean certificate
+        shell: bash
+        run: |
+          set -eu
+          lean --version
+          mkdir -p lane
+          lean --version > lane/engine.txt
+          input=room-input/research/flow/canonical-flow-input.json
+          if [ "$DIRECTION" = forward ]; then
+            python research/flow/canonical_flows_room.py "$input"
+            cp results/canonical-flow-room-results.jsonl lane/results.jsonl
+            cp results/canonical-flow-room-summary.json lane/summary.json
+          else
+            python research/flow/canonical_flows_reverse.py "$input"
+            cp results/canonical-flow-reverse-results.jsonl lane/results.jsonl
+            cp results/canonical-flow-reverse-summary.json lane/summary.json
+          fi
+          python research/flow/lean_residual_certificate.py "$ENGINE" "$DIRECTION" lane/results.jsonl lane/Certificate.lean
+          set +e
+          lean lane/Certificate.lean > lane/lean.log 2>&1
+          code=$?
+          set -e
+          cat lane/lean.log
+          printf '%s\n' "$code" > lane/lean-exit.txt
+          {
+            echo "Engine: $ENGINE / direction: $DIRECTION"
+            echo "Lean integer-certificate exit: $code"
+            cat lane/summary.json
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$code"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lean-${{ matrix.lean }}-${{ matrix.direction }}
+          path: lane/
+          if-no-files-found: warn
+
+  sat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      ROOM_INPUT_COMMIT: ee0251398be044edf93ec0f45ed03a43a3b53c86
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: room-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install finite SAT and symbolic engines
+        run: python -m pip install numpy==2.3.5 sympy==1.14.0 python-sat==1.8.dev24
+      - name: SAT and exact 3D certificate candidate probe
+        run: |
+          mkdir -p sat-lane
+          python research/flow/canonical_flows_room.py room-input/research/flow/canonical-flow-input.json
+          python research/flow/sat_certificate_probe.py results/canonical-flow-room-results.jsonl sat-lane/summary.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sat-certificate
+          path: sat-lane/
+          if-no-files-found: warn
+
+  collect:
+    needs: [experiment, sat]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/anthropic-navier-stokes-lean
+      - uses: actions/download-artifact@v4
+        with:
+          path: results/combined-lanes
+          pattern: '*'
+      - name: Collect four independent results
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path('results/combined-lanes')
+          lanes=[]
+          for engine in ('3','4'):
+            for direction in ('forward','reverse'):
+              p=root/f'lean-{engine}-{direction}'
+              try:
+                summary=json.loads((p/'summary.json').read_text())
+                code=int((p/'lean-exit.txt').read_text())
+                order=[json.loads(s)['case'] for s in (p/'results.jsonl').read_text().splitlines()]
+                expected=list(range(1,31)) if direction=='forward' else list(range(30,0,-1))
+                lanes.append({'engine':engine,'direction':direction,'lean_version':(p/'engine.txt').read_text().strip(),'numeric_pass':summary['pass'],'numeric_fail':summary['fail'],'order_correct':order==expected,'lean_exit':code,'input_sha256':summary['room_input_sha256'],'max_residual':summary['max_residual']})
+              except (OSError,ValueError,KeyError):
+                lanes.append({'engine':engine,'direction':direction,'status':'U'})
+          report={'run_id':os.environ['GITHUB_RUN_ID'],'source_commit':'6248bea000ab023fe34322ab225630bc4020aa99','trigger_commit':os.environ['GITHUB_SHA'],'lanes':lanes,'numeric_total_pass':sum(x.get('numeric_pass',0) for x in lanes),'certificate_pass':sum(x.get('lean_exit')==0 for x in lanes),'scope':'Numerical PDE residuals calculated by Python; Lean checks integer inequalities on reported measurements and case order, not the PDE.'}
+          try:
+            report['sat_and_candidate']=json.loads((root/'sat-certificate'/'summary.json').read_text())
+          except (OSError,ValueError):
+            report['sat_and_candidate']={'status':'U'}
+          Path('results/combined-lanes/summary.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          record="results/certificate-parallel-runs/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$record"
+          cp -R results/combined-lanes/. "$record/"
+          git add -- "$record"
+          git commit -m "results: Lean and SAT certificate probe run $GITHUB_RUN_ID attempt $GITHUB_RUN_ATTEMPT"
+          git push origin HEAD:refs/heads/experiment/anthropic-navier-stokes-lean

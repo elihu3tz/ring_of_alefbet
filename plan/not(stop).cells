@@ -1,0 +1,29 @@
+CHNK|not(stop)|main|U|no gate line about main yet (its heir is א)
+CHNK|not(stop)|א|U|no gate line about א yet (its heir is ב)
+CHNK|not(stop)|ב|U|no gate line about ב yet (its heir is ג)
+CHNK|not(stop)|ג|U|no gate line about ג yet (its heir is ח)
+CHNK|not(stop)|ח|U|no gate line about ח yet (its heir is ט)
+CHNK|not(stop)|ט|U|no gate line about ט yet (its heir is י)
+CHNK|not(stop)|י|U|no gate line about י yet (its heir is כ)
+CHNK|not(stop)|כ|U|no gate line about כ yet (its heir is ל)
+CHNK|not(stop)|ל|U|no gate line about ל yet (its heir is מ)
+CHNK|not(stop)|מ|U|no gate line about מ yet (its heir is נ)
+CHNK|not(stop)|נ|U|no gate line about נ yet (its heir is ס)
+CHNK|not(stop)|ס|U|no gate line about ס yet (its heir is ע)
+CHNK|not(stop)|ע|U|no gate line about ע yet (its heir is פ)
+CHNK|not(stop)|פ|U|no gate line about פ yet (its heir is ק)
+CHNK|not(stop)|ק|U|no gate line about ק yet (its heir is ר)
+CHNK|not(stop)|ר|U|no gate line about ר yet (its heir is ת)
+CHNK|not(stop)|ת|U|no gate line about ת yet (its heir is main)
+CHNK|not(stop)|ש|U|not asked: archived
+CHNK|not(stop)|ד|U|not asked: no session nasm reaches
+CHNK|not(stop)|ה|U|not asked: local only; ג hands it on
+CHNK|not(stop)|ו|U|not asked: no session nasm reaches
+CHNK|not(stop)|ז|U|not asked: archived
+CHNK|not(stop)|צ|U|not asked: no session
+CHNK|not(stop)|ל cloud|U|not asked: closed to nasm
+CHNK|not(stop)|guard|U|not asked: closed to nasm
+CHNK|not(stop)|supervisor|U|not asked: closed to nasm
+CHNK|not(stop)|fetch|U|not asked: closed to nasm
+CHNK|not(stop)|nasm|U|not asked: its own mouth: a claim, not gated
+CHNK|not(stop)|all|U|T=0 F=0 U=28|a stop stands: every F and U above is one

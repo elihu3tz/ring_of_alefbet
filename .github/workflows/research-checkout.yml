@@ -1,0 +1,33 @@
+name: Research checkout (pinned, read only)
+
+on:
+  push:
+    branches:
+      - experiment/anthropic-navier-stokes-lean
+    paths:
+      - .github/workflows/research-checkout.yml
+
+permissions:
+  contents: read
+
+jobs:
+  checkout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pinned parent and public research submodules
+        uses: actions/checkout@v4
+        with:
+          ref: c0fb492f7c310dfd70d0eabf74cd48831a7c0316
+          submodules: recursive
+          persist-credentials: false
+      - name: Confirm requested checkout
+        shell: bash
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "c0fb492f7c310dfd70d0eabf74cd48831a7c0316"
+          test "$(git -C research/lean/navier-stokes rev-parse HEAD)" = "ad53419de079eb8f95f60313473374624a348546"
+          test "$(git -C research/lean/riemann-hypothesis rev-parse HEAD)" = "40e56bab026552e089d7afcfeff08d2defb9c005"
+          git submodule status --recursive
+          echo "Checkout completed. Lean has not been executed."
+          echo "### Pinned research checkout: complete" >> "$GITHUB_STEP_SUMMARY"

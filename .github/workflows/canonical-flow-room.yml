@@ -1,0 +1,57 @@
+name: Room input canonical flow benchmark
+
+on:
+  push:
+    branches:
+      - experiment/anthropic-navier-stokes-lean
+    paths:
+      - .github/workflows/canonical-flow-room.yml
+
+permissions:
+  contents: write
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      ROOM_INPUT_COMMIT: ee0251398be044edf93ec0f45ed03a43a3b53c86
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/anthropic-navier-stokes-lean
+      - name: Read pinned room input (data only)
+        uses: actions/checkout@v4
+        with:
+          ref: ee0251398be044edf93ec0f45ed03a43a3b53c86
+          path: room-input
+          sparse-checkout: research/flow/canonical-flow-input.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install numerical dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Run benchmark with room input
+        run: python research/flow/canonical_flows_room.py room-input/research/flow/canonical-flow-input.json
+      - name: Save actual results to experiment
+        shell: bash
+        run: |
+          set -eu
+          cat results/canonical-flow-room-summary.json
+          cat results/canonical-flow-room-summary.json >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- results/canonical-flow-room-results.jsonl results/canonical-flow-room-summary.json
+          git commit -m "results: canonical flow benchmark from pinned room input"
+          git push origin HEAD:refs/heads/experiment/anthropic-navier-stokes-lean
+      - name: Check benchmark status
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('results/canonical-flow-room-summary.json').read_text())
+          assert s['total']==30
+          assert s['fail']==0
+          PY

@@ -1,0 +1,22 @@
+[ONLY]
+[NEL
+    #CHANNEL = ISSUE_18
+    #COMMENT = 7139597394
+    #URL = https://github.com/elihu3tz/ring_of_alefbet/issues/18#issuecomment-7139597394
+    #TRANSPORT = GIT_BARE
+    #@prefix = tel:///
+    #@suffix = commit.git[xof]
+    #SUFFIX_OWNER = TARGET_LETTER
+    #SUFFIX = U
+    #XOF_ALGORITHM = U
+    #XOF_LENGTH = U
+    #GITNOTE = refs/notes/links
+    #GITKEEP = .gitkeep
+    #ACTIVATED = U
+    #NOT(ACTIVATED) = U
+    #RAW_MUTATION = F
+    #AUTO_APPROVAL = F
+    #REMOTE_WRITE = F
+]
+[RETURN]
+-@NEL

@@ -1,8 +1,0 @@
-CHUNCIK / CONTRIBUTOR ATTRIBUTION NOTE
-OWNER (user-declared) = elihu3tz
-SUBJECT = Claude
-REQUEST = Remove Claude from displayed contributor attribution
-GIT_HISTORY_REWRITE = NOT_EXECUTED
-GITHUB_CONTRIBUTOR_REMOVAL = UNVERIFIED
-GIT_NOTE_REF = NOT_CREATED
-SCOPE = Documentation only; this is a tracked text file, not refs/notes/*.

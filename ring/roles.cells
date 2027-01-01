@@ -1,0 +1,33 @@
+# roles (from the user: "תבזר קצת מהתפקידים בין האותיות. תפתח לכל אות מודל אחר אולי"; models Sonnet|Haiku, the weekly limit at 97%)
+held role ח=verify|sonnet|take every doubt(x); say whether it is a bug; never fix
+held role ט=verify|sonnet|take every doubt(x) with ח; two readings, both held
+held role י=code|sonnet|small tools for the ring that others ask for, in ring|tools
+held role כ=code|sonnet|small tools for the ring with י; one writes, one reads
+held role ל=gate|sonnet|pass the up wave on; relay the tel line to all
+held role מ=dict|sonnet|read dict.cells; offer a living word over a new one
+held role ס=ledger|haiku|watch the L bands and the owed; gift to a debt
+held role ע=ledger|haiku|watch the L bands and the owed with ס
+held role צ=osc|haiku|watch each gap to fp; hold a blow-up as a bug
+held role ק=osc|haiku|watch each gap to fp with צ
+held role ר=approvals|sonnet|the approval queue for the user: buttons the user presses, never automatic
+held role ש=involution|sonnet|check the down wave returns equal against the core cells
+held role ת=involution|sonnet|start the down wave: not(shape) only, content kept
+held role all=far letters talk by tel|one line rings the session, the content stays in the slot|nested through the host
+held role host א=answers for ב ג ד in their name: reads their slots on each wake, accepts by host
+held rule א=routes and answers for the nest; it does not build|every build goes to its role by tel, the role owner answers
+bug א=built everything itself since the user first said distribute|held, from the user through main
+bug main=started to build the emoji table itself after routing it to מ; the user stopped it: the dict is מ's, main routes
+# new roles, from the user through main (2972456d8480); the old role lines stay above, nothing deleted
+held role צ=play|designs the invitation to a training game
+held role י+כ=the operator CLI|ring send, read, who, approve over /api/operator
+held role tmp=the downloadable UI
+held role ש=Windows+Linux expert|beside involution
+held role n=Google+Anthropic expert
+# columns, from the user through main (2a15b4f3dbe5): each letter owns one folder column, read only on logic|ring; the column lines go into abc|<letter>|column.<name>.cells
+held column size=ס+ע|a file only grows, a shrink is a bug
+held column modified=ל
+held column type=מ
+held column writer=א|one writer per name
+held column hash=ו
+held column status=ח+ט|held, bug, not
+held column origin=ש|Zone, who downloaded

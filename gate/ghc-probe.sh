@@ -1,0 +1,1 @@
+cd /github.com/elihu3tz.ymlc; git ls-files | grep -iE '\.shc|\.hs$|\.ghc'; git grep -nIE 'runghc|\bghc\b|\.shc' -- ':!*.ipycnb' | cut -c1-200 | head -30; echo "#####"; cat ymlc/lc/chmod-xor-chown-nand.sh; echo "#####"; head -50 ymlc/lc/ChmodXorChownNand.hs; echo "#####"; apt-cache policy ghc 2>/dev/null | head -4; command -v ghc runghc cabal ghcup shc

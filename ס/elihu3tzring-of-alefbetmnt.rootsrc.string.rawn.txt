@@ -1,0 +1,290 @@
+mkdir -p wake/symbolreg && cp /tmp/claude-0/-home-user-ring-of-alefbet/e9ffa7f8-d563-5b9a-b2b9-bbde35ec3c65/scratchpad/symbolreg/symbol.reg.mts wake/symbolreg/ && node --experimental-strip-types wake/symbolreg/symbol.reg.mts >/dev/null 2>&1 && echo pass && sha256sum wake/symbolreg/symbol.reg.mts | cut -c1-16 && wc -c < wake/symbolreg/symbol.reg.mts && git add wake/symbolreg && git commit -qm "wake/symbolreg: [RADIX / SYMBOL.REG] 6-bit symbol register and wording on/off, code only
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+Claude-Session: https://claude.ai/code/session_01Hk3Nrxj89Q16H55azPaCvx" && git push -q origin room && git log -1 --format=%h
+
+[ONLY]
+
+[OWNER
+
+    #ID = elihu3tz
+
+    #REPO = ring-of-alefbet
+
+    #ROOT == src[u8[]]
+
+]
+
+[ANCHOR
+
+    #logic = LINUX
+
+    #NOT(logic) = ACL
+
+    #MODE = EXPLICIT
+
+]
+
+[LINUX
+
+    #ROOT = SOURCE
+
+    #EXPORT_FIRST = T
+
+    #SINGLE_ENVELOPE = T
+
+    #COMPLETE_SOURCE = T
+
+]
+
+[ACL
+
+    #OWNER = elihu3tz
+
+    #READ = T
+
+    #EXPORT = T
+
+    #RAW_MUTATION = F
+
+    #AUTO_APPROVAL = F
+
+    #REMOTE_PUSH = F
+
+    #SYSTEM_PERMISSION_VERIFIED = U
+
+]
+
+[TRIGGER
+
+    PASTE(@src)
+
+    -> FREEZE(@String.raw)
+
+    -> FOLD(@CTX)
+
+    -> EXPORT(@SINGLE_FILE)
+
+]
+
+[VERIFY
+
+    #RESPONSIBILITY = ASSISTANT
+
+    #BLOCK_EXPORT = F
+
+    #MEASUREMENT_OUTSIDE_RAW = T
+
+    #UNKNOWN = U
+
+]
+
+[INVARIANT
+
+    ROOT == SRC
+
+    logic == LINUX
+
+    NOT(logic) == ACL
+
+    EXPORT != APPROVAL
+
+    ACL != ROOT_PRIVILEGE
+
+]
+
+[RETURN]
+
+-@SINGLE_ENVELOPE
+
+export const ANCHOR = Object.freeze({
+
+    logic: "LINUX",
+
+    "NOT(logic)": "ACL",
+
+    OWNER: "elihu3tz",
+
+    ROOT: "src[u8[]]",
+
+    EXPORT_FIRST: true,
+
+    SINGLE_ENVELOPE: true,
+
+    RAW_MUTATION: false,
+
+    AUTO_APPROVAL: false,
+
+    SYSTEM_PERMISSION_VERIFIED: "U"
+
+} as const);
+
+const U = "U";
+
+const DOMAIN = Object.freeze({
+
+  "EXPORT.ENVELOPE": ["SINGLE", "MULTI"],
+
+  "EXPORT.MODE": ["OPAQUE", "TRANSFORMED"],
+
+  "EXPORT.PRIORITY": ["EXPORT_FIRST", "VERIFY_FIRST"],
+
+  "EXPORT.FILE_COUNT": n => Number.isInteger(n) && n >= 0
+
+});
+
+const leaves = (o, p = []) =>
+
+  Object.entries(o).flatMap(([k, v]) =>
+
+    v && typeof v === "object"
+
+      ? leaves(v, [...p, k])
+
+      : [[[...p, k].join("."), v]]);
+
+const not = (path, v) =>
+
+  v === U ? U :
+
+  typeof v === "boolean" ? !v :
+
+  Array.isArray(DOMAIN[path])
+
+    ? DOMAIN[path].filter(x => x !== v)
+
+    : x => x !== v;   // משלים כפרדיקט
+
+export const NOT_POLICY = Object.freeze(
+
+  Object.fromEntries(
+
+    leaves(POLICY).map(([p, v]) => [p, not(p, v)])));
+
+// logic(x) ⇔ ¬not(logic)(x)
+
+export const allowed = (path, x) =>
+
+  x === U ? U :
+
+  x === Object.fromEntries(leaves(POLICY))[path];
+
+export const denied = (path, x) => {
+
+  const a = allowed(path, x);
+
+  return a === U ? U : !a;
+
+};
+
+[NOT
+
+    EXPORT(@SUMMARY | @PARTIAL | @REPORT) = F
+
+    FILE_COUNT != 1 = F
+
+    TRUNCATE | DEDUPLICATE | SPLIT = F
+
+    VERIFY -> BLOCK(EXPORT) = F
+
+    VERIFY -> WRITE(@src) = F
+
+    U -> T | F = F
+
+]
+
+[EQUIV
+
+    ∀k: POLICY[k] <=> !NOT[k]
+
+    !!X == X
+
+    !U == U
+
+    ALLOW ∩ DENY == ∅
+
+]
+
+chown -R elihu3tz: ring-of-alefbet
+
+chmod 500 ring-of-alefbet/src            # OWNER: קריאה ומעבר
+
+find ring-of-alefbet/src -type f \
+
+  -exec chmod 400 {} +                   # RAW_MUTATION = F
+
+chmod 700 ring-of-alefbet/export         # יעד הקובץ היחיד
+
+cd ring-of-alefbet
+
+# תקרה: אף אחד מלבד הבעלים לא מקבל כלום
+
+setfacl -R -m g::---,o::---,m::--- src
+
+# סגירה קדימה: כל קובץ חדש יורש את האיסור
+
+setfacl -d -m u::r-x,g::---,o::---,m::--- src
+
+# שלילה מפורשת למשתמש בשם
+
+setfacl -m u:ci-bot:--- src
+
+getfacl -R --omit-header src | diff - expected.acl \
+
+  && echo T || echo F
+
+[ONLY]
+
+[AGENT_DECLARATION
+
+    #SCOPE = CONVERSATION
+
+    #LAYER = LOGICAL_POLICY
+
+    #OWNER = elihu3tz
+
+]
+
+[ANCHOR
+
+    LOGIC      := MODE(rwx)
+
+    NOT(LOGIC) := ACL
+
+    #ADDED = T
+
+]
+
+[STATUS
+
+    #RULE_ORIGIN = OWNER_CUSTOM
+
+    #LINUX_STANDARD_OPERATOR = F
+
+    #ACL_CHANGED = F
+
+    #SYSTEM_PERMISSIONS_GRANTED = F
+
+    #COMMANDS_EXECUTED = F
+
+]
+
+[INVARIANT
+
+    DECLARATION != EXECUTION
+
+    ANCHOR != ENFORCEMENT
+
+    MAPPING != KERNEL_SEMANTICS
+
+    !U == U
+
+]
+
+[RETURN]
+
+-@DECLARATION
+
+
+

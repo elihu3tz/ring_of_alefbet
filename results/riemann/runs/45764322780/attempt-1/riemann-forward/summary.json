@@ -1,0 +1,15 @@
+{
+  "direction": "forward",
+  "total": 30,
+  "pass": 30,
+  "fail": 0,
+  "elapsed_seconds": 0.927782,
+  "max_residual": "1.1110609869976436401002102706979099368357640678508e-59",
+  "precision_decimal_digits": 60,
+  "mpmath_version": "1.3.0",
+  "canonical_results_sha256": "5714c64b952bcabcaba4249d47d5b73e1cd13594287af9832253cd31f0c4e2e3",
+  "source_commit": "912f0ef490de2964e7fc2518fad48d0885e7ad88",
+  "run_id": "45764322780",
+  "reference_riemann_commit": "40e56bab026552e089d7afcfeff08d2defb9c005",
+  "scope": "Finite numerical sign-change and residual checks for selected known zeros; no proof of RH, no rigorous interval certificate, no verification of the published Lean proof."
+}

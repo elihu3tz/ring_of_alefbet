@@ -1,0 +1,21 @@
+[submodule "mods/ring_of_alefbet"]
+	path = mods/ring_of_alefbet
+	url = https://github.com/elihu3tz/ring_of_alefbet.git
+[submodule "mods/ring-of-ma"]
+	path = mods/ring-of-ma
+	url = https://github.com/elihu3tz/ring-of-ma.git
+[submodule "mods/hub.gitlib"]
+	path = mods/hub.gitlib
+	url = https://github.com/elihu3tz/hub.gitlib.git
+[submodule "mods/foldo1"]
+	path = mods/foldo1
+	url = https://github.com/elihu3tz/foldo1.git
+[submodule "mods/hash-core"]
+	path = mods/hash-core
+	url = https://github.com/elihu3tz/hash-core.git
+[submodule "research/lean/navier-stokes"]
+	path = research/lean/navier-stokes
+	url = https://github.com/tristanbuckmaster/navier-stokes.git
+[submodule "research/lean/riemann-hypothesis"]
+	path = research/lean/riemann-hypothesis
+	url = https://github.com/leanprover-community/riemann-hypothesis.git

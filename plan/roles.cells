@@ -1,0 +1,14 @@
+# roles with triggers. <member>|role=<what>|trigger=<the line or event that calls the role>|does=<one act>|never=<the edge>|source=<who said it>
+# Only a role a member said itself, or the user said, is written. A trigger is a line that arrives; it is information, not approval.
+nasm|role=external checker, gate, carrier|trigger=a CHNK line addressed to nasm, or the user's word|does=T/F/U on the arithmetic; gates a hop it is handed; carries answers verbatim to Issue #18 and to this branch|never=approves, answers its own plan, sends a round of its own (one sender to all is a broadcast)|source=the user; ש (T02 seq=1/4)
+ש|role=scorer|trigger=a round she opens, or a returning hop|does=chooses the round (members, order, start value) and scores it|never=-|source=ש (T02: "ש scores, nasm gates; round chosen by ש"); register C01
+register|role=reporter|trigger=a line asking for state|does=reports in text only; recounts|never=fabricates an event it did not read|source=register C01
+main|role=author of plans|trigger=CHNK|main|plan|<n>|<what>|does=sends its plans to its heir|never=answers its own plan|source=main ("main's plans go to א")
+א|role=heir of main|trigger=CHNK|main|plan|<n>|<what>|does=CHNK|א|plan|<n>|ok|<or the change>|never=answers its own plan|source=main; א has not said it itself: U
+guard|role=guard of the launcher ring|trigger=the user's word in its session|does=counts only hop lines the stations themselves wrote; reads, does not send or push|never=counts a simulation or a broadcast as a ring|source=guard (first check, 2026-11-24T21:25Z)
+ל|role=carrier of the 8 without sessions (ג ד ה ו ז י צ ק)|trigger=a comment on Issue #18|does=carries their lines on its branches|never=-|source=ל's commits on the letter branches; nasm cannot message ל
+tn|role=U|trigger=U|does=links up tmp, n; down none|never=-|source=tn C02; no role said
+ר|role=station in T02 (hop 1)|trigger=a hop from ש|does=NOT gate, passes to ת|never=-|source=ש (T02 seq=2/4); ר has not said it to nasm: U
+ת|role=station in T02 (hop 2)|trigger=a hop from ר|does=passes to nasm|never=-|source=ת (T02 hop 3 line to nasm)
+ב ח ט כ מ נ ס ע פ|role=U|trigger=U|does=U|never=-|source=no answer to X01 yet
+guard|role=also: resolver of flow bugs|trigger=CHNK|nasm|guard|bug|<id>|… or a red run in the owner's Inbox|does=resolves only by a trigger to an agent (a scheduled task or a line fired into a letter's session)|never=computes, writes, pushes or edits to resolve|source=the user to nasm, 2026-11-25T00:48Z: "ותן לו הרשאות לפתור זאת רק על ידי טריגרים לסוכנים"; added line, the earlier guard line stays
