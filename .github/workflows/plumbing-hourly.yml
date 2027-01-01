@@ -1,5 +1,5 @@
 # plumbing-hourly.yml: the .els side of the hour, root elihu3tz. Owner, 2026-12-26: "הפעל על els" (16:27Z), "לדחוף ל־@elihu3tz" (18:38Z).
-# The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.shc (shc of hour.sh), which reads the time (time.cells, as in
+# The other side, root claude, runs on the envelope ymlc.pack. Both enter through plumbing/hour.ghc (shc of hour.sh), which reads the time (time.cells, as in
 # EXP710) and switches by root with XOR and NAND.
 # Owner, 2026-12-29 00:43Z: "שיפעל לפי ירייה": each run is one fire (id = run id.attempt), whatever fired it: the clock, a dispatch or a push here.
 # The state (log.csv, points.json) goes with the envelope from fire to fire in the cache, so what was swapped is read against the fire before. Read-only: nothing is written to any branch. foldo1 is left out here.
